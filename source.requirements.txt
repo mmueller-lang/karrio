@@ -86,6 +86,7 @@ karrio_server_manager @ file://${PWD}/modules/manager
 karrio_server_orders @ file://${PWD}/modules/orders
 karrio_server_pricing @ file://${PWD}/modules/pricing
 karrio_server_proxy @ file://${PWD}/modules/proxy
+karrio_postat @ file://${PWD}/modules/connectors/postat
 karrio_smartkargo @ file://${PWD}/modules/connectors/smartkargo
 karrio_spring @ file://${PWD}/modules/connectors/spring
 karrio_teleship @ file://${PWD}/modules/connectors/teleship
