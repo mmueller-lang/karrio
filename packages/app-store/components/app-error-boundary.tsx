@@ -42,7 +42,7 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
         });
 
         // Log the error
-        console.error(`App-Fehler${this.props.context ? ` in ${this.props.context}\` : ''}:`, error, errorInfo);
+        console.error(`App-Fehler${this.props.context ? ` in ${this.props.context}` : ''}:`, error, errorInfo);
 
         // Call custom error handler if provided
         if (this.props.onError) {
