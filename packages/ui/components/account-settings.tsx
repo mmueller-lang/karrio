@@ -267,8 +267,11 @@ export function AccountSettings() {
   };
 
   // Define options for selects
-  const CURRENCY_OPTIONS = ['USD', 'EUR', 'CAD', 'GBP', 'AUD', 'JPY'];
-  const COUNTRY_OPTIONS = ['US', 'CA', 'GB', 'DE', 'FR', 'AU', 'JP'];
+  // STC: alle Länder aus den Karrio-Referenzen statt fester Auswahl (AT fehlte); CHF ergänzt
+  const CURRENCY_OPTIONS = ['EUR', 'CHF', 'USD', 'GBP', 'CAD', 'AUD', 'JPY'];
+  const COUNTRY_OPTIONS: string[] = Object.keys((references as any)?.countries || {}).length
+    ? Object.keys((references as any).countries).sort()
+    : ['AT', 'DE', 'CH', 'IT', 'FR', 'GB', 'US'];
   const LABEL_TYPE_OPTIONS = ['PDF', 'ZPL', 'PNG'];
   const WEIGHT_UNIT_OPTIONS = ['KG', 'LB'];
   const DIMENSION_UNIT_OPTIONS = ['CM', 'IN'];
