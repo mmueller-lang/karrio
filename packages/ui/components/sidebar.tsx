@@ -14,6 +14,7 @@ import {
   BarChart3,
   Workflow,
   Package,
+  Calculator,
 } from "lucide-react"
 
 
@@ -61,6 +62,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       title: "Sendungsverfolgungen",
       url: "/trackers",
       icon: MapPin,
+    },
+    {
+      title: "Preisübersicht",
+      url: "/rates-overview",
+      icon: Calculator,
     },
     ...(metadata?.ORDERS_MANAGEMENT ? [{
       title: "Bestellungen",
