@@ -23,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
-import { MoreHorizontal, Printer, Copy, XCircle, FileText, Download, Flag, ShoppingCart, Eye, Tag } from "lucide-react";
+import { MoreHorizontal, Printer, Copy, XCircle, FileText, Download, Flag, ShoppingCart, Eye, FileDown } from "lucide-react";
 import { useKarrio } from "@karrio/hooks/karrio";
 import { useAPIMetadata } from "@karrio/hooks/api-metadata";
 
@@ -197,7 +197,7 @@ export const ShipmentMenu = ({
       : Array.isArray(k) ? k.map(textVon).join("")
         : k?.props?.children !== undefined ? textVon(k.props.children) : "";
   const STC_SYMBOLE: [RegExp, any][] = [
-    [/Zebra/, Tag], [/^Etikett drucken/, Printer], [/^Rechnung/, FileText], [/duplizieren/, Copy], [/stornieren/, XCircle],
+    [/^Etikett PDF/, FileDown], [/Zebra|^Etikett drucken/, Printer], [/^Rechnung/, FileText], [/duplizieren/, Copy], [/stornieren/, XCircle],
     [/^Etikett kaufen/, ShoppingCart], [/^Markieren/, Flag], [/^Herunterladen/, Download], [/anzeigen/, Eye],
   ];
   const MenuItem = ({ children, onClick, disabled, ...rest }: any) => {
@@ -260,12 +260,12 @@ export const ShipmentMenu = ({
               )}
               disabled={documentPrinter.isLoading}
             >
-              <span>{hatZpl ? "Etikett drucken (PDF)" : "Etikett drucken"}</span>
+              <span>{hatZpl ? "Etikett PDF" : "Etikett drucken"}</span>
             </MenuItem>
           )}
           {!isNone(shipment.label_url) && hatZpl && (
             <MenuItem onClick={zebraDrucken} disabled={zebraLaeuft}>
-              <span>{zebraLaeuft ? "Wird an Zebra gesendet …" : "An Zebra drucken"}</span>
+              <span>{zebraLaeuft ? "Wird an Zebra gesendet …" : "Etikett drucken"}</span>
             </MenuItem>
           )}
 
