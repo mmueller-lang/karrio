@@ -131,6 +131,14 @@ def bundle_base64(base64_strings: List[str], format: str = "PDF") -> str:
     return base64.b64encode(result.getvalue()).decode("utf-8")
 
 
+def _stc_zpl_text(raw: bytes) -> str:
+    """STC: UPS liefert ZPL in Latin-1 (z. B. Ü = 0xDC), nicht in UTF-8."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
 def zpl_to_pdf(zpl_str: str, width: int, height: int, dpmm: int = 12) -> str:
     """STC: ZPL lokal als Vektor-PDF rendern (Container „zpl“, BinaryKits.Zpl, URL in STC_ZPL_RENDERER_URL).
 
@@ -147,7 +155,7 @@ def zpl_to_pdf(zpl_str: str, width: int, height: int, dpmm: int = 12) -> str:
         raise RuntimeError("STC_ZPL_RENDERER_URL fehlt - kein ZPL-Renderer eingerichtet")
     to_mm = lambda v: float(v) * 25.4 if float(v) < 30 else float(v)  # Zoll -> mm
     body = json.dumps(dict(
-        ZplData=base64.b64decode(zpl_str).decode("utf-8"),
+        ZplData=_stc_zpl_text(base64.b64decode(zpl_str)),
         LabelWidth=to_mm(width), LabelHeight=to_mm(height),
         PrintDensityDpmm=int(dpmm), Type="PDF",
     )).encode("utf-8")
