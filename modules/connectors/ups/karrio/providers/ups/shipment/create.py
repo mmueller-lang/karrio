@@ -39,6 +39,12 @@ def _stc_label_pdf(image_b64):
     return base64.b64encode(puffer.getvalue()).decode("utf-8")
 
 
+def _stc_enforce_zpl(settings):
+    """STC: mit eigenem ZPL-Renderer immer ZPL bei UPS anfordern (Vektor-PDF + Direktdruck am Zebra)."""
+    import os
+    return bool(settings.connection_config.enforce_zpl.state) or bool(os.environ.get("STC_ZPL_RENDERER_URL"))
+
+
 def _stc_state_code(code):
     """STC: nur kurze Bundesland-Codes an UPS schicken (sonst Fehler bei z. B. „Vorarlberg“)."""
     code = (code or "").strip()
@@ -66,7 +72,7 @@ def _extract_shipment(
     ctx: dict,
 ) -> models.ShipmentDetails:
     label_type = "ZPL" if ctx["label"]["type"] == "ZPL" else "PDF"
-    enforce_zpl = settings.connection_config.enforce_zpl.state
+    enforce_zpl = _stc_enforce_zpl(settings)
     return_service = ctx.get("return_service")
     shipment = lib.to_object(ups_response.ShipmentResultsType, details)
     tracking_numbers = [pkg.TrackingNumber for pkg in shipment.PackageResults]
@@ -120,6 +126,8 @@ def _extract_shipment(
             for pkg in (shipment.PackageResults or [])
         ]
         + [("dangerous_goods_paper", "PDF", dg) for dg in (shipment.DGPaperImage or [])]
+        # STC: ZPL-Original für den Direktdruck am Zebra aufbewahren
+        + ([("zpl_label", "ZPL", zpl_label)] if zpl_label else [])
     )
 
     return models.ShipmentDetails(
@@ -163,6 +171,7 @@ def _extract_shipment(
             else None
         ),
         meta=dict(
+            stc_zpl=zpl_label is not None,
             carrier_tracking_link=settings.tracking_url.format(
                 shipment.ShipmentIdentificationNumber
             ),
@@ -251,7 +260,7 @@ def shipment_request(
     mps_packaging = lib.identity(
         provider_units.PackagingType.your_packaging.value if len(packages) > 1 else None
     )
-    enforce_zpl = settings.connection_config.enforce_zpl.state
+    enforce_zpl = _stc_enforce_zpl(settings)
     label_format, label_height, label_width = lib.identity(
         provider_units.LabelType.map(
             payload.label_type or settings.connection_config.label_type.state

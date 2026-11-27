@@ -132,18 +132,33 @@ def bundle_base64(base64_strings: List[str], format: str = "PDF") -> str:
 
 
 def zpl_to_pdf(zpl_str: str, width: int, height: int, dpmm: int = 12) -> str:
-    """Return a PDF base64 string from a ZPL string."""
+    """STC: ZPL lokal als Vektor-PDF rendern (Container „zpl“, BinaryKits.Zpl, URL in STC_ZPL_RENDERER_URL).
+
+    Ersetzt den Aufruf von api.labelary.com: der schickte Etikett samt Adressen unverschlüsselt an einen
+    externen Dienst. Ohne eingerichteten Renderer gibt es bewusst keinen Rückfall nach außen.
+    """
+    import json
+    import os
+    import urllib.request
     import karrio.lib as lib
 
-    data = lib.to_json(dict(file=base64.b64decode(zpl_str).decode("utf-8")))
-    doc = request(
-        url=f"http://api.labelary.com/v1/printers/{dpmm}dpmm/labels/{width}x{height}/",
-        data=data,
-        headers={"Accept": "application/pdf"},
-        decoder=lambda b: base64.encodebytes(b).decode("utf-8"),
-    )
-
-    return doc
+    url = os.environ.get("STC_ZPL_RENDERER_URL")
+    if not url:
+        raise RuntimeError("STC_ZPL_RENDERER_URL fehlt - kein ZPL-Renderer eingerichtet")
+    to_mm = lambda v: float(v) * 25.4 if float(v) < 30 else float(v)  # Zoll -> mm
+    body = json.dumps(dict(
+        ZplData=base64.b64decode(zpl_str).decode("utf-8"),
+        LabelWidth=to_mm(width), LabelHeight=to_mm(height),
+        PrintDensityDpmm=int(dpmm), Type="PDF",
+    )).encode("utf-8")
+    anfrage = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(anfrage, timeout=30) as antwort:
+        daten = json.loads(antwort.read())
+    pdfs = [p.get("pdfBase64") or p.get("PdfBase64") for p in (daten.get("pdfs") or daten.get("Pdfs") or [])]
+    pdfs = [p for p in pdfs if p]
+    if not pdfs:
+        raise RuntimeError("ZPL-Renderer lieferte kein PDF")
+    return pdfs[0] if len(pdfs) == 1 else lib.bundle_base64(pdfs, "PDF")
 
 
 def binary_to_base64(binary_str: str) -> str:

@@ -23,7 +23,9 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
-import { MoreHorizontal, Printer, Copy, XCircle, FileText, Download, Flag, ShoppingCart, Eye } from "lucide-react";
+import { MoreHorizontal, Printer, Copy, XCircle, FileText, Download, Flag, ShoppingCart, Eye, Tag } from "lucide-react";
+import { useKarrio } from "@karrio/hooks/karrio";
+import { useAPIMetadata } from "@karrio/hooks/api-metadata";
 
 interface ShipmentMenuComponent
   extends React.InputHTMLAttributes<HTMLDivElement> {
@@ -170,13 +172,32 @@ export const ShipmentMenu = ({
     }
   };
 
+  // STC: Etikett direkt an den Zebra-Drucker (ZPL über den Server, Endpunkt /v1/stc/shipments/<id>/zebra)
+  const karrioClient: any = useKarrio();
+  const { metadata: apiMeta }: any = useAPIMetadata();
+  const [zebraLaeuft, setZebraLaeuft] = useState(false);
+  const hatZpl = !!(shipment as any)?.meta?.stc_zpl;
+  const zebraDrucken = async () => {
+    setZebraLaeuft(true);
+    try {
+      const basis = String(apiMeta?.HOST || "").replace(/\/$/, "");
+      await karrioClient.axios.post(`${basis}/v1/stc/shipments/${shipment.id}/zebra`);
+      toast({ title: "An Zebra gesendet", description: "Das Etikett wird gedruckt." });
+    } catch (e: any) {
+      const msg = e?.response?.data?.errors?.[0]?.message || e?.message || "Unbekannter Fehler";
+      toast({ variant: "destructive", title: "Zebra-Druck fehlgeschlagen", description: msg });
+    } finally {
+      setZebraLaeuft(false);
+    }
+  };
+
   // STC: gleiche Einträge, wahlweise als Menü oder als Knopfleiste (inline)
   const textVon = (k: any): string =>
     typeof k === "string" || typeof k === "number" ? String(k)
       : Array.isArray(k) ? k.map(textVon).join("")
         : k?.props?.children !== undefined ? textVon(k.props.children) : "";
   const STC_SYMBOLE: [RegExp, any][] = [
-    [/^Etikett drucken/, Printer], [/^Rechnung/, FileText], [/duplizieren/, Copy], [/stornieren/, XCircle],
+    [/Zebra/, Tag], [/^Etikett drucken/, Printer], [/^Rechnung/, FileText], [/duplizieren/, Copy], [/stornieren/, XCircle],
     [/^Etikett kaufen/, ShoppingCart], [/^Markieren/, Flag], [/^Herunterladen/, Download], [/anzeigen/, Eye],
   ];
   const MenuItem = ({ children, onClick, disabled, ...rest }: any) => {
@@ -239,7 +260,12 @@ export const ShipmentMenu = ({
               )}
               disabled={documentPrinter.isLoading}
             >
-              <span>Etikett drucken</span>
+              <span>{hatZpl ? "Etikett drucken (PDF)" : "Etikett drucken"}</span>
+            </MenuItem>
+          )}
+          {!isNone(shipment.label_url) && hatZpl && (
+            <MenuItem onClick={zebraDrucken} disabled={zebraLaeuft}>
+              <span>{zebraLaeuft ? "Wird an Zebra gesendet …" : "An Zebra drucken"}</span>
             </MenuItem>
           )}
 

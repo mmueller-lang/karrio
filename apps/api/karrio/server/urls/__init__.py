@@ -47,6 +47,7 @@ urlpatterns = [
                 ],
                 path("", include("karrio.server.urls.jwt")),
                 path("", include("karrio.server.urls.stc_oidc")),  # STC: AD-Anmeldung
+                path("", include("karrio.server.urls.stc_zebra")),  # STC: Direktdruck Zebra
                 path("", include("karrio.server.urls.tokens")),
                 path("", include("karrio.server.user.urls")),
                 *[path("", include(urls)) for urls in settings.KARRIO_URLS],
