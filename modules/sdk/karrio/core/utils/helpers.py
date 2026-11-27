@@ -136,7 +136,7 @@ def _stc_zpl_text(raw: bytes) -> str:
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError:
-        return raw.decode("latin-1")
+        return raw.decode("cp1252", errors="replace")  # ^CI27 = Windows-1252
 
 
 def zpl_to_pdf(zpl_str: str, width: int, height: int, dpmm: int = 12) -> str:
@@ -156,7 +156,8 @@ def zpl_to_pdf(zpl_str: str, width: int, height: int, dpmm: int = 12) -> str:
     to_mm = lambda v: float(v) * 25.4 if float(v) < 30 else float(v)  # Zoll -> mm
     body = json.dumps(dict(
         ZplData=_stc_zpl_text(base64.b64decode(zpl_str)),
-        LabelWidth=to_mm(width), LabelHeight=to_mm(height),
+        # UPS zeichnet die letzte Zeile knapp unter 6 Zoll -> 2 % Reserve, sonst abgeschnitten
+        LabelWidth=to_mm(width), LabelHeight=to_mm(height) * 1.02,
         PrintDensityDpmm=int(dpmm), Type="PDF",
     )).encode("utf-8")
     anfrage = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
