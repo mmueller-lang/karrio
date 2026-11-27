@@ -53,7 +53,7 @@ export default async function Layout({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <span>Documentation</span>
+                      <span>Dokumentation</span>
                     </a>
                   </>
                 )}

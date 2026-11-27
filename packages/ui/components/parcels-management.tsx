@@ -112,7 +112,7 @@ function ParcelEditDialog({
         }
         notifier.notify({
           type: NotificationType.success,
-          message: "Parcel updated successfully!",
+          message: "Paketvorlage erfolgreich aktualisiert!",
         });
       } else {
         const { create_parcel } = await createParcel.mutateAsync(payload as any);
@@ -126,7 +126,7 @@ function ParcelEditDialog({
         }
         notifier.notify({
           type: NotificationType.success,
-          message: "Parcel created successfully!",
+          message: "Paketvorlage erfolgreich angelegt!",
         });
       }
 
@@ -136,7 +136,7 @@ function ParcelEditDialog({
       const detailed = error?.data || error?.response?.data || error;
       notifier.notify({
         type: NotificationType.error,
-        message: detailed || { message: error?.message || "Failed to save parcel" },
+        message: detailed || { message: error?.message || "Paketvorlage konnte nicht gespeichert werden" },
       });
     }
   };
@@ -150,12 +150,12 @@ function ParcelEditDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>
-            {parcelTemplate ? "Edit Parcel" : "Create Parcel"}
+            {parcelTemplate ? "Paketvorlage bearbeiten" : "Paketvorlage anlegen"}
           </DialogTitle>
           <DialogDescription>
             {parcelTemplate
-              ? "Update the parcel details."
-              : "Create a new parcel for reuse."
+              ? "Paketdetails aktualisieren."
+              : "Neue Paketvorlage zur Wiederverwendung anlegen."
             }
           </DialogDescription>
         </DialogHeader>
@@ -164,11 +164,11 @@ function ParcelEditDialog({
           <div className="space-y-3">
             <div className="space-y-1">
               <Label htmlFor="label" className="text-xs text-slate-700">
-                Label <span className="text-red-500">*</span>
+                Bezeichnung <span className="text-red-500">*</span>
               </Label>
               <Input
                 id="label"
-                placeholder="e.g., Small Box, Large Envelope"
+                placeholder="z. B. Kleiner Karton, Großes Kuvert"
                 value={formData.label}
                 onChange={(e) => setFormData(prev => ({ ...prev, label: e.target.value }))}
                 required
@@ -182,7 +182,7 @@ function ParcelEditDialog({
                 checked={formData.is_default}
                 onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_default: !!checked }))}
               />
-              <Label htmlFor="is_default" className="text-xs text-slate-700">Set as default parcel</Label>
+              <Label htmlFor="is_default" className="text-xs text-slate-700">Als Standardpaket festlegen</Label>
             </div>
 
             <div className="border-t pt-3">
@@ -200,10 +200,10 @@ function ParcelEditDialog({
 
         <DialogFooter>
           <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button size="sm" onClick={handleSaveClick} disabled={!formData.label.trim()}>
-            {parcelTemplate ? "Update Parcel" : "Create Parcel"}
+            {parcelTemplate ? "Paketvorlage aktualisieren" : "Paketvorlage anlegen"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -289,11 +289,11 @@ export function ParcelsManagement() {
       {parcelList.length > 0 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Manage your parcel templates for shipping packages.
+            Paketvorlagen für den Versand verwalten.
           </p>
           <Button onClick={handleCreate} className="flex items-center gap-2">
             <Plus className="h-4 w-4" />
-            Create Parcel
+            Paketvorlage anlegen
           </Button>
         </div>
       )}
@@ -303,14 +303,14 @@ export function ParcelsManagement() {
           <div className="text-center py-12">
             <Package className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-muted-foreground mb-2">
-              No parcels yet
+              Noch keine Paketvorlagen
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Create your first parcel template to get started.
+              Erste Paketvorlage anlegen, um zu beginnen.
             </p>
             <Button onClick={handleCreate}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Parcel
+              Paketvorlage anlegen
             </Button>
           </div>
         ) : (
@@ -318,8 +318,8 @@ export function ParcelsManagement() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Label</TableHead>
-                  <TableHead>Parcel Details</TableHead>
+                  <TableHead>Bezeichnung</TableHead>
+                  <TableHead>Paketdetails</TableHead>
                   <TableHead className="w-12"></TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
@@ -333,7 +333,7 @@ export function ParcelsManagement() {
                         {template.meta?.is_default && (
                           <Badge variant="secondary" className="text-xs">
                             <CheckCircle className="h-3 w-3 mr-1" />
-                            Default
+                            Standard
                           </Badge>
                         )}
                       </div>
@@ -360,14 +360,14 @@ export function ParcelsManagement() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => handleEdit(template)}>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit
+                            Bearbeiten
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => handleDelete(template)}
                             className="text-destructive"
                           >
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
+                            Löschen
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -395,7 +395,7 @@ export function ParcelsManagement() {
                   offset: Math.max(0, (filter.offset || 0) - 20)
                 })}
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -406,7 +406,7 @@ export function ParcelsManagement() {
                   offset: (filter.offset || 0) + 20
                 })}
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -423,8 +423,8 @@ export function ParcelsManagement() {
       <ConfirmationDialog
         open={deleteConfirmOpen}
         onOpenChange={setDeleteConfirmOpen}
-        title="Delete Parcel"
-        description={`Are you sure you want to delete "${parcelToDelete?.meta?.label}"? This action cannot be undone.`}
+        title="Paketvorlage löschen"
+        description={`"${parcelToDelete?.meta?.label}" wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`}
         onConfirm={confirmDelete}
       />
     </div>

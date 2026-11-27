@@ -81,7 +81,7 @@ export function RoleManagementDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Manage Role</DialogTitle>
+          <DialogTitle>Rolle verwalten</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 p-4 pb-8">
@@ -104,21 +104,21 @@ export function RoleManagementDialog({
 
           {/* Current Role */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium">Current Role</Label>
+            <Label className="text-sm font-medium">Aktuelle Rolle</Label>
             <div className="flex items-center space-x-2">
               {isOwner && (
                 <Badge variant="default" className="text-xs">
-                  Owner
+                  Eigentümer
                 </Badge>
               )}
               {member.is_admin && (
                 <Badge variant="secondary" className="text-xs">
-                  Admin
+                  Administrator
                 </Badge>
               )}
               {!member.is_admin && !isOwner && (
                 <Badge variant="outline" className="text-xs">
-                  Member
+                  Mitglied
                 </Badge>
               )}
             </div>
@@ -127,7 +127,7 @@ export function RoleManagementDialog({
           {/* Role Selection */}
           {!isOwner && (
             <div className="space-y-4">
-              <Label className="text-sm font-medium">Change Role</Label>
+              <Label className="text-sm font-medium">Rolle ändern</Label>
               <RadioGroup value={selectedRole} onValueChange={setSelectedRole}>
                 <div className="flex items-center space-x-3 p-3 border rounded-lg">
                   <RadioGroupItem value="member" id="member" />
@@ -135,10 +135,10 @@ export function RoleManagementDialog({
                     <Eye className="h-4 w-4 text-muted-foreground" />
                     <div>
                       <Label htmlFor="member" className="font-medium cursor-pointer">
-                        Member
+                        Mitglied
                       </Label>
                       <p className="text-sm text-muted-foreground">
-                        Can view organization data and resources
+                        Kann Daten und Ressourcen der Organisation einsehen
                       </p>
                     </div>
                   </div>
@@ -150,10 +150,10 @@ export function RoleManagementDialog({
                     <Shield className="h-4 w-4 text-muted-foreground" />
                     <div>
                       <Label htmlFor="admin" className="font-medium cursor-pointer">
-                        Admin
+                        Administrator
                       </Label>
                       <p className="text-sm text-muted-foreground">
-                        Can manage team members and organization settings
+                        Kann Teammitglieder und Organisationseinstellungen verwalten
                       </p>
                     </div>
                   </div>
@@ -165,8 +165,7 @@ export function RoleManagementDialog({
           {isOwner && (
             <div className="p-3 bg-muted rounded-lg">
               <p className="text-sm text-muted-foreground">
-                The organization owner role cannot be changed from this dialog.
-                Use the "Change Owner" feature to transfer ownership.
+                Die Eigentümerrolle der Organisation kann in diesem Dialog nicht geändert werden. Für die Übertragung die Funktion „Eigentümer ändern“ verwenden.
               </p>
             </div>
           )}
@@ -174,14 +173,14 @@ export function RoleManagementDialog({
           {/* Actions */}
           <div className="flex justify-end space-x-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              Abbrechen
             </Button>
             {!isOwner && (
               <Button
                 onClick={handleSave}
                 disabled={isLoading || selectedRole === currentRole}
               >
-                {isLoading ? "Updating..." : "Update Role"}
+                {isLoading ? "Wird aktualisiert …" : "Rolle aktualisieren"}
               </Button>
             )}
           </div>

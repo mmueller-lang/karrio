@@ -52,17 +52,17 @@ export default function Page() {
   const { createUser, updateUser, removeUser } = useUserMutation();
 
   const handleCreateSuccess = () => {
-    toast({ title: "User created successfully" });
+    toast({ title: "Benutzer erfolgreich angelegt" });
     setIsInviteOpen(false);
   };
 
   const handleUpdateSuccess = () => {
-    toast({ title: "User updated successfully" });
+    toast({ title: "Benutzer erfolgreich aktualisiert" });
     setIsEditOpen(false);
   };
 
   const handleRemoveSuccess = () => {
-    toast({ title: "User removed successfully" });
+    toast({ title: "Benutzer erfolgreich entfernt" });
   };
 
   const extractValidationMessage = (error: any): string | undefined => {
@@ -101,7 +101,7 @@ export default function Page() {
       "An error occurred";
 
     toast({
-      title: `Failed to ${action} user`,
+      title: `Benutzer: ${action} fehlgeschlagen`,
       description: validation || fallbackMessage,
       variant: "destructive",
     });
@@ -123,9 +123,9 @@ export default function Page() {
       {
         onSuccess: () => {
           toast({
-            title: "User added successfully",
+            title: "Benutzer erfolgreich hinzugefügt",
             description:
-              "User has been configured with the specified permissions and access level.",
+              "Der Benutzer wurde mit den angegebenen Berechtigungen und der Zugriffsstufe eingerichtet.",
           });
           setIsInviteOpen(false);
         },
@@ -183,8 +183,8 @@ export default function Page() {
       {
         onSuccess: () => {
           toast({
-            title: `Account ${newStatus ? 'enabled' : 'disabled'}`,
-            description: `${user.full_name || user.email} has been ${newStatus ? 'enabled' : 'disabled'}`,
+            title: `Konto ${newStatus ? 'aktiviert' : 'deaktiviert'}`,
+            description: `${user.full_name || user.email} wurde ${newStatus ? 'aktiviert' : 'deaktiviert'}`,
           });
         },
         onError: (error) => handleError(error, newStatus ? "enable" : "disable"),
@@ -210,14 +210,14 @@ export default function Page() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Staff & Permissions</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Mitarbeiter & Berechtigungen</h1>
           <p className="text-muted-foreground">
-            Manage your team members and their access permissions
+            Teammitglieder und ihre Zugriffsrechte verwalten
           </p>
         </div>
         {selectedTab === "staff" && (
           <Button onClick={() => setIsInviteOpen(true)}>
-            Add User
+            Benutzer hinzufügen
           </Button>
         )}
       </div>
@@ -234,7 +234,7 @@ export default function Page() {
             )}
             onClick={() => setSelectedTab("staff")}
           >
-            Staff Members
+            Mitarbeiter
           </button>
           <button
             className={cn(
@@ -245,7 +245,7 @@ export default function Page() {
             )}
             onClick={() => setSelectedTab("permissions")}
           >
-            Permissions & Groups
+            Berechtigungen & Gruppen
           </button>
         </nav>
       </div>
@@ -256,7 +256,7 @@ export default function Page() {
           <Card>
             <CardHeader>
               <CardTitle>
-                Team Members ({users.length})
+                Teammitglieder ({users.length})
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -277,7 +277,7 @@ export default function Page() {
                   {usersData?.page_info && (
                     <div className="mt-4 flex items-center justify-between">
                       <p className="text-sm text-muted-foreground">
-                        Showing {users.length} of {usersData.page_info.count} users
+                        Zeige {users.length} of {usersData.page_info.count} users
                       </p>
                       <div className="flex items-center space-x-2">
                         <Button
@@ -286,7 +286,7 @@ export default function Page() {
                           onClick={() => setCursor(usersData.page_info.start_cursor || undefined)}
                           disabled={!usersData.page_info.has_previous_page}
                         >
-                          Previous
+                          Zurück
                         </Button>
                         <Button
                           variant="outline"
@@ -294,7 +294,7 @@ export default function Page() {
                           onClick={() => setCursor(usersData.page_info.end_cursor || undefined)}
                           disabled={!usersData.page_info.has_next_page}
                         >
-                          Next
+                          Weiter
                         </Button>
                       </div>
                     </div>
@@ -317,8 +317,8 @@ export default function Page() {
       <ConfirmationDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Remove User"
-        description={`Are you sure you want to remove ${(pendingUser as any)?.full_name || 'this user'}? This action cannot be undone.`}
+        title="Benutzer entfernen"
+        description={`${(pendingUser as any)?.full_name || 'this user'} wirklich entfernen? Dies kann nicht rückgängig gemacht werden.`}
         confirmLabel="Remove"
         onConfirm={handleRemoveConfirmed}
       />

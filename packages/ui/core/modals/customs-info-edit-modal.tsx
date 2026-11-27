@@ -84,7 +84,7 @@ export const CustomsInfoEditModal= ({ children }): JSX.Element =>  {
     try {
       setLoading(true);
       // Customs templates are deprecated - just show info message
-      notify({ type: NotificationType.info, message: 'Customs templates are no longer supported.' });
+      notify({ type: NotificationType.info, message: 'Zollvorlagen werden nicht mehr unterstützt.' });
       setTimeout(() => close(undefined, false), 2000);
     } catch (message: any) {
       notify({ type: NotificationType.error, message });
@@ -104,7 +104,7 @@ export const CustomsInfoEditModal= ({ children }): JSX.Element =>  {
 
           <section className="modal-card-body modal-form">
             <div className="form-floating-header p-4">
-              <span className="has-text-weight-bold is-size-6">Edit customs info</span>
+              <span className="has-text-weight-bold is-size-6">Zollangaben bearbeiten</span>
             </div>
             <div className="p-3 my-4"></div>
 
@@ -142,7 +142,7 @@ export const CustomsInfoEditModal= ({ children }): JSX.Element =>  {
                     onChange={handleChange}
                     defaultChecked={template?.is_default as boolean}
                     fieldClass="column mb-0 px-2 pt-3 pb-2">
-                    <span>Set as default customs info</span>
+                    <span>Als Standard-Zollangaben festlegen</span>
                   </CheckBoxField>
                 </div>
 

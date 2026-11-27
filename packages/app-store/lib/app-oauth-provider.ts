@@ -40,7 +40,7 @@ export class AppOAuthProvider {
       },
       body: JSON.stringify({
         name: `${this.appId}-app-${this.installationId}`,
-        description: `OAuth app for ${this.appId} embedded application`,
+        description: `OAuth-App für eingebettete Anwendung ${this.appId}`,
         redirect_uris: [
           `${this.baseURL}/api/apps/${this.appId}/oauth/callback`
         ],
@@ -197,7 +197,7 @@ export async function handleAppInstallation(appId: string, installationId: strin
 
     console.log('App OAuth setup completed successfully');
   } catch (error) {
-    console.error('Failed to setup app OAuth:', error);
+    console.error('OAuth für App konnte nicht eingerichtet werden:', error);
     throw error;
   }
 }

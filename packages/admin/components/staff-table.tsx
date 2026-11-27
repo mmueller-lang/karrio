@@ -32,11 +32,11 @@ export function StaffTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Member</TableHead>
-          <TableHead>Role</TableHead>
+          <TableHead>Mitglied</TableHead>
+          <TableHead>Rolle</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>Last Login</TableHead>
-          <TableHead className="w-[50px]">Actions</TableHead>
+          <TableHead>Letzte Anmeldung</TableHead>
+          <TableHead className="w-[50px]">Aktionen</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -50,24 +50,24 @@ export function StaffTable({
                   </span>
                 </div>
                 <div>
-                  <p className="font-medium">{user.full_name || "Unnamed"}</p>
+                  <p className="font-medium">{user.full_name || "Unbenannt"}</p>
                   <p className="text-sm text-muted-foreground">{user.email}</p>
                 </div>
               </div>
             </TableCell>
             <TableCell>
               <Badge variant={user.is_staff ? "default" : "secondary"}>
-                {user.is_staff ? "Admin" : "Member"}
+                {user.is_staff ? "Administrator" : "Mitglied"}
               </Badge>
             </TableCell>
             <TableCell>
               <Badge variant={user.is_active ? "default" : "destructive"}>
-                {user.is_active ? "Active" : "Inactive"}
+                {user.is_active ? "Aktiv" : "Inaktiv"}
               </Badge>
             </TableCell>
             <TableCell>
               <span className="text-sm text-muted-foreground">
-                {user.last_login ? format(new Date(user.last_login), "MMM d, yyyy") : "Never"}
+                {user.last_login ? format(new Date(user.last_login), "MMM d, yyyy") : "Nie"}
               </span>
             </TableCell>
             <TableCell>

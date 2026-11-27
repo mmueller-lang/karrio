@@ -15,31 +15,31 @@ export function ShortcutDropdown() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="text-xs font-semibold text-gray-500 uppercase">
-          Online Shipment
+          Online-Sendung
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <AppLink href="/connections?modal=new" className="flex items-center">
             <Link className="h-4 w-4 mr-2" />
-            Carrier account
+            Paketdienst-Konto
           </AppLink>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <AppLink href="/draft_orders/new" className="flex items-center">
             <Package className="h-4 w-4 mr-2" />
-            Create order
+            Bestellung anlegen
           </AppLink>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <AppLink href="/create_label?shipment_id=new" className="flex items-center">
             <FileText className="h-4 w-4 mr-2" />
-            Shipping label
+            Versandetikett
           </AppLink>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <AppLink href="/trackers?modal=new" className="flex items-center">
             <MapPin className="h-4 w-4 mr-2" />
-            Package tracker
+            Sendungsverfolgung
           </AppLink>
         </DropdownMenuItem>
       </DropdownMenuContent>

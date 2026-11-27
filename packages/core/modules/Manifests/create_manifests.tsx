@@ -166,7 +166,7 @@ export default function Page() {
       <>
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
           <div className="title is-4">
-            <span className="title is-4">Manifests</span>
+            <span className="title is-4">Manifeste</span>
             <span className="tag is-warning is-size-7 has-text-weight-bold mx-2">
               BETA
             </span>
@@ -178,11 +178,11 @@ export default function Page() {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/manifests">
-                <span>Ready</span>
+                <span>Bereit</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold is-active`}>
-              <a>Pending Shipments</a>
+              <a>Offene Sendungen</a>
             </li>
           </ul>
         </div>
@@ -223,7 +223,7 @@ export default function Page() {
                                 }
                               >
                                 <span className="has-text-weight-semibold">
-                                  Create Manifests
+                                  Manifeste erstellen
                                 </span>
                               </button>
                             }
@@ -235,14 +235,14 @@ export default function Page() {
                     {selection.length === 0 && (
                       <>
                         <td className="service is-size-7 is-vcentered">
-                          SHIPPING SERVICE
+                          VERSANDART
                         </td>
                         <td className="status is-vcentered"></td>
                         <td className="recipient is-size-7 is-vcentered">
-                          RECIPIENT
+                          EMPFÄNGER
                         </td>
                         <td className="reference is-size-7 is-vcentered">
-                          REFERENCE
+                          REFERENZ
                         </td>
                         <td className="date is-size-7 is-vcentered">DATE</td>
                         <td className="action"></td>
@@ -377,7 +377,7 @@ export default function Page() {
                   }
                   disabled={filter.offset == 0}
                 >
-                  Previous
+                  Zurück
                 </button>
                 <button
                   className="button is-small"
@@ -386,7 +386,7 @@ export default function Page() {
                   }
                   disabled={!shipments?.page_info.has_next_page}
                 >
-                  Next
+                  Weiter
                 </button>
               </div>
             </div>
@@ -397,7 +397,7 @@ export default function Page() {
           <>
             <div className="card my-6">
               <div className="card-content has-text-centered">
-                <p>No pending shipment found.</p>
+                <p>Keine offene Sendung gefunden.</p>
               </div>
             </div>
           </>

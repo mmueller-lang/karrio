@@ -128,9 +128,9 @@ export default function ConnectionsPage() {
     if (!pendingDelete) return;
     try {
       await mutation.deleteCarrierConnection.mutateAsync({ id: pendingDelete.id });
-      toast({ title: "Carrier connection deleted successfully" });
+      toast({ title: "Paketdienst-Verbindung erfolgreich gelöscht" });
     } catch (error: any) {
-      toast({ title: "Error deleting connection", description: error.message || "An error occurred", variant: "destructive" });
+      toast({ title: "Fehler beim Löschen der Verbindung", description: error.message || "Ein Fehler ist aufgetreten", variant: "destructive" });
     } finally {
       setPendingDelete(null);
     }
@@ -139,7 +139,7 @@ export default function ConnectionsPage() {
   const copyToClipboard = (text: string | undefined) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
-    toast({ title: "Copied to clipboard" });
+    toast({ title: "In die Zwischenablage kopiert" });
   };
 
   const handleToggleConnection = (connection: any, active: boolean) => {
@@ -149,13 +149,13 @@ export default function ConnectionsPage() {
     }, {
       onSuccess: () => {
         toast({
-          title: `Connection ${active ? 'enabled' : 'disabled'} successfully`
+          title: `Verbindung erfolgreich ${active ? 'aktiviert' : 'deaktiviert'}`
         });
       },
       onError: (error: any) => {
         toast({
-          title: "Error updating connection",
-          description: error.message || "An error occurred",
+          title: "Fehler beim Aktualisieren der Verbindung",
+          description: error.message || "Ein Fehler ist aufgetreten",
           variant: "destructive",
         });
       }
@@ -191,8 +191,8 @@ export default function ConnectionsPage() {
       setIsRateSheetDialogOpen(true);
     } catch (error: any) {
       toast({
-        title: "Error opening rate sheet",
-        description: error.message || "An error occurred",
+        title: "Fehler beim Öffnen der Preisliste",
+        description: error.message || "Ein Fehler ist aufgetreten",
         variant: "destructive",
       });
     }
@@ -208,7 +208,7 @@ export default function ConnectionsPage() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading carrier connections...</p>
+          <p className="text-muted-foreground">Paketdienst-Verbindungen werden geladen …</p>
         </div>
       </div>
     );
@@ -219,9 +219,9 @@ export default function ConnectionsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Carrier Connections</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Paketdienst-Verbindungen</h1>
           <p className="text-sm text-gray-600 mt-1">
-            View and manage carrier connections
+            Paketdienst-Verbindungen anzeigen und verwalten
           </p>
         </div>
         <Button
@@ -231,7 +231,7 @@ export default function ConnectionsPage() {
           }}
         >
           <Plus className="mr-2 h-4 w-4" />
-          Register Carrier
+          Paketdienst hinzufügen
         </Button>
       </div>
 
@@ -247,7 +247,7 @@ export default function ConnectionsPage() {
             )}
             onClick={() => setSelectedTab("connections")}
           >
-            Your Accounts ({userConnections.length})
+            Ihre Konten ({userConnections.length})
           </button>
           <button
             className={cn(
@@ -262,7 +262,7 @@ export default function ConnectionsPage() {
               href={`/connections/system`}
               className="hover:text-inherit"
             >
-              System Accounts ({systemConnections.length})
+              Systemkonten ({systemConnections.length})
             </AppLink>
           </button>
           <button
@@ -278,7 +278,7 @@ export default function ConnectionsPage() {
               href={`/connections/rate-sheets`}
               className="hover:text-inherit"
             >
-              Rate Sheets
+              Preislisten
             </AppLink>
           </button>
         </nav>
@@ -289,7 +289,7 @@ export default function ConnectionsPage() {
         <div className="flex gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
           <Card className="border shadow-none flex-shrink-0 min-w-[200px] sm:flex-shrink sm:min-w-0">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Total Connections</p>
+              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Verbindungen gesamt</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.length}
               </p>
@@ -298,7 +298,7 @@ export default function ConnectionsPage() {
 
           <Card className="border shadow-none flex-shrink-0 min-w-[200px] sm:flex-shrink sm:min-w-0">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Active Connections</p>
+              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Aktive Verbindungen</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.filter(c => c.active).length}
               </p>
@@ -307,7 +307,7 @@ export default function ConnectionsPage() {
 
           <Card className="border shadow-none flex-shrink-0 min-w-[200px] sm:flex-shrink sm:min-w-0">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Test Mode</p>
+              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Testmodus</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.filter(c => c.test_mode).length}
               </p>
@@ -316,7 +316,7 @@ export default function ConnectionsPage() {
 
           <Card className="border shadow-none flex-shrink-0 min-w-[200px] sm:flex-shrink sm:min-w-0">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Unique Carriers</p>
+              <p className="text-sm text-gray-600 whitespace-nowrap sm:whitespace-normal">Verschiedene Paketdienste</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {new Set(filteredConnections.map(c => c.carrier_name)).size}
               </p>
@@ -328,10 +328,10 @@ export default function ConnectionsPage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-medium text-gray-900">
-              {selectedTab === "connections" ? "Your Carrier Connections" : "System Connections"}
+              {selectedTab === "connections" ? "Ihre Paketdienst-Verbindungen" : "System-Verbindungen"}
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              {filteredConnections.length} total connections
+              {filteredConnections.length} Verbindungen insgesamt
             </p>
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function ConnectionsPage() {
             <div className="flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <Search className="h-4 w-4 text-muted-foreground mr-2 flex-shrink-0" />
               <Input
-                placeholder="Search carriers..."
+                placeholder="Paketdienste suchen …"
                 value={carrierSearch}
                 onChange={(e) => setCarrierSearch(e.target.value)}
                 className="flex-1 bg-transparent border-0 px-0 py-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0 focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
@@ -357,9 +357,9 @@ export default function ConnectionsPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="inactive">Inactive</SelectItem>
+                <SelectItem value="all">Alle</SelectItem>
+                <SelectItem value="active">Aktiv</SelectItem>
+                <SelectItem value="inactive">Inaktiv</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -372,12 +372,12 @@ export default function ConnectionsPage() {
               <Settings className="h-12 w-12 mx-auto" />
             </div>
             <h3 className="text-lg font-medium text-gray-500 mb-2">
-              No connections found
+              Keine Verbindungen gefunden
             </h3>
             <p className="text-sm text-gray-400 mb-4">
               {carrierSearch || carrierFilter !== 'all'
-                ? "No connections match your current filters."
-                : "Get started by registering your first carrier connection."
+                ? "Keine Verbindungen entsprechen den aktuellen Filtern."
+                : "Zum Start die erste Paketdienst-Verbindung anlegen."
               }
             </p>
             {!carrierSearch && carrierFilter === 'all' && (
@@ -386,7 +386,7 @@ export default function ConnectionsPage() {
                 setIsConnectionDialogOpen(true);
               }}>
                 <Plus className="mr-2 h-4 w-4" />
-                Register Your First Carrier
+                Ersten Paketdienst hinzufügen
               </Button>
             )}
           </div>
@@ -462,7 +462,7 @@ export default function ConnectionsPage() {
                             )}
                           </>
                         ) : (
-                          <span className="text-xs text-gray-500 italic">No capabilities</span>
+                          <span className="text-xs text-gray-500 italic">Keine Funktionen</span>
                         )}
                       </div>
                     </div>
@@ -486,7 +486,7 @@ export default function ConnectionsPage() {
                       size="icon"
                       className="h-9 w-9 hover:bg-muted"
                       onClick={() => handleOpenRateSheet(connection)}
-                      title="Manage Rate Sheet"
+                      title="Preisliste verwalten"
                     >
                       <FileText className="h-4 w-4" />
                     </Button>
@@ -502,15 +502,15 @@ export default function ConnectionsPage() {
                           className="h-9 w-9 hover:bg-muted"
                         >
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Open menu</span>
+                          <span className="sr-only">Menü öffnen</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuLabel>Aktionen</DropdownMenuLabel>
                         {supportsRateSheets(connection, references) && (
                           <DropdownMenuItem onClick={() => askLinkRateSheet(connection)}>
                             <FileText className="mr-2 h-4 w-4" />
-                            Link Rate Sheet
+                            Preisliste verknüpfen
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuItem onClick={() => {
@@ -518,11 +518,11 @@ export default function ConnectionsPage() {
                           setIsConnectionDialogOpen(true);
                         }}>
                           <Edit3 className="mr-2 h-4 w-4" />
-                          Edit Connection
+                          Verbindung bearbeiten
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => copyToClipboard(connection.id)}>
                           <Copy className="mr-2 h-4 w-4" />
-                          Copy ID
+                          ID kopieren
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
@@ -530,7 +530,7 @@ export default function ConnectionsPage() {
                           onClick={() => handleAskDelete(connection)}
                         >
                           <Trash2 className="mr-2 h-4 w-4" />
-                          Delete Connection
+                          Verbindung löschen
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -563,8 +563,8 @@ export default function ConnectionsPage() {
       <ConfirmationDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Delete Connection"
-        description={`Are you sure you want to delete ${pendingDelete?.display_name || pendingDelete?.carrier_name}? This action cannot be undone.`}
+        title="Verbindung löschen"
+        description={`${pendingDelete?.display_name || pendingDelete?.carrier_name} wirklich löschen? Dies kann nicht rückgängig gemacht werden.`}
         confirmLabel="Delete"
         onConfirm={handleDeleteConfirmed}
       />
@@ -617,7 +617,7 @@ export default function ConnectionsPage() {
             const existing = (sheet?.carriers || []).map((c: any) => c.id);
             const carriers = Array.from(new Set([...(existing || []), connection_id]));
             await rateSheetMutation.updateRateSheet.mutateAsync({ id: rate_sheet_id, carriers });
-            toast({ title: "Linked to rate sheet" });
+            toast({ title: "Mit Preisliste verknüpft" });
             setIsLinkDialogOpen(false);
             // Cache invalidation is handled automatically by the mutation hook
           }}

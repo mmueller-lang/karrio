@@ -92,12 +92,12 @@ export function SurchargeDialog({
       <DialogContent className="max-w-lg max-h-[90vh] p-0 flex flex-col">
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
           <DialogTitle>
-            {defaultValues ? "Edit Surcharge" : "Create Surcharge"}
+            {defaultValues ? "Zuschlag bearbeiten" : "Zuschlag anlegen"}
           </DialogTitle>
           <DialogDescription>
             {defaultValues
-              ? "Update the surcharge details below"
-              : "Add a new surcharge to your system"}
+              ? "Zuschlagsdetails unten aktualisieren"
+              : "Neuen Zuschlag im System anlegen"}
           </DialogDescription>
         </DialogHeader>
 
@@ -114,7 +114,7 @@ export function SurchargeDialog({
                   <FormItem>
                     <FormLabel>Name</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter surcharge name" {...field} />
+                      <Input placeholder="Name des Zuschlags eingeben" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -126,12 +126,12 @@ export function SurchargeDialog({
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Amount</FormLabel>
+                    <FormLabel>Betrag</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
                         step="0.01"
-                        placeholder="Enter amount"
+                        placeholder="Betrag eingeben"
                         {...field}
                       />
                     </FormControl>
@@ -145,19 +145,19 @@ export function SurchargeDialog({
                 name="surcharge_type"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Type</FormLabel>
+                    <FormLabel>Art</FormLabel>
                     <Select
                       onValueChange={field.onChange}
                       defaultValue={field.value}
                     >
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Select surcharge type" />
+                          <SelectValue placeholder="Zuschlagsart auswählen" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="AMOUNT">Fixed Amount</SelectItem>
-                        <SelectItem value="PERCENTAGE">Percentage</SelectItem>
+                        <SelectItem value="AMOUNT">Fester Betrag</SelectItem>
+                        <SelectItem value="PERCENTAGE">Prozentsatz</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -171,7 +171,7 @@ export function SurchargeDialog({
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                     <div className="space-y-0.5">
-                      <FormLabel>Active</FormLabel>
+                      <FormLabel>Aktiv</FormLabel>
                     </div>
                     <FormControl>
                       <Switch
@@ -186,7 +186,7 @@ export function SurchargeDialog({
 
             <DialogFooter className="px-4 py-3 border-t sticky bottom-0 bg-background">
               <Button type="submit" disabled={isLoading}>
-                {defaultValues ? "Update" : "Create"}
+                {defaultValues ? "Aktualisieren" : "Anlegen"}
               </Button>
             </DialogFooter>
           </form>

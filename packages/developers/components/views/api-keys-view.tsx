@@ -72,7 +72,7 @@ export function ApiKeysView() {
       } else {
         notifier.notify({
           type: NotificationType.success,
-          message: "API key created successfully!",
+          message: "API-Schlüssel erfolgreich angelegt!",
         });
         setIsCreateOpen(false);
         setFormData({ label: "", password: "", permissions: [] });
@@ -80,7 +80,7 @@ export function ApiKeysView() {
     } catch (error: any) {
       notifier.notify({
         type: NotificationType.error,
-        message: error.message || "Failed to create API key",
+        message: error.message || "API-Schlüssel konnte nicht angelegt werden",
       });
     }
   };
@@ -98,7 +98,7 @@ export function ApiKeysView() {
       } else {
         notifier.notify({
           type: NotificationType.success,
-          message: "API key deleted successfully!",
+          message: "API-Schlüssel erfolgreich gelöscht!",
         });
         setIsDeleteOpen(false);
         setDeleteTarget(null);
@@ -107,7 +107,7 @@ export function ApiKeysView() {
     } catch (error: any) {
       notifier.notify({
         type: NotificationType.error,
-        message: error.message || "Failed to delete API key",
+        message: error.message || "API-Schlüssel konnte nicht gelöscht werden",
       });
     }
   };
@@ -117,7 +117,7 @@ export function ApiKeysView() {
     setCopiedKey(key);
     notifier.notify({
       type: NotificationType.success,
-      message: "API key copied to clipboard",
+      message: "API-Schlüssel in die Zwischenablage kopiert",
     });
     setTimeout(() => setCopiedKey(null), 2000);
   };
@@ -145,53 +145,53 @@ export function ApiKeysView() {
       <div className="px-4 py-4 border-b border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">API Keys</h2>
+            <h2 className="text-lg font-semibold text-foreground">API-Schlüssel</h2>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Manage your API keys for programmatic access
+              API-Schlüssel für den programmatischen Zugriff verwalten
             </p>
           </div>
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
               <Button size="sm">
                 <Plus className="h-4 w-4 mr-2" />
-                Create API Key
+                API-Schlüssel anlegen
               </Button>
             </DialogTrigger>
             <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
               <DialogContent className="devtools-theme dark max-w-lg mx-2 sm:mx-auto bg-popover border-border text-foreground">
                 <DialogHeader className="bg-popover border-b border-border px-4 py-3 text-foreground">
-                  <DialogTitle className="text-foreground">Create API Key</DialogTitle>
+                  <DialogTitle className="text-foreground">API-Schlüssel anlegen</DialogTitle>
                   <DialogDescription className="text-muted-foreground">
-                    Create a new API key for programmatic access to your account.
+                    Neuen API-Schlüssel für den programmatischen Zugriff auf das Konto anlegen.
                   </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleCreateSubmit} className="space-y-4 p-4 pb-6">
                   <div className="space-y-2">
-                    <Label htmlFor="label" className="text-muted-foreground text-xs font-medium">KEY NAME</Label>
+                    <Label htmlFor="label" className="text-muted-foreground text-xs font-medium">SCHLÜSSELNAME</Label>
                     <Input
                       id="label"
                       value={formData.label}
                       onChange={(e) => setFormData(prev => ({ ...prev, label: e.target.value }))}
-                      placeholder="e.g. Production API Key"
+                      placeholder="z. B. API-Schlüssel Produktion"
                       required
                       className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="password" className="text-muted-foreground text-xs font-medium">ACCOUNT PASSWORD</Label>
+                    <Label htmlFor="password" className="text-muted-foreground text-xs font-medium">KONTOPASSWORT</Label>
                     <Input
                       id="password"
                       type="password"
                       value={formData.password}
                       onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
-                      placeholder="Enter your password to confirm"
+                      placeholder="Zur Bestätigung Passwort eingeben"
                       required
                       className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                     />
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <Label className="text-muted-foreground text-xs font-medium">PERMISSIONS</Label>
+                      <Label className="text-muted-foreground text-xs font-medium">BERECHTIGUNGEN</Label>
                       <Button
                         type="button"
                         variant="link"
@@ -199,7 +199,7 @@ export function ApiKeysView() {
                         className="text-xs text-primary p-0 h-auto"
                         onClick={() => toggleAllPermissions(formData.permissions.length !== AVAILABLE_PERMISSIONS.length)}
                       >
-                        {formData.permissions.length === AVAILABLE_PERMISSIONS.length ? "Deselect all" : "Select all"}
+                        {formData.permissions.length === AVAILABLE_PERMISSIONS.length ? "Auswahl aufheben" : "Alle auswählen"}
                       </Button>
                     </div>
                     <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-1">
@@ -231,10 +231,10 @@ export function ApiKeysView() {
                   </div>
                   <div className="flex justify-end space-x-2 pt-2">
                     <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!text-primary">
-                      Cancel
+                      Abbrechen
                     </Button>
                     <Button type="submit" disabled={createAPIKey.isLoading}>
-                      {createAPIKey.isLoading ? "Creating..." : "Create API Key"}
+                      {createAPIKey.isLoading ? "Wird angelegt …" : "API-Schlüssel anlegen"}
                     </Button>
                   </div>
                 </form>
@@ -251,13 +251,13 @@ export function ApiKeysView() {
             <div className="mx-auto w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <Key className="h-7 w-7 text-primary" />
             </div>
-            <h3 className="text-lg font-medium text-foreground mb-2">No API keys yet</h3>
+            <h3 className="text-lg font-medium text-foreground mb-2">Noch keine API-Schlüssel</h3>
             <p className="text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
-              Create an API key to authenticate your requests and start integrating with the API.
+              API-Schlüssel anlegen, um Anfragen zu authentifizieren und mit der Integration der API zu beginnen.
             </p>
             <Button onClick={() => setIsCreateOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Create your first API Key
+              Ersten API-Schlüssel anlegen
             </Button>
           </div>
         ) : (
@@ -317,16 +317,16 @@ export function ApiKeysView() {
                           <ShieldCheck className="h-3 w-3 text-muted-foreground" />
                           <span className="text-xs text-muted-foreground">
                             {apiKey.permissions.length === AVAILABLE_PERMISSIONS.length
-                              ? "Full access"
-                              : `${apiKey.permissions.length} permission${apiKey.permissions.length !== 1 ? 's' : ''}`}
+                              ? "Vollzugriff"
+                              : `${apiKey.permissions.length} Scope${apiKey.permissions.length !== 1 ? 's' : ''}`}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-xs text-muted-foreground">No permissions</span>
+                        <span className="text-xs text-muted-foreground">Keine Berechtigungen</span>
                       )}
                       <span className="text-xs text-muted-foreground/50">|</span>
                       <span className="text-xs text-muted-foreground">
-                        Created {formatDateTimeLong(apiKey.created)}
+                        Erstellt {formatDateTimeLong(apiKey.created)}
                       </span>
                     </div>
                   </div>
@@ -345,7 +345,7 @@ export function ApiKeysView() {
                           className="text-foreground focus:bg-primary/20 focus:text-foreground"
                         >
                           <Copy className="h-4 w-4 mr-2" />
-                          Copy API Key
+                          API-Schlüssel kopieren
                         </DropdownMenuItem>
                         <DropdownMenuSeparator className="bg-border" />
                         <DropdownMenuItem
@@ -353,7 +353,7 @@ export function ApiKeysView() {
                           className="text-red-400 focus:bg-red-500/20 focus:text-red-400"
                         >
                           <Trash2 className="h-4 w-4 mr-2" />
-                          Delete Key
+                          Schlüssel löschen
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenuPortal>
@@ -370,20 +370,20 @@ export function ApiKeysView() {
         <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
           <DialogContent className="devtools-theme dark max-w-sm mx-2 sm:mx-auto bg-popover border-border text-foreground">
             <DialogHeader className="bg-popover border-b border-border px-4 py-3 text-foreground">
-              <DialogTitle className="text-foreground">Delete API Key</DialogTitle>
+              <DialogTitle className="text-foreground">API-Schlüssel löschen</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                This action cannot be undone. Enter your password to confirm.
+                Diese Aktion kann nicht rückgängig gemacht werden. Zur Bestätigung Passwort eingeben.
               </DialogDescription>
             </DialogHeader>
             <div className="p-4 space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="delete-password" className="text-muted-foreground text-xs font-medium">PASSWORD</Label>
+                <Label htmlFor="delete-password" className="text-muted-foreground text-xs font-medium">PASSWORT</Label>
                 <Input
                   id="delete-password"
                   type="password"
                   value={deletePassword}
                   onChange={(e) => setDeletePassword(e.target.value)}
-                  placeholder="Enter your account password"
+                  placeholder="Kontopasswort eingeben"
                   className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                   onKeyDown={(e) => e.key === 'Enter' && handleDeleteConfirm()}
                 />
@@ -394,14 +394,14 @@ export function ApiKeysView() {
                   onClick={() => setIsDeleteOpen(false)}
                   className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!text-primary"
                 >
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button
                   variant="destructive"
                   onClick={handleDeleteConfirm}
                   disabled={!deletePassword || deleteAPIKey.isLoading}
                 >
-                  {deleteAPIKey.isLoading ? "Deleting..." : "Delete Key"}
+                  {deleteAPIKey.isLoading ? "Wird gelöscht …" : "Schlüssel löschen"}
                 </Button>
               </div>
             </div>

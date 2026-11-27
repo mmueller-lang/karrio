@@ -49,7 +49,7 @@ export function ConfirmationDialog({
             {cancelLabel}
           </AlertDialogCancel>
           <AlertDialogAction onClick={handleConfirm} disabled={isLoading}>
-            {isLoading ? "Processing..." : confirmLabel}
+            {isLoading ? "Wird verarbeitet …" : confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

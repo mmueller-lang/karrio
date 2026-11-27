@@ -43,7 +43,7 @@ export const AddressEditDialog = ({
       setIsOpen(false);
     } catch (error) {
       // Error is handled by the AddressForm component
-      console.error("Address submission error:", error);
+      console.error("Fehler beim Absenden der Adresse:", error);
     }
   };
 
@@ -102,7 +102,7 @@ export const AddressEditDialog = ({
         <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col">
           <DialogHeader className="sticky top-0 bg-white z-10 pb-4 border-b">
             <DialogTitle className="text-lg font-semibold">
-              {header || "Edit address"}
+              {header || "Adresse bearbeiten"}
             </DialogTitle>
           </DialogHeader>
           
@@ -123,14 +123,14 @@ export const AddressEditDialog = ({
               variant="outline" 
               onClick={() => setIsOpen(false)}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button
               type="button"
               onClick={handleFooterSubmit}
               disabled={isSubmitting || !hasChanges || missingRequired || (Boolean(currentAddress.postal_code) && !isPostalValid)}
             >
-              {isSubmitting ? "Saving..." : "Save Address"}
+              {isSubmitting ? "Wird gespeichert …" : "Adresse speichern"}
             </Button>
           </DialogFooter>
         </DialogContent>

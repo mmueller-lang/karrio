@@ -22,7 +22,7 @@ export const GenerateAPIModal= ({ children }): JSX.Element =>  {
       await mutation.updateToken.mutateAsync({ refresh: true, key: token!.key, password: password.current?.value });
       setLoading(false);
       setIsActive(false);
-      notify({ type: NotificationType.success, message: "New token generated successfully!" });
+      notify({ type: NotificationType.success, message: "Neuer Token erfolgreich erzeugt!" });
     } catch (err) {
       setLoading(false);
     }
@@ -44,23 +44,21 @@ export const GenerateAPIModal= ({ children }): JSX.Element =>  {
           {isActive && <form className="modal-card" onSubmit={handleSubmit}>
             <section className="modal-card-body modal-form">
               <div className="form-floating-header p-4">
-                <span className="has-text-weight-bold is-size-6">Regenerate API key</span>
+                <span className="has-text-weight-bold is-size-6">API-Schlüssel neu erzeugen</span>
               </div>
               <div className="p-3 my-4"></div>
 
               <div className="notification is-warning is-light">
-                This action will disable the current API key and generate a new one.
-                We recommend reviewing your security history for events related to this key.
-                Any webhook endpoints created with this key will stay active, even after the key is regenerated.
+                Dadurch wird der aktuelle API-Schlüssel deaktiviert und ein neuer erzeugt. Es empfiehlt sich, den Sicherheitsverlauf auf Ereignisse zu diesem Schlüssel zu prüfen. Mit diesem Schlüssel angelegte Webhook-Endpunkte bleiben auch nach dem Neuerzeugen aktiv.
               </div>
 
               <hr className="mt-1 mb-2" style={{ height: '1px' }} />
 
-              <p className="is-size-6 mt-3 mb-1 has-text-weight-bold">Additional authentication required</p>
-              <p className="is-size-7 mb-5">To continue, please enter your password.</p>
+              <p className="is-size-6 mt-3 mb-1 has-text-weight-bold">Zusätzliche Authentifizierung erforderlich</p>
+              <p className="is-size-7 mb-5">Zum Fortfahren bitte das Passwort eingeben.</p>
 
               <div className="field">
-                <label className="label">Email</label>
+                <label className="label">E-Mail</label>
                 <input className="input is-small"
                   id="email"
                   name="name"
@@ -71,12 +69,12 @@ export const GenerateAPIModal= ({ children }): JSX.Element =>  {
               </div>
 
               <div className="field">
-                <label className="label">Password</label>
+                <label className="label">Passwort</label>
                 <input className="input is-small"
                   id="id_password"
                   name="password"
                   type="password"
-                  placeholder="Password"
+                  placeholder="Passwort"
                   required
                   ref={password}
                 />
@@ -85,11 +83,11 @@ export const GenerateAPIModal= ({ children }): JSX.Element =>  {
               <div className="p-3 my-5"></div>
               <div className="form-floating-footer has-text-centered p-1">
                 <button className="button is-default m-1 is-small" onClick={close} disabled={loading}>
-                  <span>Cancel</span>
+                  <span>Abbrechen</span>
                 </button>
                 <button className={`button is-primary ${loading ? 'is-loading' : ''} m-1 is-small`}
                   disabled={loading} type="submit">
-                  <span>Confirm</span>
+                  <span>Bestätigen</span>
                 </button>
               </div>
             </section>

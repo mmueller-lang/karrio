@@ -68,7 +68,7 @@ export function MarkupsTab({
       .filter((cat) => groups[cat]?.length > 0)
       .map((cat) => ({
         category: cat,
-        label: META_TYPE_LABELS[cat] || "Uncategorized",
+        label: META_TYPE_LABELS[cat] || "Ohne Kategorie",
         items: groups[cat],
       }));
   }, [markups]);
@@ -78,13 +78,13 @@ export function MarkupsTab({
   if (markups.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-muted-foreground p-8">
-        <p className="mb-4">No markups configured yet.</p>
+        <p className="mb-4">Noch keine Aufschläge konfiguriert.</p>
         <button
           onClick={onAddMarkup}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors"
         >
           <PlusIcon className="h-4 w-4" />
-          Add Markup
+          Aufschlag hinzufügen
         </button>
       </div>
     );
@@ -93,13 +93,13 @@ export function MarkupsTab({
   return (
     <div className="space-y-6 h-full overflow-y-auto pr-2">
       <div className="flex items-center justify-between sticky top-0 bg-background z-10 py-2">
-        <h3 className="text-lg font-medium">Brokerage Configuration</h3>
+        <h3 className="text-lg font-medium">Vermittlungs-Konfiguration</h3>
         <button
           onClick={onAddMarkup}
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors"
         >
           <PlusIcon className="h-4 w-4" />
-          Add Markup
+          Aufschlag hinzufügen
         </button>
       </div>
 
@@ -116,8 +116,8 @@ export function MarkupsTab({
                     <th className="w-8 px-2 py-2"></th>
                   )}
                   <th className="text-left font-medium text-muted-foreground px-4 py-2">Name</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2">Type</th>
-                  <th className="text-left font-medium text-muted-foreground px-4 py-2">Amount</th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2">Art</th>
+                  <th className="text-left font-medium text-muted-foreground px-4 py-2">Betrag</th>
                   <th className="text-left font-medium text-muted-foreground px-4 py-2">Plan</th>
                   <th className="text-left font-medium text-muted-foreground px-4 py-2">Status</th>
                   <th className="w-20 px-4 py-2"></th>
@@ -141,7 +141,7 @@ export function MarkupsTab({
                             <button
                               onClick={() => setExpandedMarkupId(isExpanded ? null : markup.id)}
                               className="p-0.5 text-muted-foreground hover:text-foreground transition-colors"
-                              title={isExpanded ? "Collapse" : "Expand per-service exclusions"}
+                              title={isExpanded ? "Einklappen" : "Ausschlüsse je Versandart aufklappen"}
                             >
                               {isExpanded
                                 ? <ChevronDownIcon className="h-3.5 w-3.5" />
@@ -157,13 +157,13 @@ export function MarkupsTab({
                             </span>
                             {meta?.show_in_preview && (
                               <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
-                                Preview
+                                Vorschau
                               </span>
                             )}
                           </div>
                         </td>
                         <td className="px-4 py-2.5 text-muted-foreground">
-                          {markup.markup_type === "PERCENTAGE" ? "Percentage" : "Fixed"}
+                          {markup.markup_type === "PERCENTAGE" ? "Prozentsatz" : "Fest"}
                         </td>
                         <td className="px-4 py-2.5 font-medium text-foreground">
                           {formatAmount(markup)}
@@ -180,7 +180,7 @@ export function MarkupsTab({
                                 : "bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
                             )}
                           >
-                            {markup.active ? "Active" : "Inactive"}
+                            {markup.active ? "Aktiv" : "Inaktiv"}
                           </span>
                         </td>
                         <td className="px-4 py-2.5">
@@ -188,14 +188,14 @@ export function MarkupsTab({
                             <button
                               onClick={() => onEditMarkup(markup)}
                               className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
-                              title="Edit"
+                              title="Bearbeiten"
                             >
                               <Pencil1Icon className="h-3.5 w-3.5" />
                             </button>
                             <button
                               onClick={() => onRemoveMarkup(markup.id)}
                               className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                              title="Delete"
+                              title="Löschen"
                             >
                               <TrashIcon className="h-3.5 w-3.5" />
                             </button>
@@ -210,7 +210,7 @@ export function MarkupsTab({
                             <div className="bg-muted/20 border-t border-border">
                               <div className="px-6 py-2">
                                 <p className="text-xs font-medium text-muted-foreground mb-2">
-                                  Per-service exclusions for "{markup.name}"
+                                  Ausschlüsse je Versandart für &quot;{markup.name}"
                                 </p>
                                 <div className="space-y-1 max-h-48 overflow-y-auto">
                                   {services.map((service) => {

@@ -191,18 +191,18 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
 
     // Additional validation for country-dependent required fields
     if (isPostalRequired && !data.postal_code) {
-      form.setError("postal_code", { message: "Postal code is required" });
+      form.setError("postal_code", { message: "PLZ ist erforderlich" });
       return;
     }
 
     if (isStateRequired && !data.state_code) {
-      form.setError("state_code", { message: "State/Province is required" });
+      form.setError("state_code", { message: "Bundesland/Region ist erforderlich" });
       return;
     }
 
     // Validate postal code format
     if (data.postal_code && !validatePostalCode(data.postal_code, data.country_code, isPostalRequired)) {
-      form.setError("postal_code", { message: "Invalid postal code format" });
+      form.setError("postal_code", { message: "Ungültiges PLZ-Format" });
       return;
     }
 
@@ -267,10 +267,10 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
         <div className="space-y-1">
           <AddressCombobox
             name="person_name"
-            label="Contact Person"
+            label="Ansprechpartner"
             value={formValues.person_name || ""}
             onValueChange={handleTemplateSelection}
-            placeholder="Full name"
+            placeholder="Vollständiger Name"
             required
             disabled={disabled}
             className="h-8"
@@ -284,11 +284,11 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
           name="company_name"
           render={({ field }) => (
             <FormItem className="space-y-1">
-              <FormLabel className="text-xs">Company</FormLabel>
+              <FormLabel className="text-xs">Firma</FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  placeholder="Company name"
+                  placeholder="Firmenname"
                   disabled={disabled}
                   className="h-8"
                 />
@@ -301,7 +301,7 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
         {/* Country - full width */}
         <div className="space-y-1">
           <Label htmlFor="country_code" className="text-xs">
-            Country <span className="text-red-500">*</span>
+            Land <span className="text-red-500">*</span>
           </Label>
           <CountrySelect
             value={formValues.country_code || ""}
@@ -321,12 +321,12 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormLabel className="text-xs">
-                Street Address <span className="text-red-500">*</span>
+                Straße und Hausnummer <span className="text-red-500">*</span>
               </FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  placeholder="Street address"
+                  placeholder="Straße und Hausnummer"
                   disabled={disabled}
                   className="h-8"
                 />
@@ -343,11 +343,11 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
             name="address_line2"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <FormLabel className="text-xs">Address Line 2</FormLabel>
+                <FormLabel className="text-xs">Adresszeile 2</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="Apt, suite, etc. (optional)"
+                    placeholder="Stiege, Tür usw. (optional)"
                     disabled={disabled}
                     className="h-8"
                   />
@@ -362,12 +362,12 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
             render={({ field }) => (
               <FormItem className="space-y-1">
                 <FormLabel className="text-xs">
-                  City <span className="text-red-500">*</span>
+                  Ort <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="City"
+                    placeholder="Ort"
                     disabled={disabled}
                     className="h-8"
                   />
@@ -383,10 +383,10 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
           {countryCode && references.states?.[countryCode] ? (
             <EnhancedSelect
               name="state_code"
-              label="State/Province"
+              label="Bundesland/Region"
               value={formValues.state_code || ""}
               onValueChange={(val) => form.setValue("state_code", val, { shouldValidate: true })}
-              placeholder="Select state"
+              placeholder="Bundesland auswählen"
               required={isStateRequired}
               disabled={disabled}
               className="h-8"
@@ -403,12 +403,12 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs">
-                    State/Province {isStateRequired && <span className="text-red-500">*</span>}
+                    Bundesland/Region {isStateRequired && <span className="text-red-500">*</span>}
                   </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="State/Province"
+                      placeholder="Bundesland/Region"
                       disabled={disabled}
                       className="h-8"
                     />
@@ -424,12 +424,12 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
             render={({ field }) => (
               <FormItem className="space-y-1">
                 <FormLabel className="text-xs">
-                  Postal Code {isPostalRequired && <span className="text-red-500">*</span>}
+                  PLZ {isPostalRequired && <span className="text-red-500">*</span>}
                 </FormLabel>
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder="Postal code"
+                    placeholder="PLZ"
                     disabled={disabled}
                     className={`h-8 ${
                       postalCode && !validatePostalCode(postalCode, countryCode || "", isPostalRequired)
@@ -439,7 +439,7 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
                   />
                 </FormControl>
                 {postalCode && !validatePostalCode(postalCode, countryCode || "", isPostalRequired) && (
-                  <p className="text-xs text-red-500 mt-1">Invalid postal code format</p>
+                  <p className="text-xs text-red-500 mt-1">Ungültiges PLZ-Format</p>
                 )}
                 <FormMessage className="text-xs" />
               </FormItem>
@@ -454,12 +454,12 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
             name="email"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <FormLabel className="text-xs">Email</FormLabel>
+                <FormLabel className="text-xs">E-Mail</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="email"
-                    placeholder="contact@company.com"
+                    placeholder="kontakt@firma.at"
                     disabled={disabled}
                     className="h-8"
                   />
@@ -473,7 +473,7 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
             name="phone_number"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <FormLabel className="text-xs">Phone</FormLabel>
+                <FormLabel className="text-xs">Telefon</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -506,7 +506,7 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
                   disabled={disabled}
                 />
               </FormControl>
-              <Label htmlFor="residential" className="text-xs">Residential address</Label>
+              <Label htmlFor="residential" className="text-xs">Privatadresse</Label>
             </FormItem>
           )}
         />
@@ -519,7 +519,7 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
               variant="ghost"
               className="flex items-center gap-2 text-xs font-medium text-blue-600 hover:text-blue-700 p-0 h-auto"
             >
-              Advanced Options
+              Erweiterte Optionen
               {advancedExpanded ? (
                 <ChevronUp className="h-3 w-3" />
               ) : (
@@ -534,11 +534,11 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
                 name="federal_tax_id"
                 render={({ field }) => (
                   <FormItem className="space-y-1">
-                    <FormLabel className="text-xs">Federal Tax ID</FormLabel>
+                    <FormLabel className="text-xs">Bundes-Steuernummer</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="Federal tax ID"
+                        placeholder="Bundes-Steuernummer"
                         maxLength={20}
                         disabled={disabled}
                         className="h-8"
@@ -553,11 +553,11 @@ export const AddressForm = React.forwardRef<AddressFormRef, AddressFormProps>(({
                 name="state_tax_id"
                 render={({ field }) => (
                   <FormItem className="space-y-1">
-                    <FormLabel className="text-xs">State Tax ID</FormLabel>
+                    <FormLabel className="text-xs">Landes-Steuernummer</FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        placeholder="State tax ID"
+                        placeholder="Landes-Steuernummer"
                         maxLength={20}
                         disabled={disabled}
                         className="h-8"

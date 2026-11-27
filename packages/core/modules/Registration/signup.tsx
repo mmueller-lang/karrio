@@ -40,16 +40,16 @@ const SignUpForm = (): JSX.Element => {
         <div className="px-4">
           <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
             <CardContent className="p-6 sm:p-6 md:p-8 text-center space-y-3">
-              <p className="text-lg font-medium">Signup is not allowed.</p>
+              <p className="text-lg font-medium">Registrierung ist nicht erlaubt.</p>
               <p className="text-sm text-muted-foreground">
-                Please contact your administrator to create an account.
+                Bitte zum Anlegen eines Kontos an den Administrator wenden.
               </p>
             </CardContent>
           </Card>
         </div>
 
         <div className="my-4 text-center text-sm">
-          Already have an account? <Link href="/signin" className="font-semibold text-primary hover:underline">Sign in</Link>
+          Bereits ein Konto? <Link href="/signin" className="font-semibold text-primary hover:underline">Anmelden</Link>
         </div>
       </>
     );
@@ -157,7 +157,7 @@ const SignUpForm = (): JSX.Element => {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8">
-            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Create your account</h2>
+            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Konto erstellen</h2>
 
             {(errors as any[])
               .filter((error) => !error.field)
@@ -189,7 +189,7 @@ const SignUpForm = (): JSX.Element => {
               >
                 {(field) => (
                   <div className="space-y-2 py-1">
-                    <Label htmlFor={field.name}>Email</Label>
+                    <Label htmlFor={field.name}>E-Mail</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -226,7 +226,7 @@ const SignUpForm = (): JSX.Element => {
               >
                 {(field) => (
                   <div className="space-y-2 py-1">
-                    <Label htmlFor={field.name}>Full Name</Label>
+                    <Label htmlFor={field.name}>Vollständiger Name</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -266,7 +266,7 @@ const SignUpForm = (): JSX.Element => {
               >
                 {(field) => (
                   <div className="space-y-2 py-1">
-                    <Label htmlFor={field.name}>Password</Label>
+                    <Label htmlFor={field.name}>Passwort</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -307,7 +307,7 @@ const SignUpForm = (): JSX.Element => {
               >
                 {(field) => (
                   <div className="space-y-2 pt-1 pb-4">
-                    <Label htmlFor={field.name}>Confirm Password</Label>
+                    <Label htmlFor={field.name}>Passwort bestätigen</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -326,7 +326,7 @@ const SignUpForm = (): JSX.Element => {
                     <form.Subscribe selector={(state) => [state.values.password1, state.values.password2]}>
                       {([p1, p2]) => (
                         p1 && p2 && p1 !== p2 ? (
-                          <div className="text-sm text-red-500">Passwords do not match</div>
+                          <div className="text-sm text-red-500">Passwörter stimmen nicht überein</div>
                         ) : null
                       )}
                     </form.Subscribe>
@@ -350,12 +350,12 @@ const SignUpForm = (): JSX.Element => {
                     {!canSubmit && !isSubmitting && (
                       <Alert variant="destructive">
                         <AlertDescription>
-                          Please fix the errors above before continuing.
+                          Bitte vor dem Fortfahren die obigen Fehler beheben.
                         </AlertDescription>
                       </Alert>
                     )}
                     <Button type="submit" className="w-full" disabled={!canSubmit}>
-                      {isSubmitting ? "Creating account..." : "Sign up"}
+                      {isSubmitting ? "Konto wird erstellt …" : "Registrieren"}
                     </Button>
                   </div>
                 )}
@@ -366,7 +366,7 @@ const SignUpForm = (): JSX.Element => {
       </div>
 
       <div className="my-4 text-center text-sm">
-        Have an account? <Link href="/signin" className="font-semibold text-primary hover:underline">Sign in</Link>
+        Konto vorhanden? <Link href="/signin" className="font-semibold text-primary hover:underline">Anmelden</Link>
       </div>
     </>
   );
@@ -376,7 +376,7 @@ const SignUpForm = (): JSX.Element => {
 export default function SignUp() {
   return (
     <Suspense fallback={
-      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6"><p className="text-center">Loading...</p></CardContent></Card>
+      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6"><p className="text-center">Wird geladen …</p></CardContent></Card>
     }>
       <SignUpForm />
     </Suspense>

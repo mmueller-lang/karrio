@@ -177,7 +177,7 @@ export const RateSheetModalEditor = ({
                   </span>
                 </button>
                 <span className="title is-6 has-text-weight-semibold px-2 py-3">
-                  {header || `Edit rate sheet`}
+                  {header || `Preisliste bearbeiten`}
                 </span>
               </div>
               <div>
@@ -191,7 +191,7 @@ export const RateSheetModalEditor = ({
                     !sheet.carrier_name
                   }
                 >
-                  Save
+                  Speichern
                 </button>
               </div>
             </div>
@@ -202,7 +202,7 @@ export const RateSheetModalEditor = ({
               <div className="column px-0 pb-4">
                 <SelectField
                   name="carrier_name"
-                  label="carrier name"
+                  label="Name des Paketdienstes"
                   onChange={handleChange}
                   value={sheet.carrier_name || "generic"}
                   className="is-small is-fullwidth"
@@ -221,7 +221,7 @@ export const RateSheetModalEditor = ({
                   name="name"
                   onChange={handleChange}
                   value={sheet.name || ""}
-                  placeholder="Courier negotiated rates"
+                  placeholder="Ausgehandelte Tarife des Paketdienstes"
                   className="is-small"
                   required
                 />
@@ -381,16 +381,16 @@ export const RateSheetModalEditor = ({
                         <table className="table is-bordered is-striped is-narrow">
                           <tbody>
                             <tr>
-                              <td className="is-size-7">Service name</td>
-                              <td className="is-size-7">Service code</td>
+                              <td className="is-size-7">Name der Versandart</td>
+                              <td className="is-size-7">Versandart-Code</td>
                               <td className="is-size-7">National</td>
                               <td className="is-size-7">International</td>
-                              <td className="is-size-7">Transit days</td>
-                              <td className="is-size-7">Transit time</td>
-                              <td className="is-size-7">Max weight</td>
-                              <td className="is-size-7">Max length</td>
-                              <td className="is-size-7">Max width</td>
-                              <td className="is-size-7">Max height</td>
+                              <td className="is-size-7">Laufzeit (Tage)</td>
+                              <td className="is-size-7">Laufzeit</td>
+                              <td className="is-size-7">Max. Gewicht</td>
+                              <td className="is-size-7">Max. Länge</td>
+                              <td className="is-size-7">Max. Breite</td>
+                              <td className="is-size-7">Max. Höhe</td>
                             </tr>
 
                             {(sheet.services || []).map((service, idx) => (

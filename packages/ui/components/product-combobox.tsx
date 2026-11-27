@@ -227,10 +227,10 @@ export const ProductCombobox = React.forwardRef<
               <CommandList>
                 {filteredTemplates.length === 0 ? (
                   <CommandEmpty>
-                    {inputValue ? `No products matching "${inputValue}"` : "No product templates available"}
+                    {inputValue ? `Keine Produkte zu "${inputValue}" gefunden` : "Keine Produktvorlagen verfügbar"}
                   </CommandEmpty>
                 ) : (
-                  <CommandGroup heading="Product Templates">
+                  <CommandGroup heading="Produktvorlagen">
                     {filteredTemplates.map((template, index) => (
                       <CommandItem
                         key={`${template.product.id}-${index}`}

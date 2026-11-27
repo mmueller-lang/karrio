@@ -65,22 +65,22 @@ const CustomDrawerContent = React.forwardRef<
 
 const VIEW_CONFIG: Record<string, { label: string; icon: any; component: React.ComponentType; adminOnly?: boolean }> = {
   activity: {
-    label: "Activity",
+    label: "Verlauf",
     icon: Activity,
     component: ActivityView,
   },
   "api-keys": {
-    label: "API Keys",
+    label: "API-Schlüssel",
     icon: Key,
     component: ApiKeysView,
   },
   logs: {
-    label: "Logs",
+    label: "Protokolle",
     icon: FileText,
     component: LogsView,
   },
   events: {
-    label: "Events",
+    label: "Ereignisse",
     icon: Calendar,
     component: EventsView,
   },
@@ -105,13 +105,13 @@ const VIEW_CONFIG: Record<string, { label: string; icon: any; component: React.C
     component: GraphiQLView,
   },
   "system-health": {
-    label: "Health",
+    label: "Systemzustand",
     icon: Server,
     component: SystemHealthView,
     adminOnly: true,
   },
   workers: {
-    label: "Workers",
+    label: "Worker",
     icon: Cpu,
     component: WorkersView,
     adminOnly: true,
@@ -273,8 +273,8 @@ export function DeveloperToolsDrawer() {
                 <Menu className="h-6 w-6" />
               </Button>
               <Terminal className="h-6 w-6 sm:h-7 sm:w-7 text-foreground" />
-              <DrawerTitle className="text-base sm:text-lg font-semibold text-foreground">Developer Tools</DrawerTitle>
-              <DrawerDescription className="sr-only">Developer tools drawer</DrawerDescription>
+              <DrawerTitle className="text-base sm:text-lg font-semibold text-foreground">Entwicklertools</DrawerTitle>
+              <DrawerDescription className="sr-only">Entwicklerwerkzeuge</DrawerDescription>
             </div>
             <Button
               variant="ghost"

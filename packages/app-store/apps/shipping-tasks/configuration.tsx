@@ -41,10 +41,10 @@ export default function ShippingTasksConfiguration({
 
   // Priority options with icons and descriptions
   const priorityOptions = [
-    { value: 'low', label: 'Low Priority', icon: '🟢', description: 'Non-urgent tasks' },
-    { value: 'medium', label: 'Medium Priority', icon: '🟡', description: 'Standard tasks' },
-    { value: 'high', label: 'High Priority', icon: '🟠', description: 'Important tasks' },
-    { value: 'urgent', label: 'Urgent', icon: '🔴', description: 'Critical tasks' },
+    { value: 'low', label: 'Niedrige Priorität', icon: '🟢', description: 'Nicht dringende Aufgaben' },
+    { value: 'medium', label: 'Mittlere Priorität', icon: '🟡', description: 'Normale Aufgaben' },
+    { value: 'high', label: 'Hohe Priorität', icon: '🟠', description: 'Wichtige Aufgaben' },
+    { value: 'urgent', label: 'Dringend', icon: '🔴', description: 'Kritische Aufgaben' },
   ];
 
   // Track changes to enable/disable save button
@@ -116,23 +116,23 @@ export default function ShippingTasksConfiguration({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Zap className="h-5 w-5" />
-              Workspace Settings
+              Arbeitsbereich-Einstellungen
             </CardTitle>
             <CardDescription>
-              Personalize your task workspace
+              Aufgaben-Arbeitsbereich anpassen
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="workspace_name">Workspace Display Name</Label>
+              <Label htmlFor="workspace_name">Anzeigename des Arbeitsbereichs</Label>
               <Input
                 id="workspace_name"
                 value={config.workspace_name}
                 onChange={(e) => handleConfigChange('workspace_name', e.target.value)}
-                placeholder={`${context.user?.name || 'My'} Shipping Workspace`}
+                placeholder={`${context.user?.name || 'My'} Versand-Arbeitsbereich`}
               />
               <p className="text-xs text-muted-foreground">
-                Custom name to display in the task list header
+                Eigener Name für die Kopfzeile der Aufgabenliste
               </p>
             </div>
           </CardContent>
@@ -143,16 +143,16 @@ export default function ShippingTasksConfiguration({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5" />
-              Task Behavior
+              Aufgabenverhalten
             </CardTitle>
             <CardDescription>
-              Configure how tasks are created and prioritized
+              Festlegen, wie Aufgaben angelegt und priorisiert werden
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Default Priority */}
             <div className="space-y-3">
-              <Label>Default Task Priority</Label>
+              <Label>Standard-Aufgabenpriorität</Label>
               <Select
                 value={config.default_priority}
                 onValueChange={(value) => handleConfigChange('default_priority', value)}
@@ -175,7 +175,7 @@ export default function ShippingTasksConfiguration({
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                Choose the default priority level for new tasks
+                Standardpriorität für neue Aufgaben wählen
               </p>
             </div>
 
@@ -183,7 +183,7 @@ export default function ShippingTasksConfiguration({
 
             {/* Daily Task Limit */}
             <div className="space-y-2">
-              <Label htmlFor="daily_task_limit">Daily Task Limit</Label>
+              <Label htmlFor="daily_task_limit">Tägliches Aufgabenlimit</Label>
               <div className="flex items-center gap-4">
                 <Input
                   id="daily_task_limit"
@@ -194,10 +194,10 @@ export default function ShippingTasksConfiguration({
                   onChange={(e) => handleConfigChange('daily_task_limit', parseInt(e.target.value) || 10)}
                   className="w-20"
                 />
-                <span className="text-sm text-muted-foreground">tasks per day</span>
+                <span className="text-sm text-muted-foreground">Aufgaben pro Tag</span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Maximum number of tasks to show per day (helps maintain focus)
+                Maximale Anzahl angezeigter Aufgaben pro Tag (hilft beim Fokussieren)
               </p>
             </div>
           </CardContent>
@@ -208,32 +208,32 @@ export default function ShippingTasksConfiguration({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5" />
-              Task Categories
+              Aufgabenkategorien
             </CardTitle>
             <CardDescription>
-              Define custom categories to organize your tasks
+              Eigene Kategorien zum Ordnen der Aufgaben festlegen
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="task_categories">Categories (comma-separated)</Label>
+              <Label htmlFor="task_categories">Kategorien (kommagetrennt)</Label>
               <Textarea
                 id="task_categories"
                 value={config.task_categories}
                 onChange={(e) => handleConfigChange('task_categories', e.target.value)}
-                placeholder="Pickup, Delivery, Documentation, Customer Service"
+                placeholder="Abholung, Zustellung, Dokumentation, Kundendienst"
                 rows={3}
                 className="resize-none"
               />
               <p className="text-xs text-muted-foreground">
-                Separate categories with commas. These will appear as options when creating tasks.
+                Kategorien durch Kommas trennen. Sie stehen beim Anlegen von Aufgaben zur Auswahl.
               </p>
             </div>
 
             {/* Category Preview */}
             {categories.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-sm">Category Preview:</Label>
+                <Label className="text-sm">Kategorie-Vorschau:</Label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((category, index) => (
                     <Badge key={index} variant="secondary" className="text-xs">
@@ -251,16 +251,16 @@ export default function ShippingTasksConfiguration({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
-              Automation
+              Automatisierung
             </CardTitle>
             <CardDescription>
-              Configure automatic task management features
+              Automatische Aufgabenverwaltung konfigurieren
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Auto Archive */}
             <div className="space-y-2">
-              <Label htmlFor="auto_archive_days">Auto-Archive Completed Tasks</Label>
+              <Label htmlFor="auto_archive_days">Erledigte Aufgaben automatisch archivieren</Label>
               <div className="flex items-center gap-4">
                 <Input
                   id="auto_archive_days"
@@ -271,10 +271,10 @@ export default function ShippingTasksConfiguration({
                   onChange={(e) => handleConfigChange('auto_archive_days', parseInt(e.target.value) || 0)}
                   className="w-20"
                 />
-                <span className="text-sm text-muted-foreground">days (0 to disable)</span>
+                <span className="text-sm text-muted-foreground">Tage (0 zum Deaktivieren)</span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Automatically archive completed tasks after this many days
+                Erledigte Aufgaben nach dieser Anzahl Tage automatisch archivieren
               </p>
             </div>
 
@@ -285,10 +285,10 @@ export default function ShippingTasksConfiguration({
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Bell className="h-4 w-4" />
-                  <Label className="font-medium">Task Notifications</Label>
+                  <Label className="font-medium">Aufgabenbenachrichtigungen</Label>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Show browser notifications for task reminders and updates
+                  Browser-Benachrichtigungen für Aufgabenerinnerungen und Änderungen anzeigen
                 </p>
               </div>
               <Switch
@@ -307,12 +307,12 @@ export default function ShippingTasksConfiguration({
             {hasChanges ? (
               <>
                 <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
-                Unsaved changes
+                Nicht gespeicherte Änderungen
               </>
             ) : (
               <>
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                All changes saved
+                Alle Änderungen gespeichert
               </>
             )}
           </div>
@@ -320,7 +320,7 @@ export default function ShippingTasksConfiguration({
             {hasChanges && (
               <Button variant="outline" onClick={handleReset} disabled={isLoading}>
                 <RotateCcw className="h-4 w-4 mr-2" />
-                Reset
+                Zurücksetzen
               </Button>
             )}
             <Button
@@ -329,7 +329,7 @@ export default function ShippingTasksConfiguration({
               className="min-w-[120px]"
             >
               <Save className="h-4 w-4 mr-2" />
-              {isLoading ? 'Saving...' : 'Save Changes'}
+              {isLoading ? 'Wird gespeichert …' : 'Änderungen speichern'}
             </Button>
           </div>
         </div>

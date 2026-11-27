@@ -75,9 +75,9 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
       {/* General preferences section */}
       <div className="columns py-6 my-4">
         <div className="column is-5 pr-2">
-          <p className="subtitle is-6 py-1">General defaults</p>
+          <p className="subtitle is-6 py-1">Allgemeine Standardwerte</p>
           <p className="is-size-7 pr-2">
-            Set up preferences for your {references?.APP_NAME || ""} account.
+            Einstellungen festlegen für {references?.APP_NAME || ""} account.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* currency */}
           <SelectField
             name="default_currency"
-            label="Default Currency"
+            label="Standardwährung"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             controlClass="is-expanded"
@@ -124,7 +124,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
               </>
             }
           >
-            <option value="none">Select a currency</option>
+            <option value="none">Währung auswählen</option>
             {CURRENCY_OPTIONS.map((unit) => (
               <option key={unit} value={unit}>
                 {unit}
@@ -135,7 +135,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* country */}
           <SelectField
             name="default_country_code"
-            label="Default Country"
+            label="Standardland"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             controlClass="is-expanded"
@@ -174,7 +174,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
               </>
             }
           >
-            <option value="none">Select a country</option>
+            <option value="none">Land auswählen</option>
             {COUNTRY_OPTIONS.map((unit) => (
               <option key={unit} value={unit}>
                 {unit}
@@ -185,7 +185,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* label type */}
           <SelectField
             name="default_label_type"
-            label="Default Label Type"
+            label="Standard-Etikettenformat"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             controlClass="is-expanded"
@@ -224,7 +224,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
               </>
             }
           >
-            <option value="none">Select a label type</option>
+            <option value="none">Etikettenformat auswählen</option>
             <option value="PDF">PDF</option>
             <option value="ZPL">ZPL</option>
           </SelectField>
@@ -232,7 +232,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* Weight units */}
           <SelectField
             name="default_weight_unit"
-            label="Default Size Unit"
+            label="Standard-Maßeinheit"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             controlClass="is-expanded"
@@ -294,7 +294,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
               </>
             }
           >
-            <option value="none">Select a weight unit</option>
+            <option value="none">Gewichtseinheit auswählen</option>
             <option value="LB">LB/IN</option>
             <option value="KG">KG/CM</option>
           </SelectField>
@@ -308,9 +308,9 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
       {/* Tax identifers */}
       <div className="columns py-6 my-4">
         <div className="column is-5 pr-2">
-          <p className="subtitle is-6 py-1">Shipping Tax identifiers</p>
+          <p className="subtitle is-6 py-1">Steuerkennungen für den Versand</p>
           <p className="is-size-7 pr-2">
-            Set up tax identifiers for your account.
+            Steuerkennungen für Ihr Konto festlegen.
           </p>
         </div>
 
@@ -318,7 +318,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* State Tax ID */}
           <InputField
             name="state_tax_id"
-            label="State Tax ID"
+            label="Landes-Steuernummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -360,7 +360,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* Federal Tax ID */}
           <InputField
             name="federal_tax_id"
-            label="Federal Tax ID"
+            label="Bundes-Steuernummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -407,9 +407,9 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
       {/* Default options */}
       <div className="columns py-6 my-4">
         <div className="column is-5 pr-2">
-          <p className="subtitle is-6 py-1">Default Shipping Options</p>
+          <p className="subtitle is-6 py-1">Standard-Versandoptionen</p>
           <p className="is-size-7 pr-2">
-            Set up shipping options to automatically apply.
+            Versandoptionen festlegen, die automatisch angewendet werden.
           </p>
         </div>
 
@@ -430,7 +430,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
             disabled={!(user?.permissions || []).includes("manage_team")}
             fieldClass={`column mb-0 p-0`}
           >
-            <span>Insure full package value by default</span>
+            <span>Standardmäßig den vollen Paketwert versichern</span>
           </CheckBoxField>
         </div>
       </div>
@@ -440,9 +440,9 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
       {/* Customs declaration identifier section */}
       <div className="columns py-6 my-4">
         <div className="column is-5 pr-2">
-          <p className="subtitle is-6 py-1">Shipping Customs identifiers</p>
+          <p className="subtitle is-6 py-1">Zollkennungen für den Versand</p>
           <p className="is-size-7 pr-2">
-            Spee up customs declaration for international shipments.
+            Zollanmeldung für internationale Sendungen beschleunigen.
           </p>
         </div>
 
@@ -535,7 +535,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* License number */}
           <InputField
             name="customs_license_number"
-            label="License number"
+            label="Lizenznummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -579,7 +579,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* Certificate number */}
           <InputField
             name="customs_certificate_number"
-            label="Certificate number"
+            label="Zertifikatsnummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -623,7 +623,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* NIP number */}
           <InputField
             name="customs_nip_number"
-            label="NIP number"
+            label="NIP-Nummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -666,7 +666,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* EORI number */}
           <InputField
             name="customs_eori_number"
-            label="EORI number"
+            label="EORI-Nummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"
@@ -709,7 +709,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
           {/* VAT registration number */}
           <InputField
             name="customs_vat_registration_number"
-            label="VAT registration number"
+            label="UID-Nummer"
             wrapperClass="py-2"
             disabled={!(user?.permissions || []).includes("manage_team")}
             className="is-small"

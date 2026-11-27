@@ -502,7 +502,7 @@ export function useWorkflowForm({ id, templateSlug }: { id?: string; templateSlu
         );
         notifier.notify({
           type: NotificationType.success,
-          message: "Workflow saved!",
+          message: "Workflow gespeichert!",
         });
         router.push(
           p`${basePath}/workflows/${workflow?.id}`.replace("//", "/"),
@@ -514,7 +514,7 @@ export function useWorkflowForm({ id, templateSlug }: { id?: string; templateSlu
         } as UpdateWorkflowMutationInput);
         notifier.notify({
           type: NotificationType.success,
-          message: "Workflow saved!",
+          message: "Workflow gespeichert!",
         });
       }
     } catch (error: any) {

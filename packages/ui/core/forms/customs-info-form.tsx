@@ -118,12 +118,12 @@ export const CustomsInfoForm = ({
       if (customs.id === undefined && !!shipment?.id && shipment.id !== "new") {
         notify({
           type: NotificationType.success,
-          message: "Customs Declaration successfully added!",
+          message: "Zollanmeldung erfolgreich hinzugefügt!",
         });
       } else if (customs.id !== undefined) {
         notify({
           type: NotificationType.success,
-          message: "Customs Declaration successfully updated!",
+          message: "Zollanmeldung erfolgreich aktualisiert!",
         });
       }
     } catch (message: any) {
@@ -158,7 +158,7 @@ export const CustomsInfoForm = ({
             name="optOut"
             fieldClass="column mb-0 is-12 px-3 py-3 has-text-weight-semibold"
           >
-            <span>Opt out of customs</span>
+            <span>Ohne Zollangaben</span>
           </CheckBoxField>
         </div>
       )}
@@ -170,7 +170,7 @@ export const CustomsInfoForm = ({
           {/* Customs Info */}
           <div className="columns is-multiline mb-0 mt-2">
             <SelectField
-              label="Content type"
+              label="Inhaltsart"
               value={customs?.content_type}
               onChange={handleChange}
               name="content_type"
@@ -212,7 +212,7 @@ export const CustomsInfoForm = ({
               onChange={handleChange}
               fieldClass="column mb-0 is-12 px-2 py-2"
             >
-              <span>Commercial Invoice</span>
+              <span>Handelsrechnung</span>
             </CheckBoxField>
 
             <div
@@ -223,7 +223,7 @@ export const CustomsInfoForm = ({
               }}
             >
               <InputField
-                label="invoice number"
+                label="Rechnungsnummer"
                 value={customs?.invoice}
                 onChange={handleChange}
                 name="invoice"
@@ -233,7 +233,7 @@ export const CustomsInfoForm = ({
               />
 
               <InputField
-                label="invoice date"
+                label="Rechnungsdatum"
                 value={customs?.invoice_date}
                 onChange={handleChange}
                 name="invoice_date"
@@ -248,7 +248,7 @@ export const CustomsInfoForm = ({
           {/* Duties */}
           <div className="columns is-multiline mb-0 pt-4">
             <div className="column is-12 is-size-7 has-text-weight-bold px-2 my-1">
-              Duties
+              Zollabgaben
             </div>
 
             <div
@@ -259,7 +259,7 @@ export const CustomsInfoForm = ({
               }}
             >
               <SelectField
-                label="paid by"
+                label="Bezahlt von"
                 value={customs?.duty?.paid_by}
                 name="paid_by"
                 className="is-small is-fullwidth"
@@ -288,7 +288,7 @@ export const CustomsInfoForm = ({
 
               {customs?.duty?.paid_by === PaidByEnum.third_party && (
                 <InputField
-                  label="account number"
+                  label="Kontonummer"
                   value={customs?.duty?.account_number}
                   name="account_number"
                   className="is-small"
@@ -307,7 +307,7 @@ export const CustomsInfoForm = ({
               )}
 
               <SelectField
-                label="prefered currency"
+                label="Bevorzugte Währung"
                 name="currency"
                 className="is-small is-fullwidth"
                 wrapperClass="column is-5 px-1 py-2"
@@ -328,7 +328,7 @@ export const CustomsInfoForm = ({
               </SelectField>
 
               <InputField
-                label="Declared value"
+                label="Angegebener Wert"
                 name="declared_value"
                 type="number"
                 min={0}
@@ -358,7 +358,7 @@ export const CustomsInfoForm = ({
                   className="panel-heading select is-small is-fullwidth p-0 pt-1"
                   onClick={() => setOptionsExpanded(!optionsExpanded)}
                 >
-                  <span className="is-size-6">Customs identifications</span>
+                  <span className="is-size-6">Zollkennungen</span>
                 </p>
               </div>
 
@@ -406,7 +406,7 @@ export const CustomsInfoForm = ({
                 />
 
                 <InputField
-                  label="certificate number"
+                  label="Zertifikatsnummer"
                   value={customs?.options?.certificate_number}
                   name="certificate_number"
                   className="is-small"
@@ -424,7 +424,7 @@ export const CustomsInfoForm = ({
                 />
 
                 <InputField
-                  label="license number"
+                  label="Lizenznummer"
                   value={customs?.options?.license_number}
                   name="license_number"
                   className="is-small"
@@ -442,7 +442,7 @@ export const CustomsInfoForm = ({
                 />
 
                 <InputField
-                  label="VAT registration number"
+                  label="UID-Nummer"
                   value={customs?.options?.vat_registration_number}
                   name="vat_registration_number"
                   className="is-small"
@@ -460,7 +460,7 @@ export const CustomsInfoForm = ({
                 />
 
                 <InputField
-                  label="NIP number"
+                  label="NIP-Nummer"
                   value={customs?.options?.nip_number}
                   name="nip_number"
                   className="is-small"
@@ -502,18 +502,18 @@ export const CustomsInfoForm = ({
           <div className="columns is-multiline mb-6 pt-2">
             {/* @ts-ignore */}
             <TextAreaField
-              label="content description"
+              label="Inhaltsbeschreibung"
               value={customs?.content_description}
               onChange={handleChange}
               name="content_description"
               className="is-small"
               fieldClass="column mb-0 is-12 px-2 py-2"
-              placeholder="Content type description"
+              placeholder="Beschreibung der Inhaltsart"
               rows={2}
             />
 
             <InputField
-              label="Signed By"
+              label="Unterzeichnet von"
               value={(customs?.signer || user?.full_name) as string}
               onChange={handleChange}
               name="signer"
@@ -529,7 +529,7 @@ export const CustomsInfoForm = ({
               name="certify"
               fieldClass="column mb-0 is-12 px-2 pt-2 pb-4"
             >
-              <span>I certify this customs declaration.</span>
+              <span>Ich bestätige diese Zollanmeldung.</span>
             </CheckBoxField>
           </div>
 
@@ -540,7 +540,7 @@ export const CustomsInfoForm = ({
             controlClass="has-text-centered"
             disabled={computeDisableState(customs)}
           >
-            <span>Save</span>
+            <span>Speichern</span>
           </ButtonField>
         </form>
       )}

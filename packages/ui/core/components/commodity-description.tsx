@@ -29,7 +29,7 @@ export const CommodityDescription = ({
             : ` SKU: ${commodity.sku}`}
           {isNoneOrEmpty(commodity.hs_code)
             ? ""
-            : ` | HS code: ${commodity.hs_code}`}
+            : ` | Zolltarifnummer: ${commodity.hs_code}`}
         </p>
       </div>
 

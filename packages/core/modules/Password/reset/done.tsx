@@ -10,16 +10,16 @@ export default function Page() {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8 text-center space-y-3">
-            <p className="text-lg font-medium">Password Reset Complete</p>
-            <p>Your password has been set.</p>
-            <p className="text-sm text-muted-foreground">You may go ahead and log in now.</p>
+            <p className="text-lg font-medium">Passwort zurückgesetzt</p>
+            <p>Das Passwort wurde festgelegt.</p>
+            <p className="text-sm text-muted-foreground">Sie können sich jetzt anmelden.</p>
           </CardContent>
         </Card>
       </div>
 
       <div className="my-4 text-center">
         <Link href="/signin" className="inline-block">
-          <Button>Sign in</Button>
+          <Button>Anmelden</Button>
         </Link>
       </div>
     </>

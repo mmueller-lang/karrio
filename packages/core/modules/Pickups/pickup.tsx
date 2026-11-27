@@ -65,14 +65,14 @@ export const PickupComponent = ({
     try {
       await cancelPickup.mutateAsync(pickupId);
       toast({
-        title: "Pickup Cancelled",
-        description: "The pickup has been successfully cancelled.",
+        title: "Abholung storniert",
+        description: "Die Abholung wurde erfolgreich storniert.",
       });
     } catch (error: any) {
       const messages = errorToMessages(error);
       toast({
         variant: "destructive",
-        title: "Failed to cancel pickup",
+        title: "Abholung konnte nicht storniert werden",
         description: messages
           .map((m: any) => (typeof m === "string" ? m : m.message || JSON.stringify(m)))
           .join("; "),
@@ -97,11 +97,11 @@ export const PickupComponent = ({
                 href="/pickups"
                 className="text-sm font-semibold text-blue-600 tracking-wide hover:text-blue-800 transition-colors duration-150 flex items-center gap-1"
               >
-                Pickups <i className="fas fa-chevron-right text-xs"></i>
+                Abholungen <i className="fas fa-chevron-right text-xs"></i>
               </AppLink>
               <div className="flex items-center gap-2">
                 <span className="text-3xl font-bold">
-                  {pickup.confirmation_number || "PENDING"}
+                  {pickup.confirmation_number || "AUSSTEHEND"}
                 </span>
                 <StatusBadge status={pickup.status || "scheduled"} />
               </div>
@@ -130,7 +130,7 @@ export const PickupComponent = ({
                     className="text-destructive hover:text-destructive"
                     onClick={handleCancelPickup}
                   >
-                    Cancel Pickup
+                    Abholung stornieren
                   </Button>
                 )}
               </div>
@@ -160,7 +160,7 @@ export const PickupComponent = ({
                   className="text-destructive hover:text-destructive"
                   onClick={handleCancelPickup}
                 >
-                  Cancel Pickup
+                  Abholung stornieren
                 </Button>
               )}
             </div>
@@ -176,11 +176,11 @@ export const PickupComponent = ({
               <div className={isSheet ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-3'}>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Pickup ID</div>
-                    <CopiableLink text={pickup.id as string} title="Copy ID" variant="outline" />
+                    <div className="text-xs mb-1 font-bold">Abholungs-ID</div>
+                    <CopiableLink text={pickup.id as string} title="ID kopieren" variant="outline" />
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Carrier</div>
+                    <div className="text-xs mb-1 font-bold">Paketdienst</div>
                     <div className="flex items-center">
                       <CarrierImage
                         carrier_name={pickup.carrier_name || ""}
@@ -203,7 +203,7 @@ export const PickupComponent = ({
                   </div>
                   {!isNone(pickup.confirmation_number) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Confirmation #</div>
+                      <div className="text-xs mb-1 font-bold">Bestätigung #</div>
                       <div className="text-sm font-medium">
                         {pickup.confirmation_number}
                       </div>
@@ -215,20 +215,20 @@ export const PickupComponent = ({
                   </div>
                   {(pickup as any).request_id && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Request ID</div>
-                      <CopiableLink text={(pickup as any).request_id} title="Copy Request ID" variant="outline" />
+                      <div className="text-xs mb-1 font-bold">Anfrage-ID</div>
+                      <CopiableLink text={(pickup as any).request_id} title="Anfrage-ID kopieren" variant="outline" />
                     </div>
                   )}
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Pickup Date</div>
+                    <div className="text-xs mb-1 font-bold">Abholdatum</div>
                     <div className="text-sm font-medium">
                       {pickup.pickup_date || "-"}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Time Window</div>
+                    <div className="text-xs mb-1 font-bold">Zeitfenster</div>
                     <div className="text-sm font-medium">
                       {pickup.ready_time && pickup.closing_time
                         ? `${pickup.ready_time} - ${pickup.closing_time}`
@@ -237,7 +237,7 @@ export const PickupComponent = ({
                   </div>
                   {!isNone(pickup.package_location) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Package Location</div>
+                      <div className="text-xs mb-1 font-bold">Paketstandort</div>
                       <div className="text-sm font-medium">
                         {pickup.package_location}
                       </div>
@@ -245,20 +245,20 @@ export const PickupComponent = ({
                   )}
                   {!isNone(pickup.instruction) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Instructions</div>
+                      <div className="text-xs mb-1 font-bold">Hinweise</div>
                       <div className="text-sm font-medium">
                         {pickup.instruction}
                       </div>
                     </div>
                   )}
                   <div>
-                    <div className="text-xs mb-1 font-bold">Created At</div>
+                    <div className="text-xs mb-1 font-bold">Erstellt am</div>
                     <div className="text-sm font-medium">
                       {formatDateTime(pickup.created_at)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Last update</div>
+                    <div className="text-xs mb-1 font-bold">Letzte Änderung</div>
                     <div className="text-sm">{formatDateTime(pickup.updated_at)}</div>
                   </div>
                 </div>
@@ -266,10 +266,10 @@ export const PickupComponent = ({
 
               {/* Metadata Section - Part of sidebar on desktop only */}
               <div className={isSheet ? "hidden" : "hidden lg:block mt-6"}>
-                <h4 className="text-xl font-semibold mb-3">Metadata</h4>
+                <h4 className="text-xl font-semibold mb-3">Metadaten</h4>
                 <EnhancedMetadataEditor
                   value={pickup.metadata || {}}
-                  placeholder="No metadata configured"
+                  placeholder="Keine Metadaten konfiguriert"
                   emptyStateMessage="No metadata available"
                   allowEdit={false}
                   showTypeInference={true}
@@ -284,13 +284,13 @@ export const PickupComponent = ({
               {/* Pickup Charge section */}
               {!isNone(pickup.pickup_charge) && pickup.pickup_charge?.amount && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Pickup Charge</h2>
+                  <h2 className="text-xl font-semibold my-4">Abholgebühr</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
                     <div className="flex justify-between items-center">
                       <span className="text-sm text-gray-900">
-                        {pickup.pickup_charge?.name || "Pickup fee"}
+                        {pickup.pickup_charge?.name || "Abholgebühr"}
                       </span>
                       <div className="text-sm text-gray-900 text-right">
                         <span className="mr-1">{pickup.pickup_charge?.amount}</span>
@@ -306,7 +306,7 @@ export const PickupComponent = ({
               {/* Address section */}
               {!isNone(pickup.address) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Pickup Address</h2>
+                  <h2 className="text-xl font-semibold my-4">Abholadresse</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -321,7 +321,7 @@ export const PickupComponent = ({
               {(pickup.parcels || []).length > 0 && (
                 <>
                   <h2 className="text-xl font-semibold my-4">
-                    Parcels{" "}
+                    Pakete{" "}
                     <span className="text-lg">({pickup.parcels.length})</span>
                   </h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
@@ -343,7 +343,7 @@ export const PickupComponent = ({
               {(pickup.shipments || []).length > 0 && (
                 <>
                   <h2 className="text-xl font-semibold my-4">
-                    Related Shipments{" "}
+                    Zugehörige Sendungen{" "}
                     <span className="text-lg">({pickup.shipments.length})</span>
                   </h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
@@ -353,10 +353,10 @@ export const PickupComponent = ({
                       <Table>
                         <TableHeader>
                           <TableRow>
-                            <TableHead>Tracking #</TableHead>
-                            <TableHead>Service</TableHead>
-                            <TableHead>Shipment Status</TableHead>
-                            <TableHead>Tracker Status</TableHead>
+                            <TableHead>Sendungsnummer</TableHead>
+                            <TableHead>Versandart</TableHead>
+                            <TableHead>Sendungsstatus</TableHead>
+                            <TableHead>Verfolgungsstatus</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -383,7 +383,7 @@ export const PickupComponent = ({
                                 {shipment.tracker ? (
                                   <StatusBadge status={shipment.tracker.status || "unknown"} />
                                 ) : (
-                                  <span className="text-xs text-muted-foreground">No tracker</span>
+                                  <span className="text-xs text-muted-foreground">Keine Sendungsverfolgung</span>
                                 )}
                               </TableCell>
                             </TableRow>
@@ -398,7 +398,7 @@ export const PickupComponent = ({
               {/* Tracking Events from Related Shipments */}
               {(pickup.shipments || []).some((s) => s.tracker?.events?.length) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Tracking Records</h2>
+                  <h2 className="text-xl font-semibold my-4">Verfolgungsdaten</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6 space-y-4">
@@ -414,11 +414,11 @@ export const PickupComponent = ({
                               <StatusBadge status={shipment.tracker.status || "unknown"} />
                             )}
                             {shipment.tracker?.delivered && (
-                              <span className="text-xs text-green-600 font-medium">Delivered</span>
+                              <span className="text-xs text-green-600 font-medium">Zugestellt</span>
                             )}
                             {shipment.tracker?.estimated_delivery && !shipment.tracker?.delivered && (
                               <span className="text-xs text-muted-foreground">
-                                Est. {shipment.tracker.estimated_delivery}
+                                Vorauss. {shipment.tracker.estimated_delivery}
                               </span>
                             )}
                           </div>
@@ -445,13 +445,13 @@ export const PickupComponent = ({
 
               {/* Metadata Section - Mobile only */}
               <div className={isSheet ? "" : "lg:hidden"}>
-                <h2 className="text-xl font-semibold my-4">Metadata</h2>
+                <h2 className="text-xl font-semibold my-4">Metadaten</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 <div className="my-4">
                   <EnhancedMetadataEditor
                     value={pickup.metadata || {}}
-                    placeholder="No metadata configured"
+                    placeholder="Keine Metadaten konfiguriert"
                     emptyStateMessage="No metadata available"
                     allowEdit={false}
                     showTypeInference={true}
@@ -463,7 +463,7 @@ export const PickupComponent = ({
           </div>
 
           {/* Activity Timeline section */}
-          <h2 className="text-xl font-semibold my-4">Activity</h2>
+          <h2 className="text-xl font-semibold my-4">Verlauf</h2>
           <ActivityTimeline
             logs={logs}
             events={events}
@@ -474,8 +474,8 @@ export const PickupComponent = ({
       {query.isFetched && isNone(pickup) && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm my-6">
           <div className="p-6 text-center">
-            <p>Uh Oh!</p>
-            <p>{"We couldn't find any pickup with that reference"}</p>
+            <p>Hoppla!</p>
+            <p>{"Keine Abholung mit dieser Referenz gefunden"}</p>
           </div>
         </div>
       )}

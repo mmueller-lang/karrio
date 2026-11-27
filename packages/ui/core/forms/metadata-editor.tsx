@@ -62,7 +62,7 @@ export const MetadataEditor = ({
                             )}
                             {isEditing && (
                               <InputField
-                                placeholder="Key"
+                                placeholder="Schlüssel"
                                 defaultValue={key}
                                 onChange={(e: React.ChangeEvent<any>) =>
                                   context.updateItem(uid, {
@@ -103,7 +103,7 @@ export const MetadataEditor = ({
                                 {/* @ts-ignore */}
                                 <TextAreaField
                                   rows={1}
-                                  placeholder="Value"
+                                  placeholder="Wert"
                                   defaultValue={value}
                                   className="is-small is-fullwidth"
                                   fieldClass="mb-0 p-0"
@@ -143,7 +143,7 @@ export const MetadataEditor = ({
                 </div>
 
                 {!isEditing && Object.keys(context.state || {}).length == 0 && (
-                  <div className="p-2 is-size-7">No metadata</div>
+                  <div className="p-2 is-size-7">Keine Metadaten</div>
                 )}
 
                 {isEditing && (
@@ -158,7 +158,7 @@ export const MetadataEditor = ({
                         <span className="icon is-small">
                           <i className="fas fa-plus"></i>
                         </span>
-                        <span>Add another item</span>
+                        <span>Weiteren Eintrag hinzufügen</span>
                       </button>
 
                       <div className="field is-grouped">
@@ -171,7 +171,7 @@ export const MetadataEditor = ({
                               setIsEditing(false);
                             }}
                           >
-                            Cancel
+                            Abbrechen
                           </button>
                         </p>
                         <p className="control">
@@ -188,7 +188,7 @@ export const MetadataEditor = ({
                               })
                             }
                           >
-                            Save
+                            Speichern
                           </button>
                         </p>
                       </div>

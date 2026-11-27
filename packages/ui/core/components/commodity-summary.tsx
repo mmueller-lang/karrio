@@ -60,7 +60,7 @@ export const CommoditySummary = ({
     <div className={className || "card px-0"}>
       <header className="px-3 py-2 is-flex is-justify-content-space-between">
         <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-          SUMMARY
+          ZUSAMMENFASSUNG
         </span>
       </header>
 
@@ -109,7 +109,7 @@ export const CommoditySummary = ({
 
       <footer className="px-3 py-1">
         <p className="is-subtitle is-size-7 is-vcentered my-1">
-          TOTAL:{" "}
+          GESAMT:{" "}
           {shipment?.options?.declared_value && (
             <span>
               {shipment?.options?.declared_value} {shipment?.options?.currency}

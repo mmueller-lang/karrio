@@ -27,11 +27,11 @@ export const AppMenu = ({ app, isViewing }: AppMenuComponent): JSX.Element => {
             <span className="icon">
               <i className="fas fa-pen"></i>
             </span>
-            <span>View app</span>
+            <span>App anzeigen</span>
           </div>
         </AppLink>
         <ConfirmModalWrapper
-          header="Uninstall app"
+          header="App deinstallieren"
           onSubmit={() => mutation.deleteApp.mutateAsync({ id: app.id })}
           trigger={
             <MenuComponent.Item as="a" className={"dropdown-item"}>
@@ -39,7 +39,7 @@ export const AppMenu = ({ app, isViewing }: AppMenuComponent): JSX.Element => {
                 <span className="icon">
                   <i className="fas fa-trash"></i>
                 </span>
-                <span>Uninstall app</span>
+                <span>App deinstallieren</span>
               </div>
             </MenuComponent.Item>
           }

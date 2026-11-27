@@ -276,7 +276,7 @@ export const AddressCombobox = React.forwardRef<
               <CommandList>
                 {filteredTemplates.length === 0 ? (
                   <CommandEmpty>
-                    {inputValue ? `Use "${inputValue}" as new name` : "Start typing to search templates"}
+                    {inputValue ? `„${inputValue}“ als neuen Namen verwenden` : "Tippen, um Vorlagen zu suchen"}
                   </CommandEmpty>
                 ) : (
                   <CommandGroup>

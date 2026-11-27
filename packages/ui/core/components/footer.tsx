@@ -13,7 +13,7 @@ export const Footer = (): JSX.Element => {
             rel="noreferrer"
             href={references.OPENAPI}
           >
-            <span>API Reference</span>
+            <span>API-Referenz</span>
             <span className="icon is-small">
               <i className="fas fa-external-link-alt"></i>
             </span>
@@ -35,7 +35,7 @@ export const Footer = (): JSX.Element => {
             rel="noreferrer"
             href="https://docs.karrio.io"
           >
-            <span>Docs</span>
+            <span>Doku</span>
             <span className="icon is-small">
               <i className="fas fa-external-link-alt"></i>
             </span>

@@ -88,7 +88,7 @@ export const ShipmentOptions = ({
         await onSubmit({ options, metadata, reference });
         notify({
           type: NotificationType.success,
-          message: "Shipment options successfully updated!",
+          message: "Sendungsoptionen erfolgreich aktualisiert!",
         });
       } else {
         await onSubmit({ options, metadata, reference });
@@ -103,11 +103,11 @@ export const ShipmentOptions = ({
     <form className="px-1 py-2" onSubmit={handleSubmit}>
       <div className="">
         <InputField
-          label="Shipment reference"
+          label="Sendungsreferenz"
           name="reference"
           defaultValue={reference as string}
           onChange={(e) => setReference(e.target.value || null)}
-          placeholder="shipment reference"
+          placeholder="Sendungsreferenz"
           className="is-small"
           autoComplete="off"
         />
@@ -124,7 +124,7 @@ export const ShipmentOptions = ({
               value: moment(e.target.value).format("YYYY-MM-DDTHH:mm:ssZ"),
             })
           }
-          label="shipping date"
+          label="Versanddatum"
           name="shipping_date"
           type="datetime-local"
           className="is-small"
@@ -137,7 +137,7 @@ export const ShipmentOptions = ({
           name="signature_confirmation"
           fieldClass="column mb-0 is-12 px-2 py-2"
         >
-          <span>Add signature confirmation</span>
+          <span>Unterschriftsbestätigung hinzufügen</span>
         </CheckBoxField>
       </div>
 
@@ -148,7 +148,7 @@ export const ShipmentOptions = ({
           name="addInsurance"
           fieldClass="column mb-0 is-12 px-2 py-2"
         >
-          <span>Add insurance</span>
+          <span>Versicherung hinzufügen</span>
         </CheckBoxField>
 
         <div
@@ -161,7 +161,7 @@ export const ShipmentOptions = ({
           <InputField
             defaultValue={options?.insurance}
             onChange={handleChange}
-            label="Coverage value"
+            label="Versicherungswert"
             name="insurance"
             type="number"
             min={0}
@@ -182,7 +182,7 @@ export const ShipmentOptions = ({
 
       <div className="columns is-multiline mb-0 px-1 my-2">
         <SelectField
-          label="shipment currency"
+          label="Sendungswährung"
           value={options?.currency}
           onChange={handleChange}
           name="currency"
@@ -194,7 +194,7 @@ export const ShipmentOptions = ({
             !isNone(options?.declared_value)
           }
         >
-          <option value="">Select a currency</option>
+          <option value="">Währung auswählen</option>
 
           {CURRENCY_OPTIONS.map((unit) => (
             <option key={unit} value={unit}>
@@ -211,7 +211,7 @@ export const ShipmentOptions = ({
           name="addCOD"
           fieldClass="column mb-0 is-12 px-2 py-2"
         >
-          <span>Collect On Delivery</span>
+          <span>Nachnahme</span>
         </CheckBoxField>
 
         <div
@@ -224,7 +224,7 @@ export const ShipmentOptions = ({
           <InputField
             defaultValue={options?.cash_on_delivery}
             onChange={handleChange}
-            label="Amount to collect"
+            label="Nachnahmebetrag"
             name="cash_on_delivery"
             type="number"
             min={0}
@@ -249,7 +249,7 @@ export const ShipmentOptions = ({
           name="addDeclaredValue"
           fieldClass="column mb-0 is-12 px-2 py-2"
         >
-          <span>Add Total Value</span>
+          <span>Gesamtwert hinzufügen</span>
         </CheckBoxField>
 
         <div
@@ -262,7 +262,7 @@ export const ShipmentOptions = ({
           <InputField
             defaultValue={options?.declared_value}
             onChange={handleChange}
-            label="Package value"
+            label="Paketwert"
             name="declared_value"
             type="number"
             min={0}
@@ -292,7 +292,7 @@ export const ShipmentOptions = ({
           {({ isEditing, editMetadata }) => (
             <>
               <div className="is-flex is-justify-content-space-between">
-                <h2 className="title is-6 my-3">Metadata</h2>
+                <h2 className="title is-6 my-3">Metadaten</h2>
 
                 <button
                   type="button"
@@ -303,7 +303,7 @@ export const ShipmentOptions = ({
                   <span className="icon is-small">
                     <i className="fas fa-pen"></i>
                   </span>
-                  <span>Edit metadata</span>
+                  <span>Metadaten bearbeiten</span>
                 </button>
               </div>
 
@@ -321,7 +321,7 @@ export const ShipmentOptions = ({
         controlClass="has-text-centered"
         disabled={computeDisable(shipment, options, metadata, reference)}
       >
-        <span>Save</span>
+        <span>Speichern</span>
       </ButtonField>
     </form>
   );

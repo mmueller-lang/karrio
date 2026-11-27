@@ -13,38 +13,38 @@ interface SettingsNavigationProps {
 const settingsItems = [
   {
     key: "account",
-    label: "Account details",
+    label: "Kontodaten",
     href: "/settings/account",
   },
   {
     key: "profile",
-    label: "Personal details",
+    label: "Persönliche Daten",
     href: "/settings/profile",
   },
   {
     key: "organization",
-    label: "Team and security",
+    label: "Team und Sicherheit",
     href: "/settings/organization",
     requiresOrg: true,
   },
   {
     key: "addresses",
-    label: "Location & addresses",
+    label: "Standort & Adressen",
     href: "/settings/addresses",
   },
   {
     key: "parcels",
-    label: "Parcel presets",
+    label: "Paketvorlagen",
     href: "/settings/parcels",
   },
   {
     key: "products",
-    label: "Product catalog",
+    label: "Produktkatalog",
     href: "/settings/products",
   },
   {
     key: "templates",
-    label: "Document templates",
+    label: "Dokumentvorlagen",
     href: "/settings/templates",
   },
 ];

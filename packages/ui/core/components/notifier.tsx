@@ -84,7 +84,7 @@ function parseMessage(msg: any):
         const details = Object.entries(validation)
           .map(([field, messages]) => `${field}: ${(messages as string[]).join(" ")}`)
           .join("\n");
-        return { title: err.message || "Error", description: details || undefined, variant: "destructive" };
+        return { title: err.message || "Fehler", description: details || undefined, variant: "destructive" };
       });
     }
     if (msg?.message && msg?.validation) {
@@ -93,7 +93,7 @@ function parseMessage(msg: any):
         .join("\n");
       return [{ title: msg.message, description: details, variant: "destructive" }];
     }
-    if (msg?.message) return [{ title: "Error", description: msg.message, variant: "destructive" }];
+    if (msg?.message) return [{ title: "Fehler", description: msg.message, variant: "destructive" }];
     return formatMessage(msg);
   } catch {
     return formatMessage(msg);

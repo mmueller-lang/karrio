@@ -91,7 +91,7 @@ export const storeEncryptedOAuthResult = async (result: unknown): Promise<boolea
     console.log("[OAuth] Result stored successfully");
     return true;
   } catch (e) {
-    console.error("[OAuth] Failed to encrypt/store OAuth result:", e);
+    console.error("[OAuth] OAuth-Ergebnis konnte nicht verschlüsselt/gespeichert werden:", e);
     return false;
   }
 };
@@ -117,7 +117,7 @@ export const retrieveEncryptedOAuthResult = async <T = unknown>(): Promise<T | n
     console.log("[OAuth] Decryption successful");
     return result;
   } catch (e) {
-    console.error("[OAuth] Failed to retrieve/decrypt OAuth result:", e);
+    console.error("[OAuth] OAuth-Ergebnis konnte nicht abgerufen/entschlüsselt werden:", e);
     localStorage.removeItem(OAUTH_STORAGE_KEY);
     return null;
   }

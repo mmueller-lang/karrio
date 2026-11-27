@@ -44,7 +44,7 @@ const CreateOrgForm = (): JSX.Element => {
           setErrors(result.create_organization.errors);
         }
       } catch (error: any) {
-        console.error("Organization creation error:", error);
+        console.error("Fehler beim Anlegen der Organisation:", error);
         const parsedErrors: create_organization_create_organization_errors[] = [];
 
         if (error.data?.create_organization?.errors) {
@@ -81,7 +81,7 @@ const CreateOrgForm = (): JSX.Element => {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md">
           <CardContent className="pt-6">
-            <p className="text-center">Loading...</p>
+            <p className="text-center">Wird geladen …</p>
           </CardContent>
         </Card>
       </div>
@@ -93,9 +93,9 @@ const CreateOrgForm = (): JSX.Element => {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8">
-            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Create Your Organization</h2>
+            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Eigene Organisation anlegen</h2>
             <p className="mb-6 text-center text-sm text-muted-foreground">
-              Set up your organization to start using Karrio
+              Organisation einrichten, um Karrio zu nutzen
             </p>
 
             {(errors as any[])
@@ -128,7 +128,7 @@ const CreateOrgForm = (): JSX.Element => {
               >
                 {(field) => (
                   <div className="space-y-2 py-1">
-                    <Label htmlFor={field.name}>Organization Name</Label>
+                    <Label htmlFor={field.name}>Name der Organisation</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -138,7 +138,7 @@ const CreateOrgForm = (): JSX.Element => {
                         if (errors.length > 0) setErrors([]);
                         field.handleChange(e.target.value);
                       }}
-                      placeholder="Acme Inc"
+                      placeholder="Muster GmbH"
                       required
                     />
                     <div className="text-sm text-red-500">
@@ -162,7 +162,7 @@ const CreateOrgForm = (): JSX.Element => {
                 {([canSubmit, isSubmitting]) => (
                   <div className="space-y-2 pt-4">
                     <Button type="submit" className="w-full" disabled={!canSubmit || isSubmitting}>
-                      {isSubmitting ? "Creating organization..." : "Create Organization"}
+                      {isSubmitting ? "Organisation wird angelegt …" : "Organisation anlegen"}
                     </Button>
                   </div>
                 )}
@@ -178,7 +178,7 @@ const CreateOrgForm = (): JSX.Element => {
 export default function CreateOrganization() {
   return (
     <Suspense fallback={
-      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6"><p className="text-center">Loading...</p></CardContent></Card>
+      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6"><p className="text-center">Wird geladen …</p></CardContent></Card>
     }>
       <CreateOrgForm />
     </Suspense>

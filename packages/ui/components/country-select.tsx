@@ -241,7 +241,7 @@ export const CountrySelect = React.forwardRef<
             >
               {filteredCountries.length === 0 ? (
                 <div className="py-6 text-center text-sm text-muted-foreground">
-                  {inputValue ? `No countries found for "${inputValue}"` : "Start typing to search countries"}
+                  {inputValue ? `Keine Länder gefunden für "${inputValue}"` : "Tippen, um Länder zu suchen"}
                 </div>
               ) : (
                 filteredCountries.map((country) => (
@@ -345,7 +345,7 @@ export const CountrySelect = React.forwardRef<
             >
               {filteredCountries.length === 0 ? (
                 <div className="py-6 text-center text-sm text-muted-foreground">
-                  {inputValue ? `No countries found for "${inputValue}"` : "Start typing to search countries"}
+                  {inputValue ? `Keine Länder gefunden für "${inputValue}"` : "Tippen, um Länder zu suchen"}
                 </div>
               ) : (
                 filteredCountries.map((country) => (

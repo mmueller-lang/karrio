@@ -165,7 +165,7 @@ export const RateSheetEditModalProvider = ({
                     </span>
                   </button>
                   <span className="title is-6 has-text-weight-semibold p-3">
-                    Edit rate sheet
+                    Preisliste bearbeiten
                   </span>
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export const RateSheetEditModalProvider = ({
                     className="button is-small is-success"
                     disabled={loading || isUnChanged(services)}
                   >
-                    Save
+                    Speichern
                   </button>
                 </div>
               </div>
@@ -228,13 +228,11 @@ export const RateSheetEditModalProvider = ({
                   <div className="box mt-5">
                     <div className="content" style={{ fontSize: "90%" }}>
                       <p className="is-size-6">
-                        <strong>Editing your rates sheet</strong>{" "}
+                        <strong>Preisliste bearbeiten</strong>{" "}
                         <span className="tag is-warning">beta</span>
                       </p>
                       <p>
-                        The platform propose a unified way of defining carrier
-                        service levels and rates. This is a work in progress and
-                        we are looking for your feedback to improve it.
+                        Die Plattform bietet eine einheitliche Möglichkeit, Versandarten und Tarife von Paketdiensten festzulegen. Diese Funktion befindet sich noch in Entwicklung; Rückmeldungen zur Verbesserung sind willkommen.
                       </p>
                     </div>
                   </div>
@@ -347,16 +345,16 @@ export const RateSheetEditModalProvider = ({
                           <table className="table is-bordered is-striped is-narrow">
                             <tbody>
                               <tr>
-                                <td className="is-size-7">Service name</td>
-                                <td className="is-size-7">Service code</td>
+                                <td className="is-size-7">Name der Versandart</td>
+                                <td className="is-size-7">Versandart-Code</td>
                                 <td className="is-size-7">National</td>
                                 <td className="is-size-7">International</td>
-                                <td className="is-size-7">Transit days</td>
-                                <td className="is-size-7">Transit time</td>
-                                <td className="is-size-7">Max weight</td>
-                                <td className="is-size-7">Max length</td>
-                                <td className="is-size-7">Max width</td>
-                                <td className="is-size-7">Max height</td>
+                                <td className="is-size-7">Laufzeit (Tage)</td>
+                                <td className="is-size-7">Laufzeit</td>
+                                <td className="is-size-7">Max. Gewicht</td>
+                                <td className="is-size-7">Max. Länge</td>
+                                <td className="is-size-7">Max. Breite</td>
+                                <td className="is-size-7">Max. Höhe</td>
                               </tr>
 
                               {(services || []).map((service, idx) => (

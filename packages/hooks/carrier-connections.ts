@@ -115,7 +115,7 @@ export function useOAuthConnection(options: UseOAuthConnectionOptions = {}) {
     try {
       localStorage.removeItem(OAUTH_STORAGE_KEY);
     } catch (e) {
-      console.error("Failed to clear OAuth result from localStorage:", e);
+      console.error("OAuth-Ergebnis konnte nicht aus localStorage entfernt werden:", e);
     }
   }, []);
 
@@ -134,7 +134,7 @@ export function useOAuthConnection(options: UseOAuthConnectionOptions = {}) {
       }
       return null;
     } catch (e) {
-      console.error("[OAuth] Failed to check for result:", e);
+      console.error("[OAuth] Prüfung auf Ergebnis fehlgeschlagen:", e);
       return null;
     }
   }, []);

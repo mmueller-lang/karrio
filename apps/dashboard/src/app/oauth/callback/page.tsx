@@ -35,7 +35,7 @@ function OAuthCallbackContent() {
         await storeEncryptedOAuthResult(decodedResult);
         closeWindow(500);
       } catch (e) {
-        console.error("Failed to process OAuth result:", e);
+        console.error("OAuth-Ergebnis konnte nicht verarbeitet werden:", e);
         closeWindow(2000);
       }
     })();
@@ -46,13 +46,13 @@ function OAuthCallbackContent() {
       <div className="text-center p-8 bg-white rounded-lg shadow-md max-w-md">
         <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mx-auto mb-4"></div>
         <h2 className="text-lg font-semibold text-gray-900 mb-2">
-          Completing Authorization
+          Autorisierung wird abgeschlossen
         </h2>
         <p className="text-sm text-gray-600">
-          Please wait while we complete your connection...
+          Bitte warten, die Verbindung wird abgeschlossen …
         </p>
         <p className="text-xs text-gray-400 mt-4">
-          This window will close automatically.
+          Dieses Fenster schließt sich automatisch.
         </p>
       </div>
     </div>
@@ -73,7 +73,7 @@ export default function OAuthCallbackPage() {
           <div className="text-center p-8 bg-white rounded-lg shadow-md max-w-md">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-purple-600 mx-auto mb-4"></div>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">
-              Loading...
+              Wird geladen …
             </h2>
           </div>
         </div>

@@ -73,7 +73,7 @@ export default function SystemConnectionsPage() {
   const copyToClipboard = (text: string | undefined) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
-    toast({ title: "Copied to clipboard" });
+    toast({ title: "In die Zwischenablage kopiert" });
   };
 
   const handleToggleSystemConnection = (connection: any) => {
@@ -83,13 +83,13 @@ export default function SystemConnectionsPage() {
     }, {
       onSuccess: () => {
         toast({
-          title: `System connection ${!connection.enabled ? 'enabled' : 'disabled'} successfully`
+          title: `Systemverbindung erfolgreich ${!connection.enabled ? 'aktiviert' : 'deaktiviert'}`
         });
       },
       onError: (error: any) => {
         toast({
-          title: "Failed to update system connection",
-          description: error.message || "An error occurred",
+          title: "Systemverbindung konnte nicht aktualisiert werden",
+          description: error.message || "Ein Fehler ist aufgetreten",
           variant: "destructive",
         });
       }
@@ -101,7 +101,7 @@ export default function SystemConnectionsPage() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading system connections...</p>
+          <p className="text-muted-foreground">Systemverbindungen werden geladen …</p>
         </div>
       </div>
     );
@@ -112,9 +112,9 @@ export default function SystemConnectionsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Carrier Connections</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Paketdienst-Verbindungen</h1>
           <p className="text-sm text-gray-600 mt-1">
-            View and manage carrier connections
+            Paketdienst-Verbindungen anzeigen und verwalten
           </p>
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function SystemConnectionsPage() {
               href={`/connections`}
               className="hover:text-inherit"
             >
-              Your Accounts ({userConnections.length})
+              Ihre Konten ({userConnections.length})
             </AppLink>
           </button>
           <button
@@ -147,7 +147,7 @@ export default function SystemConnectionsPage() {
             )}
             onClick={() => setSelectedTab("system")}
           >
-            System Accounts ({systemConnections.length})
+            Systemkonten ({systemConnections.length})
           </button>
           <button
             className={cn(
@@ -162,7 +162,7 @@ export default function SystemConnectionsPage() {
               href={`/connections/rate-sheets`}
               className="hover:text-inherit"
             >
-              Rate Sheets
+              Preislisten
             </AppLink>
           </button>
         </nav>
@@ -173,7 +173,7 @@ export default function SystemConnectionsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card className="border shadow-none">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600">Total System Connections</p>
+              <p className="text-sm text-gray-600">Systemverbindungen gesamt</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.length}
               </p>
@@ -182,7 +182,7 @@ export default function SystemConnectionsPage() {
 
           <Card className="border shadow-none">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600">Active Connections</p>
+              <p className="text-sm text-gray-600">Aktive Verbindungen</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.filter(c => c.active).length}
               </p>
@@ -191,7 +191,7 @@ export default function SystemConnectionsPage() {
 
           <Card className="border shadow-none">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600">Test Mode</p>
+              <p className="text-sm text-gray-600">Testmodus</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {filteredConnections.filter(c => c.test_mode).length}
               </p>
@@ -200,7 +200,7 @@ export default function SystemConnectionsPage() {
 
           <Card className="border shadow-none">
             <CardContent className="p-4">
-              <p className="text-sm text-gray-600">Available Carriers</p>
+              <p className="text-sm text-gray-600">Verfügbare Paketdienste</p>
               <p className="text-2xl font-semibold text-gray-900">
                 {new Set(filteredConnections.map(c => c.carrier_name)).size}
               </p>
@@ -211,9 +211,9 @@ export default function SystemConnectionsPage() {
         {/* Carriers Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-medium text-gray-900">System Connections</h2>
+            <h2 className="text-lg font-medium text-gray-900">System-Verbindungen</h2>
             <p className="text-sm text-gray-600 mt-1">
-              {systemQuery.data?.system_connections?.page_info?.count} system connections available
+              {systemQuery.data?.system_connections?.page_info?.count} Systemverbindungen verfügbar
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function SystemConnectionsPage() {
             <div className="flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <Search className="h-4 w-4 text-muted-foreground mr-2 flex-shrink-0" />
               <Input
-                placeholder="Search system carriers..."
+                placeholder="System-Paketdienste suchen …"
                 value={carrierSearch}
                 onChange={(e) => setCarrierSearch(e.target.value)}
                 className="flex-1 bg-transparent border-0 px-0 py-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0 focus-visible:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
@@ -239,9 +239,9 @@ export default function SystemConnectionsPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="active">Active</SelectItem>
-                <SelectItem value="inactive">Inactive</SelectItem>
+                <SelectItem value="all">Alle</SelectItem>
+                <SelectItem value="active">Aktiv</SelectItem>
+                <SelectItem value="inactive">Inaktiv</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -254,12 +254,12 @@ export default function SystemConnectionsPage() {
               <Server className="h-12 w-12 mx-auto" />
             </div>
             <h3 className="text-lg font-medium text-gray-500 mb-2">
-              No system connections found
+              Keine Systemverbindungen gefunden
             </h3>
             <p className="text-sm text-gray-400">
               {carrierSearch || carrierFilter !== 'all'
-                ? "No system connections match your current filters."
-                : "System connections will appear here when configured by administrators."
+                ? "Keine Systemverbindungen entsprechen den aktuellen Filtern."
+                : "Systemverbindungen erscheinen hier, sobald Administratoren sie eingerichtet haben."
               }
             </p>
           </div>
@@ -333,7 +333,7 @@ export default function SystemConnectionsPage() {
                             )}
                           </>
                         ) : (
-                          <span className="text-xs text-gray-500 italic">No capabilities</span>
+                          <span className="text-xs text-gray-500 italic">Keine Funktionen</span>
                         )}
                       </div>
                     </div>

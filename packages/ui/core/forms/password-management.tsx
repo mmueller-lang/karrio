@@ -44,7 +44,7 @@ export const PasswordManagement= (): JSX.Element =>  {
       await mutateAsync(data as ChangePasswordMutationInput);
 
       dispatch({ name: 'full', value: DEFAULT_VALUE });
-      notify({ type: NotificationType.success, message: `Password changed successfully.` });
+      notify({ type: NotificationType.success, message: `Passwort erfolgreich geändert.` });
     } catch (error: any) {
       console.log(error)
     }
@@ -72,8 +72,8 @@ export const PasswordManagement= (): JSX.Element =>  {
     <form method="post" onSubmit={onSubmit} className="column">
 
       <InputField
-        label="Current Password" name="old_password" type="password"
-        placeholder="Current Password" className="is-small" wrapperClass="mt-3"
+        label="Aktuelles Passwort" name="old_password" type="password"
+        placeholder="Aktuelles Passwort" className="is-small" wrapperClass="mt-3"
         onChange={handleChange} value={data.old_password} required>
         {renderFieldError("old_password", error)}
       </InputField>
@@ -81,15 +81,15 @@ export const PasswordManagement= (): JSX.Element =>  {
       <hr style={{ height: "1px" }} />
 
       <InputField
-        label="New Password" name="new_password1" type="password"
-        placeholder="New Password" className="is-small" wrapperClass="mt-3"
+        label="Neues Passwort" name="new_password1" type="password"
+        placeholder="Neues Passwort" className="is-small" wrapperClass="mt-3"
         onChange={handleChange} value={data.new_password1} required>
         {renderFieldError("new_password1", error)}
       </InputField>
 
       <InputField
-        label="Confirm New Password" name="new_password2" type="password"
-        placeholder="Confirm Password" className="is-small" wrapperClass="mt-3"
+        label="Neues Passwort bestätigen" name="new_password2" type="password"
+        placeholder="Passwort bestätigen" className="is-small" wrapperClass="mt-3"
         onChange={handleChange} value={data.new_password2} required>
         {renderFieldError("new_password2", error)}
       </InputField>
@@ -98,7 +98,7 @@ export const PasswordManagement= (): JSX.Element =>  {
       <ButtonField type="submit"
         className={`is-default is-small ${loading ? 'is-loading' : ''} mt-4`}
         disabled={isDisabled(data)}>
-        <span>Change my password</span>
+        <span>Passwort ändern</span>
       </ButtonField>
 
     </form>

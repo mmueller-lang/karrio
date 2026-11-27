@@ -61,7 +61,7 @@ export default function LogsPage() {
     return (
       <>
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-          <span className="title is-4">Developers</span>
+          <span className="title is-4">Entwickler</span>
           <div>
             <LogsFilter context={context} />
           </div>
@@ -71,7 +71,7 @@ export default function LogsPage() {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers" shallow={false} prefetch={false}>
-                <span>Overview</span>
+                <span>Übersicht</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
@@ -80,7 +80,7 @@ export default function LogsPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>API Keys</span>
+                <span>API-Schlüssel</span>
               </AppLink>
             </li>
             {metadata?.APPS_MANAGEMENT && (
@@ -109,12 +109,12 @@ export default function LogsPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>Events</span>
+                <span>Ereignisse</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold is-active`}>
               <AppLink href="/developers/logs" shallow={false} prefetch={false}>
-                <span>Logs</span>
+                <span>Protokolle</span>
               </AppLink>
             </li>
           </ul>
@@ -173,7 +173,7 @@ export default function LogsPage() {
                       <span className="ml-2">STATUS</span>
                     </td>
                     <td className="description is-size-7 is-vcentered">
-                      DESCRIPTION
+                      BESCHREIBUNG
                     </td>
                     <td className="date has-text-right is-size-7"></td>
                   </tr>
@@ -212,7 +212,7 @@ export default function LogsPage() {
                   }
                   disabled={filter.offset == 0}
                 >
-                  Previous
+                  Zurück
                 </button>
                 <button
                   className="button is-small"
@@ -221,7 +221,7 @@ export default function LogsPage() {
                   }
                   disabled={!logs?.page_info.has_next_page}
                 >
-                  Next
+                  Weiter
                 </button>
               </div>
             </footer>
@@ -231,9 +231,9 @@ export default function LogsPage() {
         {query.isFetched && (logs?.edges || []).length == 0 && (
           <div className="card my-6">
             <div className="card-content has-text-centered">
-              <p>No API logs found.</p>
+              <p>Keine API-Protokolle gefunden.</p>
               <p>
-                Use the <strong>API</strong> to send shipping requests.
+                Über die Schaltfläche <strong>API</strong> um Versandanfragen zu senden.
               </p>
             </div>
           </div>

@@ -80,7 +80,7 @@ export const OrderMenu = ({
                 className="dropdown-item"
                 href={`/orders/create_label?shipment_id=${computeShipmentId(order)}&order_id=${order?.id}`}
               >
-                <span>Create label</span>
+                <span>Etikett erstellen</span>
               </AppLink>
             </>
           )}
@@ -96,14 +96,14 @@ export const OrderMenu = ({
                   documentPrinter.openOrderLabels([order.id], { format: format as any });
                 }}
               >
-                <span>{`Print Label${order.shipments.filter((s) => !["cancelled", "draft"].includes(s.status)).length > 1 ? "s" : ""}`}</span>
+                <span>{`Versandlabel${order.shipments.filter((s) => !["cancelled", "draft"].includes(s.status)).length > 1 ? "s" : ""} drucken`}</span>
               </a>
             </>
           )}
 
           {!isViewing && (
             <a className="dropdown-item" onClick={displayDetails}>
-              <span>View order</span>
+              <span>Bestellung ansehen</span>
             </a>
           )}
 
@@ -113,21 +113,21 @@ export const OrderMenu = ({
                 className="dropdown-item"
                 href={`/draft_orders/${order?.id}`}
               >
-                <span>Edit order</span>
+                <span>Bestellung bearbeiten</span>
               </AppLink>
               <a
                 className="dropdown-item"
                 onClick={() =>
                   confirmCancellation({
                     identifier: order.id as string,
-                    label: `Delete order`,
+                    label: `Bestellung löschen`,
                     action: "Submit",
                     onConfirm: () =>
                       mutation.deleteOrder.mutateAsync({ id: order.id }),
                   })
                 }
               >
-                <span>Delete order</span>
+                <span>Bestellung löschen</span>
               </a>
             </>
           )}
@@ -139,13 +139,13 @@ export const OrderMenu = ({
                 onClick={() =>
                   confirmCancellation({
                     identifier: order.id as string,
-                    label: `Cancel order`,
+                    label: `Bestellung stornieren`,
                     action: "Submit",
                     onConfirm: cancelOrder(order),
                   })
                 }
               >
-                <span>Cancel order</span>
+                <span>Bestellung stornieren</span>
               </a>
             </>
           )}
@@ -165,7 +165,7 @@ export const OrderMenu = ({
               onClick={() => documentPrinter.openTemplate(template.id, { orders: order.id })}
               key={template.id}
             >
-              <span>Download {template.name}</span>
+              <span>Herunterladen {template.name}</span>
             </a>
           ))}
         </div>

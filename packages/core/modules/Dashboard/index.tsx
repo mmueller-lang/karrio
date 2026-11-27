@@ -52,7 +52,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading dashboard...</p>
+          <p className="text-muted-foreground">Übersicht wird geladen …</p>
         </div>
       </div>
     );
@@ -63,8 +63,8 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
-          <p className="text-red-600 mb-2">Authentication required</p>
-          <p className="text-muted-foreground">Please refresh the page or sign in again.</p>
+          <p className="text-red-600 mb-2">Anmeldung erforderlich</p>
+          <p className="text-muted-foreground">Bitte Seite neu laden oder erneut anmelden.</p>
         </div>
       </div>
     );
@@ -72,7 +72,7 @@ export default function DashboardPage() {
 
   const statCards = [
     {
-      title: "Total Shipments",
+      title: "Sendungen gesamt",
       value: usage?.total_shipments || 0,
       icon: Package,
       color: "text-purple-600",
@@ -81,7 +81,7 @@ export default function DashboardPage() {
       dataKey: "count"
     },
     {
-      title: "Total Trackers",
+      title: "Sendungsverfolgungen gesamt",
       value: usage?.total_trackers || 0,
       icon: MapPin,
       color: "text-purple-600",
@@ -90,7 +90,7 @@ export default function DashboardPage() {
       dataKey: "count"
     },
     {
-      title: "Order Volume",
+      title: "Bestellvolumen",
       value: `$${usage?.order_volume || 0}`,
       icon: ShoppingCart,
       color: "text-purple-600",
@@ -99,7 +99,7 @@ export default function DashboardPage() {
       dataKey: "count"
     },
     {
-      title: "Shipping Spend",
+      title: "Versandkosten",
       value: `$${usage?.total_shipping_spend || 0}`,
       icon: DollarSign,
       color: "text-purple-600",
@@ -111,24 +111,24 @@ export default function DashboardPage() {
 
   const actionCards = [
     {
-      title: "Add shipping location address",
-      description: "Add one or multiple warehouse locations.",
+      title: "Adresse des Versandstandorts hinzufügen",
+      description: "Einen oder mehrere Lagerstandorte hinzufügen.",
       icon: MapPin,
       href: "/settings/addresses",
       color: "text-purple-600",
       bgColor: "bg-purple-50"
     },
     {
-      title: "Set up carrier accounts",
-      description: "Connect your carrier accounts to start shipping.",
+      title: "Paketdienst-Konten einrichten",
+      description: "Paketdienst-Konten verbinden, um mit dem Versand zu beginnen.",
       icon: Truck,
       href: "/connections",
       color: "text-purple-600",
       bgColor: "bg-purple-50"
     },
     {
-      title: "Print a test label",
-      description: "Generate a test label for a sample shipment.",
+      title: "Testetikett drucken",
+      description: "Testetikett für eine Beispielsendung erstellen.",
       icon: FileText,
       href: "/test/create_label?shipment_id=new",
       color: "text-purple-600",
@@ -136,24 +136,24 @@ export default function DashboardPage() {
       external: true
     },
     {
-      title: "Add a tracking number",
-      description: "Add one or multiple shipments to track.",
+      title: "Sendungsnummer hinzufügen",
+      description: "Eine oder mehrere Sendungen zur Verfolgung hinzufügen.",
       icon: MapPin,
       href: "/trackers?modal=new",
       color: "text-purple-600",
       bgColor: "bg-purple-50"
     },
     {
-      title: "Set up an API connection",
-      description: "Retrieve your API key to connect via API.",
+      title: "API-Verbindung einrichten",
+      description: "API-Schlüssel abrufen, um per API zu verbinden.",
       icon: Settings,
       href: "/developers/apikeys",
       color: "text-purple-600",
       bgColor: "bg-purple-50"
     },
     {
-      title: "Review your API requests",
-      description: "Audit your API requests logs and system health.",
+      title: "API-Anfragen prüfen",
+      description: "API-Anfrageprotokolle und Systemzustand prüfen.",
       icon: Eye,
       href: "/developers/logs",
       color: "text-purple-600",
@@ -202,7 +202,7 @@ export default function DashboardPage() {
     <>
       <header className="pb-0 pt-4 is-flex is-justify-content-space-between">
         <span className="title is-4">
-          {`Welcome${!!user?.full_name ? ", " + user.full_name : ""}`}
+          {`Willkommen${!!user?.full_name ? ", " + user.full_name : ""}`}
         </span>
         <div></div>
       </header>
@@ -211,9 +211,9 @@ export default function DashboardPage() {
         {/* Usage Filter */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-semibold">Usage Overview</h2>
+            <h2 className="text-lg sm:text-xl font-semibold">Nutzungsübersicht</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Track your shipping activity and performance metrics
+              Versandaktivität und Kennzahlen verfolgen
             </p>
           </div>
           <div className="w-full sm:w-48 sm:ml-auto">
@@ -223,7 +223,7 @@ export default function DashboardPage() {
               disabled={usageLoading}
             >
               <SelectTrigger className="w-full text-right border-gray-300 focus:border-blue-500">
-                <SelectValue placeholder="Select time range" />
+                <SelectValue placeholder="Zeitraum wählen" />
               </SelectTrigger>
               <SelectContent align="end">
                 {Object.entries(USAGE_FILTERS).map(([key, value]) => (
@@ -299,16 +299,16 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-orange-900">
-                      {usage.unfulfilled_orders} order{usage.unfulfilled_orders > 1 ? "s" : ""} to fulfill
+                      {usage.unfulfilled_orders} order{usage.unfulfilled_orders > 1 ? "s" : ""} zu erledigen
                     </h3>
                     <p className="text-sm text-orange-700">
-                      You have pending orders waiting to be fulfilled
+                      Offene Bestellungen warten auf Abwicklung
                     </p>
                   </div>
                 </div>
                 <Button asChild size="sm" className="bg-orange-600 hover:bg-orange-700 shadow-none border-0">
                   <AppLink href="/orders?status=unfulfilled,partial">
-                    View Orders
+                    Bestellungen anzeigen
                     <ArrowRight className="h-4 w-4 ml-2" />
                   </AppLink>
                 </Button>
@@ -320,9 +320,9 @@ export default function DashboardPage() {
         {/* Quick Actions */}
         <div className="space-y-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-semibold">Quick Actions</h2>
+            <h2 className="text-lg sm:text-xl font-semibold">Schnellaktionen</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Common tasks to help you get started and manage your shipping
+              Häufige Aufgaben für den Einstieg und die Versandverwaltung
             </p>
           </div>
 

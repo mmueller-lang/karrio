@@ -41,21 +41,21 @@ export default function RateSheetsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-gray-900">Carrier Connections</h1>
-            <p className="text-sm text-gray-600 mt-1">Manage your shipping carrier integrations and configurations</p>
+            <h1 className="text-2xl font-semibold text-gray-900">Paketdienst-Verbindungen</h1>
+            <p className="text-sm text-gray-600 mt-1">Versand-Paketdienste und deren Konfiguration verwalten</p>
           </div>
           <Button onClick={() => openRateSheetEditor('new')}>
             <Plus className="mr-2 h-4 w-4" />
-            Add rate sheet
+            Preisliste hinzufügen
           </Button>
         </div>
 
         {/* Tabs mimic */}
         <div className="flex items-center border-b border-gray-200">
           <nav className="flex space-x-8 overflow-x-auto">
-            <AppLink href={`/connections`} className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Your Accounts</AppLink>
-            <AppLink href={`/connections/system`} className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">System Accounts</AppLink>
-            <span className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-purple-500 text-purple-600">Rate Sheets</span>
+            <AppLink href={`/connections`} className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Eigene Konten</AppLink>
+            <AppLink href={`/connections/system`} className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300">Systemkonten</AppLink>
+            <span className="whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium border-purple-500 text-purple-600">Preislisten</span>
           </nav>
         </div>
 
@@ -64,7 +64,7 @@ export default function RateSheetsPage() {
           <div className="flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
             <Search className="h-4 w-4 text-muted-foreground mr-2 flex-shrink-0" />
             <Input
-              placeholder="Search rate sheets..."
+              placeholder="Preislisten suchen …"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="flex-1 bg-transparent border-0 px-0 py-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0 focus-visible:ring-0"
@@ -82,18 +82,18 @@ export default function RateSheetsPage() {
               </svg>
             </div>
             <h3 className="text-lg font-medium text-gray-500 mb-2">
-              No rate sheets found
+              Keine Preislisten gefunden
             </h3>
             <p className="text-sm text-gray-400 mb-4">
               {search
-                ? "No rate sheets match your search criteria."
-                : "Get started by creating your first rate sheet to manage custom carrier pricing."
+                ? "Keine Preislisten passen zu den Suchkriterien."
+                : "Zum Start die erste Preisliste anlegen, um eigene Paketdienst-Preise zu verwalten."
               }
             </p>
             {!search && (
               <Button onClick={() => openRateSheetEditor('new')}>
                 <Plus className="mr-2 h-4 w-4" />
-                Create Your First Rate Sheet
+                Erste Preisliste anlegen
               </Button>
             )}
           </div>
@@ -124,26 +124,26 @@ export default function RateSheetsPage() {
                     <DropdownMenuTrigger asChild>
                       <Button variant="ghost" size="icon" className="h-9 w-9 hover:bg-muted">
                         <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Open menu</span>
+                        <span className="sr-only">Menü öffnen</span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuLabel>Aktionen</DropdownMenuLabel>
                       <DropdownMenuItem onClick={() => openRateSheetEditor(sheet.id)}>
                         <Edit3 className="mr-2 h-4 w-4" />
-                        Edit Rate Sheet
+                        Preisliste bearbeiten
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigator.clipboard.writeText(sheet.id)}>
                         <Copy className="mr-2 h-4 w-4" />
-                        Copy ID
+                        ID kopieren
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem className="text-red-600" onClick={() => deleteRateSheet.mutate({ id: sheet.id }, {
-                        onSuccess: () => toast({ title: "Rate sheet deleted" }),
-                        onError: (e: any) => toast({ title: "Failed to delete", description: e?.message || "", variant: "destructive" })
+                        onSuccess: () => toast({ title: "Preisliste gelöscht" }),
+                        onError: (e: any) => toast({ title: "Löschen fehlgeschlagen", description: e?.message || "", variant: "destructive" })
                       })}>
                         <Trash2 className="mr-2 h-4 w-4" />
-                        Delete
+                        Löschen
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>

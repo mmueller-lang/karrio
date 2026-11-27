@@ -18,7 +18,7 @@ export const GoogleGeocodingScript = (): JSX.Element => {
           strategy="lazyOnload"
           src={`https://maps.googleapis.com/maps/api/js?key=${ADDRESS_AUTO_COMPLETE_SERVICE_KEY}&libraries=places&callback=initMap`}
           onError={(e) => {
-            console.error("Failed to load Google Maps JavaScript API", e);
+            console.error("Google Maps JavaScript API konnte nicht geladen werden", e);
           }}
         ></Script>
       )}

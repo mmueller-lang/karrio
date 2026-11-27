@@ -6,7 +6,7 @@ export function FieldInfo({ field }: { field: FieldApi<any, any, any, any> }) {
       {field.state.meta.isTouched && field.state.meta.errors.length ? (
         <em>{field.state.meta.errors.join(", ")}</em>
       ) : null}
-      {field.state.meta.isValidating ? "Validating..." : null}
+      {field.state.meta.isValidating ? "Wird geprüft …" : null}
     </>
   );
 }

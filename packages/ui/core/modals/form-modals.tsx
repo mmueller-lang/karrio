@@ -36,7 +36,7 @@ export const AddressModalEditor = ({
       <section className="modal-card-body modal-form">
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Edit address`}
+            {header || `Adresse bearbeiten`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -89,7 +89,7 @@ export const ParcelModalEditor = ({
         parcel.id &&
           notifier.notify({
             type: NotificationType.success,
-            message: "Parcel successfully updated!",
+            message: "Paket erfolgreich aktualisiert!",
           });
         close();
       } catch (err: any) {
@@ -106,7 +106,7 @@ export const ParcelModalEditor = ({
       <section className="modal-card-body modal-form">
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Edit parcel`}
+            {header || `Paket bearbeiten`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -124,14 +124,14 @@ export const ParcelModalEditor = ({
                 type="button"
                 onClick={close}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className="button is-primary m-1 is-small"
                 disabled={isEqual(value, parcel)}
                 type="submit"
               >
-                <span>Save</span>
+                <span>Speichern</span>
               </button>
             </div>
           </ParcelForm>
@@ -166,7 +166,7 @@ export const CustomsModalEditor = ({
       <section className="modal-card-body modal-form">
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Edit customs info`}
+            {header || `Zollangaben bearbeiten`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -222,7 +222,7 @@ export const ConfirmModalWrapper = ({
       <section className="modal-card-body modal-form">
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Confirm action`}
+            {header || `Aktion bestätigen`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -234,7 +234,7 @@ export const ConfirmModalWrapper = ({
               onClick={close}
               disabled={loader.loading}
             >
-              <span>Cancel</span>
+              <span>Abbrechen</span>
             </button>
             <input
               type="submit"

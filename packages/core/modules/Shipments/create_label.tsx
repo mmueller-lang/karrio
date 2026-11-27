@@ -252,7 +252,7 @@ export default function CreateLabelPage(pageProps: any) {
         hasRedirected.current = true;
         notifier.notify({
           type: NotificationType.info,
-          message: "Label already purchased! redirecting...",
+          message: "Etikett bereits gekauft! Weiterleitung …",
         });
         setTimeout(() => router.push(basePath), 2000);
       }
@@ -289,7 +289,7 @@ export default function CreateLabelPage(pageProps: any) {
       <>
         <CommodityEditModalProvider orderFilter={{ isDisabled: true }}>
           <header className="px-0 pb-2 pt-4 is-flex is-justify-content-space-between">
-            <span className="title is-4">Create label</span>
+            <span className="title is-4">Etikett erstellen</span>
           </header>
 
           {(shipment.messages || []).length > 0 && (
@@ -301,10 +301,10 @@ export default function CreateLabelPage(pageProps: any) {
           {query.isError && (
             <div className="notification is-danger is-light is-size-7 my-2 p-2">
               <p>
-                <strong>Failed to load shipment data.</strong>
+                <strong>Sendungsdaten konnten nicht geladen werden.</strong>
                 {query.error && typeof query.error === 'object' && 'message' in query.error ?
                   ` ${query.error.message}` :
-                  ' Please check your connection and try refreshing the page.'
+                  ' Bitte Verbindung prüfen und Seite neu laden.'
                 }
               </p>
               <button
@@ -312,7 +312,7 @@ export default function CreateLabelPage(pageProps: any) {
                 onClick={() => query.refetch()}
                 disabled={query.isFetching}
               >
-                Retry
+                Erneut versuchen
               </button>
             </div>
           )}
@@ -331,7 +331,7 @@ export default function CreateLabelPage(pageProps: any) {
                   <div className="p-3">
                     <header className="is-flex is-justify-content-space-between">
                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                        RECIPIENT
+                        EMPFÄNGER
                       </span>
                       <div className="is-vcentered">
                         <AddressModalEditor
@@ -345,7 +345,7 @@ export default function CreateLabelPage(pageProps: any) {
                               className="button is-small is-info is-text is-inverted p-1"
                               disabled={query.isFetching}
                             >
-                              Edit recipient address
+                              Empfängeradresse bearbeiten
                             </button>
                           }
                         />
@@ -356,7 +356,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                     {Object.values(shipment.recipient || {}).length === 0 && (
                       <div className="notification is-warning is-light my-2 py-2 px-4">
-                        Please add a recipient address.
+                        Bitte eine Empfängeradresse hinzufügen.
                       </div>
                     )}
                   </div>
@@ -366,7 +366,7 @@ export default function CreateLabelPage(pageProps: any) {
                   <div className="p-3">
                     <header className="is-flex is-justify-content-space-between">
                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                        SHIPPER
+                        ABSENDER
                       </span>
                       <div className="is-vcentered">
                         <AddressModalEditor
@@ -378,7 +378,7 @@ export default function CreateLabelPage(pageProps: any) {
                               className="button is-small is-info is-text is-inverted p-1"
                               disabled={query.isFetching}
                             >
-                              Edit shipper address
+                              Absenderadresse bearbeiten
                             </button>
                           }
                         />
@@ -389,7 +389,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                     {Object.values(shipment.shipper || {}).length === 0 && (
                       <div className="notification is-warning is-light my-2 py-2 px-4">
-                        Please specify the shipper address.
+                        Bitte die Absenderadresse angeben.
                       </div>
                     )}
                   </div>
@@ -416,7 +416,7 @@ export default function CreateLabelPage(pageProps: any) {
                             }
                           }}
                         >
-                          <span>Add a return address (optional)</span>
+                          <span>Rücksendeadresse hinzufügen (optional)</span>
                         </CheckBoxField>
                       </div>
                       <div className="is-vcentered">
@@ -437,7 +437,7 @@ export default function CreateLabelPage(pageProps: any) {
                                 className="button is-small is-info is-text is-inverted p-1"
                                 disabled={query.isFetching}
                               >
-                                Edit return address
+                                Rücksendeadresse bearbeiten
                               </button>
                             }
                           />
@@ -461,9 +461,8 @@ export default function CreateLabelPage(pageProps: any) {
                       0 && (
                         <div className="notification is-default p-2 is-size-7">
                           <span>
-                            Use this to specify an origin address different from
-                            the shipper address above. <br />
-                            This address will be used for pickup and return.
+                            Hier eine vom obigen Absender abweichende Abgangsadresse angeben. <br />
+                            Diese Adresse wird für Abholung und Rücksendung verwendet.
                           </span>
                         </div>
                       )}
@@ -477,7 +476,7 @@ export default function CreateLabelPage(pageProps: any) {
                       className="label is-capitalized"
                       style={{ fontSize: "0.8em" }}
                     >
-                      Shipment Paid By
+                      Versandkosten bezahlt von
                     </label>
 
                     <div className="control">
@@ -552,7 +551,7 @@ export default function CreateLabelPage(pageProps: any) {
                           style={{ borderLeft: "solid 2px #ddd" }}
                         >
                           <InputField
-                            label="account number"
+                            label="Kontonummer"
                             className="is-small"
                             defaultValue={
                               shipment?.payment?.account_number as string
@@ -579,7 +578,7 @@ export default function CreateLabelPage(pageProps: any) {
                               className="label is-capitalized"
                               style={{ fontSize: "0.8em" }}
                             >
-                              Billing address
+                              Rechnungsadresse
                             </label>
                             <div className="is-vcentered">
                               <AddressModalEditor
@@ -595,7 +594,7 @@ export default function CreateLabelPage(pageProps: any) {
                                     className="button is-small is-info is-text is-inverted p-1"
                                     disabled={query.isFetching}
                                   >
-                                    Edit billing address
+                                    Rechnungsadresse bearbeiten
                                   </button>
                                 }
                               />
@@ -610,7 +609,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                           {isNone(shipment?.billing_address) && (
                             <div className="notification is-default p-2 is-size-7">
-                              Add shipment billing address. (optional)
+                              Rechnungsadresse für die Sendung hinzufügen. (optional)
                             </div>
                           )}
                         </div>
@@ -622,11 +621,11 @@ export default function CreateLabelPage(pageProps: any) {
                 <div className="card px-0 py-3 mt-5">
                   <header className="px-3 is-flex is-justify-content-space-between">
                     <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                      PACKAGES
+                      PAKETE
                     </span>
                     <div className="is-vcentered">
                       <ParcelModalEditor
-                        header="Add package"
+                        header="Paket hinzufügen"
                         shipment={shipment}
                         onSubmit={mutation.addParcel}
                         trigger={
@@ -634,7 +633,7 @@ export default function CreateLabelPage(pageProps: any) {
                             className="button is-small is-info is-text is-inverted p-1"
                             disabled={query.isFetching}
                           >
-                            Add package
+                            Paket hinzufügen
                           </button>
                         }
                       />
@@ -666,7 +665,7 @@ export default function CreateLabelPage(pageProps: any) {
                           </div>
                           <div>
                             <ParcelModalEditor
-                              header="Edit package"
+                              header="Paket bearbeiten"
                               onSubmit={mutation.updateParcel(
                                 pkg_index,
                                 pkg.id ?? undefined,
@@ -726,7 +725,7 @@ export default function CreateLabelPage(pageProps: any) {
                                     : `SKU: ${item.sku}`}
                                   {getOrder(item.parent_id) && (
                                     <span className="has-text-info">
-                                      {` | ORDER: ${getOrder(item.parent_id)?.order_id}`}
+                                      {` | BESTELLUNG: ${getOrder(item.parent_id)?.order_id}`}
                                     </span>
                                   )}
                                 </p>
@@ -831,7 +830,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                         {(pkg.items || []).length === 0 && (
                           <div className="notification is-light my-2 py-2 px-4 is-size-7">
-                            You can specify content items.
+                            Inhaltspositionen können angegeben werden.
                           </div>
                         )}
 
@@ -856,13 +855,13 @@ export default function CreateLabelPage(pageProps: any) {
                                 <span className="icon is-small">
                                   <i className="fas fa-plus"></i>
                                 </span>
-                                <span>Add item</span>
+                                <span>Artikel hinzufügen</span>
                               </button>
                             )}
                           </CommodityStateContext.Consumer>
                           {references.ORDERS_MANAGEMENT && (
                             <LineItemSelector
-                              title="Add items"
+                              title="Artikel hinzufügen"
                               shipment={shipment}
                               onChange={(_) =>
                                 mutation.addItems(pkg_index, pkg.id ?? undefined)(_ as any)
@@ -876,7 +875,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                   {(shipment.parcels || []).length === 0 && (
                     <div className="m-4 notification is-default">
-                      Add one or more packages to create a shipment.
+                      Ein oder mehrere Pakete hinzufügen, um eine Sendung anzulegen.
                     </div>
                   )}
                 </div>
@@ -885,7 +884,7 @@ export default function CreateLabelPage(pageProps: any) {
                 <div className="card px-0 py-3 mt-5">
                   <header className="px-3 is-flex is-justify-content-space-between">
                     <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                      OPTIONS
+                      OPTIONEN
                     </span>
                   </header>
 
@@ -895,7 +894,7 @@ export default function CreateLabelPage(pageProps: any) {
                     {/* shipping date */}
                     <InputField
                       name="shipping_date"
-                      label="shipping date"
+                      label="Versanddatum"
                       type="datetime-local"
                       className="is-small"
                       wrapperClass="px-1 py-2"
@@ -914,7 +913,7 @@ export default function CreateLabelPage(pageProps: any) {
                     {/* currency */}
                     <SelectField
                       name="currency"
-                      label="shipment currency"
+                      label="Sendungswährung"
                       className="is-small is-fullwidth"
                       fieldClass="column is-4 mb-0 px-0 py-2"
                       value={shipment.options?.currency}
@@ -932,7 +931,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <option value="">Select a currency</option>
+                      <option value="">Währung auswählen</option>
                       {CURRENCY_OPTIONS.map((unit) => (
                         <option key={unit} value={unit}>
                           {unit}
@@ -954,7 +953,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Add signature confirmation</span>
+                      <span>Unterschriftsbestätigung hinzufügen</span>
                     </CheckBoxField>
 
                     {/* insurance */}
@@ -976,7 +975,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Add insurance coverage</span>
+                      <span>Versicherungsschutz hinzufügen</span>
                     </CheckBoxField>
 
                     <div
@@ -988,7 +987,7 @@ export default function CreateLabelPage(pageProps: any) {
                     >
                       <InputField
                         name="insurance"
-                        label="Coverage value"
+                        label="Versicherungswert"
                         type="number"
                         min={0}
                         step="any"
@@ -1036,7 +1035,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Collect on delivery</span>
+                      <span>Nachnahme</span>
                     </CheckBoxField>
 
                     <div
@@ -1048,7 +1047,7 @@ export default function CreateLabelPage(pageProps: any) {
                     >
                       <InputField
                         name="cash_on_delivery"
-                        label="Amount to collect"
+                        label="Nachnahmebetrag"
                         type="number"
                         min={0}
                         step="any"
@@ -1096,7 +1095,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Add package value</span>
+                      <span>Paketwert hinzufügen</span>
                     </CheckBoxField>
 
                     <div
@@ -1108,7 +1107,7 @@ export default function CreateLabelPage(pageProps: any) {
                     >
                       <InputField
                         name="declared_value"
-                        label="Package value"
+                        label="Paketwert"
                         type="number"
                         min={0}
                         step="any"
@@ -1153,7 +1152,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Paperless trade</span>
+                      <span>Papierloser Handel</span>
                     </CheckBoxField>
 
                     {/* hold at location */}
@@ -1170,7 +1169,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Hold at location</span>
+                      <span>Am Standort hinterlegen</span>
                     </CheckBoxField>
 
                     {/* dangerous good */}
@@ -1187,7 +1186,7 @@ export default function CreateLabelPage(pageProps: any) {
                         })
                       }
                     >
-                      <span>Dangerous good</span>
+                      <span>Gefahrgut</span>
                     </CheckBoxField>
                   </div>
 
@@ -1200,7 +1199,7 @@ export default function CreateLabelPage(pageProps: any) {
                         >
                           <div className="is-flex is-justify-content-space-between is-clickable" style={{ boxShadow: "none" }}>
                             <div className="has-text-grey has-text-weight-semibold is-size-7 pt-1">
-                              CARRIER SPECIFIC OPTIONS
+                              PAKETDIENST-SPEZIFISCHE OPTIONEN
                             </div>
                             <span className="icon is-small m-1">
                               <i className="fas fa-chevron-down"></i>
@@ -1264,7 +1263,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                   <div className="p-3">
                     <InputField
-                      label="Reference"
+                      label="Referenz"
                       name="reference"
                       defaultValue={shipment.reference as string}
                       onChange={(e) =>
@@ -1272,7 +1271,7 @@ export default function CreateLabelPage(pageProps: any) {
                           reference: e.target.value as string,
                         })
                       }
-                      placeholder="shipment reference"
+                      placeholder="Sendungsreferenz"
                       className="is-small"
                       autoComplete="off"
                     />
@@ -1284,11 +1283,11 @@ export default function CreateLabelPage(pageProps: any) {
                   <div className="card px-0 py-3 mt-5">
                     <header className="px-3 is-flex is-justify-content-space-between">
                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                        CUSTOMS DECLARATION
+                        ZOLLERKLÄRUNG
                       </span>
                       <div className="is-vcentered">
                         <CustomsModalEditor
-                          header="Edit customs info"
+                          header="Zollangaben bearbeiten"
                           shipment={shipment}
                           customs={
                             (shipment?.customs as any) || {
@@ -1319,7 +1318,7 @@ export default function CreateLabelPage(pageProps: any) {
                               className="button is-small is-info is-text is-inverted p-1"
                               disabled={query.isFetching}
                             >
-                              Edit customs info
+                              Zollangaben bearbeiten
                             </button>
                           }
                         />
@@ -1337,7 +1336,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                           {/* Commodities section */}
                           <span className="is-size-7 mt-4 has-text-weight-semibold">
-                            COMMODITIES
+                            WAREN
                           </span>
 
                           {(shipment.customs!.commodities || []).map(
@@ -1409,8 +1408,7 @@ export default function CreateLabelPage(pageProps: any) {
                           {(shipment.customs!.commodities || []).length ===
                             0 && (
                               <div className="notification is-warning is-light my-2 py-2 px-4 is-size-7">
-                                You need provide commodity items for customs
-                                purpose. (required)
+                                Für den Zoll müssen Waren angegeben werden. (erforderlich)
                               </div>
                             )}
 
@@ -1432,13 +1430,13 @@ export default function CreateLabelPage(pageProps: any) {
                                   <span className="icon is-small">
                                     <i className="fas fa-plus"></i>
                                   </span>
-                                  <span>add commodity</span>
+                                  <span>Ware hinzufügen</span>
                                 </button>
                               )}
                             </CommodityStateContext.Consumer>
                             {references.ORDERS_MANAGEMENT && (
                               <LineItemSelector
-                                title="Add commodities"
+                                title="Waren hinzufügen"
                                 shipment={shipment}
                                 onChange={(_) =>
                                   mutation.addCommodities(_ as any)
@@ -1460,7 +1458,7 @@ export default function CreateLabelPage(pageProps: any) {
                                       className="label is-capitalized"
                                       style={{ fontSize: "0.8em" }}
                                     >
-                                      Billing address
+                                      Rechnungsadresse
                                     </label>
                                     <div className="is-vcentered">
                                       <AddressModalEditor
@@ -1482,7 +1480,7 @@ export default function CreateLabelPage(pageProps: any) {
                                             className="button is-small is-info is-text is-inverted p-1"
                                             disabled={query.isFetching}
                                           >
-                                            Edit duty billing address
+                                            Rechnungsadresse für Zollabgaben bearbeiten
                                           </button>
                                         }
                                       />
@@ -1502,7 +1500,7 @@ export default function CreateLabelPage(pageProps: any) {
                                     shipment!.customs!.duty_billing_address,
                                   ) && (
                                       <div className="notification is-default p-2 is-size-7">
-                                        Add customs duty billing address. (optional)
+                                        Rechnungsadresse für Zollabgaben hinzufügen. (optional)
                                       </div>
                                     )}
                                 </div>
@@ -1513,9 +1511,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                       {isNone(shipment.customs) && (
                         <div className="notification is-warning is-light my-2 py-2 px-4 is-size-7">
-                          Looks like you have an international shipment. You may
-                          need to provide a customs declaration unless you are
-                          shipping documents only.
+                          Dies scheint eine internationale Sendung zu sein. Sofern nicht ausschließlich Dokumente versendet werden, ist eventuell eine Zollerklärung nötig.
                         </div>
                       )}
                     </div>
@@ -1547,7 +1543,7 @@ export default function CreateLabelPage(pageProps: any) {
                   <div className="card px-0">
                     <header className="px-3 py-2 is-flex is-justify-content-space-between">
                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                        SHIPPING SERVICES
+                        VERSANDARTEN
                       </span>
                       <div className="is-vcentered">
                         <button
@@ -1558,7 +1554,7 @@ export default function CreateLabelPage(pageProps: any) {
                             mutation.fetchRates.isLoading
                           }
                         >
-                          Refresh rates
+                          Preise aktualisieren
                         </button>
                       </div>
                     </header>
@@ -1572,7 +1568,7 @@ export default function CreateLabelPage(pageProps: any) {
                         <div className="has-text-centered p-4">
                           <Spinner className="my-1" />
                           <div className="is-size-7 has-text-grey mt-2">
-                            {(shipment.rates || []).length > 0 ? "Refreshing rates..." : "Fetching shipping rates..."}
+                            {(shipment.rates || []).length > 0 ? "Preise werden aktualisiert …" : "Versandpreise werden abgerufen …"}
                           </div>
                         </div>
                       )}
@@ -1582,8 +1578,7 @@ export default function CreateLabelPage(pageProps: any) {
                         !mutation.fetchRates.isLoading &&
                         (shipment.rates || []).length === 0 && (
                           <div className="notification is-default m-2 p-2 is-size-7">
-                            Provide all shipping details to retrieve shipping
-                            rates.
+                            Alle Versanddaten angeben, um Versandpreise abzurufen.
                           </div>
                         )}
 
@@ -1596,7 +1591,7 @@ export default function CreateLabelPage(pageProps: any) {
                             <a
                               key={rate.id}
                               {...(rate.test_mode
-                                ? { title: "Test Mode" }
+                                ? { title: "Testmodus" }
                                 : {})}
                               className={`card m-0 mb-1 is-vcentered p-1 ${rate.service === shipment.options.preferred_service ? "has-text-grey-dark has-background-success-light" : "has-text-grey"} ${rate.id === selected_rate?.id ? "has-text-grey-dark has-background-grey-lighter" : "has-text-grey"} ${mutation.fetchRates.isLoading ? "is-loading-cursor" : ""}`}
                               onClick={() => {
@@ -1656,10 +1651,10 @@ export default function CreateLabelPage(pageProps: any) {
                       {mutation.buyLabel.isLoading ? (
                         <>
                           <Spinner className="mr-2" size={16} />
-                          <span>Purchasing label...</span>
+                          <span>Etikett wird gekauft …</span>
                         </>
                       ) : (
-                        <span className="px-6">Buy shipping label</span>
+                        <span className="px-6">Versandetikett kaufen</span>
                       )}
                     </ButtonField>
 
@@ -1677,10 +1672,10 @@ export default function CreateLabelPage(pageProps: any) {
                         {mutation.saveDraft.isLoading ? (
                           <>
                             <Spinner className="mr-2" size={16} />
-                            <span>Saving draft...</span>
+                            <span>Entwurf wird gespeichert …</span>
                           </>
                         ) : (
-                          <span className="px-6">Save draft</span>
+                          <span className="px-6">Entwurf speichern</span>
                         )}
                       </ButtonField>
                     )}
@@ -1702,7 +1697,7 @@ export default function CreateLabelPage(pageProps: any) {
                             <>
                               <header className="is-flex is-justify-content-space-between p-2">
                                 <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                  METADATA
+                                  METADATEN
                                 </span>
                                 <div className="is-vcentered">
                                   <button
@@ -1711,7 +1706,7 @@ export default function CreateLabelPage(pageProps: any) {
                                     disabled={isEditing}
                                     onClick={() => editMetadata()}
                                   >
-                                    <span>Edit metadata</span>
+                                    <span>Metadaten bearbeiten</span>
                                   </button>
                                 </div>
                               </header>
@@ -1728,11 +1723,11 @@ export default function CreateLabelPage(pageProps: any) {
                       {/* @ts-ignore */}
                       <TextAreaField
                         rows={2}
-                        label="Shipper instructions"
+                        label="Hinweise des Absenders"
                         autoComplete="off"
                         name="shipper_instructions"
                         className="is-small"
-                        placeholder="shipper instructions"
+                        placeholder="Hinweise des Absenders"
                         defaultValue={shipment.options?.shipper_instructions}
                         required={!isNone(shipment.options?.shipper_instructions)}
                         onChange={(e) =>

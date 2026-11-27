@@ -128,7 +128,7 @@ async function getGooglePredictions(
       details: prediction,
     }));
   } catch (e) {
-    console.error('[Autocomplete] Error in getGooglePredictions:', e);
+    console.error('[Autocomplete] Fehler in getGooglePredictions:', e);
     return [];
   }
 }
@@ -179,7 +179,7 @@ async function formatGooglePrediction(
     }
     return address;
   } catch (err) {
-    console.error('[Autocomplete] Error in formatGooglePrediction:', err);
+    console.error('[Autocomplete] Fehler in formatGooglePrediction:', err);
     return {};
   }
 }
@@ -224,7 +224,7 @@ async function getCanadaPostPredictions(
       details: prediction
     }));
   } catch (e) {
-    console.error('[Autocomplete] Error in getCanadaPostPredictions:', e);
+    console.error('[Autocomplete] Fehler in getCanadaPostPredictions:', e);
     return [];
   }
 }
@@ -267,7 +267,7 @@ async function formatCanadaPostPrediction(
 
     return {};
   } catch (err) {
-    console.error('[Autocomplete] Error in formatCanadaPostPrediction:', err);
+    console.error('[Autocomplete] Fehler in formatCanadaPostPrediction:', err);
     return {};
   }
 }

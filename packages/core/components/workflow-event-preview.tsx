@@ -84,8 +84,8 @@ export const WorkflowPreviewModal = ({
       <SheetContent className="w-full sm:w-[800px] sm:max-w-[800px] p-0 shadow-none">
         <div className="h-full flex flex-col">
           <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
-            <SheetTitle className="text-lg font-semibold">Event Preview</SheetTitle>
-            <p className="text-xs text-slate-600">Preview workflow execution details and debug information.</p>
+            <SheetTitle className="text-lg font-semibold">Ereignisvorschau</SheetTitle>
+            <p className="text-xs text-slate-600">Details und Debug-Informationen zur Workflow-Ausführung anzeigen.</p>
           </SheetHeader>
 
           {query.isFetching ? (
@@ -98,28 +98,28 @@ export const WorkflowPreviewModal = ({
                 <TabsList className="grid w-full grid-cols-3 mb-4">
                   <TabsTrigger value="overview" className="flex items-center gap-2 text-xs">
                     <Database className="h-4 w-4" />
-                    Overview
+                    Übersicht
                   </TabsTrigger>
                   <TabsTrigger value="parameters" className="flex items-center gap-2 text-xs">
                     <Code className="h-4 w-4" />
-                    Parameters
+                    Parameter
                   </TabsTrigger>
                   <TabsTrigger value="timeline" className="flex items-center gap-2 text-xs">
                     <Clock className="h-4 w-4" />
-                    Timeline
+                    Zeitverlauf
                   </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="space-y-4 m-0">
                   <div className="bg-white border rounded-lg">
                     <div className="px-4 py-3 border-b">
-                      <h3 className="text-sm font-semibold text-slate-900">Event Details</h3>
+                      <h3 className="text-sm font-semibold text-slate-900">Ereignisdetails</h3>
                     </div>
                     <div className="p-4 space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                         <div className="space-y-3">
                           <div>
-                            <Label className="text-xs text-slate-600 font-medium">Event ID</Label>
+                            <Label className="text-xs text-slate-600 font-medium">Ereignis-ID</Label>
                             <div className="flex items-center space-x-2 mt-1">
                               <code className="text-xs bg-slate-100 px-2 py-1 rounded font-mono text-slate-800">
                                 {workflow_event.id}
@@ -135,16 +135,16 @@ export const WorkflowPreviewModal = ({
                             </div>
                           </div>
                           <div>
-                            <Label className="text-xs text-slate-600 font-medium">Event Type</Label>
+                            <Label className="text-xs text-slate-600 font-medium">Ereignistyp</Label>
                             <div className="mt-1">
                               <Badge variant="outline" className="text-xs">{workflow_event.event_type}</Badge>
                             </div>
                           </div>
                           <div>
-                            <Label className="text-xs text-slate-600 font-medium">Test Mode</Label>
+                            <Label className="text-xs text-slate-600 font-medium">Testmodus</Label>
                             <div className="mt-1">
                               <Badge variant={workflow_event.test_mode ? "secondary" : "outline"} className="text-xs">
-                                {workflow_event.test_mode ? "Yes" : "No"}
+                                {workflow_event.test_mode ? "Ja" : "Nein"}
                               </Badge>
                             </div>
                           </div>
@@ -160,13 +160,13 @@ export const WorkflowPreviewModal = ({
                             </div>
                           </div>
                           <div>
-                            <Label className="text-xs text-slate-600 font-medium">Started At</Label>
+                            <Label className="text-xs text-slate-600 font-medium">Gestartet am</Label>
                             <p className="text-xs text-slate-900 mt-1">
                               {formatDateTimeLong(workflow_event.created_at)}
                             </p>
                           </div>
                           <div>
-                            <Label className="text-xs text-slate-600 font-medium">Last Updated</Label>
+                            <Label className="text-xs text-slate-600 font-medium">Zuletzt aktualisiert</Label>
                             <p className="text-xs text-slate-900 mt-1">
                               {formatDateTimeLong(workflow_event.updated_at)}
                             </p>
@@ -179,7 +179,7 @@ export const WorkflowPreviewModal = ({
                   {workflow_event.workflow.description && (
                     <div className="bg-white border rounded-lg">
                       <div className="px-4 py-3 border-b">
-                        <h3 className="text-sm font-semibold text-slate-900">Workflow Description</h3>
+                        <h3 className="text-sm font-semibold text-slate-900">Workflow-Beschreibung</h3>
                       </div>
                       <div className="p-4">
                         <p className="text-xs text-slate-700">{workflow_event.workflow.description}</p>
@@ -192,7 +192,7 @@ export const WorkflowPreviewModal = ({
                   <div className="bg-white border rounded-lg">
                     <div className="px-4 py-3 border-b">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-semibold text-slate-900">Event Parameters</h3>
+                        <h3 className="text-sm font-semibold text-slate-900">Ereignisparameter</h3>
                         {workflow_event.parameters && Object.keys(workflow_event.parameters).length > 0 && (
                           <Button
                             variant="outline"
@@ -201,7 +201,7 @@ export const WorkflowPreviewModal = ({
                             className="h-7 text-xs"
                           >
                             <Copy className="h-3 w-3 mr-1" />
-                            Copy
+                            Kopieren
                           </Button>
                         )}
                       </div>
@@ -210,7 +210,7 @@ export const WorkflowPreviewModal = ({
                       {!workflow_event.parameters || Object.keys(workflow_event.parameters).length === 0 ? (
                         <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 text-center">
                           <Code className="h-6 w-6 text-slate-400 mx-auto mb-2" />
-                          <p className="text-xs text-slate-600">No parameters provided for this event</p>
+                          <p className="text-xs text-slate-600">Für dieses Ereignis wurden keine Parameter übergeben</p>
                         </div>
                       ) : (
                         <div className="bg-slate-50 border rounded-lg p-3 max-h-80 overflow-auto">
@@ -235,7 +235,7 @@ export const WorkflowPreviewModal = ({
                     {!workflow_event.records || workflow_event.records.length === 0 ? (
                       <div className="bg-slate-50 border border-slate-200 rounded-lg p-6 text-center">
                         <Clock className="h-6 w-6 text-slate-400 mx-auto mb-2" />
-                        <p className="text-xs text-slate-600">No execution records available</p>
+                        <p className="text-xs text-slate-600">Keine Ausführungsdaten verfügbar</p>
                       </div>
                     ) : (
                       <div className="space-y-3 h-full overflow-auto">
@@ -272,13 +272,13 @@ export const WorkflowPreviewModal = ({
                               )}
                               {record.record?.request_id && (
                                 <div className="mb-2">
-                                  <Label className="text-xs text-slate-600 font-medium">Request ID:</Label>
+                                  <Label className="text-xs text-slate-600 font-medium">Anfrage-ID:</Label>
                                   <p className="text-xs font-mono text-slate-800 mt-1">{record.record.request_id}</p>
                                 </div>
                               )}
                               {record.record?.action_name && (
                                 <div className="mb-2">
-                                  <Label className="text-xs text-slate-600 font-medium">Action:</Label>
+                                  <Label className="text-xs text-slate-600 font-medium">Aktion:</Label>
                                   <p className="text-xs font-mono text-slate-800 mt-1">{record.record.action_name}</p>
                                 </div>
                               )}
@@ -309,7 +309,7 @@ export const WorkflowPreviewModal = ({
           ) : (
             <div className="flex items-center justify-center py-12">
               <div className="text-center">
-                <p className="text-sm text-slate-600">No event data available</p>
+                <p className="text-sm text-slate-600">Keine Ereignisdaten verfügbar</p>
               </div>
             </div>
           )}

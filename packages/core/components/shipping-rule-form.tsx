@@ -73,15 +73,15 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
   }, [form.state.values]);
 
   const conditionTypes = [
-    { id: 'destination', label: 'Destination', description: 'Filter by destination country' },
-    { id: 'weight', label: 'Weight Range', description: 'Filter by package weight' },
-    { id: 'carrier_service', label: 'Carrier & Service', description: 'Filter by specific carrier or service' },
-    { id: 'rate_comparison', label: 'Rate Comparison', description: 'Compare rates or transit times' },
+    { id: 'destination', label: 'Ziel', description: 'Nach Zielland filtern' },
+    { id: 'weight', label: 'Gewichtsbereich', description: 'Nach Paketgewicht filtern' },
+    { id: 'carrier_service', label: 'Paketdienst & Versandart', description: 'Nach bestimmtem Paketdienst oder bestimmter Versandart filtern' },
+    { id: 'rate_comparison', label: 'Preisvergleich', description: 'Preise oder Laufzeiten vergleichen' },
   ];
 
   const actionTypes = [
-    { id: 'service_selection', label: 'Service Selection', description: 'Automatically select best service' },
-    { id: 'service_blocking', label: 'Service Blocking', description: 'Block automatic service selection' },
+    { id: 'service_selection', label: 'Versandartauswahl', description: 'Beste Versandart automatisch wählen' },
+    { id: 'service_blocking', label: 'Versandartsperre', description: 'Automatische Versandartauswahl sperren' },
   ];
 
   const addCondition = (conditionType: string) => {
@@ -196,7 +196,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
   };
 
   const handleDelete = async () => {
-    if (confirm("Are you sure you want to delete this shipping rule?")) {
+    if (confirm("Diese Versandregel wirklich löschen?")) {
       await deleteShippingRule();
       onSave();
       onClose();
@@ -209,7 +209,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="destination" className="bg-blue-50 rounded-md border border-blue-200 p-3 my-2">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Destination</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Ziel</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -220,7 +220,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
               </Button>
             </div>
             <div className="space-y-2">
-              <Label className="text-xs text-slate-700">Country Code</Label>
+              <Label className="text-xs text-slate-700">Ländercode</Label>
               <form.Field
                 name="conditions.destination.country_code"
                 children={(field) => {
@@ -229,14 +229,14 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                     <CountrySelect
                       value={field.state.value || ""}
                       onValueChange={(val: string) => field.handleChange(val || null)}
-                      placeholder="Select country"
+                      placeholder="Land auswählen"
                       fieldClass="m-0"
                       wrapperClass="m-0"
                     />
                   );
                 }}
               />
-              <p className="text-xs text-slate-500">ISO 2-letter country code</p>
+              <p className="text-xs text-slate-500">ISO-Ländercode (2 Buchstaben)</p>
             </div>
           </div>
         );
@@ -245,7 +245,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="weight" className="bg-green-50 rounded-md border border-green-200 p-3 my-2">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Weight Range</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Gewichtsbereich</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -287,7 +287,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Unit</Label>
+                <Label className="text-xs text-slate-700">Einheit</Label>
                 <form.Field
                   name="conditions.weight.unit"
                   children={(field) => (
@@ -316,7 +316,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="carrier_service" className="bg-orange-50 rounded-md border border-orange-200 p-3 my-2">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Carrier & Service</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Paketdienst & Versandart</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -328,7 +328,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Carrier Connection</Label>
+                <Label className="text-xs text-slate-700">Paketdienst-Verbindung</Label>
                 <form.Field
                   name="conditions.carrier_id"
                   children={(field) => (
@@ -341,10 +341,10 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                       }}
                     >
                       <SelectTrigger className="h-8">
-                        <SelectValue placeholder="Select connection" />
+                        <SelectValue placeholder="Verbindung wählen" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="any">Any connection</SelectItem>
+                        <SelectItem value="any">Beliebige Verbindung</SelectItem>
                         {(user_connections || []).map((c: any) => (
                           <SelectItem key={c.id} value={c.id}>
                             {(c.display_name || c.custom_carrier_name || c.carrier_name)}
@@ -356,7 +356,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Service</Label>
+                <Label className="text-xs text-slate-700">Versandart</Label>
                 <form.Subscribe
                   selector={(state) => state.values.conditions?.carrier_id}
                   children={(carrierId) => (
@@ -374,7 +374,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                             onValueChange={(value) => field.handleChange(value === "any" ? null : value)}
                           >
                             <SelectTrigger className="h-8">
-                              <SelectValue placeholder={carrierId ? "Select service" : "Select a connection first"} />
+                              <SelectValue placeholder={carrierId ? "Versandart wählen" : "Zuerst eine Verbindung wählen"} />
                             </SelectTrigger>
                             <SelectContent>
                               {carrierId && servicesForCarrier.length > 0 ? (
@@ -382,7 +382,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                                   <SelectItem key={svc} value={svc}>{svc}</SelectItem>
                                 ))
                               ) : (
-                                <SelectItem value="any">Any</SelectItem>
+                                <SelectItem value="any">Beliebig</SelectItem>
                               )}
                             </SelectContent>
                           </Select>
@@ -400,7 +400,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="rate_comparison" className="bg-purple-50 rounded-md border border-purple-200 p-3">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Rate Comparison</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Preisvergleich</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -412,7 +412,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Field</Label>
+                <Label className="text-xs text-slate-700">Feld</Label>
                 <form.Field
                   name="conditions.rate_comparison.compare"
                   children={(field) => (
@@ -421,13 +421,13 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                       onValueChange={(value) => field.handleChange(value)}
                     >
                       <SelectTrigger className="h-8">
-                        <SelectValue placeholder="Select" />
+                        <SelectValue placeholder="Auswählen" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="total_charge">Total Charge</SelectItem>
-                        <SelectItem value="transit_days">Transit Days</SelectItem>
-                        <SelectItem value="insurance_charge">Insurance</SelectItem>
-                        <SelectItem value="fuel_surcharge">Fuel</SelectItem>
+                        <SelectItem value="total_charge">Gesamtkosten</SelectItem>
+                        <SelectItem value="transit_days">Laufzeit (Tage)</SelectItem>
+                        <SelectItem value="insurance_charge">Versicherung</SelectItem>
+                        <SelectItem value="fuel_surcharge">Treibstoff</SelectItem>
                       </SelectContent>
                     </Select>
                   )}
@@ -443,7 +443,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                       onValueChange={(value) => field.handleChange(value)}
                     >
                       <SelectTrigger className="h-8">
-                        <SelectValue placeholder="Select" />
+                        <SelectValue placeholder="Auswählen" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="eq">=</SelectItem>
@@ -457,7 +457,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Value</Label>
+                <Label className="text-xs text-slate-700">Wert</Label>
                 <form.Field
                   name="conditions.rate_comparison.value"
                   children={(field) => (
@@ -486,7 +486,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="service_selection" className="bg-blue-50 rounded-md border border-blue-200 p-3">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Service Selection</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Versandartauswahl</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -498,7 +498,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
             </div>
             <div className="space-y-3">
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Strategy</Label>
+                <Label className="text-xs text-slate-700">Strategie</Label>
                 <form.Field
                   name="actions.select_service.strategy"
                   children={(field) => (
@@ -507,12 +507,12 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                       onValueChange={(value) => field.handleChange(value)}
                     >
                       <SelectTrigger className="h-8">
-                        <SelectValue placeholder="Select strategy" />
+                        <SelectValue placeholder="Strategie wählen" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="cheapest">Select Cheapest</SelectItem>
-                        <SelectItem value="fastest">Select Fastest</SelectItem>
-                        <SelectItem value="preferred">Prefer Specific Carrier</SelectItem>
+                        <SelectItem value="cheapest">Günstigste wählen</SelectItem>
+                        <SelectItem value="fastest">Schnellste wählen</SelectItem>
+                        <SelectItem value="preferred">Bestimmten Paketdienst bevorzugen</SelectItem>
                       </SelectContent>
                     </Select>
                   )}
@@ -526,7 +526,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                     return (
                       <>
                         <div className="space-y-1">
-                          <Label className="text-xs text-slate-700">Preferred Carrier</Label>
+                          <Label className="text-xs text-slate-700">Bevorzugter Paketdienst</Label>
                           <form.Field
                             name="actions.select_service.carrier_code"
                             children={(field) => (
@@ -539,10 +539,10 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                                 }}
                               >
                                 <SelectTrigger className="h-8">
-                                  <SelectValue placeholder="Select carrier" />
+                                  <SelectValue placeholder="Paketdienst wählen" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="none">Select carrier</SelectItem>
+                                  <SelectItem value="none">Paketdienst wählen</SelectItem>
                                   {references?.carriers && Object.entries(references.carriers).map(([key, name]) => (
                                     <SelectItem key={key} value={key}>
                                       {name as string}
@@ -555,7 +555,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           <div className="space-y-1">
-                            <Label className="text-xs text-slate-700">Carrier ID</Label>
+                            <Label className="text-xs text-slate-700">Paketdienst-ID</Label>
                             <form.Field
                               name="actions.select_service.carrier_id"
                               children={(field) => (
@@ -569,7 +569,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label className="text-xs text-slate-700">Service Code</Label>
+                            <Label className="text-xs text-slate-700">Versandart-Code</Label>
                             <form.Subscribe
                               selector={(state) => state.values.actions?.select_service?.carrier_code}
                               children={(carrierCode) => (
@@ -584,7 +584,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                                         onValueChange={(value) => field.handleChange(value === "any" ? null : value)}
                                       >
                                         <SelectTrigger className="h-8">
-                                          <SelectValue placeholder={carrierCode ? "Select service" : "Select carrier first"} />
+                                          <SelectValue placeholder={carrierCode ? "Versandart wählen" : "Zuerst Paketdienst wählen"} />
                                         </SelectTrigger>
                                         <SelectContent>
                                           {carrierCode && servicesForCarrier.length > 0 ? (
@@ -592,7 +592,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                                               <SelectItem key={svc} value={svc}>{svc}</SelectItem>
                                             ))
                                           ) : (
-                                            <SelectItem value="any">Any</SelectItem>
+                                            <SelectItem value="any">Beliebig</SelectItem>
                                           )}
                                         </SelectContent>
                                       </Select>
@@ -617,7 +617,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         return (
           <div key="service_blocking" className="bg-red-50 rounded-md border border-red-200 p-3">
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-semibold text-slate-900">Service Blocking</h4>
+              <h4 className="text-sm font-semibold text-slate-900">Versandartsperre</h4>
               <Button
                 variant="ghost"
                 size="sm"
@@ -629,8 +629,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
             </div>
             <div className="flex items-center justify-between p-3 bg-white rounded-md border">
               <div>
-                <Label className="text-xs text-slate-700">Block automatic selection</Label>
-                <p className="text-xs text-slate-500">Prevent auto service selection</p>
+                <Label className="text-xs text-slate-700">Automatische Auswahl sperren</Label>
+                <p className="text-xs text-slate-500">Automatische Versandartauswahl verhindern</p>
               </div>
               <form.Field
                 name="actions.block_service"
@@ -658,15 +658,15 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
       <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
         <div className="flex items-center justify-between">
           <SheetTitle className="text-lg font-semibold">
-            {isNew ? "Create shipping rule" : "Edit shipping rule"}
+            {isNew ? "Versandregel anlegen" : "Versandregel bearbeiten"}
           </SheetTitle>
           {!isNew && current?.id && (
             <button
               className="text-xs px-2 py-1 border rounded hover:bg-slate-50"
-              title="Copy rule ID"
+              title="Regel-ID kopieren"
               onClick={() => navigator.clipboard?.writeText(current.id)}
             >
-              Copy ID
+              ID kopieren
             </button>
           )}
         </div>
@@ -676,10 +676,10 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         {/* Basic Information */}
         <div className="space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-4">Basic Information</h3>
+            <h3 className="text-sm font-semibold text-slate-900 mb-4">Grunddaten</h3>
             <div className="space-y-3">
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Rule Name *</Label>
+                <Label className="text-xs text-slate-700">Regelname *</Label>
                 <form.Field
                   name="name"
                   validators={{
@@ -690,7 +690,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                       <Input
                         value={field.state.value || ""}
                         onChange={(e) => field.handleChange(e.target.value)}
-                        placeholder="e.g., Canada Express Rule"
+                        placeholder="z. B. Express-Regel Kanada"
                         className={`h-8 ${field.state.meta.errors.length ? "border-red-300" : ""}`}
                       />
                       {field.state.meta.errors.map((error, index) => (
@@ -702,7 +702,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Priority</Label>
+                <Label className="text-xs text-slate-700">Priorität</Label>
                 <form.Field
                   name="priority"
                   children={(field) => (
@@ -716,18 +716,18 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                     />
                   )}
                 />
-                <p className="text-xs text-slate-500">Lower numbers = higher priority</p>
+                <p className="text-xs text-slate-500">Niedrigere Zahl = höhere Priorität</p>
               </div>
 
               <div className="space-y-1">
-                <Label className="text-xs text-slate-700">Description</Label>
+                <Label className="text-xs text-slate-700">Beschreibung</Label>
                 <form.Field
                   name="description"
                   children={(field) => (
                     <Textarea
                       value={field.state.value || ""}
                       onChange={(e) => field.handleChange(e.target.value)}
-                      placeholder="Describe when this rule should be applied..."
+                      placeholder="Beschreiben, wann diese Regel angewendet werden soll …"
                       rows={2}
                       className="text-xs"
                     />
@@ -737,8 +737,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
 
               <div className="flex items-center justify-between p-3 bg-slate-50 rounded-md border my-4">
                 <div>
-                  <Label className="text-xs text-slate-700">Enable Rule</Label>
-                  <p className="text-xs text-slate-500">Activate this shipping rule</p>
+                  <Label className="text-xs text-slate-700">Regel aktivieren</Label>
+                  <p className="text-xs text-slate-500">Diese Versandregel aktivieren</p>
                 </div>
                 <form.Field
                   name="is_active"
@@ -757,8 +757,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         {/* Conditions */}
         <div className="space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-2">Conditions</h3>
-            <p className="text-xs text-slate-600 mb-4">When to apply this rule</p>
+            <h3 className="text-sm font-semibold text-slate-900 mb-2">Bedingungen</h3>
+            <p className="text-xs text-slate-600 mb-4">Wann diese Regel gilt</p>
 
             <div className="space-y-3">
               {activeConditions.map(conditionType => renderCondition(conditionType))}
@@ -769,7 +769,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                     <SelectTrigger className="h-9">
                       <div className="flex items-center">
                         <Plus className="h-4 w-4 mr-2 text-slate-500" />
-                        <SelectValue placeholder="Add a condition..." />
+                        <SelectValue placeholder="Bedingung hinzufügen …" />
                       </div>
                     </SelectTrigger>
                     <SelectContent>
@@ -788,8 +788,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
 
               {activeConditions.length === 0 && (
                 <div className="text-center py-6 text-slate-500">
-                  <div className="text-xs">No conditions added</div>
-                  <div className="text-xs mt-1">Add conditions to control when this rule applies</div>
+                  <div className="text-xs">Keine Bedingungen hinzugefügt</div>
+                  <div className="text-xs mt-1">Bedingungen hinzufügen, die steuern, wann diese Regel gilt</div>
                 </div>
               )}
             </div>
@@ -799,8 +799,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
         {/* Actions */}
         <div className="space-y-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-2">Actions</h3>
-            <p className="text-xs text-slate-600 mb-4">What to do when conditions match</p>
+            <h3 className="text-sm font-semibold text-slate-900 mb-2">Aktionen</h3>
+            <p className="text-xs text-slate-600 mb-4">Was bei erfüllten Bedingungen geschehen soll</p>
 
             <div className="space-y-3">
               {activeActions.map(actionType => renderAction(actionType))}
@@ -811,7 +811,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                     <SelectTrigger className="h-9">
                       <div className="flex items-center">
                         <Plus className="h-4 w-4 mr-2 text-slate-500" />
-                        <SelectValue placeholder="Add an action..." />
+                        <SelectValue placeholder="Aktion hinzufügen …" />
                       </div>
                     </SelectTrigger>
                     <SelectContent>
@@ -830,8 +830,8 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
 
               {activeActions.length === 0 && (
                 <div className="text-center py-6 text-slate-500">
-                  <div className="text-xs">No actions added</div>
-                  <div className="text-xs mt-1">Add actions to define what happens when conditions match</div>
+                  <div className="text-xs">Keine Aktionen hinzugefügt</div>
+                  <div className="text-xs mt-1">Aktionen hinzufügen, die bei erfüllten Bedingungen ausgeführt werden</div>
                 </div>
               )}
             </div>
@@ -852,7 +852,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                 className="text-red-600 border-red-200 hover:bg-red-50"
               >
                 <Trash2 className="h-4 w-4 mr-1" />
-                Delete
+                Löschen
               </Button>
             )}
           </div>
@@ -863,7 +863,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
               onClick={onClose}
               disabled={loader.loading}
             >
-              Cancel
+              Abbrechen
             </Button>
             <form.Subscribe
               selector={(state) => [state.canSubmit, state.isSubmitting]}
@@ -873,7 +873,7 @@ export function ShippingRuleForm({ ruleId, templateData, onClose, onSave }: Ship
                   disabled={!canSubmit || isSubmitting || loader.loading}
                   size="sm"
                 >
-                  {loader.loading || isSubmitting ? "Saving..." : "Save rule"}
+                  {loader.loading || isSubmitting ? "Wird gespeichert …" : "Regel speichern"}
                 </Button>
               )}
             />

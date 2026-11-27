@@ -30,7 +30,7 @@ export const ProfileUpdateInput= ({ label, inputType, propertyKey }): JSX.Elemen
       await mutation.updateUser.mutateAsync({ [propertyKey]: propertyValue });
       setHasChanged(false);
       notify({
-        type: NotificationType.success, message: `${propertyValue} updated successfully!`
+        type: NotificationType.success, message: `${propertyValue} erfolgreich aktualisiert!`
       });
     } catch (error: any) {
       notify({ type: NotificationType.error, message: error });
@@ -59,7 +59,7 @@ export const ProfileUpdateInput= ({ label, inputType, propertyKey }): JSX.Elemen
           onClick={cancel}
           hidden={!hasChanged}
           style={{ visibility: (hasChanged ? "visible" : "hidden") }}>
-          <span>Cancel</span>
+          <span>Abbrechen</span>
         </button>
       </div>
     </form>

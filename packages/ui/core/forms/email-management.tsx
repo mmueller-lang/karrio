@@ -37,7 +37,7 @@ export const EmailManagement = ({
       });
       notify({
         type: NotificationType.success,
-        message: "Email change request sent!",
+        message: "Anfrage zur Änderung der E-Mail-Adresse gesendet!",
       });
       setIsActive(false);
     } catch (error: any) {
@@ -62,7 +62,7 @@ export const EmailManagement = ({
     <>
       <Notifier>
         <div className="field">
-          <label className="label">Email</label>
+          <label className="label">E-Mail</label>
           <p
             className="is-size-7 has-text-weight-semibold"
             style={{ maxWidth: "60%" }}
@@ -73,7 +73,7 @@ export const EmailManagement = ({
             className="is-size-7 has-text-info"
             onClick={() => setIsActive(true)}
           >
-            Change email
+            E-Mail-Adresse ändern
           </a>
         </div>
 
@@ -88,7 +88,7 @@ export const EmailManagement = ({
               <section className="modal-card-body modal-form">
                 <div className="form-floating-header p-4">
                   <span className="has-text-weight-bold is-size-6">
-                    Change your email
+                    E-Mail-Adresse ändern
                   </span>
                 </div>
                 <div className="p-3 my-4"></div>
@@ -102,11 +102,10 @@ export const EmailManagement = ({
                   ))}
 
                 <p className="is-size-6 mt-3 mb-1 has-text-weight-bold">
-                  1. Enter a new email
+                  1. Neue E-Mail-Adresse eingeben
                 </p>
                 <p className="is-size-7 mb-5">
-                  We’ll send you an email to the new address to verify that you
-                  own it.
+                  Zur Bestätigung wird eine E-Mail an die neue Adresse gesendet.
                 </p>
 
                 <div className="field">
@@ -115,7 +114,7 @@ export const EmailManagement = ({
                     id="email"
                     name="name"
                     type="text"
-                    placeholder="Email"
+                    placeholder="E-Mail"
                     required
                     ref={email}
                   />
@@ -140,10 +139,10 @@ export const EmailManagement = ({
                 <hr className="my-4" style={{ height: "1px" }} />
 
                 <p className="is-size-6 mt-3 mb-1 has-text-weight-bold">
-                  2. Enter your current password
+                  2. Aktuelles Passwort eingeben
                 </p>
                 <p className="is-size-7 mb-5">
-                  Enter the password you currently use to login.
+                  Das aktuelle Anmeldepasswort eingeben.
                 </p>
 
                 <div className="field">
@@ -152,7 +151,7 @@ export const EmailManagement = ({
                     id="id_password"
                     name="password"
                     type="password"
-                    placeholder="Password"
+                    placeholder="Passwort"
                     required
                     ref={password}
                   />
@@ -183,14 +182,14 @@ export const EmailManagement = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
                     disabled={loading}
                     type="submit"
                   >
-                    <span>Confirm</span>
+                    <span>Bestätigen</span>
                   </button>
                 </div>
               </section>

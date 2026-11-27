@@ -318,7 +318,7 @@ export function useShippingRuleForm({ id }: { id?: string } = {}) {
           );
           notifier.notify({
             type: NotificationType.success,
-            message: "Shipping rule saved!",
+            message: "Versandregel gespeichert!",
           });
         } else {
           await mutation.updateShippingRule.mutateAsync({
@@ -327,7 +327,7 @@ export function useShippingRuleForm({ id }: { id?: string } = {}) {
           } as UpdateShippingRuleMutationInput);
           notifier.notify({
             type: NotificationType.success,
-            message: "Shipping rule saved!",
+            message: "Versandregel gespeichert!",
           });
         }
       } catch (error: any) {
@@ -344,7 +344,7 @@ export function useShippingRuleForm({ id }: { id?: string } = {}) {
     try {
       loader.setLoading(true);
       await mutation.deleteShippingRule.mutateAsync({ id: current.id });
-      notifier.notify({ type: NotificationType.success, message: "Shipping rule deleted!" });
+      notifier.notify({ type: NotificationType.success, message: "Versandregel gelöscht!" });
       router.push(p`${basePath}/automation`.replace("//", "/"));
     } catch (error: any) {
       notifier.notify({ type: NotificationType.error, message: error });

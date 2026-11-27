@@ -122,19 +122,19 @@ function getFeatureKey(markup: MarkupPreviewItem): string | null {
 // ─────────────────────────────────────────────────────
 
 const FIXED_COLUMNS: ColumnDef[] = [
-  { key: "type", label: "Type", width: 100 },
-  { key: "fromCountry", label: "From", width: 60 },
+  { key: "type", label: "Art", width: 100 },
+  { key: "fromCountry", label: "Von", width: 60 },
   { key: "zone", label: "Zone", width: 120 },
-  { key: "carrierCode", label: "Carrier", width: 100 },
-  { key: "serviceCode", label: "Service Code", width: 140 },
-  { key: "serviceName", label: "Service Name", width: 200 },
-  { key: "minWeight", label: "Min Weight", width: 90 },
-  { key: "maxWeight", label: "Max Weight", width: 90 },
-  { key: "maxLength", label: "Max Length", width: 90 },
-  { key: "maxWidth", label: "Max Width", width: 90 },
-  { key: "maxHeight", label: "Max Height", width: 90 },
-  { key: "rate", label: "Base Rate", width: 90 },
-  { key: "currency", label: "Currency", width: 70 },
+  { key: "carrierCode", label: "Paketdienst", width: 100 },
+  { key: "serviceCode", label: "Versandart-Code", width: 140 },
+  { key: "serviceName", label: "Name der Versandart", width: 200 },
+  { key: "minWeight", label: "Min. Gewicht", width: 90 },
+  { key: "maxWeight", label: "Max. Gewicht", width: 90 },
+  { key: "maxLength", label: "Max. Länge", width: 90 },
+  { key: "maxWidth", label: "Max. Breite", width: 90 },
+  { key: "maxHeight", label: "Max. Höhe", width: 90 },
+  { key: "rate", label: "Grundtarif", width: 90 },
+  { key: "currency", label: "Währung", width: 70 },
 ];
 
 const EMPTY_ROWS: FlatRow[] = [];
@@ -754,7 +754,7 @@ export function RateSheetCsvPreview({
                 )}
                 style={{ width: `${col.width}px` }}
                 title={planCogs != null
-                  ? `COGS: ${planCogs.toFixed(2)} | Total: ${planTotal?.toFixed(2) ?? ""}`
+                  ? `Wareneinsatz: ${planCogs.toFixed(2)} | Gesamt: ${planTotal?.toFixed(2) ?? ""}`
                   : value}
               >
                 {planCogs != null ? (
@@ -789,7 +789,7 @@ export function RateSheetCsvPreview({
         <SheetHeader className="px-4 sm:px-6 py-4 border-b border-border bg-background">
           <div className="flex items-center justify-between gap-3">
             <SheetTitle className="text-lg font-semibold flex-1">
-              {name || "Rate Sheet"} — Preview
+              {name || "Preisliste"} — Vorschau
             </SheetTitle>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <span>{rows.length} rows</span>
@@ -799,7 +799,7 @@ export function RateSheetCsvPreview({
             <button
               onClick={handleClose}
               className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-              aria-label="Close preview"
+              aria-label="Vorschau schließen"
             >
               <Cross2Icon className="h-5 w-5" />
             </button>
@@ -810,9 +810,9 @@ export function RateSheetCsvPreview({
           {rows.length === 0 ? (
             <div className="flex items-center justify-center h-full text-muted-foreground">
               <div className="text-center p-8">
-                <p className="text-sm">No data to preview</p>
+                <p className="text-sm">Keine Daten für die Vorschau</p>
                 <p className="text-xs mt-1">
-                  Add services and configure rates to see the preview
+                  Versandarten hinzufügen und Tarife konfigurieren, um die Vorschau zu sehen
                 </p>
               </div>
             </div>
@@ -823,7 +823,7 @@ export function RateSheetCsvPreview({
                 <div className="absolute inset-0 z-30 flex items-center justify-center bg-background/60">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Loading preview...</span>
+                    <span>Vorschau wird geladen …</span>
                   </div>
                 </div>
               )}

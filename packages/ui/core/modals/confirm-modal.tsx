@@ -46,7 +46,7 @@ export const ConfirmModal = ({ children }: ConfirmModalProps): JSX.Element => {
       await operation?.onConfirm();
       notify({
         type: NotificationType.success,
-        message: `${operation?.label} successfully!...`,
+        message: `${operation?.label} erfolgreich!...`,
       });
       setTimeout(() => {
         close();
@@ -81,7 +81,7 @@ export const ConfirmModal = ({ children }: ConfirmModalProps): JSX.Element => {
                 onClick={close}
                 disabled={isLoading}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <input
                 type="submit"

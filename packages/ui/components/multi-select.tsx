@@ -108,7 +108,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                                         <span
                                             role="button"
                                             tabIndex={0}
-                                            aria-label={`Remove ${valueToLabel(v)}`}
+                                            aria-label={`${valueToLabel(v)} entfernen`}
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 e.preventDefault();
@@ -160,7 +160,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
             >
                 <Command shouldFilter={false}>
                     <CommandInput
-                        placeholder="Search..."
+                        placeholder="Suchen …"
                         value={search}
                         onValueChange={setSearch}
                     />
@@ -168,7 +168,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                         className="max-h-72 overflow-y-auto overscroll-contain"
                         onWheelCapture={(e) => e.stopPropagation()}
                     >
-                        <CommandEmpty>No results found.</CommandEmpty>
+                        <CommandEmpty>Keine Ergebnisse gefunden.</CommandEmpty>
                         <CommandGroup>
                             {displayed.map((opt) => {
                                 const selected = selectedSet.has(opt.value);
@@ -198,10 +198,10 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
                             onClick={() => setShowSelectedOnly((s) => !s)}
                             disabled={value.length === 0 && !showSelectedOnly}
                         >
-                            {showSelectedOnly ? "All Countries" : "Selected"}
+                            {showSelectedOnly ? "Alle Länder" : "Ausgewählt"}
                         </Button>
                         {value.length > 0 && (
-                            <Button variant="ghost" size="sm" onClick={clear}>Clear</Button>
+                            <Button variant="ghost" size="sm" onClick={clear}>Leeren</Button>
                         )}
                     </div>
                 </Command>

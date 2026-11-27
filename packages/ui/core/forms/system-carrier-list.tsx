@@ -19,7 +19,7 @@ export const SystemConnectionList = (): JSX.Element => {
       await updateSystemConnection.mutateAsync({ id, enable: !enabled });
       notify({
         type: NotificationType.success,
-        message: `system carrier connection ${!enabled ? 'enabled' : 'disabled'}!`
+        message: `System-Paketdienst-Verbindung ${!enabled ? 'aktiviert' : 'deaktiviert'}!`
       });
     } catch (message: any) {
       notify({ type: NotificationType.error, message });
@@ -35,7 +35,7 @@ export const SystemConnectionList = (): JSX.Element => {
 
             <tbody className="system-connections-table">
               <tr>
-                <td className="is-size-7" colSpan={testMode ? 4 : 3}>ACCOUNTS</td>
+                <td className="is-size-7" colSpan={testMode ? 4 : 3}>KONTEN</td>
               </tr>
 
               {(query.data?.system_connections.edges || []).map(({ node: connection }: any) => (
@@ -78,7 +78,7 @@ export const SystemConnectionList = (): JSX.Element => {
       {((query.data?.system_connections.edges || []).length == 0) && <div className="card my-6">
 
         <div className="card-content has-text-centered">
-          <p>The administrators have not provided any system wide carrier connections.</p>
+          <p>Die Administratoren haben keine systemweiten Paketdienst-Verbindungen bereitgestellt.</p>
         </div>
 
       </div>}

@@ -38,7 +38,7 @@ function EmailChangeDialog({ open, onOpenChange }: EmailChangeDialogProps) {
       });
       notify({
         type: NotificationType.success,
-        message: "Email change request sent! Check your inbox."
+        message: "Anfrage zur E-Mail-Änderung gesendet! Bitte Posteingang prüfen."
       });
       onOpenChange(false);
       setEmail("");
@@ -59,21 +59,21 @@ function EmailChangeDialog({ open, onOpenChange }: EmailChangeDialogProps) {
       <div className="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg">
         <div className="space-y-4">
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold">Change Email Address</h2>
+            <h2 className="text-lg font-semibold">E-Mail-Adresse ändern</h2>
             <p className="text-sm text-muted-foreground">
-              We'll send a confirmation link to your new email address.
+              Ein Bestätigungslink wird an Ihre neue E-Mail-Adresse gesendet.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="new-email">New Email Address</Label>
+              <Label htmlFor="new-email">Neue E-Mail-Adresse</Label>
               <Input
                 id="new-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter new email address"
+                placeholder="Neue E-Mail-Adresse eingeben"
                 required
               />
               {errors.filter(error => error.field === "email").map(({ messages }, index) =>
@@ -86,13 +86,13 @@ function EmailChangeDialog({ open, onOpenChange }: EmailChangeDialogProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="current-password">Current Password</Label>
+              <Label htmlFor="current-password">Aktuelles Passwort</Label>
               <Input
                 id="current-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter current password"
+                placeholder="Aktuelles Passwort eingeben"
                 required
               />
               {errors.filter(error => error.field === "password").map(({ messages }, index) =>
@@ -111,13 +111,13 @@ function EmailChangeDialog({ open, onOpenChange }: EmailChangeDialogProps) {
                 onClick={() => onOpenChange(false)}
                 disabled={loading}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 type="submit"
                 disabled={loading}
               >
-                {loading ? "Sending..." : "Send Confirmation"}
+                {loading ? "Wird gesendet …" : "Bestätigung senden"}
               </Button>
             </div>
           </form>
@@ -158,7 +158,7 @@ function PasswordChangeForm({ onSuccess }: PasswordChangeFormProps) {
       await mutation.changePassword.mutateAsync(passwords);
       notify({
         type: NotificationType.success,
-        message: "Password changed successfully"
+        message: "Passwort erfolgreich geändert"
       });
       setPasswords({
         old_password: "",
@@ -178,13 +178,13 @@ function PasswordChangeForm({ onSuccess }: PasswordChangeFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="old-password">Current Password</Label>
+        <Label htmlFor="old-password">Aktuelles Passwort</Label>
         <Input
           id="old-password"
           type="password"
           value={passwords.old_password}
           onChange={handleChange("old_password")}
-          placeholder="Enter current password"
+          placeholder="Aktuelles Passwort eingeben"
           required
         />
         {errors.old_password && (
@@ -195,13 +195,13 @@ function PasswordChangeForm({ onSuccess }: PasswordChangeFormProps) {
       <Separator />
 
       <div className="space-y-2">
-        <Label htmlFor="new-password1">New Password</Label>
+        <Label htmlFor="new-password1">Neues Passwort</Label>
         <Input
           id="new-password1"
           type="password"
           value={passwords.new_password1}
           onChange={handleChange("new_password1")}
-          placeholder="Enter new password"
+          placeholder="Neues Passwort eingeben"
           required
         />
         {errors.new_password1 && (
@@ -210,13 +210,13 @@ function PasswordChangeForm({ onSuccess }: PasswordChangeFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="new-password2">Confirm New Password</Label>
+        <Label htmlFor="new-password2">Neues Passwort bestätigen</Label>
         <Input
           id="new-password2"
           type="password"
           value={passwords.new_password2}
           onChange={handleChange("new_password2")}
-          placeholder="Confirm new password"
+          placeholder="Neues Passwort bestätigen"
           required
         />
         {errors.new_password2 && (
@@ -229,7 +229,7 @@ function PasswordChangeForm({ onSuccess }: PasswordChangeFormProps) {
         disabled={isDisabled || loading}
       >
         <Lock className="h-4 w-4 mr-2" />
-        {loading ? "Changing Password..." : "Change Password"}
+        {loading ? "Passwort wird geändert …" : "Passwort ändern"}
       </Button>
     </form>
   );
@@ -313,7 +313,7 @@ function ProfileUpdateField({ label, value, onSave, placeholder, type = "text" }
           variant="outline"
           onClick={() => setEditing(true)}
         >
-          Edit
+          Bearbeiten
         </Button>
       </div>
     </div>
@@ -333,12 +333,12 @@ export function ProfileSettings() {
       await mutation.updateUser.mutateAsync({ [field]: value });
       notify({
         type: NotificationType.success,
-        message: "Profile updated successfully"
+        message: "Profil erfolgreich aktualisiert"
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || "Failed to update profile"
+        message: error.message || "Profil konnte nicht aktualisiert werden"
       });
       throw error;
     }
@@ -351,16 +351,16 @@ export function ProfileSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <User className="h-5 w-5" />
-            Profile Information
+            Profilinformationen
           </CardTitle>
           <CardDescription>
-            Your personal information used on {references?.APP_NAME}.
+            Ihre persönlichen Daten bei {references?.APP_NAME}.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="max-w-md space-y-6">
             <div className="space-y-2">
-              <Label>Email Address</Label>
+              <Label>E-Mail-Adresse</Label>
               <div className="flex items-center gap-2">
                 <div className="flex-1 px-3 py-2 border border-input rounded-md bg-background text-sm">
                   <div className="flex items-center gap-2">
@@ -373,19 +373,19 @@ export function ProfileSettings() {
                   variant="outline"
                   onClick={() => setEmailDialogOpen(true)}
                 >
-                  Change Email
+                  E-Mail ändern
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Your email address is your identity on {references?.APP_NAME} and is used to log in.
+                Ihre E-Mail-Adresse ist Ihre Identität bei {references?.APP_NAME} und dient zur Anmeldung.
               </p>
             </div>
 
             <ProfileUpdateField
-              label="Full Name"
+              label="Vollständiger Name"
               value={user?.full_name || ""}
               onSave={(value) => updateProfile("full_name", value)}
-              placeholder="Enter your full name (optional)"
+              placeholder="Vollständigen Namen eingeben (optional)"
             />
           </div>
         </CardContent>
@@ -396,10 +396,10 @@ export function ProfileSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Lock className="h-5 w-5" />
-            Password & Security
+            Passwort & Sicherheit
           </CardTitle>
           <CardDescription>
-            Manage your account password and security settings.
+            Passwort und Sicherheitseinstellungen Ihres Kontos verwalten.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -56,14 +56,14 @@ export function AppsView() {
         if (result.create_oauth_app?.errors?.length) {
           const error = result.create_oauth_app.errors[0];
           toast({
-            title: "Error creating OAuth app",
+            title: "Fehler beim Anlegen der OAuth-App",
             description: error.messages?.join(", "),
             variant: "destructive",
           });
         } else {
           toast({
-            title: "OAuth app created successfully",
-            description: `${value.display_name} has been created`,
+            title: "OAuth-App erfolgreich angelegt",
+            description: `${value.display_name} wurde angelegt`,
           });
           setShowCreateDialog(false);
           createAppForm.reset();
@@ -72,8 +72,8 @@ export function AppsView() {
         }
       } catch (error: any) {
         toast({
-          title: "Error creating OAuth app",
-          description: error.message || "An unexpected error occurred",
+          title: "Fehler beim Anlegen der OAuth-App",
+          description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
           variant: "destructive",
         });
       } finally {
@@ -87,12 +87,12 @@ export function AppsView() {
     try {
       setLoading(true);
       await deleteOAuthApp.mutateAsync({ id: deleteAppId });
-      toast({ title: "OAuth app deleted successfully" });
+      toast({ title: "OAuth-App erfolgreich gelöscht" });
       setDeleteAppId(null);
     } catch (error: any) {
       toast({
-        title: "Error deleting OAuth app",
-        description: error.message || "An unexpected error occurred",
+        title: "Fehler beim Löschen der OAuth-App",
+        description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -102,7 +102,7 @@ export function AppsView() {
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({ title: `${label} copied to clipboard!` });
+    toast({ title: `${label} in die Zwischenablage kopiert!` });
   };
 
   const selectedApp = myApps.find(app => app.id === selectedAppId);
@@ -112,24 +112,24 @@ export function AppsView() {
       <div className="px-4 py-3 border-b border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">OAuth Apps</h2>
+            <h2 className="text-lg font-semibold text-foreground">OAuth-Apps</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Manage OAuth applications and integrations
+              OAuth-Anwendungen und Integrationen verwalten
             </p>
           </div>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild>
               <Button size="sm">
                 <Plus className="h-4 w-4 mr-2" />
-                Create OAuth App
+                OAuth-App anlegen
               </Button>
             </DialogTrigger>
             <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
               <DialogContent className="devtools-theme dark max-w-lg bg-popover border-border text-foreground">
                 <DialogHeader className="bg-popover border-b border-border px-4 py-3 text-foreground">
-                  <DialogTitle className="text-foreground">Create OAuth App</DialogTitle>
+                  <DialogTitle className="text-foreground">OAuth-App anlegen</DialogTitle>
                   <DialogDescription className="text-muted-foreground">
-                    Create a new OAuth application for third-party integrations.
+                    Neue OAuth-Anwendung für Integrationen von Drittanbietern anlegen.
                   </DialogDescription>
                 </DialogHeader>
                 <form
@@ -140,8 +140,8 @@ export function AppsView() {
                     name="display_name"
                     children={(field) => (
                       <div className="space-y-2">
-                        <Label htmlFor={field.name} className="text-muted-foreground">App Name</Label>
-                        <Input id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder="Enter app name" required className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
+                        <Label htmlFor={field.name} className="text-muted-foreground">App-Name</Label>
+                        <Input id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder="App-Namen eingeben" required className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
                       </div>
                     )}
                   />
@@ -149,8 +149,8 @@ export function AppsView() {
                     name="description"
                     children={(field) => (
                       <div className="space-y-2">
-                        <Label htmlFor={field.name} className="text-muted-foreground">Description</Label>
-                        <Textarea id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder="Describe your OAuth application" rows={3} className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
+                        <Label htmlFor={field.name} className="text-muted-foreground">Beschreibung</Label>
+                        <Textarea id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder="OAuth-Anwendung beschreiben" rows={3} className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
                       </div>
                     )}
                   />
@@ -158,7 +158,7 @@ export function AppsView() {
                     name="launch_url"
                     children={(field) => (
                       <div className="space-y-2">
-                        <Label htmlFor={field.name} className="text-muted-foreground">Launch URL</Label>
+                        <Label htmlFor={field.name} className="text-muted-foreground">Start-URL</Label>
                         <Input id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder="https://example.com" required className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
                       </div>
                     )}
@@ -167,17 +167,17 @@ export function AppsView() {
                     name="redirect_uris"
                     children={(field) => (
                       <div className="space-y-2">
-                        <Label htmlFor={field.name} className="text-muted-foreground">Redirect URIs</Label>
+                        <Label htmlFor={field.name} className="text-muted-foreground">Weiterleitungs-URIs</Label>
                         <Textarea id={field.name} name={field.name} value={field.state.value} onBlur={field.handleBlur} onChange={(e) => field.handleChange(e.target.value)} placeholder={`https://example.com/callback\nhttps://example.com/auth/callback`} rows={3} required className="bg-input border-border text-foreground placeholder:text-muted-foreground" />
-                        <p className="text-xs text-muted-foreground">Enter one redirect URI per line</p>
+                        <p className="text-xs text-muted-foreground">Eine Weiterleitungs-URI pro Zeile eingeben</p>
                       </div>
                     )}
                   />
                   <DialogFooter className="pt-4 bg-popover border-t border-border">
-                    <Button type="button" variant="outline" onClick={() => setShowCreateDialog(false)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">Cancel</Button>
+                    <Button type="button" variant="outline" onClick={() => setShowCreateDialog(false)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">Abbrechen</Button>
                     <Button type="submit" disabled={createOAuthApp.isLoading}>
                       {createOAuthApp.isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                      Create App
+                      App anlegen
                     </Button>
                   </DialogFooter>
                 </form>
@@ -197,11 +197,11 @@ export function AppsView() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-slate-300 mb-2">No OAuth apps</h3>
-            <p className="text-slate-500 mb-4">Create your first OAuth application to enable third-party integrations.</p>
+            <h3 className="text-lg font-medium text-slate-300 mb-2">Keine OAuth-Apps</h3>
+            <p className="text-slate-500 mb-4">Erste OAuth-Anwendung anlegen, um Integrationen von Drittanbietern zu ermöglichen.</p>
             <Button onClick={() => setShowCreateDialog(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Create OAuth App
+              OAuth-App anlegen
             </Button>
           </div>
         ) : (
@@ -210,10 +210,10 @@ export function AppsView() {
               <Table className="w-full table-auto">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-foreground">App Name</TableHead>
-                    <TableHead className="text-foreground">Description</TableHead>
-                    <TableHead className="text-foreground">Client ID</TableHead>
-                    <TableHead className="text-foreground">Created</TableHead>
+                    <TableHead className="text-foreground">App-Name</TableHead>
+                    <TableHead className="text-foreground">Beschreibung</TableHead>
+                    <TableHead className="text-foreground">Client-ID</TableHead>
+                    <TableHead className="text-foreground">Erstellt</TableHead>
                     <TableHead className="w-12"></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -229,7 +229,7 @@ export function AppsView() {
                       <TableCell>
                         <div className="max-w-md">
                           <p className="text-sm text-muted-foreground truncate">
-                            {app.description || "No description provided"}
+                            {app.description || "Keine Beschreibung angegeben"}
                           </p>
                         </div>
                       </TableCell>
@@ -259,18 +259,18 @@ export function AppsView() {
                             <DropdownMenuContent align="end" className="devtools-theme dark bg-popover text-foreground border-border">
                               <DropdownMenuItem onClick={() => setSelectedAppId(app.id)} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                 <Edit3 className="h-4 w-4 mr-2" />
-                                Configure
+                                Konfigurieren
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => copyToClipboard(app.client_id, "Client ID")} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                 <Copy className="h-4 w-4 mr-2" />
-                                Copy Client ID
+                                Client-ID kopieren
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => { setDeleteAppId(app.id); setDeleteAppName(app.display_name); }}
                                 className="text-destructive"
                               >
                                 <Trash2 className="h-4 w-4 mr-2" />
-                                Delete
+                                Löschen
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenuPortal>
@@ -297,9 +297,9 @@ export function AppsView() {
         <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
           <DialogContent className="devtools-theme dark sm:max-w-[525px] bg-popover border-border text-foreground">
             <DialogHeader className="bg-popover border-b border-border px-4 py-3">
-              <DialogTitle className="text-foreground">OAuth App Created Successfully</DialogTitle>
+              <DialogTitle className="text-foreground">OAuth-App erfolgreich angelegt</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                Your OAuth app has been created. Please copy and securely store your client secret now - it will not be shown again.
+                Die OAuth-App wurde angelegt. Bitte das Client-Secret jetzt kopieren und sicher aufbewahren – es wird nicht erneut angezeigt.
               </DialogDescription>
             </DialogHeader>
             {newlyCreatedApp && (
@@ -308,21 +308,21 @@ export function AppsView() {
                   <div className="flex items-start gap-3">
                     <div className="w-6 h-6 bg-red-800/50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span className="text-red-300 text-sm font-bold">!</span></div>
                     <div>
-                      <h4 className="text-sm font-semibold text-red-200 mb-1">Important Security Notice</h4>
-                      <p className="text-sm text-red-300">This is the only time your client secret will be displayed. Copy it now and store it securely.</p>
+                      <h4 className="text-sm font-semibold text-red-200 mb-1">Wichtiger Sicherheitshinweis</h4>
+                      <p className="text-sm text-red-300">Das Client-Secret wird nur dieses eine Mal angezeigt. Jetzt kopieren und sicher aufbewahren.</p>
                     </div>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <Label className="text-sm font-medium text-muted-foreground">Client ID</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Client-ID</Label>
                     <div className="flex gap-2 mt-1">
                       <Input value={newlyCreatedApp.client_id} readOnly className="font-mono text-sm bg-input border-border text-foreground" />
                       <Button size="sm" variant="outline" onClick={() => copyToClipboard(newlyCreatedApp.client_id, "Client ID")} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary"><Copy className="w-4 w-4" /></Button>
                     </div>
                   </div>
                   <div>
-                    <Label className="text-sm font-medium text-muted-foreground">Client Secret</Label>
+                    <Label className="text-sm font-medium text-muted-foreground">Client-Secret</Label>
                     <div className="flex gap-2 mt-1">
                       <Input value={newlyCreatedApp.client_secret} readOnly className="font-mono text-sm bg-input border-border text-foreground" />
                       <Button size="sm" variant="outline" onClick={() => copyToClipboard(newlyCreatedApp.client_secret, "Client Secret")} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary"><Copy className="w-4 w-4" /></Button>
@@ -332,7 +332,7 @@ export function AppsView() {
               </div>
             )}
             <DialogFooter className="bg-popover border-t border-border">
-              <Button onClick={() => { setShowClientSecret(false); setNewlyCreatedApp(null); }} className="text-foreground border-border hover:bg-primary/10">I've Saved My Credentials</Button>
+              <Button onClick={() => { setShowClientSecret(false); setNewlyCreatedApp(null); }} className="text-foreground border-border hover:bg-primary/10">Zugangsdaten gespeichert</Button>
             </DialogFooter>
           </DialogContent>
         </DialogPortal>
@@ -342,16 +342,16 @@ export function AppsView() {
         <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
           <DialogContent className="devtools-theme dark bg-popover border-border text-foreground">
             <DialogHeader className="bg-popover border-b border-border">
-              <DialogTitle className="text-foreground">Delete OAuth App</DialogTitle>
+              <DialogTitle className="text-foreground">OAuth-App löschen</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                Are you sure you want to delete "{deleteAppName}"? This action cannot be undone and will revoke all existing tokens.
+                Soll &quot;{deleteAppName}&quot;? Diese Aktion kann nicht rückgängig gemacht werden und widerruft alle vorhandenen Tokens.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="pt-4 bg-popover border-t border-border">
-              <Button variant="outline" onClick={() => setDeleteAppId(null)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">Cancel</Button>
+              <Button variant="outline" onClick={() => setDeleteAppId(null)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">Abbrechen</Button>
               <Button variant="destructive" onClick={confirmDeleteApp} disabled={deleteOAuthApp.isLoading}>
                 {deleteOAuthApp.isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Delete App
+                App löschen
               </Button>
             </DialogFooter>
           </DialogContent>

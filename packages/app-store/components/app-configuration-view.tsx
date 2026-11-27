@@ -79,7 +79,7 @@ function ConfigurationLoader({
         }
       } catch (err) {
         if (mounted) {
-          setError(err instanceof Error ? err.message : 'Failed to load configuration');
+          setError(err instanceof Error ? err.message : 'Konfiguration konnte nicht geladen werden');
           setIsLoading(false);
         }
       }
@@ -97,7 +97,7 @@ function ConfigurationLoader({
       <div className="flex items-center justify-center py-8">
         <div className="text-center">
           <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
-          <p className="text-sm text-slate-600">Loading configuration...</p>
+          <p className="text-sm text-slate-600">Konfiguration wird geladen …</p>
         </div>
       </div>
     );
@@ -108,7 +108,7 @@ function ConfigurationLoader({
       <div className="flex items-center justify-center py-8">
         <div className="text-center">
           <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-2" />
-          <p className="text-sm text-red-600">Failed to load configuration: {error}</p>
+          <p className="text-sm text-red-600">Konfiguration konnte nicht geladen werden: {error}</p>
         </div>
       </div>
     );
@@ -195,8 +195,8 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
   const handleSave = async () => {
     if (!app.installation?.id) {
       toast({
-        title: "Error",
-        description: "App installation not found",
+        title: "Fehler",
+        description: "App-Installation nicht gefunden",
         variant: "destructive",
       });
       return;
@@ -240,21 +240,21 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
       if (result.update_app_installation?.errors?.length) {
         const error = result.update_app_installation.errors[0];
         toast({
-          title: "Error saving configuration",
+          title: "Fehler beim Speichern der Konfiguration",
           description: error.messages?.join(", "),
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Configuration saved",
-          description: `${app.manifest.name} has been configured successfully`,
+          title: "Konfiguration gespeichert",
+          description: `${app.manifest.name} wurde erfolgreich konfiguriert`,
         });
         onOpenChange(false);
       }
     } catch (error: any) {
       toast({
-        title: "Error saving configuration",
-        description: error.message || "An unexpected error occurred",
+        title: "Fehler beim Speichern der Konfiguration",
+        description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -294,7 +294,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
           <div className="text-center">
             <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <p className="text-sm text-slate-700 leading-relaxed">
-              This app has no configuration settings.
+              Diese App hat keine Konfigurationseinstellungen.
             </p>
           </div>
         </div>
@@ -303,7 +303,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
 
     return (
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-slate-900 mb-4">Current Configuration</h3>
+        <h3 className="text-sm font-semibold text-slate-900 mb-4">Aktuelle Konfiguration</h3>
         <div className="space-y-3">
           {app.installation.metafields.map((field) => {
             const schemaField = app.manifest.metafields?.find(f => f.key === field.key);
@@ -323,7 +323,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
                 </div>
                 {field.is_required && (
                   <Badge variant="outline" className="text-xs">
-                    Required
+                    Erforderlich
                   </Badge>
                 )}
               </div>
@@ -340,7 +340,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
         <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-lg font-semibold">
-              {app.manifest.name} Configuration
+              {app.manifest.name} Konfiguration
             </SheetTitle>
             <div>
               <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)} className="p-0 rounded-full">
@@ -364,7 +364,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
                   by {app.manifest.developer?.name || 'Karrio'}
                 </p>
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  Configure the settings for this app installation.
+                  Einstellungen für diese App-Installation konfigurieren.
                 </p>
               </div>
             </div>
@@ -375,7 +375,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
               <div className="text-center">
                 <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                 <p className="text-sm text-slate-700 leading-relaxed">
-                  This app has no configurable settings.
+                  Diese App hat keine konfigurierbaren Einstellungen.
                 </p>
               </div>
             </div>
@@ -394,7 +394,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
         <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-lg font-semibold">
-              {app.manifest.name} Configuration
+              {app.manifest.name} Konfiguration
             </SheetTitle>
             <div>
               <Button variant="ghost" size="sm" onClick={() => onOpenChange(false)} className="p-0 rounded-full">

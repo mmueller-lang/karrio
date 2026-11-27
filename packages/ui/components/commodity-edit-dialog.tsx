@@ -91,7 +91,7 @@ export const CommodityEditDialog = ({
       await onSubmit(data as CommodityType);
       setIsOpen(false);
     } catch (error) {
-      console.error("Commodity submission error:", error);
+      console.error("Fehler beim Speichern der Ware:", error);
     }
   };
 
@@ -175,7 +175,7 @@ export const CommodityEditDialog = ({
           {/* Sticky Header */}
           <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-5">
             <DialogTitle>
-              {isNew ? "Add" : "Update"} commodity
+              {isNew ? "Hinzufügen" : "Aktualisieren"} commodity
             </DialogTitle>
           </DialogHeader>
 
@@ -184,15 +184,15 @@ export const CommodityEditDialog = ({
               <div className="space-y-6">
                 {/* Product Template Selector */}
                 <ProductCombobox
-                  label="Load from Product Template"
-                  placeholder="Search products by name, SKU, or HS code..."
+                  label="Aus Produktvorlage laden"
+                  placeholder="Produkte nach Name, SKU oder Zolltarifnummer suchen …"
                   onValueChange={loadProductTemplate}
                   disabled={!isNone(commodity?.parent_id)}
                 />
 
                 {ORDERS_MANAGEMENT && !disableOrderLinking && (
                   <LineItemInput
-                    label="Order Line Item"
+                    label="Bestellposition"
                     value={commodity?.parent_id || null}
                     onValueChange={(value) => {
                       handleChange("parent_id", value);
@@ -211,17 +211,17 @@ export const CommodityEditDialog = ({
                     }}
                     query={query}
                     showUnlinkButton={true}
-                    placeholder="Link an order line item"
+                    placeholder="Bestellposition verknüpfen"
                   />
                 )}
 
                 <div className="space-y-2">
                   <Label htmlFor="title" className="text-sm font-medium">
-                    Title <span className="text-red-500">*</span>
+                    Titel <span className="text-red-500">*</span>
                   </Label>
                   <Input
                     id="title"
-                    placeholder="Product Name"
+                    placeholder="Produktname"
                     value={commodity?.title || ""}
                     onChange={(e) => handleChange("title", e.target.value)}
                     disabled={!isNone(commodity?.parent_id)}
@@ -231,7 +231,7 @@ export const CommodityEditDialog = ({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="hs_code" className="text-sm font-medium">HS Code</Label>
+                  <Label htmlFor="hs_code" className="text-sm font-medium">Zolltarifnummer</Label>
                   <Input
                     id="hs_code"
                     placeholder="0000.00.00.00"
@@ -258,11 +258,11 @@ export const CommodityEditDialog = ({
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="origin_country" className="text-sm font-medium">Origin Country</Label>
+                    <Label htmlFor="origin_country" className="text-sm font-medium">Ursprungsland</Label>
                     <CountrySelect
                       value={commodity?.origin_country || ""}
                       onValueChange={(value) => handleChange("origin_country", value)}
-                      placeholder="Select country"
+                      placeholder="Land auswählen"
                       disabled={!isNone(commodity?.parent_id)}
                       className="h-8"
                       noWrapper={true}
@@ -273,7 +273,7 @@ export const CommodityEditDialog = ({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="quantity" className="text-sm font-medium">
-                      Quantity <span className="text-red-500">*</span>
+                      Menge <span className="text-red-500">*</span>
                     </Label>
                     <Input
                       id="quantity"
@@ -287,14 +287,14 @@ export const CommodityEditDialog = ({
                     />
                     {!isQuantityValid && maxQty && (
                       <p className="text-xs text-red-500 mt-1">
-                        Quantity cannot exceed {maxQty}
+                        Menge darf nicht größer sein als {maxQty}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="weight" className="text-sm font-medium">
-                      Weight <span className="text-red-500">*</span>
+                      Gewicht <span className="text-red-500">*</span>
                     </Label>
                     <div className="flex">
                       <Input
@@ -328,7 +328,7 @@ export const CommodityEditDialog = ({
 
                   <div className="space-y-2">
                     <Label htmlFor="value_amount" className="text-sm font-medium">
-                      Value Amount
+                      Warenwert
                     </Label>
                     <div className="flex">
                       <Input
@@ -362,10 +362,10 @@ export const CommodityEditDialog = ({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="description" className="text-sm font-medium">Description</Label>
+                  <Label htmlFor="description" className="text-sm font-medium">Beschreibung</Label>
                   <Textarea
                     id="description"
-                    placeholder="Item description"
+                    placeholder="Warenbeschreibung"
                     rows={2}
                     maxLength={100}
                     value={commodity?.description || ""}
@@ -380,7 +380,7 @@ export const CommodityEditDialog = ({
                   value={commodity?.metadata || {}}
                   onChange={(metadata) => setCommodity({ ...commodity, metadata })}
                   className="w-full"
-                  placeholder="No metadata configured"
+                  placeholder="Keine Metadaten konfiguriert"
                   emptyStateMessage="Add key-value pairs to configure commodity metadata"
                   showTypeInference={true}
                   maxHeight="300px"
@@ -395,14 +395,14 @@ export const CommodityEditDialog = ({
                 variant="outline"
                 onClick={() => setIsOpen(false)}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 type="button"
                 onClick={handleFooterSubmit}
                 disabled={isSubmitting || !hasChanges || missingRequired || !isQuantityValid}
               >
-                {isSubmitting ? "Saving..." : (isNew ? "Add Commodity" : "Save Changes")}
+                {isSubmitting ? "Wird gespeichert …" : (isNew ? "Ware hinzufügen" : "Änderungen speichern")}
               </Button>
             </DialogFooter>
           </div>

@@ -25,7 +25,7 @@ export const RateSheetList = ({ onEdit }: RateSheetListProps): JSX.Element => {
 
             <tbody>
               <tr>
-                <td className="is-size-7" colSpan={3}>RATE SHEETS</td>
+                <td className="is-size-7" colSpan={3}>PREISLISTEN</td>
               </tr>
 
               {(rate_sheets?.edges || []).map(({ node: sheet }) => (
@@ -66,7 +66,7 @@ export const RateSheetList = ({ onEdit }: RateSheetListProps): JSX.Element => {
                         />
                       )}
                       <ConfirmModalWrapper
-                        header='Confirm rate sheet deletion'
+                        header='Löschen der Preisliste bestätigen'
                         onSubmit={() => mutation.deleteRateSheet.mutateAsync({ id: sheet.id })}
                         trigger={
                           <button className="button is-white">
@@ -90,8 +90,8 @@ export const RateSheetList = ({ onEdit }: RateSheetListProps): JSX.Element => {
       {((rate_sheets?.edges || []).length == 0) && <div className="card my-6">
 
         <div className="card-content has-text-centered">
-          <p>No rate sheets added yet.</p>
-          <p>Use the <strong>Add sheet</strong> button above to add one</p>
+          <p>Noch keine Preislisten hinzugefügt.</p>
+          <p>Über die Schaltfläche <strong>Preisliste hinzufügen</strong> oben eine hinzufügen</p>
         </div>
 
       </div>}

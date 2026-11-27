@@ -55,9 +55,9 @@ const PasswordResetForm = (): JSX.Element => {
     <>
       <Card className="mx-auto mt-6 w-full max-w-md">
         <CardContent className="pt-6">
-          <h2 className="mb-2 text-center text-xl font-semibold">New Password</h2>
+          <h2 className="mb-2 text-center text-xl font-semibold">Neues Passwort</h2>
           <p className="mb-4 text-center text-sm text-muted-foreground">
-            Enter your new email and password.
+            Neue E-Mail-Adresse und Passwort eingeben.
           </p>
 
           {apiErrors.map((e, i) => (
@@ -88,7 +88,7 @@ const PasswordResetForm = (): JSX.Element => {
             >
               {(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name}>Password</Label>
+                  <Label htmlFor={field.name}>Passwort</Label>
                   <Input
                     id={field.name}
                     name={field.name}
@@ -122,7 +122,7 @@ const PasswordResetForm = (): JSX.Element => {
             >
               {(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name}>Confirm Password</Label>
+                  <Label htmlFor={field.name}>Passwort bestätigen</Label>
                   <Input
                     id={field.name}
                     name={field.name}
@@ -146,7 +146,7 @@ const PasswordResetForm = (): JSX.Element => {
             <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
               {([canSubmit, isSubmitting]) => (
                 <Button type="submit" className="w-full" disabled={!canSubmit}>
-                  {isSubmitting ? "Saving..." : "Change my password"}
+                  {isSubmitting ? "Wird gespeichert …" : "Passwort ändern"}
                 </Button>
               )}
             </form.Subscribe>
@@ -155,9 +155,9 @@ const PasswordResetForm = (): JSX.Element => {
       </Card>
 
       <div className="my-4 text-center text-sm">
-        Return to {" "}
+        Zurück zu {" "}
         <Link href="/signin" className="font-semibold text-primary hover:underline">
-          Sign in
+          Anmelden
         </Link>
       </div>
     </>
@@ -173,7 +173,7 @@ const LoadingWrappedComponent = () => {
 export default function Page() {
   return (
     <Suspense fallback={
-      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6 text-center"><p>Loading...</p></CardContent></Card>
+      <Card className="mx-auto mt-6 w-full max-w-md"><CardContent className="pt-6 text-center"><p>Wird geladen …</p></CardContent></Card>
     }>
       <LoadingWrappedComponent />
     </Suspense>

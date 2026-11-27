@@ -66,7 +66,7 @@ export default function ShopifyConfiguration({
         const result = await response.json();
         setOauthSupported(result.supported);
       } catch (error) {
-        console.error('Failed to check OAuth support:', error);
+        console.error('OAuth-Unterstützung konnte nicht geprüft werden:', error);
         setOauthSupported(false);
       }
     };
@@ -145,7 +145,7 @@ export default function ShopifyConfiguration({
 
   const initiateOAuth = async () => {
     if (!config.shopify_shop_domain) {
-      alert('Please enter your shop domain first');
+      alert('Bitte zuerst die Shop-Domain eingeben');
       return;
     }
 
@@ -173,7 +173,7 @@ export default function ShopifyConfiguration({
       }, 1000);
 
     } catch (error) {
-      console.error('OAuth initiation failed:', error);
+      console.error('OAuth-Start fehlgeschlagen:', error);
       setOauthState('error');
     }
   };
@@ -182,7 +182,7 @@ export default function ShopifyConfiguration({
     if (!config.shopify_shop_domain || !config.shopify_access_token) {
       setTestResults({
         success: false,
-        message: 'Shop domain and access token are required'
+        message: 'Shop-Domain und Zugriffstoken sind erforderlich'
       });
       return;
     }
@@ -230,11 +230,11 @@ export default function ShopifyConfiguration({
       try {
         result = JSON.parse(responseText);
       } catch (e) {
-        console.error('Failed to parse JSON response:', e);
+        console.error('JSON-Antwort konnte nicht gelesen werden:', e);
         setConnectionStatus('disconnected');
         setTestResults({
           success: false,
-          message: `Invalid response: ${responseText.substring(0, 100)}`
+          message: `Ungültige Antwort: ${responseText.substring(0, 100)}`
         });
         return;
       }
@@ -245,20 +245,20 @@ export default function ShopifyConfiguration({
         setConnectionStatus('connected');
         setTestResults({
           success: true,
-          message: `Connected to ${result.shop_name || config.shopify_shop_domain}`
+          message: `Verbunden mit ${result.shop_name || config.shopify_shop_domain}`
         });
       } else {
         setConnectionStatus('disconnected');
         setTestResults({
           success: false,
-          message: result.error || 'Connection failed'
+          message: result.error || 'Verbindung fehlgeschlagen'
         });
       }
     } catch (error) {
       setConnectionStatus('disconnected');
       setTestResults({
         success: false,
-        message: 'Failed to test connection'
+        message: 'Verbindungstest fehlgeschlagen'
       });
     }
   };
@@ -273,10 +273,10 @@ export default function ShopifyConfiguration({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ShoppingBag className="h-5 w-5" />
-              Shopify Connection
+              Shopify-Verbindung
             </CardTitle>
             <CardDescription>
-              Connect your Shopify store to enable shipping rate calculations
+              Shopify-Shop verbinden, um Versandpreisberechnungen zu aktivieren
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -290,21 +290,21 @@ export default function ShopifyConfiguration({
                       'bg-red-500'
                     }`}></div>
                   <Label className="font-medium">
-                    {connectionStatus === 'connected' ? 'Connected' :
-                      connectionStatus === 'testing' ? 'Testing...' :
-                        'Disconnected'}
+                    {connectionStatus === 'connected' ? 'Verbunden' :
+                      connectionStatus === 'testing' ? 'Wird getestet …' :
+                        'Getrennt'}
                   </Label>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  {connectionStatus === 'connected' ? 'Your Shopify store is connected and ready' :
-                    connectionStatus === 'testing' ? 'Testing connection to your Shopify store' :
-                      'Connect your Shopify store to get started'}
+                  {connectionStatus === 'connected' ? 'Der Shopify-Shop ist verbunden und bereit' :
+                    connectionStatus === 'testing' ? 'Verbindung zum Shopify-Shop wird getestet' :
+                      'Shopify-Shop verbinden, um zu beginnen'}
                 </p>
               </div>
               {connectionStatus === 'connected' && (
                 <Badge variant="default" className="text-xs">
                   <CheckCircle2 className="w-3 h-3 mr-1" />
-                  Authorized
+                  Autorisiert
                 </Badge>
               )}
             </div>
@@ -326,18 +326,18 @@ export default function ShopifyConfiguration({
                   /* Loading OAuth support check */
                   <div className="flex items-center justify-center py-4">
                     <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                    <span className="text-sm text-muted-foreground">Checking configuration...</span>
+                    <span className="text-sm text-muted-foreground">Konfiguration wird geprüft …</span>
                   </div>
                 ) : oauthSupported ? (
                   /* OAuth Flow */
                   <>
                     <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg border border-blue-200">
                       <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                      <span className="text-sm text-blue-700 font-medium">OAuth Setup Available</span>
+                      <span className="text-sm text-blue-700 font-medium">OAuth-Einrichtung verfügbar</span>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="shopify_shop_domain">Shop Domain</Label>
+                      <Label htmlFor="shopify_shop_domain">Shop-Domain</Label>
                       <Input
                         id="shopify_shop_domain"
                         value={config.shopify_shop_domain}
@@ -345,7 +345,7 @@ export default function ShopifyConfiguration({
                         placeholder="mystore.myshopify.com"
                       />
                       <p className="text-xs text-muted-foreground">
-                        Enter your Shopify store domain (e.g., mystore.myshopify.com)
+                        Shopify-Shop-Domain eingeben (z. B. mystore.myshopify.com)
                       </p>
                     </div>
 
@@ -357,12 +357,12 @@ export default function ShopifyConfiguration({
                       {oauthState === 'loading' ? (
                         <>
                           <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Connecting to Shopify...
+                          Verbindung zu Shopify wird hergestellt …
                         </>
                       ) : (
                         <>
                           <ExternalLink className="h-4 w-4 mr-2" />
-                          Connect with Shopify OAuth
+                          Mit Shopify OAuth verbinden
                         </>
                       )}
                     </Button>
@@ -372,20 +372,19 @@ export default function ShopifyConfiguration({
                   <>
                     <div className="flex items-center gap-2 p-3 bg-amber-50 rounded-lg border border-amber-200">
                       <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
-                      <span className="text-sm text-amber-700 font-medium">Manual Setup Required</span>
+                      <span className="text-sm text-amber-700 font-medium">Manuelle Einrichtung erforderlich</span>
                     </div>
 
                     <Alert>
                       <AlertCircle className="h-4 w-4" />
                       <AlertDescription className="text-sm">
-                        OAuth environment variables are not configured. Please enter your Shopify credentials manually.
-                        You can get these from your Shopify app settings or create a private app.
+                        OAuth-Umgebungsvariablen sind nicht konfiguriert. Bitte die Shopify-Zugangsdaten manuell eingeben. Diese stehen in den Shopify-App-Einstellungen oder lassen sich über eine private App erstellen.
                       </AlertDescription>
                     </Alert>
 
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="shopify_shop_domain">Shop Domain</Label>
+                        <Label htmlFor="shopify_shop_domain">Shop-Domain</Label>
                         <Input
                           id="shopify_shop_domain"
                           value={config.shopify_shop_domain}
@@ -393,12 +392,12 @@ export default function ShopifyConfiguration({
                           placeholder="mystore.myshopify.com"
                         />
                         <p className="text-xs text-muted-foreground">
-                          Your Shopify store domain (e.g., mystore.myshopify.com)
+                          Shopify-Shop-Domain (z. B. mystore.myshopify.com)
                         </p>
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="shopify_access_token">Access Token</Label>
+                        <Label htmlFor="shopify_access_token">Zugriffstoken</Label>
                         <Input
                           id="shopify_access_token"
                           type="password"
@@ -407,7 +406,7 @@ export default function ShopifyConfiguration({
                           placeholder="shpat_..."
                         />
                         <p className="text-xs text-muted-foreground">
-                          Your Shopify private app access token or admin API access token
+                          Zugriffstoken der privaten Shopify-App oder Admin-API-Zugriffstoken
                         </p>
                       </div>
 
@@ -420,12 +419,12 @@ export default function ShopifyConfiguration({
                         {connectionStatus === 'testing' ? (
                           <>
                             <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                            Testing Connection...
+                            Verbindung wird getestet …
                           </>
                         ) : (
                           <>
                             <CheckCircle2 className="h-4 w-4 mr-2" />
-                            Test Connection
+                            Verbindung testen
                           </>
                         )}
                       </Button>
@@ -435,23 +434,23 @@ export default function ShopifyConfiguration({
 
                 {!oauthSupported && (
                   <div className="p-4 bg-gray-50 rounded-md border">
-                    <h4 className="font-medium text-gray-900 mb-2">How to get Shopify credentials:</h4>
+                    <h4 className="font-medium text-gray-900 mb-2">So erhalten Sie die Shopify-Zugangsdaten:</h4>
                     <ol className="text-sm text-gray-700 space-y-1 list-decimal list-inside">
-                      <li>Go to your Shopify admin → Apps → App and sales channel settings</li>
-                      <li>Click "Develop apps" → "Create an app"</li>
-                      <li>Configure Admin API scopes: <code className="bg-gray-200 px-1 rounded">read_orders, write_shipping</code></li>
-                      <li>Install the app and copy the Admin API access token</li>
+                      <li>Im Shopify-Admin zu Apps → Einstellungen für Apps und Vertriebskanäle wechseln</li>
+                      <li>Auf „Develop apps“ → „Create an app“ klicken</li>
+                      <li>Admin-API-Scopes konfigurieren: <code className="bg-gray-200 px-1 rounded">read_orders, write_shipping</code></li>
+                      <li>App installieren und das Admin-API-Zugriffstoken kopieren</li>
                     </ol>
                   </div>
                 )}
 
                 {oauthSupported && (
                   <div className="p-4 bg-blue-50 rounded-md border border-blue-200">
-                    <h4 className="text-sm font-medium text-blue-900 mb-2">What happens next?</h4>
+                    <h4 className="text-sm font-medium text-blue-900 mb-2">Wie geht es weiter?</h4>
                     <ul className="text-xs text-blue-800 space-y-1">
-                      <li>• You'll be redirected to Shopify to authorize the connection</li>
-                      <li>• Grant permissions for reading orders and managing shipping</li>
-                      <li>• Return here to complete the setup</li>
+                      <li>• Sie werden zu Shopify weitergeleitet, um die Verbindung zu autorisieren</li>
+                      <li>• Berechtigungen zum Lesen von Bestellungen und Verwalten des Versands erteilen</li>
+                      <li>• Hierher zurückkehren, um die Einrichtung abzuschließen</li>
                     </ul>
                   </div>
                 )}
@@ -462,7 +461,7 @@ export default function ShopifyConfiguration({
                 <div className="flex items-center gap-2 p-3 bg-green-50 rounded-lg border border-green-200">
                   <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span className="text-sm text-green-700 font-medium">
-                    Connected to {app.installation?.metafields?.find(m => m.key === 'shopify_shop_domain')?.value || config.shopify_shop_domain}
+                    Verbunden mit {app.installation?.metafields?.find(m => m.key === 'shopify_shop_domain')?.value || config.shopify_shop_domain}
                   </span>
                 </div>
 
@@ -484,12 +483,12 @@ export default function ShopifyConfiguration({
                   {connectionStatus === 'testing' ? (
                     <>
                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Testing Connection...
+                      Verbindung wird getestet …
                     </>
                   ) : (
                     <>
                       <CheckCircle2 className="h-4 w-4 mr-2" />
-                      Test Connection
+                      Verbindung testen
                     </>
                   )}
                 </Button>
@@ -504,23 +503,23 @@ export default function ShopifyConfiguration({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Settings className="h-5 w-5" />
-                Carrier Service Settings
+                Carrier-Service-Einstellungen
               </CardTitle>
               <CardDescription>
-                Configure how Karrio appears in your Shopify checkout
+                Festlegen, wie Karrio im Shopify-Checkout angezeigt wird
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="carrier_service_name">Service Name</Label>
+                <Label htmlFor="carrier_service_name">Name der Versandart</Label>
                 <Input
                   id="carrier_service_name"
                   value={config.carrier_service_name}
                   onChange={(e) => handleConfigChange('carrier_service_name', e.target.value)}
-                  placeholder="Karrio Shipping"
+                  placeholder="Karrio Versand"
                 />
                 <p className="text-xs text-muted-foreground">
-                  This name will appear in your Shopify checkout
+                  Dieser Name wird im Shopify-Checkout angezeigt
                 </p>
               </div>
 
@@ -530,10 +529,10 @@ export default function ShopifyConfiguration({
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <Zap className="h-4 w-4" />
-                    <Label className="font-medium">Live Rate Calculation</Label>
+                    <Label className="font-medium">Live-Preisberechnung</Label>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Allow Shopify to request real-time shipping rates from Karrio
+                    Shopify erlauben, Versandpreise in Echtzeit von Karrio abzufragen
                   </p>
                 </div>
                 <Switch
@@ -551,16 +550,16 @@ export default function ShopifyConfiguration({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Key className="h-5 w-5" />
-                Shipping Configuration
+                Versandkonfiguration
               </CardTitle>
               <CardDescription>
-                Configure default shipping parameters
+                Standard-Versandparameter konfigurieren
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="default_package_weight">Default Package Weight (kg)</Label>
+                  <Label htmlFor="default_package_weight">Standard-Paketgewicht (kg)</Label>
                   <Input
                     id="default_package_weight"
                     type="number"
@@ -570,12 +569,12 @@ export default function ShopifyConfiguration({
                     onChange={(e) => handleConfigChange('default_package_weight', parseFloat(e.target.value) || 0)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    Used for items without specified weight
+                    Für Artikel ohne Gewichtsangabe
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="rate_markup_percentage">Rate Markup (%)</Label>
+                  <Label htmlFor="rate_markup_percentage">Preisaufschlag (%)</Label>
                   <Input
                     id="rate_markup_percentage"
                     type="number"
@@ -586,7 +585,7 @@ export default function ShopifyConfiguration({
                     onChange={(e) => handleConfigChange('rate_markup_percentage', parseFloat(e.target.value) || 0)}
                   />
                   <p className="text-xs text-muted-foreground">
-                    Percentage markup added to shipping rates
+                    Prozentualer Aufschlag auf Versandpreise
                   </p>
                 </div>
               </div>
@@ -600,10 +599,10 @@ export default function ShopifyConfiguration({
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <LinkIcon className="h-5 w-5" />
-                Integration Status
+                Integrationsstatus
               </CardTitle>
               <CardDescription>
-                Your Shopify integration is ready
+                Die Shopify-Integration ist bereit
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -611,20 +610,20 @@ export default function ShopifyConfiguration({
                 <div className="p-4 bg-green-50 rounded-lg border border-green-200">
                   <div className="flex items-center gap-2 mb-2">
                     <CheckCircle2 className="h-4 w-4 text-green-600" />
-                    <span className="text-sm font-medium text-green-900">OAuth Connected</span>
+                    <span className="text-sm font-medium text-green-900">OAuth verbunden</span>
                   </div>
                   <p className="text-xs text-green-800">
-                    Shopify store is authorized and connected
+                    Shopify-Shop ist autorisiert und verbunden
                   </p>
                 </div>
 
                 <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
                   <div className="flex items-center gap-2 mb-2">
                     <Zap className="h-4 w-4 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-900">Rates Enabled</span>
+                    <span className="text-sm font-medium text-blue-900">Preise aktiviert</span>
                   </div>
                   <p className="text-xs text-blue-800">
-                    Live shipping rates will appear in checkout
+                    Live-Versandpreise werden im Checkout angezeigt
                   </p>
                 </div>
               </div>
@@ -632,7 +631,7 @@ export default function ShopifyConfiguration({
               <Alert>
                 <CheckCircle2 className="h-4 w-4" />
                 <AlertDescription>
-                  Your Shopify store is now connected to Karrio. Customers will see live shipping rates during checkout.
+                  Der Shopify-Shop ist jetzt mit Karrio verbunden. Kunden sehen im Checkout Live-Versandpreise.
                 </AlertDescription>
               </Alert>
             </CardContent>
@@ -647,12 +646,12 @@ export default function ShopifyConfiguration({
             {hasChanges ? (
               <>
                 <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
-                Unsaved changes
+                Nicht gespeicherte Änderungen
               </>
             ) : (
               <>
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                All changes saved
+                Alle Änderungen gespeichert
               </>
             )}
           </div>
@@ -660,7 +659,7 @@ export default function ShopifyConfiguration({
             {hasChanges && (
               <Button variant="outline" onClick={handleReset} disabled={isLoading}>
                 <RotateCcw className="h-4 w-4 mr-2" />
-                Reset
+                Zurücksetzen
               </Button>
             )}
             <Button
@@ -669,7 +668,7 @@ export default function ShopifyConfiguration({
               className="min-w-[120px]"
             >
               <Save className="h-4 w-4 mr-2" />
-              {isLoading ? 'Saving...' : 'Save Changes'}
+              {isLoading ? 'Wird gespeichert …' : 'Änderungen speichern'}
             </Button>
           </div>
         </div>

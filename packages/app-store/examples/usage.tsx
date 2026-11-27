@@ -10,17 +10,17 @@ import { Badge } from "@karrio/ui/components/ui/badge";
 export function DashboardWithGreeter() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <h1 className="text-2xl font-bold">Übersicht</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Main content */}
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Shipments Overview</CardTitle>
+              <CardTitle>Sendungsübersicht</CardTitle>
             </CardHeader>
             <CardContent>
-              <p>Your shipment statistics and recent activity...</p>
+              <p>Ihre Sendungsstatistik und letzte Aktivitäten …</p>
             </CardContent>
           </Card>
         </div>
@@ -62,7 +62,7 @@ export function AppMarketplace() {
     {
       id: "greeter",
       name: "Greeter",
-      description: "A simple greeting app for testing",
+      description: "Eine einfache Begrüßungs-App zum Testen",
       category: "utility",
       features: ["automation"],
       installed: false,
@@ -70,7 +70,7 @@ export function AppMarketplace() {
     {
       id: "shipstation",
       name: "ShipStation",
-      description: "Connect your ShipStation account",
+      description: "ShipStation-Konto verbinden",
       category: "shipping",
       features: ["shipments", "orders"],
       installed: true,
@@ -80,8 +80,8 @@ export function AppMarketplace() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">App Marketplace</h1>
-        <p className="text-gray-600">Discover apps to extend your Karrio experience</p>
+        <h1 className="text-2xl font-bold">App-Marketplace</h1>
+        <p className="text-gray-600">Apps entdecken, um Karrio zu erweitern</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -95,7 +95,7 @@ export function AppMarketplace() {
                 </div>
                 {app.installed && (
                   <Badge variant="default" className="text-xs">
-                    Installed
+                    Installiert
                   </Badge>
                 )}
               </div>
@@ -112,7 +112,7 @@ export function AppMarketplace() {
               {/* Preview the app */}
               {app.id === "greeter" && (
                 <div className="border rounded-lg p-3 bg-gray-50">
-                  <p className="text-xs text-gray-600 mb-2">Preview:</p>
+                  <p className="text-xs text-gray-600 mb-2">Vorschau:</p>
                   <AppContainer
                     appId="greeter"
                     viewport="dashboard"
@@ -141,8 +141,8 @@ export function ShipmentDetailWithApps() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Shipment #{shipmentId}</h1>
-        <p className="text-gray-600">Track and manage your shipment</p>
+        <h1 className="text-2xl font-bold">Sendung #{shipmentId}</h1>
+        <p className="text-gray-600">Sendung verfolgen und verwalten</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -150,10 +150,10 @@ export function ShipmentDetailWithApps() {
         <div className="lg:col-span-2 space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Shipment Details</CardTitle>
+              <CardTitle>Sendungsdetails</CardTitle>
             </CardHeader>
             <CardContent>
-              <p>Shipment information, tracking, etc...</p>
+              <p>Sendungsinformationen, Sendungsverfolgung usw. …</p>
             </CardContent>
           </Card>
         </div>
@@ -189,11 +189,11 @@ export function ShipmentDetailWithApps() {
 export function AppWithErrorHandling() {
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-semibold">App Error Handling Examples</h2>
+      <h2 className="text-xl font-semibold">Beispiele zur Fehlerbehandlung in Apps</h2>
 
       {/* App that doesn't exist */}
       <div>
-        <h3 className="font-medium mb-2">Non-existent App:</h3>
+        <h3 className="font-medium mb-2">Nicht vorhandene App:</h3>
         <AppContainer
           appId="non-existent-app"
           viewport="dashboard"
@@ -205,7 +205,7 @@ export function AppWithErrorHandling() {
 
       {/* App with unsupported viewport */}
       <div>
-        <h3 className="font-medium mb-2">Unsupported Viewport:</h3>
+        <h3 className="font-medium mb-2">Nicht unterstützter Anzeigebereich:</h3>
         <AppContainer
           appId="greeter"
           viewport={"unsupported-viewport" as any}
@@ -262,16 +262,16 @@ export function CustomAppWrapper({
 export function DashboardWithCustomWrapper() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Custom App Integration</h1>
+      <h1 className="text-2xl font-bold">Eigene App-Integration</h1>
 
       <CustomAppWrapper
         appId="greeter"
-        title="Welcome Widget"
-        subtitle="A personalized greeting for your team"
+        title="Begrüßungs-Widget"
+        subtitle="Eine persönliche Begrüßung für Ihr Team"
       >
         <div className="mt-4 p-3 bg-blue-50 rounded-lg">
           <p className="text-sm text-blue-800">
-            💡 This app is wrapped in a custom container with additional content.
+            💡 Diese App ist in einen eigenen Container mit zusätzlichem Inhalt eingebettet.
           </p>
         </div>
       </CustomAppWrapper>

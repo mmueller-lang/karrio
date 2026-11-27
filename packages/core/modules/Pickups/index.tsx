@@ -71,19 +71,19 @@ function PickupsContent() {
 
   const getFilterOptions = () => [
     {
-      label: "All",
+      label: "Alle",
       value: ["scheduled", "picked_up", "closed"],
     },
     {
-      label: "Scheduled",
+      label: "Geplant",
       value: ["scheduled"],
     },
     {
-      label: "Picked up",
+      label: "Abgeholt",
       value: ["closed"],
     },
     {
-      label: "Cancelled",
+      label: "Storniert",
       value: ["cancelled"],
     },
   ];
@@ -149,8 +149,8 @@ function PickupsContent() {
     try {
       await cancelPickup.mutateAsync(pickupToCancel.id);
       toast({
-        title: "Pickup Cancelled",
-        description: "The pickup has been successfully cancelled.",
+        title: "Abholung storniert",
+        description: "Die Abholung wurde erfolgreich storniert.",
       });
       setCancelDialogOpen(false);
       setPickupToCancel(null);
@@ -158,7 +158,7 @@ function PickupsContent() {
       const messages = errorToMessages(error);
       toast({
         variant: "destructive",
-        title: "Failed to cancel pickup",
+        title: "Abholung konnte nicht storniert werden",
         description: messages
           .map((m: any) => (typeof m === "string" ? m : m.message || JSON.stringify(m)))
           .join("; "),
@@ -200,9 +200,9 @@ function PickupsContent() {
       {/* Header */}
       <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-0 pb-0 pt-4 mb-4">
         <div className="mb-4 sm:mb-0">
-          <h1 className="text-2xl font-semibold text-gray-900">Pickups</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Abholungen</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Manage scheduled carrier pickups for your shipments
+            Geplante Abholungen der Paketdienste für Ihre Sendungen verwalten
           </p>
         </div>
         <div className="flex flex-row items-center gap-2">
@@ -231,15 +231,15 @@ function PickupsContent() {
                     <Checkbox
                       checked={allChecked}
                       onCheckedChange={handleSelectAll}
-                      aria-label="Select all"
+                      aria-label="Alle auswählen"
                     />
                   </TableHead>
-                  <TableHead>Carrier</TableHead>
+                  <TableHead>Paketdienst</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead>Address</TableHead>
-                  <TableHead>Pickup Date</TableHead>
-                  <TableHead>Time Window</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead>Adresse</TableHead>
+                  <TableHead>Abholdatum</TableHead>
+                  <TableHead>Zeitfenster</TableHead>
+                  <TableHead>Erstellt</TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -254,7 +254,7 @@ function PickupsContent() {
                           onCheckedChange={(checked) =>
                             handleSelectOne(pickup.id, !!checked)
                           }
-                          aria-label={`Select ${pickup.id}`}
+                          aria-label={`${pickup.id} auswählen`}
                         />
                       </TableCell>
                       <TableCell
@@ -333,7 +333,7 @@ function PickupsContent() {
                               className="h-8 w-8"
                             >
                               <MoreHorizontal className="h-4 w-4" />
-                              <span className="sr-only">Open menu</span>
+                              <span className="sr-only">Menü öffnen</span>
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
@@ -341,7 +341,7 @@ function PickupsContent() {
                               onClick={() => previewPickup(pickup.id)}
                             >
                               <Eye className="mr-2 h-4 w-4" />
-                              View details
+                              Details anzeigen
                             </DropdownMenuItem>
                             {!["cancelled", "closed"].includes(pickup.status || "") && (
                               <DropdownMenuItem
@@ -349,7 +349,7 @@ function PickupsContent() {
                                 className="text-destructive focus:text-destructive"
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
-                                Cancel Pickup
+                                Abholung stornieren
                               </DropdownMenuItem>
                             )}
                           </DropdownMenuContent>
@@ -376,7 +376,7 @@ function PickupsContent() {
                 }
                 disabled={filter.offset === 0}
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -386,7 +386,7 @@ function PickupsContent() {
                 }
                 disabled={!pickups?.page_info.has_next_page}
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -398,10 +398,9 @@ function PickupsContent() {
         <Card className="mt-6">
           <CardContent className="flex flex-col items-center justify-center py-12">
             <Package className="h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-medium mb-2">No pickups scheduled</h3>
+            <h3 className="text-lg font-medium mb-2">Keine Abholungen geplant</h3>
             <p className="text-sm text-muted-foreground text-center max-w-md mb-6">
-              Schedule a pickup to have carriers collect your shipments.
-              You&apos;ll need at least one shipment with a purchased label.
+              Eine Abholung planen, damit Paketdienste die Sendungen abholen. Dafür ist mindestens eine Sendung mit gekauftem Etikett nötig.
             </p>
             <SchedulePickupDialog onScheduled={() => query.refetch()} />
           </CardContent>
@@ -412,8 +411,8 @@ function PickupsContent() {
       <DeleteConfirmationDialog
         open={cancelDialogOpen}
         onOpenChange={setCancelDialogOpen}
-        title="Cancel Pickup"
-        description={`Are you sure you want to cancel this pickup? Confirmation: ${pickupToCancel?.confirmation_number || pickupToCancel?.id || ""}`}
+        title="Abholung stornieren"
+        description={`Abholung wirklich stornieren? Bestätigung: ${pickupToCancel?.confirmation_number || pickupToCancel?.id || ""}`}
         confirmLabel="Cancel Pickup"
         cancelLabel="Go Back"
         onConfirm={handleCancelPickup}

@@ -36,14 +36,14 @@ export const TrackerMenu = ({
         entityIds: [tracker.id],
       });
       toast({
-        title: "Webhooks resent",
-        description: `Webhook notifications triggered for tracker ${tracker.tracking_number}.`,
+        title: "Webhooks erneut gesendet",
+        description: `Webhook-Benachrichtigungen für Sendungsverfolgung ${tracker.tracking_number} ausgelöst.`,
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Failed to resend webhooks",
-        description: error?.message || "An error occurred while resending webhooks.",
+        title: "Webhooks konnten nicht erneut gesendet werden",
+        description: error?.message || "Beim erneuten Senden der Webhooks ist ein Fehler aufgetreten.",
       });
     }
   };
@@ -55,14 +55,14 @@ export const TrackerMenu = ({
         carrier_name: tracker.carrier_name,
       });
       toast({
-        title: "Tracking refreshed",
-        description: `Tracking data re-fetched from carrier for ${tracker.tracking_number}.`,
+        title: "Sendungsverfolgung aktualisiert",
+        description: `Verfolgungsdaten für ${tracker.tracking_number} erneut vom Paketdienst abgerufen.`,
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Failed to refresh tracking",
-        description: error?.message || "An error occurred while refreshing tracking.",
+        title: "Sendungsverfolgung konnte nicht aktualisiert werden",
+        description: error?.message || "Beim Aktualisieren der Sendungsverfolgung ist ein Fehler aufgetreten.",
       });
     }
   };
@@ -76,7 +76,7 @@ export const TrackerMenu = ({
           className={`h-8 w-8 p-0 hover:bg-muted ${className || ""}`}
         >
           <MoreHorizontal className="h-4 w-4" />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">Menü öffnen</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
@@ -84,13 +84,13 @@ export const TrackerMenu = ({
           onClick={handleRefreshTracking}
           disabled={mutation.refreshTracker.isLoading}
         >
-          <span>Refresh Tracking</span>
+          <span>Sendungsverfolgung aktualisieren</span>
         </DropdownMenuItem>
         <DropdownMenuItem
           onClick={handleResendWebhooks}
           disabled={mutation.resendWebhooks.isLoading}
         >
-          <span>Resend Webhooks</span>
+          <span>Webhooks erneut senden</span>
         </DropdownMenuItem>
         {onDelete && (
           <>
@@ -99,7 +99,7 @@ export const TrackerMenu = ({
               onClick={onDelete}
               className="text-destructive focus:text-destructive"
             >
-              <span>Delete Tracker</span>
+              <span>Sendungsverfolgung löschen</span>
             </DropdownMenuItem>
           </>
         )}

@@ -85,7 +85,7 @@ export const AddressAutocompleteInput = ({
         onValueChange(address);
         setInputValue(address.address_line1 || selectedValue);
       } catch (error) {
-        console.error('Error formatting prediction:', error);
+        console.error('Fehler beim Formatieren des Vorschlags:', error);
         onValueChange({ address_line1: selectedValue });
         setInputValue(selectedValue);
       }

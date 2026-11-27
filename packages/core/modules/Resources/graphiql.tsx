@@ -28,7 +28,7 @@ export default function GraphiQLPage() {
   }, [metadata?.GRAPHQL, session?.accessToken, session?.orgId, session?.testMode]);
 
   if (!fetcher) {
-    return <div className="p-4">Loading GraphQL Explorer...</div>;
+    return <div className="p-4">GraphQL-Explorer wird geladen …</div>;
   }
 
   return (

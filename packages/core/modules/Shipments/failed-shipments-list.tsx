@@ -115,16 +115,16 @@ export function FailedShipmentsList() {
                     STATUS
                   </TableHead>
                   <TableHead className="text-xs items-center">
-                    CARRIER
+                    PAKETDIENST
                   </TableHead>
                   <TableHead className="text-xs items-center">
-                    RECIPIENT
+                    EMPFÄNGER
                   </TableHead>
                   <TableHead className="text-xs items-center">
                     ERROR
                   </TableHead>
                   <TableHead className="text-xs items-center w-[140px]">
-                    REQUEST ID
+                    ANFRAGE-ID
                   </TableHead>
                   <TableHead className="text-xs items-center w-[140px]">
                     DATE
@@ -211,7 +211,7 @@ export function FailedShipmentsList() {
         <div className="bg-white rounded-lg shadow-sm border my-6">
           <div className="p-6 text-center">
             <p className="text-gray-500">
-              No failed shipment attempts found.
+              Keine fehlgeschlagenen Sendungsversuche gefunden.
             </p>
           </div>
         </div>

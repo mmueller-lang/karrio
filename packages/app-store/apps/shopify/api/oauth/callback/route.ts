@@ -86,7 +86,7 @@ export async function GET(request: NextRequest) {
 
     if (!tokenResponse.ok) {
       const errorText = await tokenResponse.text();
-      console.error('Shopify token exchange error:', errorText);
+      console.error('Fehler beim Shopify-Token-Austausch:', errorText);
       throw new Error(`Token exchange failed: ${tokenResponse.statusText} - ${errorText}`);
     }
 
@@ -187,18 +187,18 @@ export async function GET(request: NextRequest) {
     });
 
     if (!apiResponse.ok) {
-      console.error('Failed to update app installation:', responseText);
+      console.error('App-Installation konnte nicht aktualisiert werden:', responseText);
       throw new Error(`GraphQL API error: ${apiResponse.status} ${apiResponse.statusText}`);
     }
 
     try {
       const result = JSON.parse(responseText);
       if (result.errors) {
-        console.error('GraphQL errors:', result.errors);
+        console.error('GraphQL-Fehler:', result.errors);
         throw new Error(`GraphQL errors: ${JSON.stringify(result.errors)}`);
       }
     } catch (parseError) {
-      console.error('Failed to parse GraphQL response:', parseError);
+      console.error('GraphQL-Antwort konnte nicht gelesen werden:', parseError);
       // Continue anyway - might be a non-JSON response
     }
 
@@ -274,7 +274,7 @@ export async function GET(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('OAuth callback error:', error);
+    console.error('OAuth-Callback-Fehler:', error);
 
     return new Response(`
       <html>

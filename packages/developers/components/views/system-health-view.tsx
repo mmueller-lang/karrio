@@ -42,7 +42,7 @@ function useSystemHealth() {
       const json = await res.json();
       setData(json);
     } catch (err: any) {
-      setError(err.message || "Failed to fetch health status");
+      setError(err.message || "Systemzustand konnte nicht abgerufen werden");
     } finally {
       setIsLoading(false);
     }
@@ -129,7 +129,7 @@ export function SystemHealthView() {
         <div className="flex items-center gap-2">
           <Server className="h-5 w-5 text-primary" />
           <h2 className="text-lg font-semibold text-foreground">
-            Health
+            Systemzustand
           </h2>
         </div>
         <Button
@@ -152,7 +152,7 @@ export function SystemHealthView() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-medium text-muted-foreground">
-            System Status
+            Systemstatus
           </h3>
           {!systemHealth.isLoading && !systemHealth.error && (
             <Badge
@@ -163,14 +163,14 @@ export function SystemHealthView() {
                   : "bg-red-500/20 text-red-400",
               )}
             >
-              {allServicesOk ? "All systems operational" : "Issues detected"}
+              {allServicesOk ? "Alle Systeme betriebsbereit" : "Probleme erkannt"}
             </Badge>
           )}
         </div>
 
         {systemHealth.isLoading && (
           <div className="flex items-center justify-center h-20 text-muted-foreground text-sm">
-            <Loader2 className="h-4 w-4 animate-spin mr-2" /> Checking services...
+            <Loader2 className="h-4 w-4 animate-spin mr-2" /> Dienste werden geprüft …
           </div>
         )}
 
@@ -178,7 +178,7 @@ export function SystemHealthView() {
           <div className="bg-red-900/20 border border-red-900/40 rounded-lg p-3 text-sm text-red-300">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-red-400 flex-shrink-0" />
-              Unable to reach health endpoint: {systemHealth.error}
+              Health-Endpunkt nicht erreichbar: {systemHealth.error}
             </div>
           </div>
         )}
@@ -221,15 +221,14 @@ export function SystemHealthView() {
 
       {isLoading ? (
         <div className="flex items-center justify-center h-32 text-muted-foreground text-sm">
-          <Loader2 className="h-4 w-4 animate-spin mr-2" /> Loading worker
-          health...
+          <Loader2 className="h-4 w-4 animate-spin mr-2" /> Worker-Zustand wird geladen …
         </div>
       ) : (
         <>
           {/* Worker Status */}
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-muted-foreground">
-              Worker Status
+              Worker-Status
             </h3>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <StatusCard
@@ -245,17 +244,17 @@ export function SystemHealthView() {
                 variant={health?.is_available ? "success" : "error"}
               />
               <StatusCard
-                label="Pending Tasks"
+                label="Offene Aufgaben"
                 value={String(health?.queue?.pending_count ?? 0)}
                 icon={<Database className="h-4 w-4 text-blue-400" />}
               />
               <StatusCard
-                label="Scheduled"
+                label="Geplant"
                 value={String(health?.queue?.scheduled_count ?? 0)}
                 icon={<Cpu className="h-4 w-4 text-purple-400" />}
               />
               <StatusCard
-                label="Results"
+                label="Ergebnisse"
                 value={String(health?.queue?.result_count ?? 0)}
                 icon={<Database className="h-4 w-4 text-muted-foreground" />}
               />
@@ -265,23 +264,23 @@ export function SystemHealthView() {
           {/* Task Statistics */}
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-muted-foreground">
-              Task Statistics (Recent)
+              Aufgabenstatistik (aktuell)
             </h3>
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-              <StatCard label="Total Recorded" value={stats.total} />
+              <StatCard label="Insgesamt erfasst" value={stats.total} />
               <StatCard
-                label="Completed"
+                label="Abgeschlossen"
                 value={stats.complete}
                 variant="success"
               />
-              <StatCard label="Errors" value={stats.errors} variant="error" />
+              <StatCard label="Fehler" value={stats.errors} variant="error" />
               <StatCard
-                label="Executing"
+                label="Wird ausgeführt"
                 value={stats.executing}
                 variant="info"
               />
               <StatCard
-                label="Avg Duration"
+                label="Ø Dauer"
                 value={`${stats.avgDuration}ms`}
               />
             </div>
@@ -291,12 +290,12 @@ export function SystemHealthView() {
           {stats.total > 0 && (
             <div className="space-y-3">
               <h3 className="text-sm font-medium text-muted-foreground">
-                Error Rate
+                Fehlerquote
               </h3>
               <div className="bg-card border border-border rounded-lg p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-sm text-muted-foreground">
-                    Success Rate
+                    Erfolgsquote
                   </span>
                   <span className="text-sm font-medium text-foreground">
                     {((stats.complete / stats.total) * 100).toFixed(1)}%
@@ -320,7 +319,7 @@ export function SystemHealthView() {
           {/* Maintenance Actions */}
           <div className="space-y-3">
             <h3 className="text-sm font-medium text-muted-foreground">
-              Maintenance Actions
+              Wartungsaktionen
             </h3>
             <div className="bg-card border border-border rounded-lg p-4">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -336,7 +335,7 @@ export function SystemHealthView() {
                   ) : (
                     <RefreshCw className="h-3.5 w-3.5 mr-1.5" />
                   )}
-                  Run Tracker Update
+                  Aktualisierung der Sendungsverfolgung ausführen
                 </Button>
                 <Button
                   variant="outline"
@@ -350,7 +349,7 @@ export function SystemHealthView() {
                   ) : (
                     <Database className="h-3.5 w-3.5 mr-1.5" />
                   )}
-                  Run Data Archiving
+                  Datenarchivierung ausführen
                 </Button>
                 {stats.executing > 0 && (
                   <Button
@@ -365,7 +364,7 @@ export function SystemHealthView() {
                     ) : (
                       <AlertCircle className="h-3.5 w-3.5 mr-1.5" />
                     )}
-                    Reset Stuck Tasks
+                    Hängende Aufgaben zurücksetzen
                   </Button>
                 )}
                 <Button
@@ -380,7 +379,7 @@ export function SystemHealthView() {
                   ) : (
                     <HardDrive className="h-3.5 w-3.5 mr-1.5" />
                   )}
-                  Cleanup Old Records
+                  Alte Einträge bereinigen
                 </Button>
               </div>
             </div>
@@ -573,7 +572,7 @@ function TaskNameBreakdown({ executions }: { executions: any }) {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium text-muted-foreground">
-          Task Breakdown
+          Aufgaben nach Art
         </h3>
         <div className="flex items-center gap-1.5">
           {["all", "complete", "error", "executing"].map((filter) => (
@@ -658,16 +657,16 @@ function TaskNameBreakdown({ executions }: { executions: any }) {
               {isExpanded && (
                 <div className="border-t border-border/50">
                   <div className="grid grid-cols-[1fr_80px_90px_90px_70px_60px] gap-2 px-4 py-1.5 text-xs text-muted-foreground border-b border-border/30 bg-muted/20">
-                    <span>Task ID</span>
+                    <span>Aufgaben-ID</span>
                     <span>Status</span>
                     <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> Queued
+                      <Clock className="h-3 w-3" /> In Warteschlange
                     </span>
                     <span className="flex items-center gap-1">
-                      <Timer className="h-3 w-3" /> Duration
+                      <Timer className="h-3 w-3" /> Dauer
                     </span>
                     <span className="flex items-center gap-1">
-                      <RotateCcw className="h-3 w-3" /> Retries
+                      <RotateCcw className="h-3 w-3" /> Wiederholungen
                     </span>
                     <span></span>
                   </div>
@@ -684,12 +683,12 @@ function TaskNameBreakdown({ executions }: { executions: any }) {
                       ))}
                     {filteredTasks.length > 50 && (
                       <div className="px-4 py-2 text-xs text-muted-foreground text-center">
-                        Showing 50 of {filteredTasks.length} executions
+                        50 von {filteredTasks.length} executions
                       </div>
                     )}
                     {filteredTasks.length === 0 && (
                       <div className="px-4 py-3 text-xs text-muted-foreground text-center">
-                        No executions match the current filter
+                        Keine Ausführungen entsprechen dem aktuellen Filter
                       </div>
                     )}
                   </div>

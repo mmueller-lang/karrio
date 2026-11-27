@@ -64,10 +64,10 @@ export function StaffInviteModal({
         {/* Sticky Header */}
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
           <DialogTitle>
-            Add User
+            Benutzer hinzufügen
           </DialogTitle>
           <DialogDescription>
-            Add a user to your team with specific roles and permissions. If the user already exists, their permissions will be updated.
+            Benutzer mit bestimmten Rollen und Berechtigungen zum Team hinzufügen. Existiert der Benutzer bereits, werden seine Berechtigungen aktualisiert.
           </DialogDescription>
         </DialogHeader>
 
@@ -77,19 +77,19 @@ export function StaffInviteModal({
             <div className="space-y-4">
               {/* Basic Information */}
               <div className="space-y-4">
-                <h3 className="text-sm font-medium">Basic Information</h3>
+                <h3 className="text-sm font-medium">Grunddaten</h3>
                 <div className="space-y-2">
-                  <Label htmlFor="invite_full_name">Full Name</Label>
+                  <Label htmlFor="invite_full_name">Vollständiger Name</Label>
                   <Input
                     id="invite_full_name"
                     value={formData.full_name}
                     onChange={(e) => setFormData(prev => ({ ...prev, full_name: e.target.value }))}
-                    placeholder="Enter full name"
+                    placeholder="Vollständigen Namen eingeben"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="invite_email">Email Address</Label>
+                  <Label htmlFor="invite_email">E-Mail-Adresse</Label>
                   <Input
                     id="invite_email"
                     type="email"
@@ -100,24 +100,24 @@ export function StaffInviteModal({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="invite_password1">Password</Label>
+                  <Label htmlFor="invite_password1">Passwort</Label>
                   <Input
                     id="invite_password1"
                     type="password"
                     value={formData.password1}
                     onChange={(e) => setFormData(prev => ({ ...prev, password1: e.target.value }))}
-                    placeholder="Enter password"
+                    placeholder="Passwort eingeben"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="invite_password2">Confirm Password</Label>
+                  <Label htmlFor="invite_password2">Passwort bestätigen</Label>
                   <Input
                     id="invite_password2"
                     type="password"
                     value={formData.password2}
                     onChange={(e) => setFormData(prev => ({ ...prev, password2: e.target.value }))}
-                    placeholder="Confirm password"
+                    placeholder="Passwort bestätigen"
                     required
                   />
                 </div>
@@ -125,12 +125,12 @@ export function StaffInviteModal({
 
               {/* Account Status */}
               <div className="space-y-4">
-                <h3 className="text-sm font-medium">Account Status</h3>
+                <h3 className="text-sm font-medium">Kontostatus</h3>
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <Label htmlFor="is_active" className="flex flex-col">
-                      <span>Active Account</span>
-                      <span className="text-xs text-muted-foreground font-normal">User can log in immediately</span>
+                      <span>Aktives Konto</span>
+                      <span className="text-xs text-muted-foreground font-normal">Benutzer kann sich sofort anmelden</span>
                     </Label>
                     <Switch
                       id="is_active"
@@ -140,8 +140,8 @@ export function StaffInviteModal({
                   </div>
                   <div className="flex items-center justify-between">
                     <Label htmlFor="is_staff" className="flex flex-col">
-                      <span>Staff Status</span>
-                      <span className="text-xs text-muted-foreground font-normal">Can access admin interface</span>
+                      <span>Mitarbeiterstatus</span>
+                      <span className="text-xs text-muted-foreground font-normal">Kann auf Admin-Oberfläche zugreifen</span>
                     </Label>
                     <Switch
                       id="is_staff"
@@ -151,8 +151,8 @@ export function StaffInviteModal({
                   </div>
                   <div className="flex items-center justify-between">
                     <Label htmlFor="is_superuser" className="flex flex-col">
-                      <span>Superuser Status</span>
-                      <span className="text-xs text-muted-foreground font-normal">Has all permissions without explicit assignment</span>
+                      <span>Superuser-Status</span>
+                      <span className="text-xs text-muted-foreground font-normal">Hat alle Berechtigungen ohne ausdrückliche Zuweisung</span>
                     </Label>
                     <Switch
                       id="is_superuser"
@@ -167,7 +167,7 @@ export function StaffInviteModal({
               {permissionGroups.length > 0 && !formData.is_superuser && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-medium">Permission Groups</h3>
+                    <h3 className="text-sm font-medium">Berechtigungsgruppen</h3>
                     <button
                       type="button"
                       onClick={() => {
@@ -182,7 +182,7 @@ export function StaffInviteModal({
                       }}
                       className="text-xs text-primary hover:underline"
                     >
-                      {formData.permissions.length === permissionGroups.length ? 'Clear All' : 'Select All'}
+                      {formData.permissions.length === permissionGroups.length ? 'Alle entfernen' : 'Alle auswählen'}
                     </button>
                   </div>
                   <div className="border rounded-md">
@@ -222,16 +222,16 @@ export function StaffInviteModal({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent mr-2" />
-                  Adding...
+                  Wird hinzugefügt …
                 </>
               ) : (
-                "Add User"
+                "Benutzer hinzufügen"
               )}
             </Button>
           </DialogFooter>

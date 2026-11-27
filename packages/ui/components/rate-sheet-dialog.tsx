@@ -35,9 +35,9 @@ export function LinkRateSheetDialog({
       <DialogContent className="max-w-2xl max-h-[90vh] p-0 flex flex-col">
         {/* Sticky Header */}
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
-          <DialogTitle>Link an existing rate sheet</DialogTitle>
+          <DialogTitle>Vorhandene Preisliste verknüpfen</DialogTitle>
           <DialogDescription>
-            Select a compatible rate sheet to link to this connection. You can also edit already linked ones or create a new rate sheet.
+            Kompatible Preisliste auswählen, um sie mit dieser Verbindung zu verknüpfen. Bereits verknüpfte können auch bearbeitet oder eine neue Preisliste angelegt werden.
           </DialogDescription>
         </DialogHeader>
 
@@ -48,14 +48,14 @@ export function LinkRateSheetDialog({
             <CarrierImage carrier_name={connection.carrier_name} width={32} height={32} className="rounded" />
             <div className="min-w-0">
               <div className="font-medium text-sm text-gray-900 truncate">{connection.display_name || connection.carrier_name}</div>
-              <div className="text-xs text-gray-500">Carrier: {connection.carrier_name}</div>
+              <div className="text-xs text-gray-500">Paketdienst: {connection.carrier_name}</div>
             </div>
           </div>
 
           {/* Already linked list */}
           {linkedRateSheets.length > 0 && (
             <div className="space-y-2">
-              <div className="text-sm font-medium text-gray-900">Already linked</div>
+              <div className="text-sm font-medium text-gray-900">Bereits verknüpft</div>
               <div className="space-y-2">
                 {linkedRateSheets.map((rs) => (
                   <div key={rs.id} className="flex items-center justify-between p-3 border rounded-lg bg-white">
@@ -65,7 +65,7 @@ export function LinkRateSheetDialog({
                     </div>
                     {onEditRateSheet && (
                       <Button size="sm" variant="outline" onClick={() => onEditRateSheet(rs.id)}>
-                        Edit
+                        Bearbeiten
                       </Button>
                     )}
                   </div>
@@ -76,10 +76,10 @@ export function LinkRateSheetDialog({
 
           {/* Picker */}
           <div className="space-y-2">
-            <div className="text-sm font-medium text-gray-900">Link another rate sheet</div>
+            <div className="text-sm font-medium text-gray-900">Weitere Preisliste verknüpfen</div>
             <Select value={selected} onValueChange={setSelected}>
               <SelectTrigger>
-                <SelectValue placeholder="Select a rate sheet" />
+                <SelectValue placeholder="Preisliste auswählen" />
               </SelectTrigger>
               <SelectContent>
                 {rateSheets.map((rs) => (
@@ -91,13 +91,13 @@ export function LinkRateSheetDialog({
             </Select>
             {onCreateNew && (
               <div className="text-xs text-gray-600">
-                Can't find a suitable rate sheet?{' '}
+                Keine passende Preisliste gefunden?{' '}
                 <button
                   type="button"
                   className="text-blue-600 hover:underline"
                   onClick={onCreateNew}
                 >
-                  Create a new one
+                  Neue anlegen
                 </button>
               </div>
             )}
@@ -107,13 +107,13 @@ export function LinkRateSheetDialog({
         {/* Sticky Footer */}
         <DialogFooter className="px-4 py-3 border-t sticky bottom-0 bg-background">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button
             disabled={!selected || !!isLoading}
             onClick={() => onLink({ connection_id: connection.id, rate_sheet_id: selected })}
           >
-            {isLoading ? 'Linking…' : 'Link rate sheet'}
+            {isLoading ? 'Wird verknüpft …' : 'Preisliste verknüpfen'}
           </Button>
         </DialogFooter>
       </DialogContent>

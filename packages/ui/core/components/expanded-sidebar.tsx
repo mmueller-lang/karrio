@@ -72,7 +72,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-house pr-2 ${isActive(basePath) ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Home</span>
+          <span className="has-text-weight-bold">Start</span>
         </AppLink>
 
         <AppLink
@@ -84,7 +84,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-truck pr-2 ${isActive("/shipments") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Shipments</span>
+          <span className="has-text-weight-bold">Sendungen</span>
         </AppLink>
 
         <AppLink
@@ -96,7 +96,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-box pr-2 ${isActive("/pickups") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Pickups</span>
+          <span className="has-text-weight-bold">Abholungen</span>
         </AppLink>
 
         <AppLink
@@ -108,7 +108,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-location-arrow pr-2 ${isActive("/trackers") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Trackers</span>
+          <span className="has-text-weight-bold">Sendungsverfolgungen</span>
         </AppLink>
 
         {metadata?.ORDERS_MANAGEMENT && (
@@ -122,7 +122,7 @@ export const ExpandedSidebar = (): JSX.Element => {
               <i
                 className={`fa fa-inbox pr-2 ${isActive("/orders") ? "" : "has-text-grey"}`}
               ></i>
-              <span className="has-text-weight-bold">Orders</span>
+              <span className="has-text-weight-bold">Bestellungen</span>
             </AppLink>
           </>
         )}
@@ -136,7 +136,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-th-list pr-2 ${isActive("/connections") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Carriers</span>
+          <span className="has-text-weight-bold">Paketdienste</span>
         </AppLink>
 
         {(metadata?.SHIPPING_RULES || metadata?.WORKFLOW_MANAGEMENT) && (
@@ -150,7 +150,7 @@ export const ExpandedSidebar = (): JSX.Element => {
               <i
                 className={`fa fa-bolt pr-2 ${isActive("/shipping-rules") ? "" : "has-text-grey"}`}
               ></i>
-              <span className="has-text-weight-bold">Automation</span>
+              <span className="has-text-weight-bold">Automatisierung</span>
             </AppLink>
           </>
         )}
@@ -180,7 +180,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-cog pr-2 ${isActive("/settings") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Settings</span>
+          <span className="has-text-weight-bold">Einstellungen</span>
         </AppLink>
 
         <hr className="my-3 mx-3" style={{ height: "1px" }} />
@@ -195,7 +195,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           <i
             className={`fa fa-terminal pr-2 ${isActive("/developers") ? "" : "has-text-grey"}`}
           ></i>
-          <span className="has-text-weight-bold">Developers</span>
+          <span className="has-text-weight-bold">Entwickler</span>
         </AppLink>
 
         {/* Resources */}
@@ -204,7 +204,7 @@ export const ExpandedSidebar = (): JSX.Element => {
           onClick={() => setShowResourcesMenus(!showResourcesMenus)}
         >
           <i className={`fa fa-book pr-2 has-text-grey`}></i>
-          <span className="has-text-weight-bold">Resources</span>
+          <span className="has-text-weight-bold">Ressourcen</span>
         </a>
 
         {((process.browser && showResourcesMenus) ||
@@ -237,7 +237,7 @@ export const ExpandedSidebar = (): JSX.Element => {
                   rel="noreferrer"
                   href="https://docs.karrio.io"
                 >
-                  <span>Guides</span>
+                  <span>Anleitungen</span>
                   <span className="icon is-small is-size-7 mx-2">
                     <i className="fas fa-external-link-alt"></i>
                   </span>
@@ -256,7 +256,7 @@ export const ExpandedSidebar = (): JSX.Element => {
               prefetch={false}
             >
               <i className={`fa fa-tools pr-2 has-text-grey`}></i>
-              <span className="has-text-weight-bold">Administration</span>
+              <span className="has-text-weight-bold">Verwaltung</span>
             </AppLink>
           </>
         )}

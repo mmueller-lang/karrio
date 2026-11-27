@@ -901,7 +901,7 @@ export const RateSheetEditor = ({
     const newZone: EmbeddedZone = {
       ...zone,
       id: generateId("zone"),
-      label: `${zone.label} (copy)`,
+      label: `${zone.label} (Kopie)`,
     };
     // Staged: don't add to state yet, just open dialog. handleSaveZone adds on save.
     setSelectedZone(newZone);
@@ -1046,13 +1046,13 @@ export const RateSheetEditor = ({
             service_id: serviceToDelete.id,
           });
           toast({
-            title: "Service deleted",
-            description: "Service has been removed from the rate sheet",
+            title: "Versandart gelöscht",
+            description: "Versandart wurde aus der Preisliste entfernt",
           });
         } catch (error) {
           toast({
-            title: "Failed to delete service",
-            description: "An error occurred while deleting the service",
+            title: "Versandart konnte nicht gelöscht werden",
+            description: "Beim Löschen der Versandart ist ein Fehler aufgetreten",
             variant: "destructive",
           });
           setServiceToDelete(null);
@@ -1308,7 +1308,7 @@ export const RateSheetEditor = ({
       });
     } catch (err: any) {
       toast({
-        title: "Failed to update rate",
+        title: "Tarif konnte nicht aktualisiert werden",
         description: err?.message,
         variant: "destructive",
       });
@@ -1445,9 +1445,9 @@ export const RateSheetEditor = ({
     if (!markupMutations) return;
     try {
       await markupMutations.deleteMarkup.mutateAsync({ id: markupId });
-      toast({ title: "Markup deleted" });
+      toast({ title: "Aufschlag gelöscht" });
     } catch (err: any) {
-      toast({ title: "Failed to delete markup", description: err?.message, variant: "destructive" });
+      toast({ title: "Aufschlag konnte nicht gelöscht werden", description: err?.message, variant: "destructive" });
     }
   };
 
@@ -1630,9 +1630,9 @@ export const RateSheetEditor = ({
             )
           )
         ).then(() => {
-          toast({ title: "Weight range updated", variant: "default" });
+          toast({ title: "Gewichtsbereich aktualisiert", variant: "default" });
         }).catch((err: any) => {
-          toast({ title: "Failed to update weight range", description: err?.message, variant: "destructive" });
+          toast({ title: "Gewichtsbereich konnte nicht aktualisiert werden", description: err?.message, variant: "destructive" });
           setEditModeRatesOverride(null); // rollback to server data
         });
       } else {
@@ -1648,7 +1648,7 @@ export const RateSheetEditor = ({
           }
           return updated;
         });
-        toast({ title: "Weight range updated", variant: "default" });
+        toast({ title: "Gewichtsbereich aktualisiert", variant: "default" });
       }
     } else {
       // Create mode: update local state
@@ -1659,7 +1659,7 @@ export const RateSheetEditor = ({
             : r
         )
       );
-      toast({ title: "Weight range updated", variant: "default" });
+      toast({ title: "Gewichtsbereich aktualisiert", variant: "default" });
     }
   };
 
@@ -1679,7 +1679,7 @@ export const RateSheetEditor = ({
           [detailServiceId]: [...existing, { min_weight: minWeight, max_weight: maxWeight }],
         };
       });
-      toast({ title: "Weight range added", variant: "default" });
+      toast({ title: "Gewichtsbereich hinzugefügt", variant: "default" });
     } else {
       // Create mode: add rate=0 entries for the current service's zones
       const currentService = services.find((s) => s.id === detailServiceId);
@@ -1696,7 +1696,7 @@ export const RateSheetEditor = ({
           setLocalServiceRates((prev) => [...prev, ...newRates]);
         }
       }
-      toast({ title: "Weight range added", variant: "default" });
+      toast({ title: "Gewichtsbereich hinzugefügt", variant: "default" });
     }
   };
 
@@ -1752,9 +1752,9 @@ export const RateSheetEditor = ({
             })
           )
         ).then(() => {
-          toast({ title: "Weight range removed", variant: "default" });
+          toast({ title: "Gewichtsbereich entfernt", variant: "default" });
         }).catch((err: any) => {
-          toast({ title: "Failed to remove weight range", description: err?.message, variant: "destructive" });
+          toast({ title: "Gewichtsbereich konnte nicht entfernt werden", description: err?.message, variant: "destructive" });
           setEditModeRatesOverride(null); // rollback to server data
         });
       } else {
@@ -1771,7 +1771,7 @@ export const RateSheetEditor = ({
         });
         setRemoveWeightRangeConfirmOpen(false);
         setWeightRangeToRemove(null);
-        toast({ title: "Weight range removed", variant: "default" });
+        toast({ title: "Gewichtsbereich entfernt", variant: "default" });
       }
     } else {
       // Create mode: remove rates only for the current service
@@ -1788,7 +1788,7 @@ export const RateSheetEditor = ({
       );
       setRemoveWeightRangeConfirmOpen(false);
       setWeightRangeToRemove(null);
-      toast({ title: "Weight range removed", variant: "default" });
+      toast({ title: "Gewichtsbereich entfernt", variant: "default" });
     }
   };
 
@@ -1823,7 +1823,7 @@ export const RateSheetEditor = ({
         },
         {
           onError: (err: any) => {
-            toast({ title: "Failed to delete rate", description: err?.message, variant: "destructive" });
+            toast({ title: "Tarif konnte nicht gelöscht werden", description: err?.message, variant: "destructive" });
             setEditModeRatesOverride(null); // rollback
           },
         }
@@ -1881,7 +1881,7 @@ export const RateSheetEditor = ({
         },
         {
           onError: (err: any) => {
-            toast({ title: "Failed to update rate", description: err?.message, variant: "destructive" });
+            toast({ title: "Tarif konnte nicht aktualisiert werden", description: err?.message, variant: "destructive" });
           },
         }
       );
@@ -1982,12 +1982,12 @@ export const RateSheetEditor = ({
       if (!res.ok) {
         throw new Error(json.errors?.[0]?.message || json.detail || "Import failed");
       }
-      toast({ title: "Rate sheet imported successfully" });
+      toast({ title: "Preisliste erfolgreich importiert" });
       setEditorMode("edit");
       // Trigger refetch
       query?.refetch?.();
     } catch (err: any) {
-      toast({ title: "Import failed", description: err?.message, variant: "destructive" });
+      toast({ title: "Import fehlgeschlagen", description: err?.message, variant: "destructive" });
     } finally {
       setIsImportConfirming(false);
     }
@@ -1995,7 +1995,7 @@ export const RateSheetEditor = ({
 
   const handleExport = async () => {
     if (!isEditMode || !rateSheetId || rateSheetId === "new") {
-      toast({ title: "Save the rate sheet first before exporting", variant: "destructive" });
+      toast({ title: "Preisliste vor dem Export zuerst speichern", variant: "destructive" });
       return;
     }
     const base = getApiBase();
@@ -2016,9 +2016,9 @@ export const RateSheetEditor = ({
       a.click();
       a.remove();
       URL.revokeObjectURL(objectUrl);
-      toast({ title: "Export downloaded" });
+      toast({ title: "Export heruntergeladen" });
     } catch (err: any) {
-      toast({ title: "Export failed", description: err?.message, variant: "destructive" });
+      toast({ title: "Export fehlgeschlagen", description: err?.message, variant: "destructive" });
     }
   };
 
@@ -2027,7 +2027,7 @@ export const RateSheetEditor = ({
 
     if (!validation.isValid) {
       toast({
-        title: "Validation Error",
+        title: "Validierungsfehler",
         description: validation.errors.join(", "),
         variant: "destructive",
       });
@@ -2238,8 +2238,8 @@ export const RateSheetEditor = ({
         } as any);
 
         toast({
-          title: "Rate sheet updated",
-          description: `"${name}" has been updated successfully`,
+          title: "Preisliste aktualisiert",
+          description: `"${name}" wurde erfolgreich aktualisiert`,
         });
       } else {
         // Build ID remap maps for create mode
@@ -2319,8 +2319,8 @@ export const RateSheetEditor = ({
         } as any);
 
         toast({
-          title: "Rate sheet created",
-          description: `"${name}" has been created successfully`,
+          title: "Preisliste erstellt",
+          description: `"${name}" wurde erfolgreich angelegt`,
         });
       }
 
@@ -2328,9 +2328,9 @@ export const RateSheetEditor = ({
     } catch (error: any) {
       toast({
         title: isEditMode
-          ? "Failed to update rate sheet"
-          : "Failed to create rate sheet",
-        description: error?.message || "An unexpected error occurred",
+          ? "Preisliste konnte nicht aktualisiert werden"
+          : "Preisliste konnte nicht erstellt werden",
+        description: error?.message || "Ein unerwarteter Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -2349,7 +2349,7 @@ export const RateSheetEditor = ({
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 className="lg:hidden p-2 -ml-2 text-muted-foreground hover:text-foreground hover:bg-accent rounded-md"
-                aria-label={sidebarOpen ? "Close settings" : "Open settings"}
+                aria-label={sidebarOpen ? "Einstellungen schließen" : "Einstellungen öffnen"}
                 disabled={isInitialLoading}
               >
                 {sidebarOpen ? (
@@ -2360,10 +2360,10 @@ export const RateSheetEditor = ({
               </button>
               <SheetTitle className="text-lg sm:text-xl font-semibold flex-1">
                 {isInitialLoading
-                  ? "Loading..."
+                  ? "Wird geladen …"
                   : isEditMode
-                    ? "Edit Rate Sheet"
-                    : "Create Rate Sheet"}
+                    ? "Preisliste bearbeiten"
+                    : "Preisliste anlegen"}
               </SheetTitle>
               <div className="flex items-center gap-2">
                 {/* Edit / Import / Export mode toggle */}
@@ -2382,9 +2382,9 @@ export const RateSheetEditor = ({
                           : "text-muted-foreground hover:text-foreground hover:bg-accent"
                       )}
                       title={
-                        mode === "edit" ? "Edit rate grid" :
-                        mode === "import" ? "Import from Excel/CSV" :
-                        "Export to Excel"
+                        mode === "edit" ? "Tarifraster bearbeiten" :
+                        mode === "import" ? "Aus Excel/CSV importieren" :
+                        "Nach Excel exportieren"
                       }
                       disabled={isInitialLoading}
                     >
@@ -2398,8 +2398,8 @@ export const RateSheetEditor = ({
                   onClick={handleSave}
                   disabled={isSaving || isInitialLoading || editorMode !== "edit"}
                   className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors disabled:opacity-50 disabled:pointer-events-none"
-                  aria-label="Save"
-                  title="Save"
+                  aria-label="Speichern"
+                  title="Speichern"
                 >
                   {isSaving ? (
                     <Loader2 className="h-5 w-5 animate-spin" />
@@ -2410,8 +2410,8 @@ export const RateSheetEditor = ({
                 <button
                   onClick={() => setCsvPreviewOpen(true)}
                   className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                  aria-label="Preview as spreadsheet"
-                  title="Preview as spreadsheet"
+                  aria-label="Als Tabelle anzeigen"
+                  title="Als Tabelle anzeigen"
                   disabled={isInitialLoading}
                 >
                   <TableIcon className="h-5 w-5" />
@@ -2419,7 +2419,7 @@ export const RateSheetEditor = ({
                 <button
                   onClick={() => onClose()}
                   className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                  aria-label="Close"
+                  aria-label="Schließen"
                 >
                   <Cross2Icon className="h-5 w-5" />
                 </button>
@@ -2430,7 +2430,7 @@ export const RateSheetEditor = ({
           {isInitialLoading ? (
             <div className="flex h-[calc(100vh-73px)] flex-col items-center justify-center gap-3 text-muted-foreground">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              <p className="text-sm">Loading rate sheet...</p>
+              <p className="text-sm">Preisliste wird geladen …</p>
             </div>
           ) : editorMode === "import" ? (
             <div className="h-[calc(100vh-73px)] overflow-y-auto p-4">
@@ -2468,7 +2468,7 @@ export const RateSheetEditor = ({
                   {/* Carrier Selector */}
                   <div>
                     <Label className="mb-2 block">
-                      Carrier <span className="text-destructive">*</span>
+                      Paketdienst <span className="text-destructive">*</span>
                     </Label>
                     <Select
                       value={carrierName}
@@ -2476,7 +2476,7 @@ export const RateSheetEditor = ({
                       disabled={isEditMode}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a carrier" />
+                        <SelectValue placeholder="Paketdienst auswählen" />
                       </SelectTrigger>
                       <SelectContent className="z-[100]">
                         {carriers.length > 0 ? (
@@ -2487,7 +2487,7 @@ export const RateSheetEditor = ({
                           ))
                         ) : (
                           <div className="p-2 text-sm text-muted-foreground">
-                            No carriers available
+                            Keine Paketdienste verfügbar
                           </div>
                         )}
                       </SelectContent>
@@ -2497,12 +2497,12 @@ export const RateSheetEditor = ({
                   {/* Rate Sheet Name */}
                   <div>
                     <Label className="mb-2 block">
-                      Rate Sheet Name <span className="text-destructive">*</span>
+                      Name der Preisliste <span className="text-destructive">*</span>
                     </Label>
                     <Input
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g., Standard Rates 2024"
+                      placeholder="z. B. Standardtarife 2024"
                     />
                   </div>
 
@@ -2512,7 +2512,7 @@ export const RateSheetEditor = ({
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <h3 className="text-sm font-semibold text-foreground">
-                            Connected Carriers
+                            Verbundene Paketdienste
                           </h3>
                           <span className="text-xs text-muted-foreground">
                             ({connectedCarriers.length})
@@ -2538,7 +2538,7 @@ export const RateSheetEditor = ({
                                 <span
                                   className={`px-2 py-0.5 rounded text-xs ${carrier.active ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
                                 >
-                                  {carrier.active ? "Active" : "Inactive"}
+                                  {carrier.active ? "Aktiv" : "Inaktiv"}
                                 </span>
                                 <span
                                   className={`px-2 py-0.5 rounded text-xs ${carrier.test_mode ? "bg-yellow-100 text-yellow-700" : "bg-blue-100 text-blue-700"}`}
@@ -2556,11 +2556,11 @@ export const RateSheetEditor = ({
                   {/* Default Settings */}
                   <div className="space-y-3 pt-4 border-t border-border">
                     <h3 className="text-sm font-semibold text-foreground">
-                      Default Settings
+                      Standardeinstellungen
                     </h3>
 
                     <div>
-                      <Label className="text-xs mb-1 block">Currency</Label>
+                      <Label className="text-xs mb-1 block">Währung</Label>
                       <Select
                         value={selectedCurrency}
                         onValueChange={(value) => {
@@ -2574,7 +2574,7 @@ export const RateSheetEditor = ({
                         disabled={services.length === 0}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select currency" />
+                          <SelectValue placeholder="Währung auswählen" />
                         </SelectTrigger>
                         <SelectContent className="z-[100] max-h-60">
                           {currencyOptions.map((code) => (
@@ -2587,17 +2587,17 @@ export const RateSheetEditor = ({
                     </div>
 
                     <div>
-                      <Label className="text-xs mb-1 block">Origin Countries</Label>
+                      <Label className="text-xs mb-1 block">Herkunftsländer</Label>
                       <MultiSelect
                         options={countryOptions}
                         value={originCountries}
                         onValueChange={setOriginCountries}
-                        placeholder="Select countries..."
+                        placeholder="Länder auswählen …"
                       />
                     </div>
 
                     <div>
-                      <Label className="text-xs mb-1 block">Weight Unit</Label>
+                      <Label className="text-xs mb-1 block">Gewichtseinheit</Label>
                       <Select
                         value={selectedWeightUnit}
                         onValueChange={(value) => {
@@ -2611,7 +2611,7 @@ export const RateSheetEditor = ({
                         disabled={services.length === 0}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select weight unit" />
+                          <SelectValue placeholder="Gewichtseinheit auswählen" />
                         </SelectTrigger>
                         <SelectContent className="z-[100]">
                           {weightUnitOptions.map((unit) => (
@@ -2624,7 +2624,7 @@ export const RateSheetEditor = ({
                     </div>
 
                     <div>
-                      <Label className="text-xs mb-1 block">Dimension Unit</Label>
+                      <Label className="text-xs mb-1 block">Maßeinheit</Label>
                       <Select
                         value={selectedDimensionUnit}
                         onValueChange={(value) => {
@@ -2638,7 +2638,7 @@ export const RateSheetEditor = ({
                         disabled={services.length === 0}
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Select dimension unit" />
+                          <SelectValue placeholder="Maßeinheit auswählen" />
                         </SelectTrigger>
                         <SelectContent className="z-[100]">
                           {dimensionUnitOptions.map((unit) => (
@@ -2660,9 +2660,9 @@ export const RateSheetEditor = ({
                   <div className="flex items-center min-w-min">
                     {(
                       [
-                        { id: "rate_sheet", label: "Rate Sheet" },
-                        { id: "surcharges", label: "Surcharges" },
-                        ...(isAdmin ? [{ id: "markups" as const, label: "Brokerage" }] : []),
+                        { id: "rate_sheet", label: "Preisliste" },
+                        { id: "surcharges", label: "Zuschläge" },
+                        ...(isAdmin ? [{ id: "markups" as const, label: "Vermittlung" }] : []),
                       ] as const
                     ).map((tab) => (
                       <button
@@ -2711,14 +2711,14 @@ export const RateSheetEditor = ({
                                     <button
                                       onClick={(e) => { e.stopPropagation(); handleEditService(svc); }}
                                       className="p-0.5 rounded-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                                      title="Edit service"
+                                      title="Versandart bearbeiten"
                                     >
                                       <Pencil1Icon className="h-3 w-3" />
                                     </button>
                                     <button
                                       onClick={(e) => { e.stopPropagation(); handleDeleteClick(svc); }}
                                       className="p-0.5 rounded-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                                      title="Delete service"
+                                      title="Versandart löschen"
                                     >
                                       <TrashIcon className="h-3 w-3" />
                                     </button>
@@ -2748,13 +2748,13 @@ export const RateSheetEditor = ({
                         {/* Carrier gate: disabled overlay in create mode when no carrier */}
                         {!isEditMode && !carrierName && (
                           <div className="absolute inset-0 z-10 flex items-center justify-center bg-background/60">
-                            <p className="text-sm text-muted-foreground">Select a carrier to get started</p>
+                            <p className="text-sm text-muted-foreground">Paketdienst auswählen, um zu beginnen</p>
                           </div>
                         )}
                         {services.length === 0 ? (
                           <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/50 rounded border-2 border-dashed h-full">
                             <div className="text-center p-8">
-                              <p className="text-sm">No services configured</p>
+                              <p className="text-sm">Keine Versandarten konfiguriert</p>
                               <div className="mt-2">
                                 <AddServicePopover
                                   services={services}
@@ -2849,15 +2849,14 @@ export const RateSheetEditor = ({
       <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Service</AlertDialogTitle>
+            <AlertDialogTitle>Versandart löschen</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete "{serviceToDelete?.service_name}"?
-              This action cannot be undone.
+              Soll &quot;{serviceToDelete?.service_name}&quot; wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeletingService}>
-              Cancel
+              Abbrechen
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmDelete}
@@ -2867,10 +2866,10 @@ export const RateSheetEditor = ({
               {isDeletingService ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  Deleting...
+                  Wird gelöscht …
                 </>
               ) : (
-                "Delete"
+                "Löschen"
               )}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -2884,19 +2883,18 @@ export const RateSheetEditor = ({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Zone</AlertDialogTitle>
+            <AlertDialogTitle>Zone löschen</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete "{zoneToDeleteLabel}"? This will
-              remove it from all services. This action cannot be undone.
+              Soll &quot;{zoneToDeleteLabel}&quot; wirklich gelöscht werden? Der Eintrag wird aus allen Versandarten entfernt. Diese Aktion kann nicht rückgängig gemacht werden.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Abbrechen</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmRemoveZone}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              Löschen
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -2925,21 +2923,20 @@ export const RateSheetEditor = ({
       <AlertDialog open={removeWeightRangeConfirmOpen} onOpenChange={setRemoveWeightRangeConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove Weight Range</AlertDialogTitle>
+            <AlertDialogTitle>Gewichtsbereich entfernen</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove the weight range{" "}
+              Möchten Sie wirklich folgenden Gewichtsbereich entfernen:{" "}
               {weightRangeToRemove?.min_weight ?? 0} –{" "}
-              {weightRangeToRemove?.max_weight ?? 0}? All rates in this range
-              will be deleted.
+              {weightRangeToRemove?.max_weight ?? 0}? Alle Tarife in diesem Bereich werden gelöscht.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Abbrechen</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmRemoveWeightRange}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Remove
+              Entfernen
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -3036,7 +3033,7 @@ export const RateSheetEditor = ({
                   is_visible: data.is_visible,
                   meta: Object.keys(data.meta).length > 0 ? data.meta : undefined,
                 } as any);
-                toast({ title: "Markup created" });
+                toast({ title: "Aufschlag erstellt" });
               } else if (selectedMarkup) {
                 await markupMutations.updateMarkup.mutateAsync({
                   id: selectedMarkup.id,
@@ -3047,10 +3044,10 @@ export const RateSheetEditor = ({
                   is_visible: data.is_visible,
                   meta: Object.keys(data.meta).length > 0 ? data.meta : undefined,
                 } as any);
-                toast({ title: "Markup updated" });
+                toast({ title: "Aufschlag aktualisiert" });
               }
             } catch (err: any) {
-              toast({ title: "Failed to save markup", description: err?.message, variant: "destructive" });
+              toast({ title: "Aufschlag konnte nicht gespeichert werden", description: err?.message, variant: "destructive" });
             }
           }}
         />

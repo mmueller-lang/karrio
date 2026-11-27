@@ -46,13 +46,13 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <div className="container">
             <div className="has-text-centered mt-4 mb-5">
               <span className="has-text-primary has-text-weight-bold is-size-4">
-                Uh Oh!
+                Hoppla!
               </span>
             </div>
 
             <div className="card isolated-card my-6">
               <div className="card-content has-text-centered ">
-                <p>Something went wrong!</p>
+                <p>Etwas ist schiefgelaufen!</p>
                 {process.env.NODE_ENV === 'development' && (
                   <pre className="error-details mt-4">
                     {this.state.error?.toString()}

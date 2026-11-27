@@ -60,7 +60,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               <div className="w-16 h-16 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                 <img
                   src={appLogo}
-                  alt={`${app.manifest.name} logo`}
+                  alt={`${app.manifest.name}-Logo`}
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     // Fallback to letter avatar if image fails to load
@@ -79,12 +79,12 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
                   {app.manifest.name}
                 </h2>
                 <p className="text-sm text-slate-600 mb-2">
-                  by {app.manifest.developer?.name || 'Unknown Developer'}
+                  by {app.manifest.developer?.name || 'Unbekannter Entwickler'}
                 </p>
                 {app.isInstalled && (
                   <Badge variant="default" className="text-xs">
                     <Check className="w-3 h-3 mr-1" />
-                    Installed
+                    Installiert
                   </Badge>
                 )}
               </div>
@@ -92,7 +92,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
           </div>
           <div className="flex items-center justify-between">
             <SheetTitle className="text-lg font-semibold">
-              App Details
+              App-Details
             </SheetTitle>
             <div>
               <Button variant="ghost" size="sm" onClick={onClose} className="p-0 rounded-full">
@@ -116,7 +116,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
                     : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
                     }`}
                 >
-                  Overview
+                  Übersicht
                 </button>
                 {screenshots.length > 0 && (
                   <button
@@ -139,7 +139,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
                       }`}
                   >
                     <FileText className="w-4 h-4" />
-                    Documentation
+                    Dokumentation
                   </button>
                 )}
               </nav>
@@ -152,9 +152,9 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {/* Description */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Description</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Beschreibung</h3>
                   <p className="text-sm text-slate-700 leading-relaxed">
-                    {app.manifest.description || 'No description available.'}
+                    {app.manifest.description || 'Keine Beschreibung verfügbar.'}
                   </p>
                 </div>
               </div>
@@ -162,7 +162,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {/* App Information */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 mb-4">App Information</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-4">App-Informationen</h3>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-slate-50 rounded-md border">
                       <div>
@@ -176,17 +176,17 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
 
                     <div className="flex items-center justify-between p-3 bg-slate-50 rounded-md border">
                       <div>
-                        <Label className="text-xs text-slate-700">Category</Label>
-                        <p className="text-xs text-slate-500">{app.manifest.category || 'General'}</p>
+                        <Label className="text-xs text-slate-700">Kategorie</Label>
+                        <p className="text-xs text-slate-500">{app.manifest.category || 'Allgemein'}</p>
                       </div>
                       <Badge variant="outline" className="text-xs">
-                        {app.manifest.category || 'General'}
+                        {app.manifest.category || 'Allgemein'}
                       </Badge>
                     </div>
 
                     <div className="flex items-center justify-between p-3 bg-slate-50 rounded-md border">
                       <div>
-                        <Label className="text-xs text-slate-700">Type</Label>
+                        <Label className="text-xs text-slate-700">Art</Label>
                         <p className="text-xs text-slate-500">{app.manifest.type || 'Integration'}</p>
                       </div>
                       <Badge variant="outline" className="text-xs">
@@ -201,7 +201,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {app.manifest.features && app.manifest.features.length > 0 && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900 mb-2">Features</h3>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-2">Merkmale</h3>
                     <div className="flex flex-wrap gap-2">
                       {app.manifest.features.map((feature: string) => (
                         <Badge key={feature} variant="secondary" className="text-xs">
@@ -216,10 +216,10 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {/* Pricing */}
               <div className="space-y-4">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Pricing</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Preise</h3>
                   <div className="p-3 bg-slate-50 rounded-md border">
                     <p className="text-sm font-medium text-slate-900">
-                      {app.manifest.pricing || 'Free'}
+                      {app.manifest.pricing || 'Kostenlos'}
                     </p>
                   </div>
                 </div>
@@ -229,7 +229,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {(app.manifest.developer?.website || app.manifest.developer?.email) && (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900 mb-2">Contact</h3>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-2">Kontakt</h3>
                     <div className="space-y-2">
                       {app.manifest.developer?.website && (
                         <div className="flex items-center gap-2 text-sm text-slate-600">
@@ -264,13 +264,10 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               <div className="space-y-4">
                 <div className="p-3 bg-slate-50 rounded-md border">
                   <p className="text-xs text-slate-500 leading-relaxed">
-                    Every app published on the Karrio App Store is open source and thoroughly tested via
-                    peer reviews. Nevertheless, Karrio, Inc. does not endorse or certify these apps unless
-                    they are published by Karrio. If you encounter inappropriate content or behaviour
-                    please report it.
+                    Jede im Karrio App Store veröffentlichte App ist Open Source und wird durch Peer-Reviews gründlich geprüft. Dennoch empfiehlt oder zertifiziert Karrio, Inc. diese Apps nicht, sofern sie nicht von Karrio veröffentlicht wurden. Bei unangemessenen Inhalten oder unangemessenem Verhalten bitte melden.
                   </p>
                   <button className="text-xs text-red-600 hover:text-red-700 mt-2 flex items-center gap-1">
-                    🚩 Report app
+                    🚩 App melden
                   </button>
                 </div>
               </div>
@@ -305,7 +302,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               ) : (
                 <div className="text-center py-8 text-slate-500">
                   <Image className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>No screenshots available</p>
+                  <p>Keine Screenshots verfügbar</p>
                 </div>
               )}
             </div>
@@ -317,7 +314,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               {readmeLoading ? (
                 <div className="text-center py-8 text-slate-500">
                   <div className="animate-spin w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full mx-auto mb-2"></div>
-                  <p>Loading documentation...</p>
+                  <p>Dokumentation wird geladen …</p>
                 </div>
               ) : readmeContent ? (
                 <div className="prose prose-sm max-w-none">
@@ -327,7 +324,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
                     fallback={
                       <div className="text-center py-8 text-slate-500">
                         <FileText className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                        <p>Failed to render documentation</p>
+                        <p>Dokumentation konnte nicht angezeigt werden</p>
                       </div>
                     }
                   >
@@ -337,7 +334,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
               ) : (
                 <div className="text-center py-8 text-slate-500">
                   <FileText className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p>No documentation available</p>
+                  <p>Keine Dokumentation verfügbar</p>
                 </div>
               )}
             </div>

@@ -63,13 +63,13 @@ export const AppLauncher = (): JSX.Element => {
               }
             }
           } catch (error) {
-            console.error(`Failed to load manifest for app ${installation.app_id}:`, error);
+            console.error(`Manifest für App ${installation.app_id} konnte nicht geladen werden:`, error);
           }
         }
 
         setInstalledApps(apps);
       } catch (error) {
-        console.error('Failed to load installed physical apps:', error);
+        console.error('Installierte physische Apps konnten nicht geladen werden:', error);
       } finally {
         setLoadingApps(false);
       }
@@ -83,8 +83,8 @@ export const AppLauncher = (): JSX.Element => {
   const handleLaunchApp = (app: InstalledPhysicalApp) => {
     if (!app.manifest.ui?.viewports?.includes('dashboard')) {
       toast({
-        title: "App not available",
-        description: "This app doesn't support dashboard view",
+        title: "App nicht verfügbar",
+        description: "Diese App unterstützt keine Übersichtsansicht",
         variant: "destructive",
       });
       return;
@@ -208,8 +208,8 @@ export const AppLauncher = (): JSX.Element => {
           sideOffset={8}
         >
           <div className="mb-3">
-            <h3 className="text-sm font-semibold text-slate-900">Installed apps</h3>
-            <p className="text-xs text-slate-500">Launch your installed applications</p>
+            <h3 className="text-sm font-semibold text-slate-900">Installierte Apps</h3>
+            <p className="text-xs text-slate-500">Installierte Anwendungen starten</p>
           </div>
 
           {loadingApps || installedAppsQuery.isLoading ? (
@@ -236,8 +236,8 @@ export const AppLauncher = (): JSX.Element => {
           ) : (
             <div className="text-center py-6 text-slate-500">
               <LayoutGrid className="w-8 h-8 mx-auto mb-2 opacity-50" />
-              <p className="text-xs">No apps installed</p>
-              <p className="text-xs opacity-75">Visit the App Store to install apps</p>
+              <p className="text-xs">Keine Apps installiert</p>
+              <p className="text-xs opacity-75">Apps im App Store installieren</p>
             </div>
           )}
 
@@ -249,7 +249,7 @@ export const AppLauncher = (): JSX.Element => {
                 setOpen(false);
               }}
             >
-              Explore the App Marketplace →
+              App-Marketplace erkunden →
             </button>
           </div>
         </DropdownMenuContent>

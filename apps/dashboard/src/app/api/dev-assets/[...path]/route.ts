@@ -113,7 +113,7 @@ export async function GET(
             },
         });
     } catch (error) {
-        console.error('Error serving dev asset:', error);
+        console.error('Fehler beim Bereitstellen der Dev-Ressource:', error);
         return new NextResponse('Internal server error', { status: 500 });
     }
 }

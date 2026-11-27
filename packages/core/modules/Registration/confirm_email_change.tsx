@@ -83,13 +83,13 @@ function EmailChangeConfirmation(): JSX.Element {
 
             {!(loading || status !== "authenticated") && success === true && (
               <p>
-                Your email has been changed to <strong>{email}</strong>!
+                Ihre E-Mail-Adresse wurde geändert auf <strong>{email}</strong>!
               </p>
             )}
             {!(loading || status !== "authenticated") && success === false && (
               <Alert variant="destructive">
                 <AlertDescription>
-                  Error, invalid or expired email change token!
+                  Fehler: ungültiges oder abgelaufenes Token für die E-Mail-Änderung!
                   {errorMessage && (
                     <>
                       <br />
@@ -105,7 +105,7 @@ function EmailChangeConfirmation(): JSX.Element {
 
       <div className="my-4 text-center text-sm">
         <Link href="/" className="font-semibold text-primary hover:underline">
-          Return Home
+          Zur Startseite
         </Link>
       </div>
     </>

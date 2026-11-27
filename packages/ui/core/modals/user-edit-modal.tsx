@@ -87,7 +87,7 @@ export const UserModalEditor = ({
       >
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Update user`}
+            {header || `Benutzer aktualisieren`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -127,7 +127,7 @@ export const UserModalEditor = ({
                 defaultChecked={user?.is_active as boolean}
                 fieldClass="mb-0 px-2 pt-3 pb-2 is-vcentered"
               >
-                <span>Activate user account</span>
+                <span>Benutzerkonto aktivieren</span>
               </CheckBoxField>
             </div>
 
@@ -136,7 +136,7 @@ export const UserModalEditor = ({
                 <div className="columns mb-2">
                   <InputField
                     name="password1"
-                    label="Password"
+                    label="Passwort"
                     type="password"
                     onChange={handleChange}
                     defaultValue={user?.password1 || ""}
@@ -150,7 +150,7 @@ export const UserModalEditor = ({
                 <div className="columns mb-2">
                   <InputField
                     name="password2"
-                    label="Password Confirmation"
+                    label="Passwortbestätigung"
                     type="password"
                     onChange={handleChange}
                     defaultValue={user?.password2 || ""}
@@ -166,7 +166,7 @@ export const UserModalEditor = ({
             <hr style={{ height: "1px" }} className="m-0 my-4" />
 
             <p className="is-size-6 has-text-weight-semibold mb-4">
-              Permissions
+              Berechtigungen
             </p>
 
             <div className="columns mb-1 pl-1">
@@ -176,7 +176,7 @@ export const UserModalEditor = ({
                 defaultChecked={user?.is_superuser as boolean}
                 fieldClass="mb-0 px-2 pt-3 pb-2"
               >
-                <span>Make user super user</span>
+                <span>Benutzer zum Superuser machen</span>
               </CheckBoxField>
             </div>
 
@@ -187,7 +187,7 @@ export const UserModalEditor = ({
                 defaultChecked={user?.is_staff as boolean}
                 fieldClass="mb-0 px-2 pt-3 pb-2"
               >
-                <span>Make user staff member</span>
+                <span>Benutzer zum Mitarbeiter machen</span>
               </CheckBoxField>
             </div>
 
@@ -224,14 +224,14 @@ export const UserModalEditor = ({
                 type="button"
                 onClick={close}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className="button is-primary m-1 is-small"
                 disabled={isEqual(defaultValue, user)}
                 type="submit"
               >
-                <span>Save</span>
+                <span>Speichern</span>
               </button>
             </div>
           </>

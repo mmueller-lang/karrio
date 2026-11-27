@@ -47,13 +47,13 @@ export function AddWeightRangeDialog({
     const max = parseFloat(maxWeight);
 
     if (isNaN(max) || max <= 0) {
-      setError("Max weight must be a positive number");
+      setError("Das Maximalgewicht muss eine positive Zahl sein");
       return;
     }
 
     if (max <= derivedMinWeight) {
       setError(
-        `Max weight must be greater than ${derivedMinWeight} ${weightUnit}`
+        `Das Maximalgewicht muss größer als ${derivedMinWeight} ${weightUnit} sein`
       );
       return;
     }
@@ -62,7 +62,7 @@ export function AddWeightRangeDialog({
       (r) => derivedMinWeight < r.max_weight && max > r.min_weight
     );
     if (overlapping) {
-      setError("This weight range overlaps with an existing range");
+      setError("Dieser Gewichtsbereich überschneidet sich mit einem bestehenden Bereich");
       return;
     }
 
@@ -76,24 +76,23 @@ export function AddWeightRangeDialog({
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Add Weight Range</AlertDialogTitle>
+          <AlertDialogTitle>Gewichtsbereich hinzufügen</AlertDialogTitle>
           <AlertDialogDescription>
-            Add a new weight bracket to the rate grid. Rates will be initialized
-            to 0 for all service-zone combinations.
+            Neue Gewichtsstufe zur Preistabelle hinzufügen. Die Preise werden für alle Kombinationen aus Versandart und Zone mit 0 vorbelegt.
           </AlertDialogDescription>
         </AlertDialogHeader>
 
         <div className="space-y-4 py-2">
           <div>
-            <Label>Min Weight ({weightUnit})</Label>
+            <Label>Min. Gewicht ({weightUnit})</Label>
             <Input value={derivedMinWeight} disabled className="mt-1" />
             <p className="text-xs text-muted-foreground mt-1">
-              Auto-derived from the previous range
+              Automatisch aus dem vorherigen Bereich abgeleitet
             </p>
           </div>
 
           <div>
-            <Label>Max Weight ({weightUnit})</Label>
+            <Label>Max. Gewicht ({weightUnit})</Label>
             <Input
               type="number"
               step="any"
@@ -119,12 +118,12 @@ export function AddWeightRangeDialog({
         </div>
 
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>Abbrechen</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleSubmit}
             disabled={isLoading || !maxWeight}
           >
-            {isLoading ? "Adding..." : "Add Range"}
+            {isLoading ? "Wird hinzugefügt …" : "Bereich hinzufügen"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

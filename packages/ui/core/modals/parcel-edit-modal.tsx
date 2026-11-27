@@ -107,13 +107,13 @@ export const ParcelEditModal = ({
         await mutation.createParcel.mutateAsync(payload as CreateParcelInput);
         notify({
           type: NotificationType.success,
-          message: "Parcel successfully added!",
+          message: "Paket erfolgreich hinzugefügt!",
         });
       } else {
         await mutation.updateParcel.mutateAsync({ ...payload, id } as UpdateParcelInput);
         notify({
           type: NotificationType.success,
-          message: "Parcel successfully updated!",
+          message: "Paket erfolgreich aktualisiert!",
         });
       }
       setTimeout(() => close(undefined, true), 1500);
@@ -139,7 +139,7 @@ export const ParcelEditModal = ({
           >
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                Edit parcel
+                Paket bearbeiten
               </span>
             </div>
             <div className="p-3 my-4"></div>
@@ -182,7 +182,7 @@ export const ParcelEditModal = ({
                         defaultChecked={template?.meta?.is_default as boolean}
                         fieldClass="column mb-0 px-2 pt-3 pb-0"
                       >
-                        <span>Set as default parcel</span>
+                        <span>Als Standardpaket festlegen</span>
                       </CheckBoxField>
                     </div>
                   </>
@@ -195,14 +195,14 @@ export const ParcelEditModal = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
                     disabled={computeDisable(isValid, template)}
                     type="submit"
                   >
-                    <span>Save</span>
+                    <span>Speichern</span>
                   </button>
                 </div>
               </ParcelForm>

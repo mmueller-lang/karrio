@@ -103,7 +103,7 @@ export const ShipmentMenu = ({
           {isNone(shipment.label_url) &&
             shipment.status === ShipmentStatusEnum.draft && (
               <a className="dropdown-item" onClick={createLabel}>
-                <span>Buy Label</span>
+                <span>Etikett kaufen</span>
               </a>
             )}
 
@@ -115,7 +115,7 @@ export const ShipmentMenu = ({
                 { format: (shipment.label_type || "pdf").toLowerCase() as FormatType, doc: "label" }
               )}
             >
-              <span>Print Label</span>
+              <span>Etikett drucken</span>
             </a>
           )}
 
@@ -127,18 +127,18 @@ export const ShipmentMenu = ({
                 { format: "pdf", doc: "invoice" }
               )}
             >
-              Print Invoice
+              Rechnung drucken
             </a>
           )}
 
           {!isViewing && (
             <a className="dropdown-item" onClick={displayDetails}>
-              View Shipment
+              Sendung anzeigen
             </a>
           )}
 
           <a className="dropdown-item" onClick={duplicateShipment}>
-            Duplicate Shipment
+            Sendung duplizieren
           </a>
 
           {![
@@ -150,13 +150,13 @@ export const ShipmentMenu = ({
                 onClick={() =>
                   confirmCancellation({
                     identifier: shipment.id as string,
-                    label: `Cancel Shipment`,
+                    label: `Sendung stornieren`,
                     action: "Submit",
                     onConfirm: cancelShipment(shipment),
                   })
                 }
               >
-                Cancel Shipment
+                Sendung stornieren
               </a>
             )}
 
@@ -176,7 +176,7 @@ export const ShipmentMenu = ({
                     onClick={() =>
                       confirmCancellation({
                         identifier: shipment.id as string,
-                        label: `Mark shipment as ${formatRef(ManualShipmentStatusEnum.in_transit.toString())}`,
+                        label: `Sendung als ${formatRef(ManualShipmentStatusEnum.in_transit.toString())} markieren`,
                         action: "Apply",
                         onConfirm: changeStatus(
                           shipment,
@@ -185,7 +185,7 @@ export const ShipmentMenu = ({
                       })
                     }
                   >
-                    Mark as{" "}
+                    Markieren als{" "}
                     {formatRef(ManualShipmentStatusEnum.in_transit.toString())}
                   </a>
                 )}
@@ -199,7 +199,7 @@ export const ShipmentMenu = ({
                       onClick={() =>
                         confirmCancellation({
                           identifier: shipment.id as string,
-                          label: `Mark shipment as ${formatRef(ManualShipmentStatusEnum.needs_attention.toString())}`,
+                          label: `Sendung als ${formatRef(ManualShipmentStatusEnum.needs_attention.toString())} markieren`,
                           action: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -208,7 +208,7 @@ export const ShipmentMenu = ({
                         })
                       }
                     >
-                      Mark as{" "}
+                      Markieren als{" "}
                       {formatRef(
                         ManualShipmentStatusEnum.needs_attention.toString(),
                       )}
@@ -225,7 +225,7 @@ export const ShipmentMenu = ({
                       onClick={() =>
                         confirmCancellation({
                           identifier: shipment.id as string,
-                          label: `Mark shipment as ${formatRef(ManualShipmentStatusEnum.delivery_failed.toString())}`,
+                          label: `Sendung als ${formatRef(ManualShipmentStatusEnum.delivery_failed.toString())} markieren`,
                           action: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -234,7 +234,7 @@ export const ShipmentMenu = ({
                         })
                       }
                     >
-                      Mark as{" "}
+                      Markieren als{" "}
                       {formatRef(
                         ManualShipmentStatusEnum.delivery_failed.toString(),
                       )}
@@ -251,7 +251,7 @@ export const ShipmentMenu = ({
                       onClick={() =>
                         confirmCancellation({
                           identifier: shipment.id as string,
-                          label: `Mark shipment as ${formatRef(ManualShipmentStatusEnum.delivered.toString())}`,
+                          label: `Sendung als ${formatRef(ManualShipmentStatusEnum.delivered.toString())} markieren`,
                           action: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -260,7 +260,7 @@ export const ShipmentMenu = ({
                         })
                       }
                     >
-                      Mark as{" "}
+                      Markieren als{" "}
                       {formatRef(ManualShipmentStatusEnum.delivered.toString())}
                     </a>
                   )}
@@ -280,7 +280,7 @@ export const ShipmentMenu = ({
               )}
               key={template.id}
             >
-              Download {template.name}
+              Herunterladen {template.name}
             </a>
           ))}
         </div>

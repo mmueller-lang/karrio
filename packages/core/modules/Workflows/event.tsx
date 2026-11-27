@@ -38,7 +38,7 @@ export const Component = ({
           <div className="columns my-1">
             <div className="column is-10">
               <span className="subtitle is-size-7 has-text-weight-semibold">
-                WORKFLOW EVENT
+                WORKFLOW-EREIGNIS
               </span>
               <br />
               <div className="title is-5">
@@ -69,19 +69,19 @@ export const Component = ({
               <div className="column is-8 py-1">{workflow_event?.id}</div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">Workflow ID</div>
+              <div className="column is-3 py-1">Workflow-ID</div>
               <div className="column is-8 py-1">
                 {workflow_event?.workflow?.id}
               </div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">Workflow name</div>
+              <div className="column is-3 py-1">Workflow-Name</div>
               <div className="column is-8 py-1">
                 {workflow_event?.workflow?.name}
               </div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">Date</div>
+              <div className="column is-3 py-1">Datum</div>
               <div className="column is-8 py-1">
                 {formatDateTimeLong(workflow_event?.created_at)}
               </div>
@@ -91,11 +91,11 @@ export const Component = ({
           <TabStateProvider tabs={["Parameters", "Timeline"]}>
             <Tabs tabContainerClass="mb-1">
               <div>
-                <h2 className="title is-5 my-4">Event parameters</h2>
+                <h2 className="title is-5 my-4">Ereignisparameter</h2>
 
                 {Object.keys(workflow_event?.parameters || {}).length == 0 && (
                   <div className="notification is-default my-4 p-4 is-size-6">
-                    No parameters provided...
+                    Keine Parameter angegeben …
                   </div>
                 )}
 
@@ -126,7 +126,7 @@ export const Component = ({
               <div>
                 {(workflow_event?.records || []).length == 0 && (
                   <div className="notification is-default my-4 p-4 is-size-6">
-                    No tracing records...
+                    Keine Tracing-Einträge …
                   </div>
                 )}
 
@@ -138,7 +138,7 @@ export const Component = ({
                           <div className="p-3 is-size-7 has-text-weight-semibold has-text-grey">
                             <p className="my-1">
                               <span>
-                                Record type: <strong>{trace.key}</strong>
+                                Eintragsart: <strong>{trace.key}</strong>
                               </span>
                             </p>
                             {!!trace.record.url && (
@@ -151,7 +151,7 @@ export const Component = ({
                             {!!trace.record.request_id && (
                               <p className="my-1">
                                 <span>
-                                  Request ID:{" "}
+                                  Anfrage-ID:{" "}
                                   <strong>{trace.record.request_id}</strong>
                                 </span>
                               </p>
@@ -159,7 +159,7 @@ export const Component = ({
                             {!!trace.record.action_name && (
                               <p className="my-1">
                                 <span>
-                                  Action:{" "}
+                                  Aktion:{" "}
                                   <strong>{trace.record.action_name}</strong>
                                 </span>
                               </p>
@@ -167,7 +167,7 @@ export const Component = ({
                             {trace?.timestamp && (
                               <p className="my-1">
                                 <span>
-                                  Request Timestamp:{" "}
+                                  Zeitpunkt der Anfrage:{" "}
                                   <strong>
                                     {moment(trace.timestamp * 1000).format(
                                       "LTS",

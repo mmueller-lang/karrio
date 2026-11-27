@@ -145,7 +145,7 @@ export const CommodityEditModalProvider = ({
           <section className="modal-card-body modal-form">
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                {isNew ? "Add" : "Update"} commodity
+                {isNew ? "Hinzufügen" : "Aktualisieren"} commodity
               </span>
             </div>
             <div className="p-3 my-4"></div>
@@ -165,7 +165,7 @@ export const CommodityEditModalProvider = ({
                     <div className="columns is-multiline mb-4 px-1">
                       <LineItemInput
                         name="parent_id"
-                        label="Order Line Item"
+                        label="Bestellposition"
                         value={commodity?.parent_id}
                         onChange={loadLineItem}
                         query={query}
@@ -174,7 +174,7 @@ export const CommodityEditModalProvider = ({
                         fieldClass="mb-0 p-0"
                         wrapperClass="column is-11 pl-2 pr-0 py-1"
                         className="is-small is-fullwidth"
-                        placeholder="Link an order line item"
+                        placeholder="Bestellposition verknüpfen"
                       />
 
                       <div className="column m-0 px-0 py-1 is-flex is-align-items-flex-end">
@@ -182,7 +182,7 @@ export const CommodityEditModalProvider = ({
                           type="button"
                           className="button is-white is-small"
                           disabled={isNone(commodity?.parent_id)}
-                          title="unlink order line item"
+                          title="Verknüpfung mit Bestellposition lösen"
                           onClick={() => {
                             dispatch({ name: "parent_id", value: null });
                             setMaxQty(undefined);
@@ -199,7 +199,7 @@ export const CommodityEditModalProvider = ({
                   <div className="columns is-multiline mb-4 px-1">
                     <InputField
                       name="title"
-                      label="Title"
+                      label="Titel"
                       placeholder="IPod Nano"
                       onChange={handleChange}
                       value={commodity?.title}
@@ -214,7 +214,7 @@ export const CommodityEditModalProvider = ({
                   <div className="columns is-multiline mb-4 px-1">
                     <InputField
                       name="hs_code"
-                      label="HS code"
+                      label="Zolltarifnummer"
                       placeholder="000000"
                       onChange={handleChange}
                       value={commodity?.hs_code}
@@ -241,7 +241,7 @@ export const CommodityEditModalProvider = ({
                     />
 
                     <CountryInput
-                      label="Origin Country"
+                      label="Ursprungsland"
                       className="is-small"
                       value={commodity.origin_country}
                       onValueChange={(value) =>
@@ -256,7 +256,7 @@ export const CommodityEditModalProvider = ({
 
                   <div className="columns is-multiline mb-4 px-1">
                     <InputField
-                      label="Quantity"
+                      label="Menge"
                       name="quantity"
                       type="number"
                       min="1"
@@ -278,7 +278,7 @@ export const CommodityEditModalProvider = ({
                         className="label is-capitalized"
                         style={{ fontSize: ".8em" }}
                       >
-                        Weight
+                        Gewicht
                         <span className="icon is-small has-text-danger small-icon">
                           <i
                             className="fas fa-asterisk"
@@ -327,7 +327,7 @@ export const CommodityEditModalProvider = ({
                         className="label is-capitalized"
                         style={{ fontSize: ".8em" }}
                       >
-                        Value Amount
+                        Warenwert
                       </label>
                       <div className="field has-addons">
                         <p className="control is-expanded">
@@ -372,7 +372,7 @@ export const CommodityEditModalProvider = ({
                       label="description"
                       className="is-small"
                       fieldClass="column mb-0 is-12 px-2 py-1"
-                      placeholder="item description"
+                      placeholder="Artikelbeschreibung"
                       rows={2}
                       maxLength={100}
                       onChange={handleChange}
@@ -397,7 +397,7 @@ export const CommodityEditModalProvider = ({
                       return (
                         <>
                           <div className="is-flex is-justify-content-space-between">
-                            <h2 className="title is-6 my-3">Metadata</h2>
+                            <h2 className="title is-6 my-3">Metadaten</h2>
 
                             <button
                               type="button"
@@ -408,7 +408,7 @@ export const CommodityEditModalProvider = ({
                               <span className="icon is-small">
                                 <i className="fas fa-pen"></i>
                               </span>
-                              <span>Edit metadata</span>
+                              <span>Metadaten bearbeiten</span>
                             </button>
                           </div>
 
@@ -426,7 +426,7 @@ export const CommodityEditModalProvider = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
@@ -437,7 +437,7 @@ export const CommodityEditModalProvider = ({
                     }
                     onClick={handleSubmit}
                   >
-                    <span>{isNew ? "Add" : "Save"}</span>
+                    <span>{isNew ? "Hinzufügen" : "Speichern"}</span>
                   </button>
                 </div>
               </>

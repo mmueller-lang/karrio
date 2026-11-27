@@ -31,20 +31,20 @@ import React from "react";
 
 // Common feature options for service levels (boolean features only)
 const SERVICE_FEATURES = [
-  { value: "tracked", label: "Tracked" },
+  { value: "tracked", label: "Mit Sendungsverfolgung" },
   { value: "b2c", label: "B2C" },
   { value: "b2b", label: "B2B" },
-  { value: "signature", label: "Signature Required" },
-  { value: "insurance", label: "Insurance" },
+  { value: "signature", label: "Unterschrift erforderlich" },
+  { value: "insurance", label: "Versicherung" },
   { value: "express", label: "Express" },
-  { value: "dangerous_goods", label: "Dangerous Goods" },
-  { value: "saturday_delivery", label: "Saturday Delivery" },
-  { value: "sunday_delivery", label: "Sunday Delivery" },
+  { value: "dangerous_goods", label: "Gefahrgut" },
+  { value: "saturday_delivery", label: "Samstagszustellung" },
+  { value: "sunday_delivery", label: "Sonntagszustellung" },
   { value: "multicollo", label: "Multicollo" },
-  { value: "neighbor_delivery", label: "Neighbor Delivery" },
-  { value: "labelless", label: "Labelless" },
-  { value: "notification", label: "Notification" },
-  { value: "address_validation", label: "Address Validation" },
+  { value: "neighbor_delivery", label: "Nachbarzustellung" },
+  { value: "labelless", label: "Ohne Etikett" },
+  { value: "notification", label: "Benachrichtigung" },
+  { value: "address_validation", label: "Adressprüfung" },
 ];
 
 // Placeholder value for "not specified" options (SelectItem can't use empty string)
@@ -52,49 +52,49 @@ const NONE_VALUE = "__none__";
 
 // Transit label options (customer-facing)
 const TRANSIT_LABEL_OPTIONS = [
-  { value: NONE_VALUE, label: "Not specified" },
-  { value: "best_effort", label: "Best effort" },
-  { value: "next_day", label: "Next day" },
-  { value: "within_24h", label: "Within 24h" },
-  { value: "within_48h", label: "Within 48h" },
+  { value: NONE_VALUE, label: "Nicht angegeben" },
+  { value: "best_effort", label: "Ohne Zustellzusage" },
+  { value: "next_day", label: "Nächster Tag" },
+  { value: "within_24h", label: "Innerhalb von 24 h" },
+  { value: "within_48h", label: "Innerhalb von 48 h" },
 ];
 
 // Shipment type options
 const SHIPMENT_TYPE_OPTIONS = [
-  { value: NONE_VALUE, label: "Not specified" },
-  { value: "outbound", label: "Outbound" },
-  { value: "returns", label: "Returns" },
+  { value: NONE_VALUE, label: "Nicht angegeben" },
+  { value: "outbound", label: "Ausgehend" },
+  { value: "returns", label: "Rücksendungen" },
 ];
 
 // Age check options (string enum, not boolean)
 const AGE_CHECK_OPTIONS = [
-  { value: NONE_VALUE, label: "Not required" },
+  { value: NONE_VALUE, label: "Nicht erforderlich" },
   { value: "16", label: "16+" },
   { value: "18", label: "18+" },
 ];
 
 // First mile options
 const FIRST_MILE_OPTIONS = [
-  { value: NONE_VALUE, label: "Not specified" },
-  { value: "pick_up", label: "Pick Up" },
-  { value: "drop_off", label: "Drop Off" },
-  { value: "pick_up_and_drop_off", label: "Pick Up & Drop Off" },
+  { value: NONE_VALUE, label: "Nicht angegeben" },
+  { value: "pick_up", label: "Abholung" },
+  { value: "drop_off", label: "Einlieferung" },
+  { value: "pick_up_and_drop_off", label: "Abholung & Einlieferung" },
 ];
 
 // Last mile options
 const LAST_MILE_OPTIONS = [
-  { value: NONE_VALUE, label: "Not specified" },
-  { value: "home_delivery", label: "Home Delivery" },
-  { value: "service_point", label: "Service Point" },
-  { value: "mailbox", label: "Mailbox" },
+  { value: NONE_VALUE, label: "Nicht angegeben" },
+  { value: "home_delivery", label: "Hauszustellung" },
+  { value: "service_point", label: "Paketshop" },
+  { value: "mailbox", label: "Briefkasten" },
 ];
 
 // Form factor options
 const FORM_FACTOR_OPTIONS = [
-  { value: NONE_VALUE, label: "Not specified" },
-  { value: "parcel", label: "Parcel" },
-  { value: "mailbox", label: "Mailbox" },
-  { value: "pallet", label: "Pallet" },
+  { value: NONE_VALUE, label: "Nicht angegeben" },
+  { value: "parcel", label: "Paket" },
+  { value: "mailbox", label: "Briefkasten" },
+  { value: "pallet", label: "Palette" },
 ];
 
 // Helper to convert empty/null to NONE_VALUE for Select display
@@ -230,13 +230,13 @@ export const ServiceEditorModal = ({
 
   const tabs = React.useMemo(() => {
     const base: { id: ServiceEditorTab; label: string }[] = [
-      { id: "general", label: "General" },
-      { id: "transit", label: "Transit" },
-      { id: "features", label: "Features" },
-      { id: "logistics", label: "Logistics" },
-      { id: "limits", label: "Limits" },
+      { id: "general", label: "Allgemein" },
+      { id: "transit", label: "Laufzeit" },
+      { id: "features", label: "Merkmale" },
+      { id: "logistics", label: "Logistik" },
+      { id: "limits", label: "Grenzwerte" },
     ];
-    if (availableSurcharges.length > 0) base.push({ id: "surcharges", label: "Surcharges" });
+    if (availableSurcharges.length > 0) base.push({ id: "surcharges", label: "Zuschläge" });
     return base;
   }, [availableSurcharges.length]);
 
@@ -321,7 +321,7 @@ export const ServiceEditorModal = ({
       await onSubmit(serviceData);
       onClose();
     } catch (error) {
-      console.error("Failed to save service:", error);
+      console.error("Versandart konnte nicht gespeichert werden:", error);
     } finally {
       setLoading(false);
     }
@@ -336,9 +336,9 @@ export const ServiceEditorModal = ({
         {/* Header */}
         <DialogHeader className="px-4 py-3 border-b bg-background shrink-0">
           <DialogTitle className="text-base">
-            {isEditing ? "Edit Service" : "Add Service"}
+            {isEditing ? "Versandart bearbeiten" : "Versandart hinzufügen"}
           </DialogTitle>
-          <p className="text-xs text-muted-foreground">Configure service details and settings</p>
+          <p className="text-xs text-muted-foreground">Details und Einstellungen der Versandart konfigurieren</p>
         </DialogHeader>
 
         {/* Tab Bar */}
@@ -371,7 +371,7 @@ export const ServiceEditorModal = ({
               <div className="space-y-3">
                 {!isEditing && servicePresets.length > 0 && (
                   <div className="space-y-1.5">
-                    <Label className="text-xs">Prefill from carrier service</Label>
+                    <Label className="text-xs">Aus Versandart des Paketdienstes übernehmen</Label>
                     <Select
                       value=""
                       onValueChange={(code) => {
@@ -384,7 +384,7 @@ export const ServiceEditorModal = ({
                       }}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Select a preset..." />
+                        <SelectValue placeholder="Vorlage auswählen …" />
                       </SelectTrigger>
                       <SelectContent>
                         {servicePresets.map(p => (
@@ -396,19 +396,19 @@ export const ServiceEditorModal = ({
                 )}
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="service_name" className="text-xs">Service Name <span className="text-destructive">*</span></Label>
+                  <Label htmlFor="service_name" className="text-xs">Name der Versandart <span className="text-destructive">*</span></Label>
                   <Input
                     id="service_name"
                     value={formData.service_name}
                     onChange={(e) => handleChange("service_name", e.target.value)}
-                    placeholder="Standard Service"
+                    placeholder="Standardversand"
                     className={cn("h-9", errors.service_name && "border-destructive")}
                   />
                   {errors.service_name && <p className="text-xs text-destructive">{errors.service_name}</p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="service_code" className="text-xs">Service Code <span className="text-destructive">*</span></Label>
+                  <Label htmlFor="service_code" className="text-xs">Versandart-Code <span className="text-destructive">*</span></Label>
                   <Input
                     id="service_code"
                     value={formData.service_code}
@@ -420,7 +420,7 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="carrier_service_code" className="text-xs">Carrier Service Code</Label>
+                  <Label htmlFor="carrier_service_code" className="text-xs">Versandart-Code des Paketdienstes</Label>
                   <Input
                     id="carrier_service_code"
                     value={formData.carrier_service_code || ""}
@@ -431,7 +431,7 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="currency" className="text-xs">Currency <span className="text-destructive">*</span></Label>
+                  <Label htmlFor="currency" className="text-xs">Währung <span className="text-destructive">*</span></Label>
                   <Select
                     value={formData.currency}
                     onValueChange={(value) => handleChange("currency", value)}
@@ -450,12 +450,12 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="description" className="text-xs">Description</Label>
+                  <Label htmlFor="description" className="text-xs">Beschreibung</Label>
                   <Input
                     id="description"
                     value={formData.description || ""}
                     onChange={(e) => handleChange("description", e.target.value)}
-                    placeholder="Optional service description"
+                    placeholder="Optionale Beschreibung der Versandart"
                     className="h-9"
                   />
                 </div>
@@ -468,7 +468,7 @@ export const ServiceEditorModal = ({
                       checked={formData.domicile}
                       onCheckedChange={(checked) => handleChange("domicile", checked)}
                     />
-                    <Label htmlFor="domicile" className="text-xs cursor-pointer">National/Domestic</Label>
+                    <Label htmlFor="domicile" className="text-xs cursor-pointer">National/Inland</Label>
                   </div>
 
                   <div className="flex items-center space-x-2">
@@ -486,7 +486,7 @@ export const ServiceEditorModal = ({
                       checked={formData.active}
                       onCheckedChange={(checked) => handleChange("active", checked)}
                     />
-                    <Label htmlFor="active" className="text-xs cursor-pointer">Active</Label>
+                    <Label htmlFor="active" className="text-xs cursor-pointer">Aktiv</Label>
                   </div>
                 </div>
               </div>
@@ -496,7 +496,7 @@ export const ServiceEditorModal = ({
             {activeTab === "transit" && (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="transit_days" className="text-xs">Transit Days</Label>
+                  <Label htmlFor="transit_days" className="text-xs">Laufzeit (Tage)</Label>
                   <Input
                     id="transit_days"
                     type="number"
@@ -509,7 +509,7 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="transit_time" className="text-xs">Transit Time (hours)</Label>
+                  <Label htmlFor="transit_time" className="text-xs">Laufzeit (Stunden)</Label>
                   <Input
                     id="transit_time"
                     type="number"
@@ -523,13 +523,13 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="transit_label" className="text-xs">Transit Label</Label>
+                  <Label htmlFor="transit_label" className="text-xs">Laufzeit-Bezeichnung</Label>
                   <Select
                     value={toSelectValue(formData.transit_label)}
                     onValueChange={(value) => handleChange("transit_label", fromSelectValue(value))}
                   >
                     <SelectTrigger className="h-9">
-                      <SelectValue placeholder="Not specified" />
+                      <SelectValue placeholder="Nicht angegeben" />
                     </SelectTrigger>
                     <SelectContent>
                       {TRANSIT_LABEL_OPTIONS.map((option) => (
@@ -539,7 +539,7 @@ export const ServiceEditorModal = ({
                       ))}
                     </SelectContent>
                   </Select>
-                  <p className="text-xs text-muted-foreground">Displayed to customers in shipping rates</p>
+                  <p className="text-xs text-muted-foreground">Wird Kunden bei den Versandpreisen angezeigt</p>
                 </div>
               </div>
             )}
@@ -548,13 +548,13 @@ export const ServiceEditorModal = ({
             {activeTab === "features" && (
               <div className="space-y-4 py-2">
                 <div className="space-y-1.5">
-                  <Label className="text-xs">Service Features</Label>
-                  <p className="text-xs text-muted-foreground">Select the capabilities this service supports</p>
+                  <Label className="text-xs">Merkmale der Versandart</Label>
+                  <p className="text-xs text-muted-foreground">Funktionen auswählen, die diese Versandart unterstützt</p>
                   <MultiSelect
                     options={SERVICE_FEATURES}
                     value={formData.features || []}
                     onValueChange={(values) => handleChange("features", values)}
-                    placeholder="Select features..."
+                    placeholder="Merkmale auswählen …"
                   />
                 </div>
               </div>
@@ -564,13 +564,13 @@ export const ServiceEditorModal = ({
             {activeTab === "logistics" && (
               <div className="space-y-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="shipment_type" className="text-xs">Shipment Type</Label>
+                    <Label htmlFor="shipment_type" className="text-xs">Sendungsart</Label>
                     <Select
                       value={toSelectValue(formData.shipment_type)}
                       onValueChange={(value) => handleChange("shipment_type", fromSelectValue(value))}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Not specified" />
+                        <SelectValue placeholder="Nicht angegeben" />
                       </SelectTrigger>
                       <SelectContent>
                         {SHIPMENT_TYPE_OPTIONS.map((option) => (
@@ -583,13 +583,13 @@ export const ServiceEditorModal = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="first_mile" className="text-xs">First Mile</Label>
+                    <Label htmlFor="first_mile" className="text-xs">Erste Meile</Label>
                     <Select
                       value={toSelectValue(formData.first_mile)}
                       onValueChange={(value) => handleChange("first_mile", fromSelectValue(value))}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Not specified" />
+                        <SelectValue placeholder="Nicht angegeben" />
                       </SelectTrigger>
                       <SelectContent>
                         {FIRST_MILE_OPTIONS.map((option) => (
@@ -602,13 +602,13 @@ export const ServiceEditorModal = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="last_mile" className="text-xs">Last Mile</Label>
+                    <Label htmlFor="last_mile" className="text-xs">Letzte Meile</Label>
                     <Select
                       value={toSelectValue(formData.last_mile)}
                       onValueChange={(value) => handleChange("last_mile", fromSelectValue(value))}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Not specified" />
+                        <SelectValue placeholder="Nicht angegeben" />
                       </SelectTrigger>
                       <SelectContent>
                         {LAST_MILE_OPTIONS.map((option) => (
@@ -621,13 +621,13 @@ export const ServiceEditorModal = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="form_factor" className="text-xs">Form Factor</Label>
+                    <Label htmlFor="form_factor" className="text-xs">Sendungsform</Label>
                     <Select
                       value={toSelectValue(formData.form_factor)}
                       onValueChange={(value) => handleChange("form_factor", fromSelectValue(value))}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Not specified" />
+                        <SelectValue placeholder="Nicht angegeben" />
                       </SelectTrigger>
                       <SelectContent>
                         {FORM_FACTOR_OPTIONS.map((option) => (
@@ -640,13 +640,13 @@ export const ServiceEditorModal = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="age_check" className="text-xs">Age Check</Label>
+                    <Label htmlFor="age_check" className="text-xs">Altersprüfung</Label>
                     <Select
                       value={toSelectValue(formData.age_check)}
                       onValueChange={(value) => handleChange("age_check", fromSelectValue(value))}
                     >
                       <SelectTrigger className="h-9">
-                        <SelectValue placeholder="Not required" />
+                        <SelectValue placeholder="Nicht erforderlich" />
                       </SelectTrigger>
                       <SelectContent>
                         {AGE_CHECK_OPTIONS.map((option) => (
@@ -664,9 +664,9 @@ export const ServiceEditorModal = ({
             {activeTab === "limits" && (
               <div className="space-y-4">
                 <div className="space-y-3">
-                  <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Weight</h4>
+                  <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Gewicht</h4>
                   <div className="space-y-1.5">
-                    <Label htmlFor="min_weight" className="text-xs">Min Weight</Label>
+                    <Label htmlFor="min_weight" className="text-xs">Min. Gewicht</Label>
                     <Input
                       id="min_weight"
                       type="number"
@@ -680,7 +680,7 @@ export const ServiceEditorModal = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="max_weight" className="text-xs">Max Weight</Label>
+                    <Label htmlFor="max_weight" className="text-xs">Max. Gewicht</Label>
                     <Input
                       id="max_weight"
                       type="number"
@@ -688,13 +688,13 @@ export const ServiceEditorModal = ({
                       min="0"
                       value={formData.max_weight || ""}
                       onChange={(e) => handleChange("max_weight", e.target.value ? parseFloat(e.target.value) : null)}
-                      placeholder="No limit"
+                      placeholder="Keine Begrenzung"
                       className="h-9"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="weight_unit" className="text-xs">Weight Unit</Label>
+                    <Label htmlFor="weight_unit" className="text-xs">Gewichtseinheit</Label>
                     <Select
                       value={formData.weight_unit}
                       onValueChange={(value) => handleChange("weight_unit", value)}
@@ -714,9 +714,9 @@ export const ServiceEditorModal = ({
                 </div>
 
                 <div className="border-t border-border pt-4 space-y-3">
-                  <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Dimensions</h4>
+                  <h4 className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Maße</h4>
                   <div className="space-y-1.5">
-                    <Label htmlFor="max_length" className="text-xs">Max Length</Label>
+                    <Label htmlFor="max_length" className="text-xs">Max. Länge</Label>
                       <Input
                         id="max_length"
                         type="number"
@@ -724,13 +724,13 @@ export const ServiceEditorModal = ({
                         min="0"
                         value={formData.max_length || ""}
                         onChange={(e) => handleChange("max_length", e.target.value ? parseFloat(e.target.value) : null)}
-                        placeholder="No limit"
+                        placeholder="Keine Begrenzung"
                         className="h-9"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="max_width" className="text-xs">Max Width</Label>
+                      <Label htmlFor="max_width" className="text-xs">Max. Breite</Label>
                       <Input
                         id="max_width"
                         type="number"
@@ -738,13 +738,13 @@ export const ServiceEditorModal = ({
                         min="0"
                         value={formData.max_width || ""}
                         onChange={(e) => handleChange("max_width", e.target.value ? parseFloat(e.target.value) : null)}
-                        placeholder="No limit"
+                        placeholder="Keine Begrenzung"
                         className="h-9"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="max_height" className="text-xs">Max Height</Label>
+                      <Label htmlFor="max_height" className="text-xs">Max. Höhe</Label>
                       <Input
                         id="max_height"
                         type="number"
@@ -752,13 +752,13 @@ export const ServiceEditorModal = ({
                         min="0"
                         value={formData.max_height || ""}
                         onChange={(e) => handleChange("max_height", e.target.value ? parseFloat(e.target.value) : null)}
-                        placeholder="No limit"
+                        placeholder="Keine Begrenzung"
                         className="h-9"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="dimension_unit" className="text-xs">Dimension Unit</Label>
+                      <Label htmlFor="dimension_unit" className="text-xs">Maßeinheit</Label>
                       <Select
                         value={formData.dimension_unit}
                         onValueChange={(value) => handleChange("dimension_unit", value)}
@@ -805,7 +805,7 @@ export const ServiceEditorModal = ({
                             htmlFor={`surcharge-${surcharge.id}`}
                             className="text-xs font-medium text-foreground cursor-pointer truncate"
                           >
-                            {surcharge.name || "Unnamed surcharge"}
+                            {surcharge.name || "Unbenannter Zuschlag"}
                           </Label>
                         </div>
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
@@ -827,7 +827,7 @@ export const ServiceEditorModal = ({
                           key={surchargeId}
                           className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full"
                         >
-                          {surcharge.name || "Unnamed"}
+                          {surcharge.name || "Unbenannt"}
                           <button
                             type="button"
                             onClick={() => handleChange("surcharge_ids", (formData.surcharge_ids || []).filter((id: string) => id !== surchargeId))}
@@ -848,7 +848,7 @@ export const ServiceEditorModal = ({
         {/* Footer */}
         <DialogFooter className="px-4 py-3 border-t bg-background shrink-0">
           <Button type="button" variant="outline" size="sm" onClick={onClose}>
-            Cancel
+            Abbrechen
           </Button>
           <Button
             type="submit"
@@ -856,7 +856,7 @@ export const ServiceEditorModal = ({
             disabled={loading || !hasChanges || !formData.service_name || !formData.service_code}
             onClick={(e) => (e.preventDefault(), handleSubmit(e as any))}
           >
-            {loading ? "Saving..." : isEditing ? "Update" : "Add"} Service
+            {loading ? "Wird gespeichert …" : isEditing ? "Aktualisieren" : "Hinzufügen"} Versandart
           </Button>
         </DialogFooter>
       </DialogContent>

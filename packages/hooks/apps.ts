@@ -130,7 +130,7 @@ export function useInstalledApps(filter?: AppInstallationFilter) {
         });
         return response;
       } catch (error) {
-        console.error("Failed to fetch installed apps:", error);
+        console.error("Installierte Apps konnten nicht abgerufen werden:", error);
         return { app_installations: { edges: [] } };
       }
     },

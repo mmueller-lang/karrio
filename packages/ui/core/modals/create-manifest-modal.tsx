@@ -82,7 +82,7 @@ export const CreateManifestModal = ({
       <div className="modal-card-body modal-form" key={key}>
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Create manifest`}
+            {header || `Manifest erstellen`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -121,7 +121,7 @@ export const CreateManifestModal = ({
                 <div className="p-3 is-clickable">
                   <header className="is-flex is-justify-content-space-between">
                     <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                      ADDRESS
+                      ADRESSE
                     </span>
                   </header>
 
@@ -163,7 +163,7 @@ export const CreateManifestModal = ({
                 type="button"
                 onClick={close}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className={
@@ -175,7 +175,7 @@ export const CreateManifestModal = ({
                 type="button"
               >
                 <span>
-                  Create manifest{manifest.shipment_ids.length > 0 ? "s" : ""}
+                  Manifest erstellen{manifest.shipment_ids.length > 0 ? "s" : ""}
                 </span>
               </button>
             </div>

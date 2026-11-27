@@ -70,13 +70,13 @@ export function CarrierConnectionsTable({
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">{title}</h2>
             {onCreateNew && (
-              <Button onClick={onCreateNew}>Add Connection</Button>
+              <Button onClick={onCreateNew}>Verbindung hinzufügen</Button>
             )}
           </div>
         )}
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <p className="text-sm text-muted-foreground">No carrier connections found</p>
-          <p className="text-sm text-muted-foreground">Add a connection to get started</p>
+          <p className="text-sm text-muted-foreground">Keine Paketdienst-Verbindungen gefunden</p>
+          <p className="text-sm text-muted-foreground">Verbindung hinzufügen, um zu beginnen</p>
         </div>
       </div>
     );
@@ -88,15 +88,15 @@ export function CarrierConnectionsTable({
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">{title}</h2>
           {onCreateNew && (
-            <Button onClick={onCreateNew}>Add Connection</Button>
+            <Button onClick={onCreateNew}>Verbindung hinzufügen</Button>
           )}
         </div>
       )}
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Connection</TableHead>
-            <TableHead>Capabilities</TableHead>
+            <TableHead>Verbindung</TableHead>
+            <TableHead>Funktionen</TableHead>
             <TableHead>Status</TableHead>
             <TableHead className="w-[50px]"></TableHead>
           </TableRow>
@@ -187,10 +187,10 @@ export function CarrierConnectionsTable({
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <p className="text-sm text-muted-foreground">
-              Showing {startIndex + 1} to {Math.min(endIndex, connections.length)} of {connections.length} connections
+              Zeige {startIndex + 1} to {Math.min(endIndex, connections.length)} of {connections.length} connections
             </p>
             <div className="flex items-center space-x-2">
-              <span className="text-sm text-muted-foreground">Items per page:</span>
+              <span className="text-sm text-muted-foreground">Einträge pro Seite:</span>
               <Select
                 value={String(pageSize)}
                 onValueChange={(value) => onPageSizeChange?.(Number(value))}

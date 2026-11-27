@@ -90,7 +90,7 @@ export const SearchBar = React.forwardRef<
           results.push({
             id: item.id,
             type: 'shipment',
-            title: `Shipment ${item.tracking_number || item.id}`,
+            title: `Sendung ${item.tracking_number || item.id}`,
             subtitle: formatAddressShort(item.recipient),
             status: item.status,
             date: item.created_at,
@@ -102,7 +102,7 @@ export const SearchBar = React.forwardRef<
           results.push({
             id: item.id,
             type: 'order',
-            title: `Order ${item.order_id || item.id}`,
+            title: `Bestellung ${item.order_id || item.id}`,
             subtitle: formatAddressShort(item.shipping_to),
             status: item.status,
             date: item.created_at,
@@ -114,7 +114,7 @@ export const SearchBar = React.forwardRef<
           results.push({
             id: item.id,
             type: 'tracker',
-            title: `Tracking ${item.tracking_number || item.id}`,
+            title: `Sendungsverfolgung ${item.tracking_number || item.id}`,
             subtitle: item.delivered_to ? formatAddressShort(item.delivered_to) : undefined,
             status: item.status,
             date: item.created_at,
@@ -233,7 +233,7 @@ export const SearchBar = React.forwardRef<
           <Command shouldFilter={false}>
             <CommandList>
               {searchResults.length === 0 && debouncedValue.trim() && !isLoading && (
-                <CommandEmpty>No results found.</CommandEmpty>
+                <CommandEmpty>Keine Ergebnisse gefunden.</CommandEmpty>
               )}
 
               {searchResults.length > 0 && (

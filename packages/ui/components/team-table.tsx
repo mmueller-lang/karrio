@@ -142,7 +142,7 @@ export function TeamTable({
     if (member.is_owner) {
       badges.push(
         <Badge key="owner" variant="default" className="text-xs">
-          Owner
+          Eigentümer
         </Badge>
       );
     }
@@ -150,7 +150,7 @@ export function TeamTable({
     if (member.is_admin) {
       badges.push(
         <Badge key="admin" variant="secondary" className="text-xs">
-          Admin
+          Administrator
         </Badge>
       );
     }
@@ -158,7 +158,7 @@ export function TeamTable({
     if (!member.is_admin && !member.is_owner) {
       badges.push(
         <Badge key="viewer" variant="outline" className="text-xs">
-          View Only
+          Nur Lesen
         </Badge>
       );
     }
@@ -172,9 +172,9 @@ export function TeamTable({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[300px]">Member</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Last Login</TableHead>
+              <TableHead className="w-[300px]">Mitglied</TableHead>
+              <TableHead>Rolle</TableHead>
+              <TableHead>Letzte Anmeldung</TableHead>
               <TableHead className="w-[50px]"></TableHead>
             </TableRow>
           </TableHeader>
@@ -197,7 +197,7 @@ export function TeamTable({
                         )}
                         {member.email === currentUserEmail && (
                           <Badge variant="outline" className="text-xs px-2">
-                            You
+                            Sie
                           </Badge>
                         )}
                       </div>
@@ -219,10 +219,10 @@ export function TeamTable({
                     </span>
                   ) : member.invitation ? (
                     <Badge variant="outline" className="text-xs">
-                      Invitation sent
+                      Einladung gesendet
                     </Badge>
                   ) : (
-                    <span className="text-sm text-muted-foreground">Never</span>
+                    <span className="text-sm text-muted-foreground">Nie</span>
                   )}
                 </TableCell>
                 <TableCell>
@@ -237,7 +237,7 @@ export function TeamTable({
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
                             <MoreHorizontal className="h-4 w-4" />
-                            <span className="sr-only">Open menu</span>
+                            <span className="sr-only">Menü öffnen</span>
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
@@ -246,14 +246,14 @@ export function TeamTable({
                               <DropdownMenuItem
                                 onClick={() => handleResendClick(member.invitation!.id)}
                               >
-                                Resend invitation
+                                Einladung erneut senden
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => handleRemoveClick(member.invitation!)}
                                 className="text-destructive focus:text-destructive"
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
-                                Remove invitation
+                                Einladung entfernen
                               </DropdownMenuItem>
                             </>
                           ) : (
@@ -262,19 +262,19 @@ export function TeamTable({
                                 onClick={() => handleManageRoleClick(member)}
                               >
                                 <UserCog className="mr-2 h-4 w-4" />
-                                Manage role
+                                Rolle verwalten
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => handleToggleMemberClick(member)}
                               >
-                                {member.is_active === false ? 'Activate' : 'Suspend'} member
+                                {member.is_active === false ? 'Aktivieren' : 'Sperren'} member
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => handleRemoveMemberClick(member)}
                                 className="text-destructive focus:text-destructive"
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
-                                Remove member
+                                Mitglied entfernen
                               </DropdownMenuItem>
                             </>
                           )}
@@ -293,10 +293,10 @@ export function TeamTable({
         <span className="font-medium">{members.length} results</span>
         <div className="flex space-x-2">
           <Button variant="outline" size="sm" disabled>
-            Previous
+            Zurück
           </Button>
           <Button variant="outline" size="sm" disabled>
-            Next
+            Weiter
           </Button>
         </div>
       </div>
@@ -305,16 +305,16 @@ export function TeamTable({
         open={confirmDialogOpen}
         onOpenChange={setConfirmDialogOpen}
         title={
-          invitationToRemove ? "Remove invitation" :
-            memberToRemove ? "Remove member" :
-              memberToToggle ? (memberToToggle.currentStatus ? "Suspend member" : "Activate member") :
-                "Confirm action"
+          invitationToRemove ? "Einladung entfernen" :
+            memberToRemove ? "Mitglied entfernen" :
+              memberToToggle ? (memberToToggle.currentStatus ? "Mitglied sperren" : "Mitglied aktivieren") :
+                "Aktion bestätigen"
         }
         description={
-          invitationToRemove ? `Are you sure you want to remove the invitation for ${invitationToRemove.email}? This action cannot be undone.` :
-            memberToRemove ? `Are you sure you want to remove ${memberToRemove.email} from the organization? This action cannot be undone.` :
-              memberToToggle ? `Are you sure you want to ${memberToToggle.currentStatus ? 'suspend' : 'activate'} ${memberToToggle.email}?` :
-                "Are you sure you want to perform this action?"
+          invitationToRemove ? `Einladung für ${invitationToRemove.email} wirklich entfernen? Diese Aktion kann nicht rückgängig gemacht werden.` :
+            memberToRemove ? `${memberToRemove.email} wirklich aus der Organisation entfernen? Diese Aktion kann nicht rückgängig gemacht werden.` :
+              memberToToggle ? `${memberToToggle.email} wirklich ${memberToToggle.currentStatus ? 'sperren' : 'aktivieren'}?` :
+                "Diese Aktion wirklich ausführen?"
         }
         confirmLabel={
           invitationToRemove ? "Remove" :

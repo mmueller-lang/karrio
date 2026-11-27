@@ -98,7 +98,7 @@ function parseMessage(msg: any):
         const details = Object.entries(validation)
           .map(([field, messages]) => `${field}: ${(messages as string[]).join(" ")}`)
           .join("\n");
-        return { title: err.message || "Error", description: details || undefined, variant: "destructive" };
+        return { title: err.message || "Fehler", description: details || undefined, variant: "destructive" };
       });
     }
     // REST API messages array (like tracker creation errors)
@@ -121,7 +121,7 @@ function parseMessage(msg: any):
     }
     if (msg?.message) {
       console.log("Processing simple message:", msg.message);
-      return [{ title: "Error", description: msg.message, variant: "destructive" }];
+      return [{ title: "Fehler", description: msg.message, variant: "destructive" }];
     }
     console.log("Falling back to formatMessage");
     const result = formatMessage(msg);

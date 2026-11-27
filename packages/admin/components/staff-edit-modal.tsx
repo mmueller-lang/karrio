@@ -110,10 +110,10 @@ export function StaffEditModal({
         {/* Sticky Header */}
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
           <DialogTitle>
-            Edit User
+            Benutzer bearbeiten
           </DialogTitle>
           <DialogDescription>
-            Update user details and permissions for {user?.email}
+            Benutzerdaten und Berechtigungen aktualisieren für {user?.email}
           </DialogDescription>
         </DialogHeader>
 
@@ -124,18 +124,18 @@ export function StaffEditModal({
               {/* Basic Information */}
               <div className="space-y-3">
                 <div className="space-y-2">
-                  <Label htmlFor="edit_full_name">Full Name</Label>
+                  <Label htmlFor="edit_full_name">Vollständiger Name</Label>
                   <Input
                     id="edit_full_name"
                     name="full_name"
                     value={formData.full_name}
                     onChange={(e) => setFormData(prev => ({ ...prev, full_name: e.target.value }))}
-                    placeholder="Enter full name"
+                    placeholder="Vollständigen Namen eingeben"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Email Address</Label>
+                  <Label>E-Mail-Adresse</Label>
                   <Input
                     value={user?.email || ""}
                     disabled
@@ -146,12 +146,12 @@ export function StaffEditModal({
 
               {/* Account Status - Compact switches */}
               <div className="space-y-3">
-                <h3 className="text-sm font-medium">Account Settings</h3>
+                <h3 className="text-sm font-medium">Kontoeinstellungen</h3>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between py-1">
                     <Label htmlFor="edit_is_active" className="flex flex-col cursor-pointer">
-                      <span className="text-sm">Active Account</span>
-                      <span className="text-xs text-muted-foreground font-normal">User can log in</span>
+                      <span className="text-sm">Aktives Konto</span>
+                      <span className="text-xs text-muted-foreground font-normal">Benutzer kann sich anmelden</span>
                     </Label>
                     <Switch
                       id="edit_is_active"
@@ -161,8 +161,8 @@ export function StaffEditModal({
                   </div>
                   <div className="flex items-center justify-between py-1">
                     <Label htmlFor="edit_is_staff" className="flex flex-col cursor-pointer">
-                      <span className="text-sm">Staff Status</span>
-                      <span className="text-xs text-muted-foreground font-normal">Access admin interface</span>
+                      <span className="text-sm">Mitarbeiterstatus</span>
+                      <span className="text-xs text-muted-foreground font-normal">Zugriff auf Admin-Oberfläche</span>
                     </Label>
                     <Switch
                       id="edit_is_staff"
@@ -173,7 +173,7 @@ export function StaffEditModal({
                   <div className="flex items-center justify-between py-1">
                     <Label htmlFor="edit_is_superuser" className="flex flex-col cursor-pointer">
                       <span className="text-sm">Superuser</span>
-                      <span className="text-xs text-muted-foreground font-normal">All permissions</span>
+                      <span className="text-xs text-muted-foreground font-normal">Alle Berechtigungen</span>
                     </Label>
                     <Switch
                       id="edit_is_superuser"
@@ -188,7 +188,7 @@ export function StaffEditModal({
               {permissionGroups.length > 0 && !formData.is_superuser && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-medium">Permission Groups</h3>
+                    <h3 className="text-sm font-medium">Berechtigungsgruppen</h3>
                     <button
                       type="button"
                       onClick={() => {
@@ -203,7 +203,7 @@ export function StaffEditModal({
                       }}
                       className="text-xs text-primary hover:underline"
                     >
-                      {formData.permissions.length === permissionGroups.length ? 'Clear All' : 'Select All'}
+                      {formData.permissions.length === permissionGroups.length ? 'Alle entfernen' : 'Alle auswählen'}
                     </button>
                   </div>
                   <div className="border rounded-md">
@@ -239,11 +239,11 @@ export function StaffEditModal({
                 <div className="pt-2 border-t">
                   <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
                     <div>
-                      <span className="font-medium">Created:</span> {new Date(user.date_joined).toLocaleDateString()}
+                      <span className="font-medium">Erstellt:</span> {new Date(user.date_joined).toLocaleDateString()}
                     </div>
                     {user.last_login && (
                       <div>
-                        <span className="font-medium">Last login:</span> {new Date(user.last_login).toLocaleDateString()}
+                        <span className="font-medium">Letzte Anmeldung:</span> {new Date(user.last_login).toLocaleDateString()}
                       </div>
                     )}
                   </div>
@@ -259,16 +259,16 @@ export function StaffEditModal({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent mr-2" />
-                  Updating...
+                  Wird aktualisiert …
                 </>
               ) : (
-                "Save Changes"
+                "Änderungen speichern"
               )}
             </Button>
           </DialogFooter>

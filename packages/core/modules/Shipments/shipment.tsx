@@ -133,7 +133,7 @@ export const ShipmentComponent = ({
       });
       notifier.notify({
         type: NotificationType.success,
-        message: `document updloaded successfully`,
+        message: `Dokument erfolgreich hochgeladen`,
       });
       if (!!$fileInput.current) $fileInput.current.value = "";
       setSelectValue("other");
@@ -163,12 +163,12 @@ export const ShipmentComponent = ({
 
       notifier.notify({
         type: NotificationType.success,
-        message: "Metadata updated successfully",
+        message: "Metadaten erfolgreich aktualisiert",
       });
     } catch (error) {
       notifier.notify({
         type: NotificationType.error,
-        message: "Failed to update metadata",
+        message: "Metadaten konnten nicht aktualisiert werden",
       });
     }
   };
@@ -190,7 +190,7 @@ export const ShipmentComponent = ({
                 href="/shipments"
                 className="text-sm font-semibold text-blue-600 tracking-wide hover:text-blue-800 transition-colors duration-150 flex items-center gap-1"
               >
-                Shipments <i className="fas fa-chevron-right text-xs"></i>
+                Sendungen <i className="fas fa-chevron-right text-xs"></i>
               </AppLink>
               <div className="flex items-center gap-2">
                 <div className="flex items-baseline gap-1">
@@ -199,7 +199,7 @@ export const ShipmentComponent = ({
                       ? Number(shipment.selected_rate.total_charge).toFixed(2)
                       : (shipment.status === "created" ? "0.00"
                         : shipment.status === "draft" ? "DRAFT"
-                          : "UNFULFILLED")}
+                          : "OFFEN")}
                   </span>
                   {shipment.selected_rate?.currency && (
                     <span className="text-3xl text-gray-600">
@@ -264,17 +264,17 @@ export const ShipmentComponent = ({
                 <div className={isSheet ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-3'}>
                   <div className="space-y-3">
                     <div>
-                      <div className="text-xs mb-1 font-bold">Shipment ID</div>
-                      <CopiableLink text={shipment.id as string} title="Copy ID" variant="outline" />
+                      <div className="text-xs mb-1 font-bold">Sendungs-ID</div>
+                      <CopiableLink text={shipment.id as string} title="ID kopieren" variant="outline" />
                     </div>
                     {trackerId && (
                       <div>
-                        <div className="text-xs mb-1 font-bold">Tracker ID</div>
-                        <CopiableLink text={trackerId} title="Copy Tracker ID" variant="outline" />
+                        <div className="text-xs mb-1 font-bold">Sendungsverfolgungs-ID</div>
+                        <CopiableLink text={trackerId} title="Sendungsverfolgungs-ID kopieren" variant="outline" />
                       </div>
                     )}
                     <div>
-                      <div className="text-xs mb-1 font-bold">Shipment method</div>
+                      <div className="text-xs mb-1 font-bold">Versandmethode</div>
                       <div className="flex items-center">
                         <CarrierImage
                           carrier_name={(shipment.meta.custom_carrier_name || shipment.meta.carrier) as string}
@@ -304,7 +304,7 @@ export const ShipmentComponent = ({
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs mb-1 font-bold">Service Level</div>
+                      <div className="text-xs mb-1 font-bold">Servicelevel</div>
                       <div className="text-sm font-medium">
                         {formatRef(
                           ((shipment.meta as any)?.service_name ||
@@ -313,14 +313,14 @@ export const ShipmentComponent = ({
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs mb-1 font-bold">Rate Provider</div>
+                      <div className="text-xs mb-1 font-bold">Tarifanbieter</div>
                       <div className="text-sm text-blue-600 font-medium">
                         {formatRef(shipment.meta.ext as string)}
                       </div>
                     </div>
                     {!isNone(shipment.reference) && (
                       <div>
-                        <div className="text-xs mb-1 font-bold">Reference</div>
+                        <div className="text-xs mb-1 font-bold">Referenz</div>
                         <div className="text-sm font-medium">
                           {shipment.reference}
                         </div>
@@ -328,32 +328,32 @@ export const ShipmentComponent = ({
                     )}
                     {(shipment as any).request_id && (
                       <div>
-                        <div className="text-xs mb-1 font-bold">Request ID</div>
-                        <CopiableLink text={(shipment as any).request_id} title="Copy Request ID" variant="outline" />
+                        <div className="text-xs mb-1 font-bold">Anfrage-ID</div>
+                        <CopiableLink text={(shipment as any).request_id} title="Anfrage-ID kopieren" variant="outline" />
                       </div>
                     )}
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <div className="text-xs mb-1 font-bold">Tracking Number</div>
+                      <div className="text-xs mb-1 font-bold">Sendungsnummer</div>
                       <div className="text-sm font-medium text-blue-600">
                         {shipment.tracking_number as string}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs mb-1 font-bold">Ship At</div>
+                      <div className="text-xs mb-1 font-bold">Versand am</div>
                       <div className="text-sm font-medium">
                         {formatDateTime(shipment.options.shipping_date)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs mb-1 font-bold">Created At</div>
+                      <div className="text-xs mb-1 font-bold">Erstellt am</div>
                       <div className="text-sm font-medium">
                         {formatDateTime(shipment.created_at)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs mb-1 font-bold">Last update</div>
+                      <div className="text-xs mb-1 font-bold">Letzte Änderung</div>
                       <div className="text-sm">{formatDateTime(shipment.updated_at)}</div>
                     </div>
                   </div>
@@ -361,11 +361,11 @@ export const ShipmentComponent = ({
 
                 {/* Metadata Section - Part of sidebar on desktop only */}
                 <div className={isSheet ? "hidden" : "hidden lg:block mt-6"}>
-                  <h4 className="text-xl font-semibold mb-3">Metadata</h4>
+                  <h4 className="text-xl font-semibold mb-3">Metadaten</h4>
                   <EnhancedMetadataEditor
                     value={shipment.metadata || {}}
                     onChange={handleMetadataChange}
-                    placeholder="No metadata configured"
+                    placeholder="Keine Metadaten konfiguriert"
                     emptyStateMessage="Add key-value pairs to configure metadata"
                     allowEdit={true}
                     showTypeInference={true}
@@ -381,14 +381,14 @@ export const ShipmentComponent = ({
               {!isNone(shipment.tracker) && (
                 <>
                   <div className="flex justify-between items-center my-4">
-                    <h2 className="text-xl font-semibold">Recent Activity</h2>
+                    <h2 className="text-xl font-semibold">Letzte Aktivitäten</h2>
                     <a
                       className="text-xs text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1"
                       href={`/tracking/${shipment.tracker_id}`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      Tracking details
+                      Verfolgungsdetails
                       <i className="fas fa-external-link-alt text-xs"></i>
                     </a>
                   </div>
@@ -405,7 +405,7 @@ export const ShipmentComponent = ({
               {!isNone(shipment.selected_rate) &&
                 (shipment.selected_rate?.extra_charges || []).length > 0 && (
                   <>
-                    <h2 className="text-xl font-semibold my-4">Charges breakdown</h2>
+                    <h2 className="text-xl font-semibold my-4">Kostenaufstellung</h2>
 
                     <div className="mt-1 mb-6">
                       <div className="space-y-2">
@@ -415,7 +415,7 @@ export const ShipmentComponent = ({
                             <div key={index}>
                               <div className="flex justify-between items-center">
                                 <span className="text-sm text-gray-900">
-                                  {charge?.name || 'Charge'}
+                                  {charge?.name || 'Gebühr'}
                                 </span>
                                 <div className="text-sm text-gray-900 text-right">
                                   <span className="mr-1">{charge?.amount}</span>
@@ -439,7 +439,7 @@ export const ShipmentComponent = ({
                         {/* Total line */}
                         <div className="flex justify-between items-center">
                           <span className="text-sm font-semibold text-gray-900">
-                            Total
+                            Gesamt
                           </span>
                           <div className="text-sm font-semibold text-gray-900 text-right">
                             <span className="mr-1">
@@ -463,7 +463,7 @@ export const ShipmentComponent = ({
                 shipment.selected_rate_carrier?.carrier_id ||
                 shipment.selected_rate_carrier?.carrier_name) && (
                   <>
-                    <h2 className="text-xl font-semibold my-4">Connection Details</h2>
+                    <h2 className="text-xl font-semibold my-4">Verbindungsdetails</h2>
                     <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                     <div className="mt-3 mb-6">
@@ -471,7 +471,7 @@ export const ShipmentComponent = ({
                         <div className="space-y-2">
                           {/* Connection ID */}
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Connection ID</div>
+                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Verbindungs-ID</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.selected_rate_carrier?.connection_id || '-'}
                             </div>
@@ -479,7 +479,7 @@ export const ShipmentComponent = ({
 
                           {/* Carrier ID */}
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Carrier ID</div>
+                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Paketdienst-ID</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.selected_rate_carrier?.carrier_id || '-'}
                             </div>
@@ -487,7 +487,7 @@ export const ShipmentComponent = ({
 
                           {/* Type */}
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Type</div>
+                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Art</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.selected_rate_carrier?.carrier_name || '-'}
                             </div>
@@ -495,7 +495,7 @@ export const ShipmentComponent = ({
 
                           {/* Provider */}
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Provider</div>
+                            <div className="text-xs font-bold xl:w-32 mb-1 xl:mb-0">Anbieter</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.selected_rate_carrier?.carrier_code || '-'}
                             </div>
@@ -509,7 +509,7 @@ export const ShipmentComponent = ({
               {/* Return Shipment section */}
               {!isNone(shipment.return_shipment) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Return Shipment</h2>
+                  <h2 className="text-xl font-semibold my-4">Rücksendung</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -517,7 +517,7 @@ export const ShipmentComponent = ({
                       <div className="space-y-2">
                         {shipment.return_shipment?.tracking_number && (
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Tracking Number</div>
+                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Sendungsnummer</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.return_shipment.tracking_url ? (
                                 <a
@@ -537,7 +537,7 @@ export const ShipmentComponent = ({
 
                         {shipment.return_shipment?.shipment_identifier && (
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Shipment ID</div>
+                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Sendungs-ID</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.return_shipment.shipment_identifier}
                             </div>
@@ -546,7 +546,7 @@ export const ShipmentComponent = ({
 
                         {shipment.return_shipment?.service && (
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Service</div>
+                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Versandart</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.return_shipment.service}
                             </div>
@@ -555,7 +555,7 @@ export const ShipmentComponent = ({
 
                         {shipment.return_shipment?.reference && (
                           <div className="flex flex-col xl:flex-row xl:items-center">
-                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Reference</div>
+                            <div className="text-xs font-bold xl:w-36 mb-1 xl:mb-0">Referenz</div>
                             <div className="text-sm font-medium break-all">
                               {shipment.return_shipment.reference}
                             </div>
@@ -568,7 +568,7 @@ export const ShipmentComponent = ({
               )}
 
               {/* Summary section */}
-              <h2 className="text-xl font-semibold my-4">Summary</h2>
+              <h2 className="text-xl font-semibold my-4">Zusammenfassung</h2>
               <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
               <div className="mt-3 mb-6">
@@ -576,7 +576,7 @@ export const ShipmentComponent = ({
                   {/* Shipping To section */}
                   <div className="text-base py-1">
                     <p className="text-base font-semibold tracking-wide my-2">
-                      Shipped To
+                      Versendet an
                     </p>
 
                     <AddressDescription address={shipment.recipient} />
@@ -586,7 +586,7 @@ export const ShipmentComponent = ({
                   {!isNone(shipment.shipper) && (
                     <div className="text-base py-1">
                       <p className="text-base font-semibold tracking-wide my-2">
-                        Shipped From
+                        Versendet von
                       </p>
 
                       <AddressDescription address={shipment.shipper} />
@@ -596,7 +596,7 @@ export const ShipmentComponent = ({
               </div>
 
               {/* Parcels section */}
-              <h2 className="text-xl font-semibold my-4">Parcels</h2>
+              <h2 className="text-xl font-semibold my-4">Pakete</h2>
               <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
               <div className="mt-3 mb-6">
@@ -648,7 +648,7 @@ export const ShipmentComponent = ({
               {/* Customs Declaration section */}
               {!isNone(shipment.customs) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Customs Declaration</h2>
+                  <h2 className="text-xl font-semibold my-4">Zollanmeldung</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -666,7 +666,7 @@ export const ShipmentComponent = ({
                 (shipment.customs?.commodities || []).length > 0 && (
                   <>
                     <h2 className="text-xl font-semibold my-4">
-                      Commodities{" "}
+                      Waren{" "}
                       <span className="text-lg">
                         (
                         {(shipment.customs?.commodities || []).reduce(
@@ -693,14 +693,14 @@ export const ShipmentComponent = ({
 
               {/* Metadata Section - Mobile only, positioned before timeline */}
               <div className={isSheet ? "" : "lg:hidden"}>
-                <h2 className="text-xl font-semibold my-4">Metadata</h2>
+                <h2 className="text-xl font-semibold my-4">Metadaten</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 <div className="my-4">
                   <EnhancedMetadataEditor
                     value={shipment.metadata || {}}
                     onChange={handleMetadataChange}
-                    placeholder="No metadata configured"
+                    placeholder="Keine Metadaten konfiguriert"
                     emptyStateMessage="Add key-value pairs to configure metadata"
                     allowEdit={true}
                     showTypeInference={true}
@@ -712,7 +712,7 @@ export const ShipmentComponent = ({
           </div>
 
           {/* Activity Timeline section */}
-          <h2 className="text-xl font-semibold my-4">Activity</h2>
+          <h2 className="text-xl font-semibold my-4">Verlauf</h2>
           <ActivityTimeline
             logs={logs}
             events={events}
@@ -724,8 +724,8 @@ export const ShipmentComponent = ({
       {query.isFetched && isNone(shipment) && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm my-6">
           <div className="p-6 text-center">
-            <p>Uh Oh!</p>
-            <p>{"We couldn't find any shipment with that reference"}</p>
+            <p>Hoppla!</p>
+            <p>{"Keine Sendung mit dieser Referenz gefunden"}</p>
           </div>
         </div>
       )}

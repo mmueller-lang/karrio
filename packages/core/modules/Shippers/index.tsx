@@ -50,7 +50,7 @@ type Column = {
 const COLUMNS: Column[] = [
   {
     id: "name",
-    label: "Organization",
+    label: "Organisation",
     accessor: (account) => (
       <div className="flex items-center gap-3">
         <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
@@ -66,7 +66,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "members",
-    label: "Members",
+    label: "Mitglieder",
     accessor: (account) => (
       <span className="text-sm text-gray-600">{account.usage?.members || 0}</span>
     ),
@@ -74,7 +74,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_shipments",
-    label: "Shipments",
+    label: "Sendungen",
     accessor: (account) => (
       <span className="text-sm text-gray-600">{(account.usage?.total_shipments || 0).toLocaleString()}</span>
     ),
@@ -82,7 +82,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_addons_charges",
-    label: "Addons Charges",
+    label: "Zusatzgebühren",
     accessor: (account) => (
       <span className="text-sm text-gray-600">${(account.usage?.total_addons_charges || 0).toLocaleString()}</span>
     ),
@@ -90,7 +90,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_shipping_spend",
-    label: "Shipping Spend",
+    label: "Versandkosten",
     accessor: (account) => (
       <span className="font-medium text-gray-900">${(account.usage?.total_shipping_spend || 0).toLocaleString()}</span>
     ),
@@ -98,7 +98,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_requests",
-    label: "API Requests",
+    label: "API-Anfragen",
     accessor: (account) => (
       <span className="text-sm text-gray-600">{(account.usage?.total_requests || 0).toLocaleString()}</span>
     ),
@@ -106,7 +106,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_trackers",
-    label: "Trackers",
+    label: "Sendungsverfolgungen",
     accessor: (account) => (
       <span className="text-sm text-gray-600">{(account.usage?.total_trackers || 0).toLocaleString()}</span>
     ),
@@ -114,7 +114,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "unfulfilled_orders",
-    label: "Pending Orders",
+    label: "Offene Bestellungen",
     accessor: (account) => {
       const unfulfilled = account.usage?.unfulfilled_orders || 0;
       return unfulfilled > 0 ? (
@@ -127,7 +127,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "total_errors",
-    label: "Errors",
+    label: "Fehler",
     accessor: (account) => {
       const errors = account.usage?.total_errors || 0;
       return errors > 0 ? (
@@ -148,7 +148,7 @@ const COLUMNS: Column[] = [
   },
   {
     id: "created",
-    label: "Connected",
+    label: "Verbunden",
     accessor: (account) => (
       <span className="text-sm text-gray-600">
         {new Date(account.created || Date.now()).toLocaleDateString()}
@@ -192,32 +192,32 @@ export default function ShippersAccounts() {
   } = useOrganizationAccountMutation();
 
   const handleCreateSuccess = () => {
-    toast({ title: "Organization created successfully" });
+    toast({ title: "Organisation erfolgreich angelegt" });
     setIsCreateOpen(false);
   };
 
   const handleUpdateSuccess = () => {
-    toast({ title: "Organization updated successfully" });
+    toast({ title: "Organisation erfolgreich aktualisiert" });
     setIsEditOpen(false);
     setSelectedAccount(null);
   };
 
   const handleDisableSuccess = () => {
-    toast({ title: "Organization disabled successfully" });
+    toast({ title: "Organisation erfolgreich deaktiviert" });
     setIsDisableOpen(false);
     setSelectedAccount(null);
   };
 
   const handleDeleteSuccess = () => {
-    toast({ title: "Organization deleted successfully" });
+    toast({ title: "Organisation erfolgreich gelöscht" });
     setIsDeleteOpen(false);
     setSelectedAccount(null);
   };
 
   const handleError = (error: any, action: string) => {
     toast({
-      title: `Failed to ${action} organization`,
-      description: error.message || "An error occurred",
+      title: `Organisation: ${action} fehlgeschlagen`,
+      description: error.message || "Ein Fehler ist aufgetreten",
       variant: "destructive",
     });
   };
@@ -307,16 +307,16 @@ export default function ShippersAccounts() {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">
-            Shippers Accounts
+            Absenderkonten
           </h1>
           <p className="text-muted-foreground">
-            Manage and monitor all shippers using your shipping platform
+            Alle Absender auf der Versandplattform verwalten und überwachen
           </p>
         </div>
         <Button asChild>
           <AppLink href="/shippers/overview">
             <Eye className="h-4 w-4 mr-2" />
-            System Overview
+            Systemübersicht
           </AppLink>
         </Button>
       </div>
@@ -325,7 +325,7 @@ export default function ShippersAccounts() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Organizations</p>
+            <p className="text-sm text-gray-600">Organisationen</p>
             <p className="text-2xl font-semibold text-gray-900">
               {summaryStats.activeOrgs} / {accounts.length}
             </p>
@@ -334,28 +334,28 @@ export default function ShippersAccounts() {
 
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total Members</p>
+            <p className="text-sm text-gray-600">Mitglieder gesamt</p>
             <p className="text-2xl font-semibold text-gray-900">{summaryStats.totalMembers.toLocaleString()}</p>
           </CardContent>
         </Card>
 
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total Shipments</p>
+            <p className="text-sm text-gray-600">Sendungen gesamt</p>
             <p className="text-2xl font-semibold text-gray-900">{summaryStats.totalShipments.toLocaleString()}</p>
           </CardContent>
         </Card>
 
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total Addons Charges</p>
+            <p className="text-sm text-gray-600">Zusatzgebühren gesamt</p>
             <p className="text-2xl font-semibold text-gray-900">${summaryStats.totalAddonsCharges.toLocaleString()}</p>
           </CardContent>
         </Card>
 
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-gray-600">Total Spend</p>
+            <p className="text-sm text-gray-600">Gesamtkosten</p>
             <p className="text-2xl font-semibold text-gray-900">${summaryStats.totalSpend.toLocaleString()}</p>
           </CardContent>
         </Card>
@@ -364,12 +364,12 @@ export default function ShippersAccounts() {
       {/* Organizations Table */}
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-          <h2 className="text-lg font-medium text-gray-900">All organizations</h2>
+          <h2 className="text-lg font-medium text-gray-900">Alle Organisationen</h2>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm">
-                  <span className="mr-2">Columns</span>
+                  <span className="mr-2">Spalten</span>
                   <span className="w-4 h-4">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -400,19 +400,19 @@ export default function ShippersAccounts() {
 
             <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
               <DialogTrigger asChild>
-                <Button size="sm">Add Organization</Button>
+                <Button size="sm">Organisation hinzufügen</Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Create New Organization</DialogTitle>
+                  <DialogTitle>Neue Organisation anlegen</DialogTitle>
                   <DialogDescription>
-                    Create a new organization account on your platform.
+                    Neues Organisationskonto auf der Plattform anlegen.
                   </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleCreate} className="space-y-4">
                   <div className="space-y-2 p-4 pb-8">
-                    <Label htmlFor="name">Organization Name</Label>
-                    <Input id="name" name="name" required placeholder="Enter organization name" />
+                    <Label htmlFor="name">Name der Organisation</Label>
+                    <Input id="name" name="name" required placeholder="Name der Organisation eingeben" />
                   </div>
                   <DialogFooter>
                     <Button
@@ -420,8 +420,8 @@ export default function ShippersAccounts() {
                       disabled={createOrganizationAccount.isLoading}
                     >
                       {createOrganizationAccount.isLoading
-                        ? "Creating..."
-                        : "Create Organization"}
+                        ? "Wird angelegt …"
+                        : "Organisation anlegen"}
                     </Button>
                   </DialogFooter>
                 </form>
@@ -435,10 +435,10 @@ export default function ShippersAccounts() {
             <div className="text-center py-12">
               <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-500 mb-2">
-                No organizations found
+                Keine Organisationen gefunden
               </h3>
               <p className="text-sm text-gray-400">
-                Create an organization to get started
+                Organisation anlegen, um zu beginnen
               </p>
             </div>
           ) : (
@@ -473,14 +473,14 @@ export default function ShippersAccounts() {
                               className="h-8 w-8 p-0 hover:bg-muted"
                             >
                               <MoreHorizontal className="h-4 w-4" />
-                              <span className="sr-only">Open menu</span>
+                              <span className="sr-only">Menü öffnen</span>
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem asChild>
                               <AppLink href={`/shippers/accounts/${account.id}`}>
                                 <Eye className="mr-2 h-4 w-4" />
-                                View Details
+                                Details anzeigen
                               </AppLink>
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -497,7 +497,7 @@ export default function ShippersAccounts() {
         {currentAccounts.length > 0 && (
           <div className="flex items-center justify-between pt-4">
             <p className="text-sm text-gray-600">
-              Showing {startIndex + 1} to {Math.min(endIndex, accounts.length)} of{" "}
+              Zeige {startIndex + 1} to {Math.min(endIndex, accounts.length)} of{" "}
               {accounts.length} organizations
             </p>
             <div className="flex items-center space-x-2">
@@ -507,7 +507,7 @@ export default function ShippersAccounts() {
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -517,7 +517,7 @@ export default function ShippersAccounts() {
                 }
                 disabled={currentPage === totalPages}
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -540,9 +540,9 @@ export default function ShippersAccounts() {
           {selectedAccount && (
             <>
               <DialogHeader className="p-4 pb-2">
-                <DialogTitle>Edit Organization</DialogTitle>
+                <DialogTitle>Organisation bearbeiten</DialogTitle>
                 <DialogDescription>
-                  Update organization details.
+                  Organisationsdetails aktualisieren.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleUpdate} className="space-y-4">
@@ -561,8 +561,8 @@ export default function ShippersAccounts() {
                     disabled={updateOrganizationAccount.isLoading}
                   >
                     {updateOrganizationAccount.isLoading
-                      ? "Saving..."
-                      : "Save Changes"}
+                      ? "Wird gespeichert …"
+                      : "Änderungen speichern"}
                   </Button>
                 </DialogFooter>
               </form>
@@ -587,11 +587,11 @@ export default function ShippersAccounts() {
             <>
               <DialogHeader>
                 <DialogTitle>
-                  {selectedAccount.is_active ? "Disable" : "Enable"} Organization
+                  {selectedAccount.is_active ? "Deaktivieren" : "Aktivieren"} Organisation
                 </DialogTitle>
                 <DialogDescription>
-                  Are you sure you want to {selectedAccount.is_active ? "disable" : "enable"} {selectedAccount.name}?
-                  {selectedAccount.is_active && " This will prevent the organization from accessing the platform."}
+                  Möchten Sie wirklich {selectedAccount.is_active ? "disable" : "enable"} {selectedAccount.name}?
+                  {selectedAccount.is_active && " Dadurch verliert die Organisation den Zugriff auf die Plattform."}
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
@@ -599,7 +599,7 @@ export default function ShippersAccounts() {
                   variant="outline"
                   onClick={() => setIsDisableOpen(false)}
                 >
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button
                   variant={selectedAccount.is_active ? "destructive" : "default"}
@@ -608,7 +608,7 @@ export default function ShippersAccounts() {
                 >
                   {disableOrganizationAccount.isLoading
                     ? `${selectedAccount.is_active ? "Disabling" : "Enabling"}...`
-                    : `${selectedAccount.is_active ? "Disable" : "Enable"} Organization`}
+                    : `Organisation: ${selectedAccount.is_active ? "Disable" : "Enable"}`}
                 </Button>
               </DialogFooter>
             </>
@@ -631,10 +631,9 @@ export default function ShippersAccounts() {
           {selectedAccount && (
             <>
               <DialogHeader>
-                <DialogTitle>Delete Organization</DialogTitle>
+                <DialogTitle>Organisation löschen</DialogTitle>
                 <DialogDescription>
-                  Are you sure you want to delete {selectedAccount.name}? This
-                  action cannot be undone and will permanently remove all data.
+                  Wirklich löschen: {selectedAccount.name}? Dies kann nicht rückgängig gemacht werden und entfernt dauerhaft alle Daten.
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
@@ -642,7 +641,7 @@ export default function ShippersAccounts() {
                   variant="outline"
                   onClick={() => setIsDeleteOpen(false)}
                 >
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button
                   variant="destructive"
@@ -650,8 +649,8 @@ export default function ShippersAccounts() {
                   disabled={deleteOrganizationAccount.isLoading}
                 >
                   {deleteOrganizationAccount.isLoading
-                    ? "Deleting..."
-                    : "Delete Organization"}
+                    ? "Wird gelöscht …"
+                    : "Organisation löschen"}
                 </Button>
               </DialogFooter>
             </>

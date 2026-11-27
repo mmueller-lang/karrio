@@ -64,21 +64,21 @@ function AcceptInvitePage() {
             {query.isFetched && (query.error || !organization_invitation) && (
               <Alert variant="destructive">
                 <AlertDescription>
-                  Error, invalid or expired organization invitation token!
+                  Fehler: ungültiges oder abgelaufenes Einladungstoken der Organisation!
                 </AlertDescription>
               </Alert>
             )}
 
-            {organization_invitation && <p>Redirecting...</p>}
+            {organization_invitation && <p>Weiterleitung …</p>}
           </CardContent>
         </Card>
       </div>
 
       {query.error ? (
         <div className="my-4 text-center text-sm">
-          Return to {" "}
+          Zurück zu {" "}
           <Link href="/signin" className="font-semibold text-primary hover:underline">
-            Sign in
+            Anmelden
           </Link>
         </div>
       ) : null}

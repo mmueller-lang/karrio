@@ -43,27 +43,27 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Navigation items based on Karrio features - matching expanded-sidebar.tsx exactly
   const navMain = [
     {
-      title: "Home",
+      title: "Start",
       url: "/",
       icon: Home,
     },
     {
-      title: "Shipments",
+      title: "Sendungen",
       url: "/shipments",
       icon: Truck,
     },
     {
-      title: "Pickups",
+      title: "Abholungen",
       url: "/pickups",
       icon: Package,
     },
     {
-      title: "Trackers",
+      title: "Sendungsverfolgungen",
       url: "/trackers",
       icon: MapPin,
     },
     ...(metadata?.ORDERS_MANAGEMENT ? [{
-      title: "Orders",
+      title: "Bestellungen",
       url: "/orders",
       icon: Inbox,
     }] : []),
@@ -72,12 +72,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Resources items (moved from submenu to main nav)
   const productItems = [
     {
-      title: "Connections",
+      title: "Verbindungen",
       url: "/connections",
       icon: List,
     },
     ...(metadata?.SHIPPING_RULES ? [{
-      title: "Shipping Rules",
+      title: "Versandregeln",
       url: "/shipping-rules",
       icon: Zap,
     }] : []),
@@ -87,37 +87,37 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       icon: Workflow,
     }] : []),
     ...(metadata?.ADVANCED_ANALYTICS ? [{
-      title: "Reports",
+      title: "Berichte",
       url: "/reports",
       icon: BarChart3,
     }] : []),
     ...(metadata?.MULTI_ORGANIZATIONS && user?.is_superuser ? [{
-      title: "Shippers",
+      title: "Absender",
       url: "/shippers",
       icon: Building2,
       items: [
         {
-          title: "Overview",
+          title: "Übersicht",
           url: "/shippers/overview",
         },
         {
-          title: "Accounts",
+          title: "Konten",
           url: "/shippers/accounts",
         },
         {
-          title: "Markups",
+          title: "Aufschläge",
           url: "/shippers/markups",
         },
       ],
     }] : []),
     ...(metadata?.ADMIN_DASHBOARD && user?.is_staff ? [{
-      title: "Platform",
+      title: "Plattform",
       url: "/admin",
       icon: Shield,
       items: [
-        { title: "Console", url: "/admin" },
-        { title: "Staff & Permissions", url: "/admin/staff" },
-        { title: "Carrier Network", url: "/admin/carriers" },
+        { title: "Konsole", url: "/admin" },
+        { title: "Mitarbeiter & Berechtigungen", url: "/admin/staff" },
+        { title: "Paketdienst-Netzwerk", url: "/admin/carriers" },
       ],
     }] : []),
   ];
@@ -133,7 +133,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={navMain} />
-        {productItems.length > 0 && <NavMain items={productItems} label="Products" />}
+        {productItems.length > 0 && <NavMain items={productItems} label="Produkte" />}
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenu>
@@ -143,10 +143,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 const event = new CustomEvent('toggle-developer-tools');
                 window.dispatchEvent(event);
               }}
-              tooltip="Developer Tools"
+              tooltip="Entwicklertools"
             >
               <Terminal className="size-4" />
-              <span>Developers</span>
+              <span>Entwickler</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

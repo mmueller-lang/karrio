@@ -64,7 +64,7 @@ export const LogComponent = ({
             </div>
             <div className="column is-2 is-flex is-justify-content-end">
               <CopiableLink
-                text="Copy as JSON"
+                text="Als JSON kopieren"
                 value={jsonify(log)}
                 className="button is-default is-small mx-1"
               />
@@ -90,22 +90,22 @@ export const LogComponent = ({
               <div className="column is-8 py-1">{log?.id}</div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">Date</div>
+              <div className="column is-3 py-1">Datum</div>
               <div className="column is-8 py-1">
                 {formatDateTimeLong(log?.requested_at)}
               </div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">Origin</div>
+              <div className="column is-3 py-1">Ursprung</div>
               <div className="column is-8 py-1">{log?.remote_addr}</div>
             </div>
             <div className="columns my-0">
-              <div className="column is-3 py-1">IP Address</div>
+              <div className="column is-3 py-1">IP-Adresse</div>
               <div className="column is-8 py-1">{log?.host}</div>
             </div>
             {(log as any)?.request_id && (
               <div className="columns my-0">
-                <div className="column is-3 py-1">Request ID</div>
+                <div className="column is-3 py-1">Anfrage-ID</div>
                 <div className="column is-8 py-1">{(log as any).request_id}</div>
               </div>
             )}
@@ -115,7 +115,7 @@ export const LogComponent = ({
             <Tabs tabContainerClass="mb-1">
               {notEmptyJSON(response) && (
                 <div>
-                  <h2 className="title is-5 my-4">Response body</h2>
+                  <h2 className="title is-5 my-4">Antwortinhalt</h2>
 
                   <div className="py-3 is-relative">
                     <CopiableLink
@@ -141,7 +141,7 @@ export const LogComponent = ({
               <div>
                 {notEmptyJSON(query_params) && query_params !== data && (
                   <>
-                    <h2 className="title is-5 my-4">Request query params</h2>
+                    <h2 className="title is-5 my-4">Abfrageparameter der Anfrage</h2>
 
                     <div className="py-3">
                       <pre className="code p-1 max-h-[70vh] overflow-auto">
@@ -163,7 +163,7 @@ export const LogComponent = ({
                 {notEmptyJSON(data) && (
                   <>
                     <h2 className="title is-5 my-4">
-                      Request {log?.method} body
+                      Anfrage {log?.method} body
                     </h2>
 
                     <div className="py-3 is-relative">
@@ -191,7 +191,7 @@ export const LogComponent = ({
               <div>
                 {(log?.records || []).length == 0 && (
                   <div className="notification is-default my-4 p-4 is-size-6">
-                    No tracing records...
+                    Keine Tracing-Einträge …
                   </div>
                 )}
                 {(log?.records || []).length > 0 && (
@@ -217,7 +217,7 @@ export const LogComponent = ({
                           <div className="p-3 is-size-7 has-text-weight-semibold has-text-grey">
                             <p className="is-size-6 my-1">
                               <span>
-                                Carrier:{" "}
+                                Paketdienst:{" "}
                                 <strong>
                                   {(request || response)?.meta?.carrier_name}
                                 </strong>
@@ -225,7 +225,7 @@ export const LogComponent = ({
                             </p>
                             <p className="my-1">
                               <span>
-                                Connection:{" "}
+                                Verbindung:{" "}
                                 <strong>
                                   {(request || response)?.meta?.carrier_id}
                                 </strong>
@@ -241,7 +241,7 @@ export const LogComponent = ({
                             </p>
                             <p className="my-1">
                               <span>
-                                Request ID:{" "}
+                                Anfrage-ID:{" "}
                                 <strong>
                                   {
                                     (request?.record || response?.record)
@@ -253,7 +253,7 @@ export const LogComponent = ({
                             {request?.timestamp && (
                               <p className="my-1">
                                 <span>
-                                  Request Timestamp:{" "}
+                                  Zeitpunkt der Anfrage:{" "}
                                   <strong>
                                     {moment(request.timestamp * 1000).format(
                                       "LTS",
@@ -265,7 +265,7 @@ export const LogComponent = ({
                             {response?.timestamp && (
                               <p className="my-1">
                                 <span>
-                                  Response Timestamp:{" "}
+                                  Zeitstempel der Antwort:{" "}
                                   <strong>
                                     {moment(response.timestamp * 1000).format(
                                       "LTS",

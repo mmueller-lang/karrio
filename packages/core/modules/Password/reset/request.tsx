@@ -42,9 +42,9 @@ export default function Page() {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8">
-            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Forgotten your password?</h2>
+            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Passwort vergessen?</h2>
             <p className="mb-4 px-4 text-center text-sm text-muted-foreground">
-              Enter your email address below, and we’ll email instructions for setting a new one.
+              E-Mail-Adresse unten eingeben – wir senden eine Anleitung zum Festlegen eines neuen Passworts.
             </p>
 
             {topErrors.map((msg, idx) => (
@@ -70,7 +70,7 @@ export default function Page() {
               >
                 {(field) => (
                   <div className="space-y-2 pb-4">
-                    <Label htmlFor={field.name}>Email</Label>
+                    <Label htmlFor={field.name}>E-Mail</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -88,7 +88,7 @@ export default function Page() {
               <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
                 {([canSubmit, isSubmitting]) => (
                   <Button type="submit" className="w-full" disabled={!canSubmit}>
-                    {isSubmitting ? "Sending..." : "Reset my password"}
+                    {isSubmitting ? "Wird gesendet …" : "Passwort zurücksetzen"}
                   </Button>
                 )}
               </form.Subscribe>
@@ -98,7 +98,7 @@ export default function Page() {
       </div>
 
       <div className="my-4 text-center text-sm">
-        Return to <Link href="/signin" className="font-semibold text-primary hover:underline">Sign in</Link>
+        Zurück zu <Link href="/signin" className="font-semibold text-primary hover:underline">Anmelden</Link>
       </div>
     </>
   );

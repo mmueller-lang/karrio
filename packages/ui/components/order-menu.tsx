@@ -59,8 +59,8 @@ export const OrderMenu = ({
 
   const displayDetails = (_: React.MouseEvent) => {
     toast({
-      title: "Opening order details...",
-      description: "Taking you to view order details.",
+      title: "Bestelldetails werden geöffnet …",
+      description: "Weiter zu den Bestelldetails.",
     });
 
     router.push(p`${basePath}/orders/${order.id}`);
@@ -68,8 +68,8 @@ export const OrderMenu = ({
 
   const navigateToCreateLabel = (_: React.MouseEvent) => {
     toast({
-      title: "Opening create label page...",
-      description: "Taking you to create a label for this order.",
+      title: "Seite zum Erstellen des Etiketts wird geöffnet …",
+      description: "Weiter zum Erstellen eines Etiketts für diese Bestellung.",
     });
 
     router.push(p`${basePath}/orders/create_label?shipment_id=${computeShipmentId(order)}&order_id=${order?.id}`);
@@ -77,8 +77,8 @@ export const OrderMenu = ({
 
   const navigateToEditOrder = (_: React.MouseEvent) => {
     toast({
-      title: "Opening edit order page...",
-      description: "Taking you to edit this draft order.",
+      title: "Seite zum Bearbeiten der Bestellung wird geöffnet …",
+      description: "Weiter zum Bearbeiten dieses Bestellentwurfs.",
     });
 
     router.push(p`${basePath}/draft_orders/${order?.id}`);
@@ -96,7 +96,7 @@ export const OrderMenu = ({
       setConfirmDialogOpen(false);
       setConfirmAction(null);
     } catch (error) {
-      console.error('Confirmation action failed:', error);
+      console.error('Bestätigungsaktion fehlgeschlagen:', error);
       // Dialog stays open for retry
     }
   };
@@ -115,7 +115,7 @@ export const OrderMenu = ({
             className="h-8 w-8 p-0 hover:bg-muted"
           >
             <MoreHorizontal className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">Menü öffnen</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -126,7 +126,7 @@ export const OrderMenu = ({
         >
           {["unfulfilled", "partial"].includes(order?.status) && (
             <DropdownMenuItem onClick={navigateToCreateLabel} className="cursor-pointer">
-              <span>Create label</span>
+              <span>Etikett erstellen</span>
             </DropdownMenuItem>
           )}
 
@@ -141,29 +141,29 @@ export const OrderMenu = ({
               disabled={documentPrinter.isLoading}
               className="cursor-pointer"
             >
-              <span>{`Print Label${
+              <span>{`Versandlabel${
                 (order.shipments || []).filter((s) => !["cancelled", "draft"].includes(s.status)).length > 1 ? "s" : ""
-              }`}</span>
+              } drucken`}</span>
             </DropdownMenuItem>
           )}
 
           {!isViewing && (
             <DropdownMenuItem onClick={displayDetails} className="cursor-pointer">
-              <span>View order</span>
+              <span>Bestellung ansehen</span>
             </DropdownMenuItem>
           )}
 
           {order.source === "draft" && order.shipments.length === 0 && (
             <>
               <DropdownMenuItem onClick={navigateToEditOrder} className="cursor-pointer">
-                <span>Edit order</span>
+                <span>Bestellung bearbeiten</span>
               </DropdownMenuItem>
               {order.status !== "cancelled" && (
                 <DropdownMenuItem
                   onClick={() => {
                     setConfirmAction({
-                      title: "Delete Order",
-                      description: `Are you sure you want to delete order ${order.id}? This action cannot be undone.`,
+                      title: "Bestellung löschen",
+                      description: `Bestellung ${order.id} wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`,
                       confirmLabel: "Submit",
                       onConfirm: () => mutation.deleteOrder.mutateAsync({ id: order.id }),
                     });
@@ -171,7 +171,7 @@ export const OrderMenu = ({
                   }}
                   className="text-destructive focus:text-destructive cursor-pointer"
                 >
-                  <span>Delete order</span>
+                  <span>Bestellung löschen</span>
                 </DropdownMenuItem>
               )}
             </>
@@ -181,8 +181,8 @@ export const OrderMenu = ({
             <DropdownMenuItem
               onClick={() => {
                 setConfirmAction({
-                  title: "Cancel Order",
-                  description: `Are you sure you want to cancel order ${order.id}? This action cannot be undone.`,
+                  title: "Bestellung stornieren",
+                  description: `Bestellung ${order.id} wirklich stornieren? Diese Aktion kann nicht rückgängig gemacht werden.`,
                   confirmLabel: "Submit",
                   onConfirm: cancelOrder(order),
                 });
@@ -190,7 +190,7 @@ export const OrderMenu = ({
               }}
               className="text-destructive focus:text-destructive cursor-pointer"
             >
-              <span>Cancel order</span>
+              <span>Bestellung stornieren</span>
             </DropdownMenuItem>
           )}
 
@@ -206,7 +206,7 @@ export const OrderMenu = ({
               disabled={documentPrinter.isLoading}
               className="cursor-pointer"
             >
-              <span>Download {template.name}</span>
+              <span>Herunterladen {template.name}</span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

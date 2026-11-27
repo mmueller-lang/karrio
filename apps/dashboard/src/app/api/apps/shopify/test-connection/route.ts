@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
 
         return NextResponse.json({
             success: true,
-            message: 'Connection successful',
+            message: 'Verbindung erfolgreich',
             shop: {
                 name: shopData.shop?.name,
                 domain: shopData.shop?.domain,
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
         });
 
     } catch (error) {
-        console.error('Shopify connection test error:', error);
+        console.error('Fehler beim Shopify-Verbindungstest:', error);
         return NextResponse.json({
             success: false,
             error: 'Failed to test connection'

@@ -177,31 +177,31 @@ export default function Page(pageProps: any) {
     // Define filter options for the cards
     const getFilterOptions = () => [
       {
-        label: "All",
+        label: "Alle",
         value: ["created", "delivered", "in_transit", "cancelled", "needs_attention", "out_for_delivery", "delivery_failed"]
       },
       {
-        label: "Purchased", 
+        label: "Gekauft", 
         value: ["created", "in_transit", "out_for_delivery"]
       },
       {
-        label: "Delivered",
+        label: "Zugestellt",
         value: ["delivered"]
       },
       {
-        label: "Exception",
+        label: "Ausnahme",
         value: ["needs_attention", "delivery_failed"]
       },
       {
-        label: "Cancelled", 
+        label: "Storniert", 
         value: ["cancelled"]
       },
       {
-        label: "Draft",
+        label: "Entwurf",
         value: ["draft"]
       },
       {
-        label: "Failed",
+        label: "Fehlgeschlagen",
         value: [FAILED_SENTINEL]
       }
     ];
@@ -233,17 +233,17 @@ export default function Page(pageProps: any) {
       <>
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-0 pb-0 pt-4 mb-2">
           <div className="mb-4 sm:mb-0">
-            <h1 className="text-2xl font-semibold text-gray-900">Shipments</h1>
+            <h1 className="text-2xl font-semibold text-gray-900">Sendungen</h1>
           </div>
           <div className="flex flex-row items-center gap-1 flex-wrap">
             <Button asChild size="sm" className="mx-1 w-auto">
               <AppLink href="/create_label?shipment_id=new">
-                Create Label
+                Etikett erstellen
               </AppLink>
             </Button>
             <Button asChild size="sm" className="mx-1 w-auto">
               <AppLink href="/manifests/create_manifests">
-                Manage manifests
+                Manifeste verwalten
               </AppLink>
             </Button>
             {!isFailedView && <ShipmentsFilter context={context} />}
@@ -308,7 +308,7 @@ export default function Page(pageProps: any) {
                           )}
                         >
                           {documentPrinter.isLoading && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
-                          Print Labels
+                          Etiketten drucken
                         </Button>
                         <Button
                           variant="outline"
@@ -321,7 +321,7 @@ export default function Page(pageProps: any) {
                           )}
                         >
                           {documentPrinter.isLoading && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
-                          Print Invoices
+                          Rechnungen drucken
                         </Button>
                         {(document_templates?.edges || []).map(
                           ({ node: template }) => (
@@ -337,7 +337,7 @@ export default function Page(pageProps: any) {
                               )}
                             >
                               {documentPrinter.isLoading && <Loader2 className="h-3 w-3 mr-1 animate-spin" />}
-                              Print {template.name}
+                              Drucken {template.name}
                             </Button>
                           ),
                         )}
@@ -348,17 +348,17 @@ export default function Page(pageProps: any) {
                   {selection.length === 0 && (
                     <>
                       <TableHead className="service text-xs items-center">
-                        SHIPPING SERVICE
+                        VERSANDART
                       </TableHead>
                       <TableHead className="status items-center"></TableHead>
                       <TableHead className="recipient text-xs items-center">
-                        RECIPIENT
+                        EMPFÄNGER
                       </TableHead>
                       <TableHead className="rate text-xs items-center">
                         RATE
                       </TableHead>
                       <TableHead className="reference text-xs items-center">
-                        REFERENCE
+                        REFERENZ
                       </TableHead>
                       <TableHead className="date text-xs items-center">DATE</TableHead>
                       <TableHead className="action sticky-right"></TableHead>
@@ -389,7 +389,7 @@ export default function Page(pageProps: any) {
                       onClick={() => previewShipment(shipment.id)}
                       title={
                         isNone(getRate(shipment))
-                          ? "UNFULFILLED"
+                          ? "OFFEN"
                           : formatRef(
                             ((shipment.meta as any)?.service_name ||
                               getRate(shipment).service) as string,
@@ -442,7 +442,7 @@ export default function Page(pageProps: any) {
                                     getRate(shipment).service) as string,
                                 )}
                               {isNone(getRate(shipment).carrier_name) &&
-                                "UNFULFILLED"}
+                                "OFFEN"}
                             </span>
                           </div>
                         </div>
@@ -557,7 +557,7 @@ export default function Page(pageProps: any) {
         {!isFailedView && query.isFetched && (shipments?.edges || []).length == 0 && (
           <div className="bg-white rounded-lg shadow-sm border my-6">
             <div className="p-6 text-center">
-              <p>No shipment found.</p>
+              <p>Keine Sendung gefunden.</p>
             </div>
           </div>
         )}

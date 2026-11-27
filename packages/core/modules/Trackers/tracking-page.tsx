@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
     .then(({ data }) => ({ data, message: null }))
     .catch((_) => {
       console.log(_.response?.data?.errors || _.response);
-      return { data: null, message: `No Tracker ID nor Tracking Number found for ${id}` };
+      return { data: null, message: `Keine Tracker-ID und keine Sendungsnummer gefunden für ${id}` };
     });
 
   const computeEvents = (tracker: TrackingStatus): DayEvents => {
@@ -125,7 +125,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
                   <div className="space-y-1 mb-4">
                     <div className="flex justify-center items-center gap-1 text-xs text-gray-500">
                       <Package className="h-3 w-3" />
-                      <span>Tracking Number</span>
+                      <span>Sendungsnummer</span>
                     </div>
                     <div className="font-mono text-sm font-bold text-gray-900 bg-gray-50 px-3 py-1 rounded inline-block">
                       {tracker?.tracking_number}
@@ -135,7 +135,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
                   {!isNone(tracker?.estimated_delivery) && (
                     <div className="text-center mb-3">
                       <div className="text-xs text-gray-500">
-                        {tracker?.delivered ? "Delivered on" : "Estimated Delivery"}
+                        {tracker?.delivered ? "Zugestellt am" : "Voraussichtliche Zustellung"}
                       </div>
                       <div className="font-medium text-gray-900 text-sm">
                         {formatDayDate(tracker!.estimated_delivery as string)}
@@ -160,11 +160,11 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
                 <div className="flex items-center justify-between text-xs text-gray-600">
                   <div className="flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
-                    <span>{eventDays.length} tracking days</span>
+                    <span>{eventDays.length} Tage in Verfolgung</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <MapPin className="h-3 w-3" />
-                    <span>{totalEvents} events recorded</span>
+                    <span>{totalEvents} Ereignisse erfasst</span>
                   </div>
                 </div>
               </CardContent>
@@ -175,7 +175,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
               <CardHeader className="bg-white border-b p-3">
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-gray-700" />
-                  <h2 className="text-sm font-medium text-gray-900">Tracking Timeline</h2>
+                  <h2 className="text-sm font-medium text-gray-900">Verfolgungsverlauf</h2>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
@@ -261,7 +261,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
             className="text-xs text-gray-500 hover:text-gray-700 transition-colors inline-flex items-center gap-1"
           >
             <Package className="h-3 w-3" />
-            <span>Powered by {metadata?.APP_NAME}</span>
+            <span>Bereitgestellt von {metadata?.APP_NAME}</span>
           </Link>
         </div>
       </div>

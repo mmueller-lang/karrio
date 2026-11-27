@@ -24,7 +24,7 @@ export const RateDescription = ({
         {!isNone(rate.transit_days) && (
           <span className="rate-transit">
             {" "}
-            - {rate.transit_days} Transit days
+            - {rate.transit_days} Laufzeit (Tage)
           </span>
         )}
       </div>

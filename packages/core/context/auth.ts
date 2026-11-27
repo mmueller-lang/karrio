@@ -41,8 +41,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     Credentials({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "email" },
-        password: { label: "Password", type: "password" },
+        email: { label: "E-Mail", type: "email", placeholder: "email" },
+        password: { label: "Passwort", type: "password" },
       },
       async authorize({ orgId, ...credentials }: any, req: any) {
         try {
@@ -89,7 +89,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             return `${protocol}://${currentDomain}`;
           }
         } catch (error) {
-          logger.error("Failed to get current domain for signout redirect:", error);
+          logger.error("Aktuelle Domain für die Weiterleitung nach dem Abmelden konnte nicht ermittelt werden:", error);
         }
 
         // Fallback to NEXTAUTH_URL if current domain is unavailable
@@ -166,7 +166,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
       // Access token has expired, try to update it
       try {
-        logger.info("Refreshing expired token...");
+        logger.info("Abgelaufenes Token wird erneuert …");
         const { access, refresh } = await auth.refreshToken(
           token.refreshToken as string,
         );

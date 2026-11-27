@@ -133,14 +133,14 @@ function ConnectionsApp({ config }: { config: InitConfig }) {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-lg font-semibold">Carrier Connections</h2>
+            <h2 className="text-lg font-semibold">Paketdienst-Verbindungen</h2>
             <p className="text-sm text-muted-foreground">
-              Manage your carrier account integrations
+              Paketdienst-Konten verwalten
             </p>
           </div>
           <Button onClick={handleAdd} size="sm">
             <Plus className="h-4 w-4 mr-2" />
-            Add Connection
+            Verbindung hinzufügen
           </Button>
         </div>
 
@@ -148,11 +148,11 @@ function ConnectionsApp({ config }: { config: InitConfig }) {
         {connections.length === 0 ? (
           <div className="rounded-lg border border-dashed p-8 text-center">
             <p className="text-sm text-muted-foreground mb-4">
-              No carrier connections configured yet.
+              Noch keine Paketdienst-Verbindungen eingerichtet.
             </p>
             <Button onClick={handleAdd} variant="outline" size="sm">
               <Plus className="h-4 w-4 mr-2" />
-              Add your first connection
+              Erste Verbindung hinzufügen
             </Button>
           </div>
         ) : (
@@ -178,7 +178,7 @@ function ConnectionsApp({ config }: { config: InitConfig }) {
                         variant={connection.active ? "default" : "secondary"}
                         className="text-[10px] px-1.5 py-0"
                       >
-                        {connection.active ? "Active" : "Inactive"}
+                        {connection.active ? "Aktiv" : "Inaktiv"}
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">
@@ -197,7 +197,7 @@ function ConnectionsApp({ config }: { config: InitConfig }) {
                         connectionId: connection.id,
                       })}
                       className="h-8 w-8 p-0"
-                      title="Edit rate sheet"
+                      title="Preisliste bearbeiten"
                     >
                       <FileSpreadsheet className="h-4 w-4" />
                     </Button>

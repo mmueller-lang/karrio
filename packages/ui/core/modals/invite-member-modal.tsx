@@ -48,7 +48,7 @@ export const InviteMemberProvider= ({ children }): JSX.Element =>  {
         org_id: organization!.id,
         emails,
       });
-      notify({ type: NotificationType.success, message: 'Invitations sent successfully!' });
+      notify({ type: NotificationType.success, message: 'Einladungen erfolgreich gesendet!' });
       close({ updated: true });
     } catch (message: any) {
       notify({ type: NotificationType.error, message });
@@ -83,14 +83,14 @@ export const InviteMemberProvider= ({ children }): JSX.Element =>  {
             >
               <section className="modal-card-body modal-form">
                 <div className="form-floating-header p-4">
-                  <span className="has-text-weight-bold is-size-6">Invite team members</span>
+                  <span className="has-text-weight-bold is-size-6">Teammitglieder einladen</span>
                 </div>
                 <div className="p-3 my-4"></div>
 
                 <InputField
                   type="email"
-                  label="Enter team member email addresses"
-                  placeholder="john@mail.com, jane@mail.com, etc."
+                  label="E-Mail-Adressen der Teammitglieder eingeben"
+                  placeholder="john@mail.com, jane@mail.com usw."
                   defaultValue=""
                   wrapperClass="mt-6"
                   onChange={e => setEmails(e.target.value.split(',').map(e => e.trim()))}
@@ -102,11 +102,11 @@ export const InviteMemberProvider= ({ children }): JSX.Element =>  {
                 <div className="p-3 my-5"></div>
                 <div className="form-floating-footer has-text-centered p-1">
                   <button className="button is-default m-1 is-small" onClick={close} disabled={loading}>
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button className={`button is-primary ${loading ? 'is-loading' : ''} m-1 is-small`}
                     disabled={!isValid || loading || emails.length === 0} type="submit">
-                    <span>Send invites</span>
+                    <span>Einladungen senden</span>
                   </button>
                 </div>
               </section>

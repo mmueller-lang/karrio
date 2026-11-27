@@ -134,13 +134,13 @@ export function useAPIKeyForm() {
         } else {
           notifier.notify({
             type: NotificationType.success,
-            message: "API key created successfully!",
+            message: "API-Schlüssel erfolgreich angelegt!",
           });
           form.reset();
           return api_key;
         }
       } catch (error: any) {
-        notifier.notify({ type: NotificationType.error, message: error.message || "Failed to create API key" });
+        notifier.notify({ type: NotificationType.error, message: error.message || "API-Schlüssel konnte nicht angelegt werden" });
       } finally {
         loader.setLoading(false);
       }
@@ -148,7 +148,7 @@ export function useAPIKeyForm() {
   });
 
   const deleteAPIKey = async (key: string, password: string) => {
-    if (confirm("Are you sure you want to delete this API key? This action cannot be undone.")) {
+    if (confirm("Diesen API-Schlüssel wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.")) {
       try {
         loader.setLoading(true);
         const { delete_api_key: { errors } } = await mutation.deleteAPIKey.mutateAsync({ key, password });
@@ -162,11 +162,11 @@ export function useAPIKeyForm() {
         } else {
           notifier.notify({
             type: NotificationType.success,
-            message: "API key deleted successfully!",
+            message: "API-Schlüssel erfolgreich gelöscht!",
           });
         }
       } catch (error: any) {
-        notifier.notify({ type: NotificationType.error, message: error.message || "Failed to delete API key" });
+        notifier.notify({ type: NotificationType.error, message: error.message || "API-Schlüssel konnte nicht gelöscht werden" });
       } finally {
         loader.setLoading(false);
       }

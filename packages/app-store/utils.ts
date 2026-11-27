@@ -69,7 +69,7 @@ export async function loadAppModule(
   } catch (error) {
     const appError: AppLoadError = {
       code: "APP_LOAD_ERROR",
-      message: `Failed to load app ${appId}: ${error}`,
+      message: `App ${appId} konnte nicht geladen werden: ${error}`,
       app_id: appId,
       details: { error }
     };
@@ -95,7 +95,7 @@ export async function getAppManifest(
       const module = await loadAppModule(appId, importFunc);
       return module.default;
     } catch (error) {
-      console.error(`Failed to load manifest for app ${appId}:`, error);
+      console.error(`Manifest für App ${appId} konnte nicht geladen werden:`, error);
       return null;
     }
   }

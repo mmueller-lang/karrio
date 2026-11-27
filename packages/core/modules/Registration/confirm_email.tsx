@@ -39,13 +39,13 @@ export default function Page(pageProps: any) {
           {isLoading && <Spinner />}
 
           {data?.confirm_email?.success === true && (
-            <p className="text-lg font-medium">Your account is verified!</p>
+            <p className="text-lg font-medium">Ihr Konto ist bestätigt!</p>
           )}
 
           {!isLoading && !data?.confirm_email?.success && (
             <Alert variant="destructive">
               <AlertDescription>
-                Error, invalid or expired account activation token!
+                Fehler: ungültiges oder abgelaufenes Aktivierungstoken für das Konto!
               </AlertDescription>
             </Alert>
           )}
@@ -55,7 +55,7 @@ export default function Page(pageProps: any) {
 
       <div className="my-4 text-center">
         <Link href="/signin" className="text-sm font-semibold text-primary hover:underline">
-          Sign in
+          Anmelden
         </Link>
       </div>
     </>

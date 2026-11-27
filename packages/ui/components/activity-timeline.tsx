@@ -98,7 +98,7 @@ const RawContentViewer = ({
     return (
       <div className="flex items-center justify-center max-h-[80vh] text-gray-500">
         <div className="text-center">
-          <p className="text-sm">No content available</p>
+          <p className="text-sm">Kein Inhalt vorhanden</p>
         </div>
       </div>
     );
@@ -314,7 +314,7 @@ const RawContentViewer = ({
       <div className="px-4 py-3 border-b border-gray-200 bg-gray-50">
         {/* Main request line */}
         <div className="flex items-center gap-3 mb-2">
-          <span className="text-xs text-gray-500">From your application</span>
+          <span className="text-xs text-gray-500">Von Ihrer Anwendung</span>
         </div>
         <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden mb-3">
           {headerInfo.method && (
@@ -363,7 +363,7 @@ const RawContentViewer = ({
                 className="h-7 px-2"
               >
                 <Copy className="h-3 w-3 mr-1" />
-                Copy Minified
+                Minimiert kopieren
               </Button>
             )}
             <Button
@@ -373,7 +373,7 @@ const RawContentViewer = ({
               className="h-7 px-2"
             >
               <Copy className="h-3 w-3 mr-1" />
-              Copy
+              Kopieren
             </Button>
           </div>
         </div>
@@ -392,7 +392,7 @@ const RawContentViewer = ({
                   : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               )}
             >
-              Request {activityItem?.activityType === 'api-call' ? 'parameters' : 'data'}
+              Anfrage {activityItem?.activityType === 'api-call' ? 'parameters' : 'data'}
             </button>
             <button
               onClick={() => setActiveTab('response')}
@@ -403,7 +403,7 @@ const RawContentViewer = ({
                   : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               )}
             >
-              Response {activityItem?.activityType === 'api-call' ? 'body' : 'data'}
+              Antwort {activityItem?.activityType === 'api-call' ? 'body' : 'data'}
             </button>
           </div>
         </div>
@@ -773,7 +773,7 @@ export const ActivityTimeline: React.FC<ActivityTimelineProps> = ({
   if (isLoaded && activities.length === 0) {
     return (
       <div className="text-center py-8 text-gray-500">
-        No activity to display
+        Keine Aktivitäten vorhanden
       </div>
     );
   }
@@ -928,7 +928,7 @@ export const ActivityTimeline: React.FC<ActivityTimelineProps> = ({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
-                <p className="text-sm text-gray-500">Select an activity to view raw content</p>
+                <p className="text-sm text-gray-500">Aktivität auswählen, um den Rohinhalt anzuzeigen</p>
               </div>
             </div>
           )}

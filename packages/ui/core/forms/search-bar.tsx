@@ -32,7 +32,7 @@ export const SearchBar= (): JSX.Element =>  {
         <p className="control has-icons-left has-icons-right is-expanded">
           <input
             type="text"
-            placeholder="Search..."
+            placeholder="Suchen …"
             defaultValue={searchValue}
             className="input is-small is-white is-hovered"
             onChange={e => setSearchValue(e.target.value)}
@@ -100,7 +100,7 @@ export const SearchBar= (): JSX.Element =>  {
           ))}
 
           {(isNoneOrEmpty(searchValue) || (query.data?.results || []).length === 0) &&
-            <span className='options-item px-2 py-1 has-text-weight-semibold is-size-7'>No results...</span>}
+            <span className='options-item px-2 py-1 has-text-weight-semibold is-size-7'>Keine Ergebnisse …</span>}
 
         </div>
       </div>

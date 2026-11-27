@@ -30,145 +30,145 @@ const KARRIO_PERMISSIONS = [
   {
     id: "view_user",
     name: "View User",
-    description: "Can view user accounts and profiles",
+    description: "Kann Benutzerkonten und Profile einsehen",
     category: "User Management",
   },
   {
     id: "add_user",
     name: "Add User",
-    description: "Can create new user accounts",
+    description: "Kann neue Benutzerkonten anlegen",
     category: "User Management",
   },
   {
     id: "change_user",
     name: "Change User",
-    description: "Can modify user account details",
+    description: "Kann Benutzerkontodaten ändern",
     category: "User Management",
   },
   {
     id: "delete_user",
     name: "Delete User",
-    description: "Can remove user accounts",
+    description: "Kann Benutzerkonten entfernen",
     category: "User Management",
   },
   {
     id: "view_shipment",
     name: "View Shipment",
-    description: "Can view shipment records",
+    description: "Kann Sendungsdaten einsehen",
     category: "Shipping",
   },
   {
     id: "add_shipment",
     name: "Add Shipment",
-    description: "Can create new shipments",
+    description: "Kann neue Sendungen anlegen",
     category: "Shipping",
   },
   {
     id: "change_shipment",
     name: "Change Shipment",
-    description: "Can modify shipment details",
+    description: "Kann Sendungsdetails ändern",
     category: "Shipping",
   },
   {
     id: "delete_shipment",
     name: "Delete Shipment",
-    description: "Can remove shipments",
+    description: "Kann Sendungen entfernen",
     category: "Shipping",
   },
   {
     id: "view_carrier",
     name: "View Carrier",
-    description: "Can view carrier connections",
+    description: "Kann Paketdienst-Verbindungen einsehen",
     category: "Carriers",
   },
   {
     id: "add_carrier",
     name: "Add Carrier",
-    description: "Can create carrier connections",
+    description: "Kann Paketdienst-Verbindungen anlegen",
     category: "Carriers",
   },
   {
     id: "change_carrier",
     name: "Change Carrier",
-    description: "Can modify carrier settings",
+    description: "Kann Paketdienst-Einstellungen ändern",
     category: "Carriers",
   },
   {
     id: "delete_carrier",
     name: "Delete Carrier",
-    description: "Can remove carrier connections",
+    description: "Kann Paketdienst-Verbindungen entfernen",
     category: "Carriers",
   },
   {
     id: "view_tracker",
     name: "View Tracker",
-    description: "Can view tracking information",
+    description: "Kann Sendungsverfolgung einsehen",
     category: "Tracking",
   },
   {
     id: "add_tracker",
     name: "Add Tracker",
-    description: "Can create tracking records",
+    description: "Kann Sendungsverfolgungen anlegen",
     category: "Tracking",
   },
   {
     id: "view_order",
     name: "View Order",
-    description: "Can view order information",
+    description: "Kann Bestellinformationen einsehen",
     category: "Orders",
   },
   {
     id: "add_order",
     name: "Add Order",
-    description: "Can create new orders",
+    description: "Kann neue Bestellungen anlegen",
     category: "Orders",
   },
   {
     id: "change_order",
     name: "Change Order",
-    description: "Can modify order details",
+    description: "Kann Bestelldetails ändern",
     category: "Orders",
   },
   {
     id: "view_ratesheet",
     name: "View Rate Sheet",
-    description: "Can view pricing rate sheets",
+    description: "Kann Preislisten einsehen",
     category: "Pricing",
   },
   {
     id: "add_ratesheet",
     name: "Add Rate Sheet",
-    description: "Can create pricing rate sheets",
+    description: "Kann Preislisten anlegen",
     category: "Pricing",
   },
   {
     id: "change_ratesheet",
     name: "Change Rate Sheet",
-    description: "Can modify pricing rate sheets",
+    description: "Kann Preislisten ändern",
     category: "Pricing",
   },
   {
     id: "view_webhook",
     name: "View Webhook",
-    description: "Can view webhook configurations",
+    description: "Kann Webhook-Konfigurationen einsehen",
     category: "Integration",
   },
   {
     id: "add_webhook",
     name: "Add Webhook",
-    description: "Can create webhook configurations",
+    description: "Kann Webhook-Konfigurationen anlegen",
     category: "Integration",
   },
   {
     id: "view_apikey",
     name: "View API Key",
-    description: "Can view API key information",
+    description: "Kann API-Schlüssel-Informationen einsehen",
     category: "API Access",
   },
   {
     id: "add_apikey",
     name: "Add API Key",
-    description: "Can generate API keys",
+    description: "Kann API-Schlüssel erzeugen",
     category: "API Access",
   },
 ];
@@ -213,16 +213,16 @@ export function PermissionsTable({ permissionGroups, isLoading }: PermissionsTab
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Key className="h-5 w-5" />
-              Permission Groups ({permissionGroups.length})
+              Berechtigungsgruppen ({permissionGroups.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Group Name</TableHead>
-                  <TableHead>Members</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead>Gruppenname</TableHead>
+                  <TableHead>Mitglieder</TableHead>
+                  <TableHead>Erstellt</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -235,10 +235,10 @@ export function PermissionsTable({ permissionGroups, isLoading }: PermissionsTab
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="secondary">0 members</Badge>
+                      <Badge variant="secondary">0 Mitglieder</Badge>
                     </TableCell>
                     <TableCell>
-                      <span className="text-sm text-muted-foreground">System default</span>
+                      <span className="text-sm text-muted-foreground">Systemstandard</span>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -254,15 +254,15 @@ export function PermissionsTable({ permissionGroups, isLoading }: PermissionsTab
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Shield className="h-5 w-5" />
-              {category} Permissions ({permissions.length})
+              {category} Berechtigungen ({permissions.length})
             </CardTitle>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Permission</TableHead>
-                  <TableHead>Description</TableHead>
+                  <TableHead>Berechtigung</TableHead>
+                  <TableHead>Beschreibung</TableHead>
                   <TableHead>Code</TableHead>
                 </TableRow>
               </TableHeader>

@@ -196,8 +196,8 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
     if (parcelType === "custom" && !data.packaging_type) {
       toast({
         variant: "destructive",
-        title: "Missing required fields",
-        description: "Packaging type is required for custom parcels",
+        title: "Pflichtfelder fehlen",
+        description: "Verpackungsart ist bei eigenen Paketen erforderlich",
       });
       return;
     }
@@ -256,7 +256,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                   disabled={disabled}
                 />
               </FormControl>
-              <Label htmlFor="is_document" className="text-xs text-slate-700">Document Only</Label>
+              <Label htmlFor="is_document" className="text-xs text-slate-700">Nur Dokumente</Label>
             </FormItem>
           )}
         />
@@ -264,18 +264,18 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
         {/* Parcel Type Selector */}
         {showTemplateSelector && (
           <div className="space-y-1">
-            <Label htmlFor="parcel_type" className="text-xs text-slate-700">Parcel Type</Label>
+            <Label htmlFor="parcel_type" className="text-xs text-slate-700">Pakettyp</Label>
             <Select
               value={parcelType}
               onValueChange={handleParcelTypeChange}
               disabled={disabled}
             >
               <SelectTrigger className="h-8">
-                <SelectValue placeholder="Select parcel type" />
+                <SelectValue placeholder="Pakettyp auswählen" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="custom">Custom Measurements</SelectItem>
-                <SelectItem value="preset">Carrier Parcel Presets</SelectItem>
+                <SelectItem value="custom">Eigene Maße</SelectItem>
+                <SelectItem value="preset">Paketvorlagen des Paketdienstes</SelectItem>
                 {(query.data?.parcels.edges || []).length > 0 && (
                   <>
                     {(query.data?.parcels.edges || []).map(({ node: template }) => (
@@ -297,7 +297,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
             name="package_preset"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <FormLabel className="text-xs">Package Preset</FormLabel>
+                <FormLabel className="text-xs">Paketvorlage</FormLabel>
                 <Select
                   value={field.value || ""}
                   onValueChange={handlePackagePresetChange}
@@ -305,7 +305,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Select a carrier provided parcel" />
+                      <SelectValue placeholder="Paket des Paketdienstes auswählen" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -329,7 +329,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
         {/* Dimension Display for Presets */}
         {shouldShowDimensions() && getDimensionDisplay() && (
           <div className="text-sm text-muted-foreground">
-            Dimensions: {getDimensionDisplay()}
+            Maße: {getDimensionDisplay()}
           </div>
         )}
 
@@ -342,7 +342,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
               render={({ field }) => (
                 <FormItem className="space-y-1">
                   <FormLabel className="text-xs">
-                    Packaging Type <span className="text-red-500">*</span>
+                    Verpackungsart <span className="text-red-500">*</span>
                   </FormLabel>
                   <Select
                     value={field.value || ""}
@@ -351,7 +351,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select packaging type" />
+                        <SelectValue placeholder="Verpackungsart auswählen" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -373,14 +373,14 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
             />
 
             <div className="space-y-1">
-              <Label className="text-xs">Dimensions</Label>
+              <Label className="text-xs">Maße</Label>
               <div className="grid grid-cols-4 gap-4">
                 <FormField
                   control={form.control}
                   name="length"
                   render={({ field }) => (
                     <FormItem className="space-y-1">
-                      <FormLabel className="text-xs">Length</FormLabel>
+                      <FormLabel className="text-xs">Länge</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -402,7 +402,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                   name="width"
                   render={({ field }) => (
                     <FormItem className="space-y-1">
-                      <FormLabel className="text-xs">Width</FormLabel>
+                      <FormLabel className="text-xs">Breite</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -424,7 +424,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                   name="height"
                   render={({ field }) => (
                     <FormItem className="space-y-1">
-                      <FormLabel className="text-xs">Height</FormLabel>
+                      <FormLabel className="text-xs">Höhe</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -446,7 +446,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
                   name="dimension_unit"
                   render={({ field }) => (
                     <FormItem className="space-y-1">
-                      <FormLabel className="text-xs">Unit</FormLabel>
+                      <FormLabel className="text-xs">Einheit</FormLabel>
                       <Select
                         value={field.value || "CM"}
                         onValueChange={field.onChange}
@@ -477,7 +477,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
         {/* Weight */}
         <div className="space-y-1">
           <Label className="text-xs">
-            Weight <span className="text-red-500">*</span>
+            Gewicht <span className="text-red-500">*</span>
           </Label>
           <div className="grid grid-cols-2 gap-4">
             <FormField
@@ -546,7 +546,7 @@ export const ParcelForm = React.forwardRef<ParcelFormRef, ParcelFormProps>(({
               }
               className="min-w-[120px]"
             >
-              {isSubmitting ? "Saving..." : submitButtonText}
+              {isSubmitting ? "Wird gespeichert …" : submitButtonText}
             </Button>
           </div>
         )}

@@ -11,13 +11,13 @@ export function StaffEmptyState({ onInvite }: StaffEmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
       <UserPlus className="h-12 w-12 text-muted-foreground mb-4" />
-      <p className="text-lg font-semibold">No staff members yet</p>
+      <p className="text-lg font-semibold">Noch keine Mitarbeiter</p>
       <p className="text-sm text-muted-foreground mb-4">
-        Invite your first team member to get started
+        Erstes Teammitglied einladen, um zu beginnen
       </p>
       <Button onClick={onInvite} className="gap-2">
         <UserPlus className="h-4 w-4" />
-        Invite Staff Member
+        Mitarbeiter einladen
       </Button>
     </div>
   );

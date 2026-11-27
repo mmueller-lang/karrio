@@ -25,7 +25,7 @@ export const ConnectionDescription = ({
       <ul>
         <li key={`carrier_id-${key}`}>
           <span className="is-size-7 my-1 has-text-weight-semibold">
-            carrier id:{" "}
+            Paketdienst-ID:{" "}
             <CopiableLink
               className="button is-white is-small"
               text={connection.carrier_id}

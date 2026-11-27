@@ -102,12 +102,12 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
         <div className="py-5"></div>
         <p className="panel-heading is-flex is-justify-content-space-between p-2 has-background-light"
           style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 2 }}>
-          <button className="button is-small is-default" onClick={handleClear}>Clear</button>
-          <span className="is-size-6 has-text-weight-semibold p-1">Filters</span>
+          <button className="button is-small is-default" onClick={handleClear}>Leeren</button>
+          <span className="is-size-6 has-text-weight-semibold p-1">Filter</span>
           <button
             className={"button is-small is-info" + (query.isFetching ? " is-loading" : "")}
             disabled={query.isFetching}
-            onClick={handleApply}>Done</button>
+            onClick={handleApply}>Fertig</button>
         </p>
 
         {!isReady && <Spinner className="my-0 p-4 has-text-centered" />}
@@ -118,7 +118,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.address)} onChange={handleChange} name="hasAddress" value="address" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Address</span>
+              <span>Adresse</span>
             </CheckBoxField>
 
             {!isNone(filters?.address) && <div className="column is-12 px-2 has-background-light">
@@ -129,7 +129,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: 100 Main St, New York, NY"
+                placeholder="z. B. Hauptstraße 1, 1010 Wien"
               />
             </div>}
 
@@ -139,7 +139,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.created_before) || !isNone(filters?.created_after)} onChange={handleChange} name="hasDate" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Date</span>
+              <span>Datum</span>
             </CheckBoxField>
 
             {(!isNone(filters?.created_before) || !isNone(filters?.created_after)) && <div className="column is-12 px-2 has-background-light">
@@ -181,7 +181,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.reference)} onChange={handleChange} name="hasReference" value="reference" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Reference</span>
+              <span>Referenz</span>
             </CheckBoxField>
 
             {!isNone(filters?.reference) && <div className="column is-12 px-2 has-background-light">
@@ -192,7 +192,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: Order #1111"
+                placeholder="z. B.: Bestellung #1111"
               />
             </div>}
 
@@ -202,7 +202,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.service)} onChange={handleChange} name="hasService" value="service" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Service</span>
+              <span>Versandart</span>
             </CheckBoxField>
 
             {!isNone(filters?.service) && <div className="column is-12 px-2 has-background-light">
@@ -213,7 +213,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: fedex_first_overnight"
+                placeholder="z. B.: fedex_first_overnight"
               />
             </div>}
 
@@ -223,7 +223,7 @@ export const ShipmentsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.carrier_name)} onChange={handleChange} name="hasCarrierName" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Carrier</span>
+              <span>Paketdienst</span>
             </CheckBoxField>
 
             {!isNone(filters?.carrier_name) && <div className="column is-12 px-2 has-background-light">

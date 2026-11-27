@@ -97,7 +97,7 @@ export const RateSheetImportPanel: React.FC<RateSheetImportPanelProps> = ({
         setStep("preview");
       }
     } catch (err: any) {
-      setErrors([{ sheet: "", row: 0, field: "", message: err?.message || "Unknown error" }]);
+      setErrors([{ sheet: "", row: 0, field: "", message: err?.message || "Unbekannter Fehler" }]);
       setStep("errors");
     }
   };
@@ -142,7 +142,7 @@ export const RateSheetImportPanel: React.FC<RateSheetImportPanelProps> = ({
       {step === "validating" && (
         <div className="flex flex-col items-center justify-center gap-3 py-16 text-muted-foreground">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-sm font-medium">Validating {file?.name}…</p>
+          <p className="text-sm font-medium">Wird geprüft {file?.name}…</p>
         </div>
       )}
 
@@ -152,17 +152,17 @@ export const RateSheetImportPanel: React.FC<RateSheetImportPanelProps> = ({
           <div className="flex items-center gap-2 text-destructive">
             <AlertCircle className="h-5 w-5 flex-shrink-0" />
             <span className="font-semibold text-sm">
-              {errors.length} validation error{errors.length !== 1 ? "s" : ""} found — no data was written
+              {errors.length} Validierungsfehler{errors.length !== 1 ? "s" : ""} gefunden – es wurden keine Daten geschrieben
             </span>
           </div>
           <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 max-h-80 overflow-y-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="text-muted-foreground border-b">
-                  <th className="pb-1 pr-2 text-left font-medium">Sheet</th>
-                  <th className="pb-1 pr-2 text-left font-medium">Row</th>
-                  <th className="pb-1 pr-2 text-left font-medium">Field</th>
-                  <th className="pb-1 text-left font-medium">Message</th>
+                  <th className="pb-1 pr-2 text-left font-medium">Tabellenblatt</th>
+                  <th className="pb-1 pr-2 text-left font-medium">Zeile</th>
+                  <th className="pb-1 pr-2 text-left font-medium">Feld</th>
+                  <th className="pb-1 text-left font-medium">Meldung</th>
                 </tr>
               </thead>
               <tbody>
@@ -179,10 +179,10 @@ export const RateSheetImportPanel: React.FC<RateSheetImportPanelProps> = ({
           </div>
           <div className="flex gap-2">
             <Button size="sm" variant="outline" onClick={handleReset}>
-              Try a different file
+              Andere Datei versuchen
             </Button>
             <Button size="sm" variant="ghost" onClick={onCancel}>
-              Cancel
+              Abbrechen
             </Button>
           </div>
         </div>
@@ -226,9 +226,9 @@ const FilePicker: React.FC<FilePickerProps> = ({
 }) => (
   <div className="flex flex-col gap-4">
     <div>
-      <h3 className="text-sm font-semibold mb-0.5">Import Rate Sheet</h3>
+      <h3 className="text-sm font-semibold mb-0.5">Preisliste importieren</h3>
       <p className="text-xs text-muted-foreground">
-        Upload an Excel (.xlsx) or CSV file. One file = one rate sheet. Upload will validate before writing.
+        Excel- (.xlsx) oder CSV-Datei hochladen. Eine Datei = eine Preisliste. Vor dem Schreiben wird geprüft.
       </p>
     </div>
     <div
@@ -246,7 +246,7 @@ const FilePicker: React.FC<FilePickerProps> = ({
         <UploadCloud className="h-6 w-6 text-muted-foreground" />
       </div>
       <div>
-        <p className="text-sm font-medium">Drop your file here, or{" "}
+        <p className="text-sm font-medium">Datei hierher ziehen oder{" "}
           <button
             type="button"
             className="text-primary underline underline-offset-2 hover:no-underline"
@@ -273,13 +273,13 @@ const FilePicker: React.FC<FilePickerProps> = ({
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
       <FileSpreadsheet className="h-4 w-4 flex-shrink-0" />
       <span>
-        Need the template?{" "}
+        Vorlage benötigt?{" "}
         <a
           href="/templates/rate-sheet-template.xlsx"
           download
           className="text-primary underline underline-offset-2 hover:no-underline"
         >
-          Download blank template
+          Leere Vorlage herunterladen
         </a>
         {" "}·{" "}
         <a
@@ -287,12 +287,12 @@ const FilePicker: React.FC<FilePickerProps> = ({
           download
           className="text-primary underline underline-offset-2 hover:no-underline"
         >
-          Download sample (DHL Parcel DE)
+          Beispiel herunterladen (DHL Parcel DE)
         </a>
       </span>
     </div>
     <Button size="sm" variant="ghost" className="self-start" onClick={onCancel}>
-      Cancel
+      Abbrechen
     </Button>
   </div>
 );
@@ -353,11 +353,11 @@ const DiffPreview: React.FC<DiffPreviewProps> = ({
         <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0" />
         <div>
           <p className="text-sm font-semibold">
-            {fileName} validated successfully
+            {fileName} erfolgreich geprüft
           </p>
           {meta && (
             <p className="text-xs text-muted-foreground">
-              {meta.name} · {meta.carrier_name} · slug: {meta.slug}
+              {meta.name} · {meta.carrier_name} · Slug: {meta.slug}
             </p>
           )}
         </div>
@@ -387,12 +387,12 @@ const DiffPreview: React.FC<DiffPreviewProps> = ({
           <thead className="sticky top-0 bg-muted/80 backdrop-blur-sm z-10">
             <tr>
               <th className="px-2 py-1.5 text-left font-medium text-muted-foreground w-6"></th>
-              <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Service</th>
+              <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Versandart</th>
               <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Zone</th>
-              <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Shipment Type</th>
-              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">Weight</th>
-              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">Old Rate</th>
-              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">New Rate</th>
+              <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Sendungsart</th>
+              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">Gewicht</th>
+              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">Alter Tarif</th>
+              <th className="px-2 py-1.5 text-right font-medium text-muted-foreground">Neuer Tarif</th>
               <th className="px-2 py-1.5 text-left font-medium text-muted-foreground">Status</th>
             </tr>
           </thead>
@@ -438,7 +438,7 @@ const DiffPreview: React.FC<DiffPreviewProps> = ({
 
       {!hasChanges && (
         <p className="text-xs text-muted-foreground italic">
-          No rate changes detected — file matches the current rate sheet exactly.
+          Keine Tarifänderungen erkannt – die Datei entspricht exakt der aktuellen Preisliste.
         </p>
       )}
 
@@ -450,13 +450,13 @@ const DiffPreview: React.FC<DiffPreviewProps> = ({
           disabled={isConfirming}
         >
           {isConfirming ? (
-            <><Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />Importing…</>
+            <><Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />Wird importiert …</>
           ) : (
-            "Confirm Import"
+            "Import bestätigen"
           )}
         </Button>
         <Button size="sm" variant="outline" onClick={onCancel} disabled={isConfirming}>
-          Cancel
+          Abbrechen
         </Button>
       </div>
     </div>

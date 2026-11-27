@@ -122,7 +122,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading organization details...</p>
+          <p className="text-muted-foreground">Organisationsdetails werden geladen …</p>
         </div>
       </div>
     );
@@ -134,14 +134,14 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <Building2 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h2 className="text-xl font-semibold mb-2">Organization Not Found</h2>
+          <h2 className="text-xl font-semibold mb-2">Organisation nicht gefunden</h2>
           <p className="text-muted-foreground mb-4">
-            The organization you're looking for doesn't exist or you don't have access to it.
+            Die gesuchte Organisation existiert nicht oder es besteht kein Zugriff darauf.
           </p>
           <Button asChild>
             <Link href="/shippers/accounts">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Organizations
+              Zurück zu den Organisationen
             </Link>
           </Button>
         </div>
@@ -159,7 +159,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
       >
         <Link href="/shippers/accounts">
           <ArrowLeft className="h-4 w-4" />
-          Back to Organizations
+          Zurück zu den Organisationen
         </Link>
       </Button>
 
@@ -193,7 +193,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               className="flex items-center gap-2 text-gray-700 border-gray-300 hover:bg-gray-50"
             >
               <Copy className="h-4 w-4" />
-              Copy ID
+              ID kopieren
             </Button>
 
           </div>
@@ -211,7 +211,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               )}
               onClick={() => setSelectedTab("overview")}
             >
-              Overview
+              Übersicht
             </button>
             <button
               className={cn(
@@ -222,7 +222,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               )}
               onClick={() => setSelectedTab("carriers")}
             >
-              Carriers
+              Paketdienste
             </button>
             <button
               className={cn(
@@ -233,7 +233,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               )}
               onClick={() => setSelectedTab("shipments")}
             >
-              Shipments
+              Sendungen
             </button>
             <button
               className={cn(
@@ -244,7 +244,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               )}
               onClick={() => setSelectedTab("trackers")}
             >
-              Trackers
+              Sendungsverfolgungen
             </button>
           </nav>
 
@@ -254,10 +254,10 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="7d">Last 7 days</SelectItem>
-                <SelectItem value="30d">Last 30 days</SelectItem>
-                <SelectItem value="90d">Last 90 days</SelectItem>
-                <SelectItem value="1y">Last year</SelectItem>
+                <SelectItem value="7d">Letzte 7 Tage</SelectItem>
+                <SelectItem value="30d">Letzte 30 Tage</SelectItem>
+                <SelectItem value="90d">Letzte 90 Tage</SelectItem>
+                <SelectItem value="1y">Letztes Jahr</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -275,7 +275,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                   <div className="flex items-center justify-between mb-2">
                     <Users className="h-4 w-4 text-gray-500" />
                   </div>
-                  <p className="text-sm text-gray-600">Members</p>
+                  <p className="text-sm text-gray-600">Mitglieder</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.members || 0).toLocaleString()}
                   </p>
@@ -287,7 +287,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                   <div className="flex items-center justify-between mb-2">
                     <Package className="h-4 w-4 text-gray-500" />
                   </div>
-                  <p className="text-sm text-gray-600">Total Shipments</p>
+                  <p className="text-sm text-gray-600">Sendungen gesamt</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.total_shipments || 0).toLocaleString()}
                   </p>
@@ -299,7 +299,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                   <div className="flex items-center justify-between mb-2">
                     <MapPin className="h-4 w-4 text-gray-500" />
                   </div>
-                  <p className="text-sm text-gray-600">Trackers</p>
+                  <p className="text-sm text-gray-600">Sendungsverfolgungen</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.total_trackers || 0).toLocaleString()}
                   </p>
@@ -308,7 +308,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
 
               <Card className="border shadow-none">
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Total Spend</p>
+                  <p className="text-sm text-gray-600">Gesamtkosten</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     ${(accountDetails.usage?.total_shipping_spend || 0).toLocaleString()}
                   </p>
@@ -323,7 +323,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                   <div className="flex items-center justify-between mb-2">
                     <Activity className="h-4 w-4 text-gray-500" />
                   </div>
-                  <p className="text-sm text-gray-600">API Requests</p>
+                  <p className="text-sm text-gray-600">API-Anfragen</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.total_requests || 0).toLocaleString()}
                   </p>
@@ -332,7 +332,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
 
               <Card className="border shadow-none">
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Order Volume</p>
+                  <p className="text-sm text-gray-600">Bestellvolumen</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.order_volume || 0).toLocaleString()}
                   </p>
@@ -341,7 +341,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
 
               <Card className="border shadow-none">
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Unfulfilled Orders</p>
+                  <p className="text-sm text-gray-600">Offene Bestellungen</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     {(accountDetails.usage?.unfulfilled_orders || 0).toLocaleString()}
                   </p>
@@ -350,7 +350,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
 
               <Card className="border shadow-none">
                 <CardContent className="p-4">
-                  <p className="text-sm text-gray-600">Addons Charges</p>
+                  <p className="text-sm text-gray-600">Zusatzgebühren</p>
                   <p className="text-2xl font-semibold text-gray-900">
                     ${(accountDetails.usage?.total_addons_charges || 0).toLocaleString()}
                   </p>
@@ -359,11 +359,11 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
             </div>
 
             <div>
-              <h2 className="text-lg font-medium text-gray-900 mb-4">Organization Information</h2>
+              <h2 className="text-lg font-medium text-gray-900 mb-4">Organisationsinformationen</h2>
               <div className="border-b">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Organization Name</label>
+                    <label className="text-sm font-medium text-gray-600">Name der Organisation</label>
                     <p className="text-sm text-gray-900 mt-1">{accountDetails.name}</p>
                   </div>
                   <div>
@@ -371,7 +371,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                     <p className="text-sm text-gray-900 mt-1">{accountDetails.slug}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Organization ID</label>
+                    <label className="text-sm font-medium text-gray-600">Organisations-ID</label>
                     <p className="text-sm font-mono text-gray-900 mt-1">{accountDetails.id}</p>
                   </div>
                   <div>
@@ -381,7 +381,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                     </div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Created</label>
+                    <label className="text-sm font-medium text-gray-600">Erstellt</label>
                     <p className="text-sm text-gray-900 mt-1">
                       {new Date(accountDetails.created).toLocaleDateString("en-US", {
                         month: "long",
@@ -391,7 +391,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                     </p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-gray-600">Last Modified</label>
+                    <label className="text-sm font-medium text-gray-600">Zuletzt geändert</label>
                     <p className="text-sm text-gray-900 mt-1">
                       {new Date(accountDetails.modified).toLocaleDateString("en-US", {
                         month: "long",
@@ -406,15 +406,15 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
 
             {/* Members Table */}
             <div>
-              <h2 className="text-lg font-medium text-gray-900 mb-4">Organization Members</h2>
+              <h2 className="text-lg font-medium text-gray-900 mb-4">Organisationsmitglieder</h2>
               <div className="border rounded-lg">
                 <Table>
                   <TableHeader className="bg-gray-50">
                     <TableRow>
-                      <TableHead className="w-[300px]">Member</TableHead>
-                      <TableHead className="w-[200px]">Role</TableHead>
+                      <TableHead className="w-[300px]">Mitglied</TableHead>
+                      <TableHead className="w-[200px]">Rolle</TableHead>
                       <TableHead className="w-[150px]">Status</TableHead>
-                      <TableHead className="w-[200px]">Last Active</TableHead>
+                      <TableHead className="w-[200px]">Zuletzt aktiv</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -438,17 +438,17 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                             <div className="flex items-center gap-2">
                               {member.is_owner && (
                                 <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                  Owner
+                                  Eigentümer
                                 </span>
                               )}
                               {member.is_admin && !member.is_owner && (
                                 <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                  Admin
+                                  Administrator
                                 </span>
                               )}
                               {!member.is_admin && !member.is_owner && (
                                 <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
-                                  Member
+                                  Mitglied
                                 </span>
                               )}
                             </div>
@@ -464,7 +464,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                                   day: "numeric",
                                   year: "numeric"
                                 })
-                                : "Never"}
+                                : "Nie"}
                             </div>
                           </TableCell>
                         </TableRow>
@@ -474,10 +474,10 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                         <TableCell colSpan={4} className="text-center py-12">
                           <Users className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                           <h3 className="text-lg font-medium text-gray-500 mb-2">
-                            No members found
+                            Keine Mitglieder gefunden
                           </h3>
                           <p className="text-sm text-gray-400">
-                            This organization doesn't have any members yet.
+                            Diese Organisation hat noch keine Mitglieder.
                           </p>
                         </TableCell>
                       </TableRow>
@@ -494,9 +494,9 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
             {/* Carriers Header */}
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-medium text-gray-900">Carrier Connections</h2>
+                <h2 className="text-lg font-medium text-gray-900">Paketdienst-Verbindungen</h2>
                 <p className="text-sm text-gray-600 mt-1">
-                  {accountCarriersQuery.data?.carrier_connections?.edges?.length || 0} total connections
+                  {accountCarriersQuery.data?.carrier_connections?.edges?.length || 0} Verbindungen insgesamt
                 </p>
               </div>
             </div>
@@ -507,7 +507,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                 <div className="flex h-9 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
                   <Search className="h-4 w-4 text-muted-foreground mr-2 flex-shrink-0" />
                   <input
-                    placeholder="Search carriers..."
+                    placeholder="Paketdienste suchen …"
                     value={carrierSearch}
                     onChange={(e) => setCarrierSearch(e.target.value)}
                     className="flex-1 bg-transparent border-0 px-0 py-0 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-50"
@@ -522,9 +522,9 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="inactive">Inactive</SelectItem>
+                    <SelectItem value="all">Alle</SelectItem>
+                    <SelectItem value="active">Aktiv</SelectItem>
+                    <SelectItem value="inactive">Inaktiv</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -604,7 +604,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                                 )}
                               </>
                             ) : (
-                              <span className="text-[10px] text-gray-500 italic">No capabilities</span>
+                              <span className="text-[10px] text-gray-500 italic">Keine Funktionen</span>
                             )}
                           </div>
                         </div>
@@ -616,29 +616,29 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                       {/* Usage Stats */}
                       <div className="space-y-0.5">
                         <div className="text-xs text-gray-500">{
-                          dateRange === "7d" ? "Last 7 days" :
-                            dateRange === "30d" ? "Last 30 days" :
-                              dateRange === "90d" ? "Last 90 days" :
-                                "Last year"
+                          dateRange === "7d" ? "Letzte 7 Tage" :
+                            dateRange === "30d" ? "Letzte 30 Tage" :
+                              dateRange === "90d" ? "Letzte 90 Tage" :
+                                "Letztes Jahr"
                         }</div>
                         <div className="flex items-center space-x-3">
                           <div className="text-center">
                             <div className="text-sm font-medium text-gray-900">
                               {carrier.usage?.total_shipments || 0}
                             </div>
-                            <div className="text-[10px] text-gray-500">Shipments</div>
+                            <div className="text-[10px] text-gray-500">Sendungen</div>
                           </div>
                           <div className="text-center">
                             <div className="text-sm font-medium text-gray-900">
                               ${(carrier.usage?.total_shipping_spend || 0).toLocaleString()}
                             </div>
-                            <div className="text-[10px] text-gray-500">Spend</div>
+                            <div className="text-[10px] text-gray-500">Kosten</div>
                           </div>
                           <div className="text-center">
                             <div className="text-sm font-medium text-gray-900">
                               {carrier.usage?.total_trackers || 0}
                             </div>
-                            <div className="text-[10px] text-gray-500">Trackers</div>
+                            <div className="text-[10px] text-gray-500">Sendungsverfolgungen</div>
                           </div>
                         </div>
                       </div>
@@ -670,20 +670,20 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               <div className="text-center py-12">
                 <Truck className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                 <h3 className="text-lg font-medium text-gray-500 mb-2">
-                  No carrier connections
+                  Keine Paketdienst-Verbindungen
                 </h3>
                 <p className="text-sm text-gray-400">
-                  This organization hasn't set up any carrier connections yet.
+                  Diese Organisation hat noch keine Paketdienst-Verbindungen eingerichtet.
                 </p>
               </div>
             ) : (
               <div className="text-center py-12">
                 <Truck className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                 <h3 className="text-lg font-medium text-gray-500 mb-2">
-                  No carriers match your filters
+                  Keine Paketdienste entsprechen den Filtern
                 </h3>
                 <p className="text-sm text-gray-400">
-                  Try adjusting your search or filter criteria.
+                  Suche oder Filterkriterien anpassen.
                 </p>
                 <Button
                   variant="outline"
@@ -693,7 +693,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                     setCarrierFilter("all");
                   }}
                 >
-                  Clear filters
+                  Filter zurücksetzen
                 </Button>
               </div>
             )}
@@ -711,11 +711,11 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                 <Table>
                   <TableHeader className="bg-gray-50">
                     <TableRow>
-                      <TableHead className="w-[350px]">Shipping Service</TableHead>
+                      <TableHead className="w-[350px]">Versandart</TableHead>
                       <TableHead className="w-[120px]">Status</TableHead>
-                      <TableHead className="w-[250px]">Recipient</TableHead>
-                      <TableHead className="w-[120px]">Total</TableHead>
-                      <TableHead className="w-[120px]">Date</TableHead>
+                      <TableHead className="w-[250px]">Empfänger</TableHead>
+                      <TableHead className="w-[120px]">Gesamt</TableHead>
+                      <TableHead className="w-[120px]">Datum</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -736,7 +736,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                                 </span>
                               </div>
                               <div className="text-xs text-gray-500 truncate">
-                                {shipment.selected_rate?.service || shipment.service || "No service"}
+                                {shipment.selected_rate?.service || shipment.service || "Keine Versandart"}
                               </div>
                             </div>
                           </div>
@@ -749,12 +749,12 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                             <div className="font-medium text-gray-900 truncate">
                               {shipment.recipient?.company_name ||
                                 shipment.recipient?.person_name ||
-                                "No recipient"}
+                                "Kein Empfänger"}
                             </div>
                             <div className="text-xs text-gray-500 truncate">
                               {shipment.recipient?.city && shipment.recipient?.state_code
                                 ? `${shipment.recipient.city}, ${shipment.recipient.state_code}`
-                                : shipment.recipient?.city || "No address"}
+                                : shipment.recipient?.city || "Keine Adresse"}
                             </div>
                           </div>
                         </TableCell>
@@ -784,10 +784,10 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               <div className="text-center py-12">
                 <Package className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                 <h3 className="text-lg font-medium text-gray-500 mb-2">
-                  No shipments found
+                  Keine Sendungen gefunden
                 </h3>
                 <p className="text-sm text-gray-400">
-                  No shipments found for the selected time period.
+                  Keine Sendungen im gewählten Zeitraum gefunden.
                 </p>
               </div>
             )}
@@ -806,11 +806,11 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                 <Table>
                   <TableHeader className="bg-gray-50">
                     <TableRow>
-                      <TableHead className="w-[350px]">Tracking Service</TableHead>
+                      <TableHead className="w-[350px]">Verfolgungsdienst</TableHead>
                       <TableHead className="w-[120px]">Status</TableHead>
-                      <TableHead className="w-[200px]">Last Event</TableHead>
-                      <TableHead className="w-[120px]">Created</TableHead>
-                      <TableHead className="w-[120px]">Last Updated</TableHead>
+                      <TableHead className="w-[200px]">Letztes Ereignis</TableHead>
+                      <TableHead className="w-[120px]">Erstellt</TableHead>
+                      <TableHead className="w-[120px]">Zuletzt aktualisiert</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -831,7 +831,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                                   <button
                                     onClick={() => copyToClipboard(typedTracker.tracking_number)}
                                     className="font-medium text-blue-600 text-sm hover:text-blue-700 transition-colors"
-                                    title="Click to copy"
+                                    title="Zum Kopieren klicken"
                                   >
                                     {typedTracker.tracking_number}
                                   </button>
@@ -840,7 +840,7 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                                   {typedTracker.info?.shipment_service ||
                                     typedTracker.shipment?.meta?.service_name ||
                                     typedTracker.shipment?.service ||
-                                    "Service unknown"}
+                                    "Versandart unbekannt"}
                                 </div>
                               </div>
                             </div>
@@ -852,8 +852,8 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
                             <div className="text-sm text-gray-900">
                               <div className="truncate">
                                 {typedTracker.events && typedTracker.events.length > 0
-                                  ? typedTracker.events[0].description || "No description"
-                                  : "No events"}
+                                  ? typedTracker.events[0].description || "Keine Beschreibung"
+                                  : "Keine Ereignisse"}
                               </div>
                               <div className="text-xs text-gray-500">
                                 {typedTracker.events && typedTracker.events.length > 0 && typedTracker.events[0].date
@@ -891,10 +891,10 @@ function ShippersAccountDetail({ accountId }: ShippersAccountDetailProps) {
               <div className="text-center py-12">
                 <MapPin className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                 <h3 className="text-lg font-medium text-gray-500 mb-2">
-                  No trackers found
+                  Keine Sendungsverfolgungen gefunden
                 </h3>
                 <p className="text-sm text-gray-400">
-                  No tracking information found for the selected time period.
+                  Keine Verfolgungsdaten im gewählten Zeitraum gefunden.
                 </p>
               </div>
             )}
@@ -915,9 +915,9 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
         <div className="flex items-center justify-center h-96">
           <div className="text-center">
             <Building2 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">Invalid Organization ID</h2>
+            <h2 className="text-xl font-semibold mb-2">Ungültige Organisations-ID</h2>
             <p className="text-muted-foreground mb-4">
-              Please provide a valid organization ID in the URL.
+              Bitte eine gültige Organisations-ID in der URL angeben.
             </p>
           </div>
         </div>

@@ -45,7 +45,7 @@ export default function WebhooksPage() {
             await mutation.updateWebhook.mutateAsync({ id, disabled: !disabled });
             notify({
               type: NotificationType.success,
-              message: `webhook ${!disabled ? "activated" : "deactivated"}!`,
+              message: `Webhook ${!disabled ? "activated" : "deactivated"}!`,
             });
           } catch (message: any) {
             notify({ type: NotificationType.error, message });
@@ -65,7 +65,7 @@ export default function WebhooksPage() {
     return (
       <>
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-          <span className="title is-4">Developers</span>
+          <span className="title is-4">Entwickler</span>
           <div>
             <button
               className="button is-small is-default is-pulled-right"
@@ -74,7 +74,7 @@ export default function WebhooksPage() {
               <span className="icon">
                 <i className="fas fa-plus"></i>
               </span>
-              <span>Add endpoint</span>
+              <span>Endpunkt hinzufügen</span>
             </button>
           </div>
         </header>
@@ -83,7 +83,7 @@ export default function WebhooksPage() {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers" shallow={false} prefetch={false}>
-                <span>Overview</span>
+                <span>Übersicht</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
@@ -92,7 +92,7 @@ export default function WebhooksPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>API Keys</span>
+                <span>API-Schlüssel</span>
               </AppLink>
             </li>
             {metadata?.APPS_MANAGEMENT && (
@@ -121,12 +121,12 @@ export default function WebhooksPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>Events</span>
+                <span>Ereignisse</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers/logs" shallow={false} prefetch={false}>
-                <span>Logs</span>
+                <span>Protokolle</span>
               </AppLink>
             </li>
           </ul>
@@ -141,7 +141,7 @@ export default function WebhooksPage() {
                     <td className="url is-size-7 is-vcentered">URL</td>
                     <td className="mode is-size-7 is-vcentered">MODE</td>
                     <td className="last_event is-size-7 is-vcentered">
-                      LAST EVENT
+                      LETZTES EREIGNIS
                     </td>
                     <td className="action pr-1"></td>
                   </tr>
@@ -174,7 +174,7 @@ export default function WebhooksPage() {
                           <span className="is-subtitle is-size-7 has-text-weight-semibold has-text-grey text-ellipsis">
                             {webhook.last_event_at
                               ? formatDateTime(webhook.last_event_at as any)
-                              : "No recent event"}
+                              : "Kein aktuelles Ereignis"}
                           </span>
                         </td>
                         <td className="action is-flex is-justify-content-end px-0">
@@ -202,7 +202,7 @@ export default function WebhooksPage() {
                             className="button is-white"
                             onClick={() =>
                               confirmDeletion({
-                                label: "Delete Webhook endpoint",
+                                label: "Webhook-Endpunkt löschen",
                                 identifier: webhook.id as string,
                                 onConfirm: remove(webhook.id as string),
                               })
@@ -225,9 +225,9 @@ export default function WebhooksPage() {
         {query.isFetched && (query.data?.webhooks.edges || []).length == 0 && (
           <div className="card my-6">
             <div className="card-content has-text-centered">
-              <p>No webhooks added yet.</p>
+              <p>Noch keine Webhooks hinzugefügt.</p>
               <p>
-                Use the <strong>Add Enpoint</strong> button above to add
+                Über die Schaltfläche <strong>Endpunkt hinzufügen</strong> Schaltfläche oben zum Hinzufügen
               </p>
             </div>
           </div>

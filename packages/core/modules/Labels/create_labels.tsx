@@ -380,7 +380,7 @@ export default function Page() {
               </span>
             </AppLink>
             <span className="title is-6 has-text-weight-semibold p-3">
-              Create shipping labels
+              Versandetiketten erstellen
             </span>
           </div>
           <div>
@@ -397,7 +397,7 @@ export default function Page() {
                 ).length > 0
               }
             >
-              <span>Create labels</span>
+              <span>Etiketten erstellen</span>
             </button>
           </div>
         </header>
@@ -457,11 +457,11 @@ export default function Page() {
                           />
                         </label>
                       </td>
-                      <td className="order is-vcentered">Order #</td>
-                      <td className="items is-vcentered">Items</td>
-                      <td className="package is-vcentered">Package</td>
-                      <td className="total is-vcentered">Total weight</td>
-                      <td className="service is-vcentered">Shipping service</td>
+                      <td className="order is-vcentered">Bestellung #</td>
+                      <td className="items is-vcentered">Artikel</td>
+                      <td className="package is-vcentered">Paket</td>
+                      <td className="total is-vcentered">Gesamtgewicht</td>
+                      <td className="service is-vcentered">Versandart</td>
                     </tr>
 
                     {(batch.shipments || []).map((shipment, shipment_index) => (
@@ -522,7 +522,7 @@ export default function Page() {
                                 }}
                               >
                                 {(shipment.parcels[0]?.items || []).length > 1
-                                  ? "(Multiple)"
+                                  ? "(Mehrere)"
                                   : (shipment.parcels[0]?.items || [])[0]
                                     ?.title ||
                                   (shipment.parcels[0]?.items || [])[0]
@@ -600,7 +600,7 @@ export default function Page() {
                                 src={p`/unfold.svg`}
                                 width={30}
                                 height={30}
-                                alt={"select services"}
+                                alt={"Versandarten wählen"}
                               />
                             </label>
 
@@ -668,7 +668,7 @@ export default function Page() {
               <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
                 <DialogContent className="modal-card side-modal-body">
                   <DialogHeader>
-                    <DialogTitle className="sr-only">Shipment Details</DialogTitle>
+                    <DialogTitle className="sr-only">Sendungsdetails</DialogTitle>
                   </DialogHeader>
                   <section className="modal-card-body has-background-white p-4 pb-8">
                     {retrieveShipment(
@@ -733,7 +733,7 @@ export default function Page() {
                                     <div className="p-3">
                                       <header className="is-flex is-justify-content-space-between">
                                         <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                          Customer
+                                          Kunde
                                         </span>
                                         <div className="is-vcentered">
                                           <AddressModalEditor
@@ -750,7 +750,7 @@ export default function Page() {
                                             }
                                             trigger={
                                               <button className="button is-small is-info is-text is-inverted p-1">
-                                                Edit address
+                                                Adresse bearbeiten
                                               </button>
                                             }
                                           />
@@ -765,7 +765,7 @@ export default function Page() {
                                         .length === 0 && (
                                           <>
                                             <div className="notification is-warning is-light my-2 py-2 px-4 my-2">
-                                              Please add a customer address.
+                                              Bitte eine Kundenadresse hinzufügen.
                                             </div>
                                           </>
                                         )}
@@ -779,7 +779,7 @@ export default function Page() {
                                     <div className="p-3">
                                       <header className="is-flex is-justify-content-space-between">
                                         <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                          Ship from
+                                          Versand von
                                         </span>
                                         <div className="is-vcentered">
                                           <AddressModalEditor
@@ -796,7 +796,7 @@ export default function Page() {
                                             }
                                             trigger={
                                               <button className="button is-small is-info is-text is-inverted p-1">
-                                                Edit address
+                                                Adresse bearbeiten
                                               </button>
                                             }
                                           />
@@ -811,7 +811,7 @@ export default function Page() {
                                         .length === 0 && (
                                           <>
                                             <div className="notification is-warning is-light my-2 py-2 px-4 my-2">
-                                              Please specify an address.
+                                              Bitte eine Adresse angeben.
                                             </div>
                                           </>
                                         )}
@@ -850,7 +850,7 @@ export default function Page() {
                                             }}
                                           >
                                             <span>
-                                              Add a return address (optional)
+                                              Rücksendeadresse hinzufügen (optional)
                                             </span>
                                           </CheckBoxField>
                                         </div>
@@ -880,7 +880,7 @@ export default function Page() {
                                                 }
                                                 trigger={
                                                   <button className="button is-small is-info is-text is-inverted p-1">
-                                                    Edit return address
+                                                    Rücksendeadresse bearbeiten
                                                   </button>
                                                 }
                                               />
@@ -907,11 +907,8 @@ export default function Page() {
                                       ).length === 0 && (
                                           <div className="notification is-default p-2 is-size-7">
                                             <span>
-                                              Use this to specify an origin
-                                              address different from the shipper
-                                              address above. <br />
-                                              This address will be used for pickup
-                                              and return.
+                                              Hier eine vom obigen Absender abweichende Abgangsadresse angeben. <br />
+                                              Diese Adresse wird für Abholung und Rücksendung verwendet.
                                             </span>
                                           </div>
                                         )}
@@ -928,7 +925,7 @@ export default function Page() {
                                         className="label is-capitalized"
                                         style={{ fontSize: "0.8em" }}
                                       >
-                                        Shipment Paid By
+                                        Versandkosten bezahlt von
                                       </label>
 
                                       <div className="control">
@@ -1031,7 +1028,7 @@ export default function Page() {
                                             }}
                                           >
                                             <InputField
-                                              label="account number"
+                                              label="Kontonummer"
                                               className="is-small"
                                               defaultValue={
                                                 shipment?.payment
@@ -1065,7 +1062,7 @@ export default function Page() {
                                                 className="label is-capitalized"
                                                 style={{ fontSize: "0.8em" }}
                                               >
-                                                Billing address
+                                                Rechnungsadresse
                                               </label>
                                               <div className="is-vcentered">
                                                 <AddressModalEditor
@@ -1085,7 +1082,7 @@ export default function Page() {
                                                   }
                                                   trigger={
                                                     <button className="button is-small is-info is-text is-inverted p-1">
-                                                      Edit address
+                                                      Adresse bearbeiten
                                                     </button>
                                                   }
                                                 />
@@ -1104,8 +1101,7 @@ export default function Page() {
                                               shipment?.billing_address,
                                             ) && (
                                                 <div className="notification is-default p-2 is-size-7 my-2">
-                                                  Add shipment billing address.
-                                                  (optional)
+                                                  Rechnungsadresse für die Sendung hinzufügen. (optional)
                                                 </div>
                                               )}
                                           </div>
@@ -1117,18 +1113,18 @@ export default function Page() {
                                   <div className="card px-0 py-3 mt-5">
                                     <header className="px-3 is-flex is-justify-content-space-between">
                                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                        PACKAGES
+                                        PAKETE
                                       </span>
                                       <div className="is-vcentered">
                                         <ParcelModalEditor
-                                          header="Add package"
+                                          header="Paket hinzufügen"
                                           shipment={shipment}
                                           onSubmit={mutation.addParcel(
                                             shipment_index,
                                           )}
                                           trigger={
                                             <button className="button is-small is-info is-text is-inverted p-1">
-                                              Add package
+                                              Paket hinzufügen
                                             </button>
                                           }
                                         />
@@ -1168,7 +1164,7 @@ export default function Page() {
                                             </div>
                                             <div>
                                               <ParcelModalEditor
-                                                header="Edit package"
+                                                header="Paket bearbeiten"
                                                 onSubmit={mutation.updateParcel(
                                                   shipment_index,
                                                 )(pkg_index, pkg.id ?? undefined)}
@@ -1237,7 +1233,7 @@ export default function Page() {
                                                         item.parent_id,
                                                       ) && (
                                                           <span className="has-text-info">
-                                                            {` | ORDER: ${getOrder(orders, item.parent_id)?.order_id}`}
+                                                            {` | BESTELLUNG: ${getOrder(orders, item.parent_id)?.order_id}`}
                                                           </span>
                                                         )}
                                                     </p>
@@ -1369,7 +1365,7 @@ export default function Page() {
 
                                           {(pkg.items || []).length === 0 && (
                                             <div className="notification is-light my-2 py-2 px-4 is-size-7">
-                                              You can specify content items.
+                                              Inhaltspositionen können angegeben werden.
                                             </div>
                                           )}
 
@@ -1395,7 +1391,7 @@ export default function Page() {
                                                   <span className="icon is-small">
                                                     <i className="fas fa-plus"></i>
                                                   </span>
-                                                  <span>Add item</span>
+                                                  <span>Artikel hinzufügen</span>
                                                 </button>
                                               )}
                                             </CommodityStateContext.Consumer>
@@ -1406,8 +1402,7 @@ export default function Page() {
 
                                     {(shipment.parcels || []).length === 0 && (
                                       <div className="m-4 notification is-default">
-                                        Add one or more packages to create a
-                                        shipment.
+                                        Ein oder mehrere Pakete hinzufügen, um eine Sendung anzulegen.
                                       </div>
                                     )}
                                   </div>
@@ -1416,7 +1411,7 @@ export default function Page() {
                                   <div className="card px-0 py-3 mt-5">
                                     <header className="px-3 is-flex is-justify-content-space-between">
                                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                        Shipping options
+                                        Versandoptionen
                                       </span>
                                     </header>
 
@@ -1429,7 +1424,7 @@ export default function Page() {
                                       {/* shipping date */}
                                       <InputField
                                         name="shipping_date"
-                                        label="shipping date"
+                                        label="Versanddatum"
                                         type="datetime-local"
                                         className="is-small"
                                         fieldClass="column mb-0 is-8 p-0 mb-2"
@@ -1449,7 +1444,7 @@ export default function Page() {
                                       {/* currency */}
                                       <SelectField
                                         name="currency"
-                                        label="shipment currency"
+                                        label="Sendungswährung"
                                         wrapperClass="py-2"
                                         className="is-small is-fullwidth"
                                         fieldClass="column is-8 mb-0 px-0"
@@ -1475,7 +1470,7 @@ export default function Page() {
                                         }
                                       >
                                         <option value="">
-                                          Select a currency
+                                          Währung auswählen
                                         </option>
                                         {CURRENCY_OPTIONS.map((unit) => (
                                           <option key={unit} value={unit}>
@@ -1502,7 +1497,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Add signature confirmation</span>
+                                        <span>Unterschriftsbestätigung hinzufügen</span>
                                       </CheckBoxField>
 
                                       {/* insurance */}
@@ -1526,7 +1521,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Add insurance coverage</span>
+                                        <span>Versicherungsschutz hinzufügen</span>
                                       </CheckBoxField>
 
                                       <div
@@ -1538,7 +1533,7 @@ export default function Page() {
                                       >
                                         <InputField
                                           name="insurance"
-                                          label="Coverage value"
+                                          label="Versicherungswert"
                                           type="number"
                                           min={0}
                                           step="any"
@@ -1596,7 +1591,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Collect on delivery</span>
+                                        <span>Nachnahme</span>
                                       </CheckBoxField>
 
                                       <div
@@ -1608,7 +1603,7 @@ export default function Page() {
                                       >
                                         <InputField
                                           name="cash_on_delivery"
-                                          label="Amount to collect"
+                                          label="Nachnahmebetrag"
                                           type="number"
                                           min={0}
                                           step="any"
@@ -1669,7 +1664,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Add package value</span>
+                                        <span>Paketwert hinzufügen</span>
                                       </CheckBoxField>
 
                                       <div
@@ -1681,7 +1676,7 @@ export default function Page() {
                                       >
                                         <InputField
                                           name="declared_value"
-                                          label="Package value"
+                                          label="Paketwert"
                                           type="number"
                                           min={0}
                                           step="any"
@@ -1731,7 +1726,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Paperless trade</span>
+                                        <span>Papierloser Handel</span>
                                       </CheckBoxField>
 
                                       {/* hold at location */}
@@ -1751,7 +1746,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Hold at location</span>
+                                        <span>Am Standort hinterlegen</span>
                                       </CheckBoxField>
 
                                       {/* dangerous good */}
@@ -1770,7 +1765,7 @@ export default function Page() {
                                           })
                                         }
                                       >
-                                        <span>Dangerous good</span>
+                                        <span>Gefahrgut</span>
                                       </CheckBoxField>
                                     </div>
 
@@ -1789,7 +1784,7 @@ export default function Page() {
                                                 <i className="fas fa-caret-right"></i>
                                               </span>
                                               <span>
-                                                CARRIER SPECIFIC OPTIONS
+                                                PAKETDIENST-SPEZIFISCHE OPTIONEN
                                               </span>
                                             </div>
                                           </CollapsibleTrigger>
@@ -1941,7 +1936,7 @@ export default function Page() {
 
                                     <div className="p-3">
                                       <InputField
-                                        label="Reference"
+                                        label="Referenz"
                                         name="reference"
                                         defaultValue={
                                           shipment.reference as string
@@ -1951,7 +1946,7 @@ export default function Page() {
                                             reference: e.target.value as string,
                                           })
                                         }
-                                        placeholder="shipment reference"
+                                        placeholder="Sendungsreferenz"
                                         className="is-small"
                                         autoComplete="off"
                                       />
@@ -1963,11 +1958,11 @@ export default function Page() {
                                     <div className="card px-0 py-3 mt-5">
                                       <header className="px-3 is-flex is-justify-content-space-between">
                                         <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                          CUSTOMS DECLARATION
+                                          ZOLLERKLÄRUNG
                                         </span>
                                         <div className="is-vcentered">
                                           <CustomsModalEditor
-                                            header="Edit customs info"
+                                            header="Zollangaben bearbeiten"
                                             shipment={shipment}
                                             customs={
                                               (shipment?.customs as any) || {
@@ -2005,7 +2000,7 @@ export default function Page() {
                                             )(shipment?.customs?.id)}
                                             trigger={
                                               <button className="button is-small is-info is-text is-inverted p-1">
-                                                Edit customs info
+                                                Zollangaben bearbeiten
                                               </button>
                                             }
                                           />
@@ -2028,7 +2023,7 @@ export default function Page() {
 
                                             {/* Commodities section */}
                                             <span className="is-size-7 mt-4 has-text-weight-semibold">
-                                              COMMODITIES
+                                              WAREN
                                             </span>
 
                                             {(
@@ -2111,8 +2106,7 @@ export default function Page() {
                                               []
                                             ).length === 0 && (
                                                 <div className="notification is-warning is-light my-2 py-2 px-4 is-size-7">
-                                                  You need provide commodity items
-                                                  for customs purpose. (required)
+                                                  Für den Zoll müssen Waren angegeben werden. (erforderlich)
                                                 </div>
                                               )}
 
@@ -2135,13 +2129,13 @@ export default function Page() {
                                                     <span className="icon is-small">
                                                       <i className="fas fa-plus"></i>
                                                     </span>
-                                                    <span>add commodity</span>
+                                                    <span>Ware hinzufügen</span>
                                                   </button>
                                                 )}
                                               </CommodityStateContext.Consumer>
                                               {metadata.ORDERS_MANAGEMENT && (
                                                 <LineItemSelector
-                                                  title="Add commodities"
+                                                  title="Waren hinzufügen"
                                                   shipment={shipment}
                                                   onChange={(_) =>
                                                     mutation.addCommodities(
@@ -2172,7 +2166,7 @@ export default function Page() {
                                                           fontSize: "0.8em",
                                                         }}
                                                       >
-                                                        Billing address
+                                                        Rechnungsadresse
                                                       </label>
                                                       <div className="is-vcentered">
                                                         <AddressModalEditor
@@ -2195,8 +2189,7 @@ export default function Page() {
                                                           }
                                                           trigger={
                                                             <button className="button is-small is-info is-text is-inverted p-1">
-                                                              Edit duty billing
-                                                              address
+                                                              Rechnungsadresse für Zollabgaben bearbeiten
                                                             </button>
                                                           }
                                                         />
@@ -2218,8 +2211,7 @@ export default function Page() {
                                                         .duty_billing_address,
                                                     ) && (
                                                         <div className="notification is-default p-2 is-size-7">
-                                                          Add customs duty billing
-                                                          address. (optional)
+                                                          Rechnungsadresse für Zollabgaben hinzufügen. (optional)
                                                         </div>
                                                       )}
                                                   </div>
@@ -2230,10 +2222,7 @@ export default function Page() {
 
                                         {isNone(shipment.customs) && (
                                           <div className="notification is-warning is-light my-2 py-2 px-4 is-size-7">
-                                            Looks like you have an international
-                                            shipment. You may need to provide a
-                                            customs declaration unless you are
-                                            shipping documents only.
+                                            Dies scheint eine internationale Sendung zu sein. Sofern nicht ausschließlich Dokumente versendet werden, ist eventuell eine Zollerklärung nötig.
                                           </div>
                                         )}
                                       </div>
@@ -2267,7 +2256,7 @@ export default function Page() {
                                             <>
                                               <header className="is-flex is-justify-content-space-between p-2">
                                                 <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                                  METADATA
+                                                  METADATEN
                                                 </span>
                                                 <div className="is-vcentered">
                                                   <button
@@ -2278,7 +2267,7 @@ export default function Page() {
                                                       editMetadata()
                                                     }
                                                   >
-                                                    <span>Edit metadata</span>
+                                                    <span>Metadaten bearbeiten</span>
                                                   </button>
                                                 </div>
                                               </header>
@@ -2295,11 +2284,11 @@ export default function Page() {
                                       {/* @ts-ignore */}
                                       <TextAreaField
                                         rows={2}
-                                        label="Shipper instructions"
+                                        label="Hinweise des Absenders"
                                         autoComplete="off"
                                         name="shipper_instructions"
                                         className="is-small"
-                                        placeholder="shipper instructions"
+                                        placeholder="Hinweise des Absenders"
                                         defaultValue={
                                           shipment.options?.shipper_instructions
                                         }
@@ -2331,7 +2320,7 @@ export default function Page() {
                                   <header className="py-2 is-flex is-justify-content-space-between">
                                     <div>
                                       <span className="is-title is-size-7 has-text-weight-bold is-vcentered my-2">
-                                        Service
+                                        Versandart
                                       </span>
                                     </div>
                                     <div className="is-vcentered">
@@ -2347,7 +2336,7 @@ export default function Page() {
                                           mutation.fetchRates.isLoading
                                         }
                                       >
-                                        Refresh rates
+                                        Preise aktualisieren
                                       </button>
                                     </div>
                                   </header>
@@ -2398,7 +2387,7 @@ export default function Page() {
                                         src={p`/unfold.svg`}
                                         width={30}
                                         height={30}
-                                        alt={"select services"}
+                                        alt={"Versandarten wählen"}
                                       />
                                     </label>
 

@@ -94,7 +94,7 @@ export const TrackerModalProvider = ({
       onSuccess: () => {
         notify({
           type: NotificationType.success,
-          message: "Tracker successfully added!",
+          message: "Sendungsverfolgung erfolgreich hinzugefügt!",
         });
         operation?.onChange && operation.onChange();
         handleClose();
@@ -143,7 +143,7 @@ export const TrackerModalProvider = ({
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader className="px-4 py-3 border-b">
-            <DialogTitle>Track Package</DialogTitle>
+            <DialogTitle>Paket verfolgen</DialogTitle>
           </DialogHeader>
 
           <div className="px-4 py-3">
@@ -151,12 +151,12 @@ export const TrackerModalProvider = ({
               {/* Tracking Number Field */}
               <div className="space-y-2">
                 <Label htmlFor="tracking_number" className="text-sm font-medium">
-                  Tracking Number <span className="text-red-500">*</span>
+                  Sendungsnummer <span className="text-red-500">*</span>
                 </Label>
                 <Input
                   id="tracking_number"
                   className="h-8"
-                  placeholder="Enter tracking number"
+                  placeholder="Sendungsnummer eingeben"
                   value={trackingNumber}
                   onChange={(e) => setTrackingNumber(e.target.value)}
                   required
@@ -167,11 +167,11 @@ export const TrackerModalProvider = ({
               {carrierList.length > 0 && (
                 <div className="space-y-2">
                   <Label htmlFor="carrier" className="text-sm font-medium">
-                    Carrier <span className="text-red-500">*</span>
+                    Paketdienst <span className="text-red-500">*</span>
                   </Label>
                   <Select value={selectedCarrierId} onValueChange={setSelectedCarrierId}>
                     <SelectTrigger className="h-8">
-                      <SelectValue placeholder="Select a carrier" />
+                      <SelectValue placeholder="Paketdienst auswählen" />
                     </SelectTrigger>
                     <SelectContent>
                       {carrierList.map((carrier, index) => (
@@ -188,7 +188,7 @@ export const TrackerModalProvider = ({
               {carrierList.length === 0 && (
                 <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-md">
                   <p className="text-sm text-yellow-800">
-                    No carrier connections available to process tracking requests.
+                    Keine Paketdienst-Verbindungen für die Sendungsverfolgung verfügbar.
                   </p>
                 </div>
               )}
@@ -202,14 +202,14 @@ export const TrackerModalProvider = ({
               onClick={handleClose}
               disabled={loading}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button
               type="button"
               onClick={handleSubmit}
               disabled={loading || !isFormValid}
             >
-              {loading ? "Loading..." : "Submit"}
+              {loading ? "Wird geladen …" : "Absenden"}
             </Button>
           </DialogFooter>
         </DialogContent>

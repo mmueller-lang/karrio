@@ -42,12 +42,12 @@ export function ServicesTab({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors">
           <PlusIcon className="h-4 w-4" />
-          Add Service
+          Versandart hinzufügen
         </button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-56 p-2" sideOffset={8}>
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Add service</p>
+          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Versandart hinzufügen</p>
 
           {servicePresets && servicePresets.length > 0 && onAddServiceFromPreset && (
             <>
@@ -69,14 +69,14 @@ export function ServicesTab({
 
           {services.length > 0 && onCloneService && (
             <>
-              <p className="text-xs text-muted-foreground px-2 py-0.5">Clone existing</p>
+              <p className="text-xs text-muted-foreground px-2 py-0.5">Bestehende duplizieren</p>
               <div className="max-h-32 overflow-y-auto space-y-0.5">
                 {services.map((service) => (
                   <button
                     key={service.id}
                     onClick={() => onCloneService(service)}
                     className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors truncate text-muted-foreground"
-                    title={`Clone ${service.service_name}`}
+                    title={`${service.service_name} duplizieren`}
                   >
                     {service.service_name || service.service_code}
                   </button>
@@ -91,7 +91,7 @@ export function ServicesTab({
             className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
           >
             <PlusIcon className="h-3.5 w-3.5" />
-            Create new service
+            Neue Versandart anlegen
           </button>
         </div>
       </PopoverContent>
@@ -101,7 +101,7 @@ export function ServicesTab({
   if (services.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-muted-foreground p-8">
-        <p className="mb-4">No services added yet.</p>
+        <p className="mb-4">Noch keine Versandarten hinzugefügt.</p>
         <AddServicePopover align="center" />
       </div>
     );
@@ -110,7 +110,7 @@ export function ServicesTab({
   return (
     <div className="space-y-4 h-full overflow-y-auto pr-2">
       <div className="flex items-center justify-between sticky top-0 bg-background z-10 py-2">
-        <h3 className="text-lg font-medium">Service Configuration</h3>
+        <h3 className="text-lg font-medium">Versandart-Konfiguration</h3>
         <AddServicePopover />
       </div>
       {services.map((service) => (
@@ -129,14 +129,14 @@ export function ServicesTab({
                 <button
                   onClick={() => onEditService(service)}
                   className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
-                  title="Edit Service"
+                  title="Versandart bearbeiten"
                 >
                   <Pencil1Icon className="h-4 w-4" />
                 </button>
                 <button
                   onClick={() => onDeleteService(service)}
                   className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                  title="Delete Service"
+                  title="Versandart löschen"
                 >
                   <TrashIcon className="h-4 w-4" />
                 </button>
@@ -147,7 +147,7 @@ export function ServicesTab({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Service Code:
+                  Versandart-Code:
                 </div>
                 <div className="text-sm font-mono text-foreground bg-muted/50 dark:bg-muted/20 px-2 py-1 rounded">
                   {service.service_code}
@@ -156,7 +156,7 @@ export function ServicesTab({
 
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Currency:
+                  Währung:
                 </div>
                 <div className="text-sm font-semibold text-foreground">
                   {service.currency || "N/A"}
@@ -165,16 +165,16 @@ export function ServicesTab({
 
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Transit Days:
+                  Laufzeit (Tage):
                 </div>
                 <div className="text-sm font-semibold text-foreground">
-                  {service.transit_days ? `${service.transit_days} Days` : "N/A"}
+                  {service.transit_days ? `${service.transit_days} Tage` : "N/A"}
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Max Weight:
+                  Max. Gewicht:
                 </div>
                 <div className="text-sm font-semibold text-foreground">
                   {service.max_weight
@@ -185,7 +185,7 @@ export function ServicesTab({
 
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Zones:
+                  Zonen:
                 </div>
                 <div className="text-sm font-semibold text-foreground">
                   {service.zone_ids?.length || 0}
@@ -194,7 +194,7 @@ export function ServicesTab({
 
               <div className="flex items-center gap-2">
                 <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                  Active:
+                  Aktiv:
                 </div>
                 <span
                   className={cn(
@@ -204,7 +204,7 @@ export function ServicesTab({
                       : "bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
                   )}
                 >
-                  {service.active ? "Yes" : "No"}
+                  {service.active ? "Ja" : "Nein"}
                 </span>
               </div>
             </div>

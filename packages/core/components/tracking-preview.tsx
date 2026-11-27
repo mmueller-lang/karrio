@@ -135,14 +135,14 @@ export const TrackingPreview = ({
               </div>
 
               <p className="subtitle has-text-centered is-6 my-3">
-                <span>Tracking ID</span>{" "}
+                <span>Sendungsnummer</span>{" "}
                 <strong>{tracker?.tracking_number}</strong>
               </p>
 
               {!isNone(tracker?.estimated_delivery) && (
                 <p className="subtitle has-text-centered is-6 mb-3">
                   <span>
-                    {tracker?.delivered ? "Delivered" : "Estimated Delivery"}
+                    {tracker?.delivered ? "Zugestellt" : "Voraussichtliche Zustellung"}
                   </span>{" "}
                   <strong>
                     {formatDayDate(tracker!.estimated_delivery as string)}
@@ -208,12 +208,12 @@ export const TrackingPreview = ({
                 <>
                   <hr />
                   <p className="has-text-weight-bold my-4 is-size-6">
-                    Shipment details
+                    Sendungsdetails
                   </p>
 
                   <div className="columns my-0">
                     <div className="column is-3 is-size-7 py-1">
-                      Origin/Destination
+                      Herkunft/Ziel
                     </div>
                     <div className="column is-size-7 has-text-weight-semibold py-1">
                       <span>
@@ -229,7 +229,7 @@ export const TrackingPreview = ({
                   </div>
 
                   <div className="columns my-0">
-                    <div className="column is-3 is-size-7 py-1">Service</div>
+                    <div className="column is-3 is-size-7 py-1">Versandart</div>
                     <div className="column is-size-7 has-text-weight-semibold py-1">
                       {formatRef(
                         tracker?.info?.shipment_service ||
@@ -242,7 +242,7 @@ export const TrackingPreview = ({
                   {tracker?.shipment?.reference && (
                     <div className="columns my-0">
                       <div className="column is-3 is-size-7 py-1">
-                        Reference
+                        Referenz
                       </div>
                       <div className="column is-size-7 has-text-weight-semibold py-1">
                         {tracker?.shipment?.reference}
@@ -272,11 +272,11 @@ export const TrackingPreview = ({
 
               <div className="field">
                 <div className="control">
-                  <label className="label">Share</label>
+                  <label className="label">Teilen</label>
                   <input
                     className="input is-small"
                     type="text"
-                    title="Click to Copy"
+                    title="Zum Kopieren klicken"
                     value={sharingLink}
                     style={{ width: "80%" }}
                     readOnly

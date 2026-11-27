@@ -105,22 +105,22 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b bg-gray-50">
           <Button variant="outline" size="sm" onClick={handleClear}>
-            Clear
+            Leeren
           </Button>
-          <span className="text-sm font-semibold">Filters</span>
+          <span className="text-sm font-semibold">Filter</span>
           <Button
             size="sm"
             disabled={query.isFetching}
             onClick={handleApply}
             className={cn(query.isFetching && "opacity-50")}
           >
-            {query.isFetching ? "Loading..." : "Done"}
+            {query.isFetching ? "Wird geladen …" : "Fertig"}
           </Button>
         </div>
 
         {!isReady ? (
           <div className="p-4 text-center">
-            <div className="animate-pulse">Loading...</div>
+            <div className="animate-pulse">Wird geladen …</div>
           </div>
         ) : (
           <div className="p-0">
@@ -135,7 +135,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   }
                 />
                 <Label htmlFor="hasAddress" className="text-sm font-medium">
-                  Address
+                  Adresse
                 </Label>
               </div>
               
@@ -144,7 +144,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   <Input
                     value={filters?.address || ''}
                     onChange={(e) => handleChange('address', e.target.value)}
-                    placeholder="e.g: 100 Main St, New York, NY"
+                    placeholder="z. B. Hauptstraße 1, 1010 Wien"
                     className="text-sm h-8"
                   />
                 </div>
@@ -162,7 +162,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   onCheckedChange={(checked) => handleChange('hasDate', '', checked as boolean)}
                 />
                 <Label htmlFor="hasDate" className="text-sm font-medium">
-                  Date
+                  Datum
                 </Label>
               </div>
               
@@ -170,7 +170,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                 <div className="ml-5 p-2 bg-gray-50 rounded space-y-2">
                   <div>
                     <Label htmlFor="created_after" className="text-xs text-gray-600 mb-1 block">
-                      After
+                      Nach
                     </Label>
                     <Input
                       id="created_after"
@@ -182,7 +182,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   </div>
                   <div>
                     <Label htmlFor="created_before" className="text-xs text-gray-600 mb-1 block">
-                      Before
+                      Vor
                     </Label>
                     <Input
                       id="created_before"
@@ -209,7 +209,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   }
                 />
                 <Label htmlFor="hasReference" className="text-sm font-medium">
-                  Reference
+                  Referenz
                 </Label>
               </div>
               
@@ -218,7 +218,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   <Input
                     value={filters?.reference || ''}
                     onChange={(e) => handleChange('reference', e.target.value)}
-                    placeholder="e.g: Order #1111"
+                    placeholder="z. B.: Bestellung #1111"
                     className="text-sm h-8"
                   />
                 </div>
@@ -236,7 +236,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   onCheckedChange={(checked) => handleChange('hasService', 'service', checked as boolean)}
                 />
                 <Label htmlFor="hasService" className="text-sm font-medium">
-                  Service
+                  Versandart
                 </Label>
               </div>
               
@@ -245,7 +245,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   <Input
                     value={filters?.service || ''}
                     onChange={(e) => handleChange('service', e.target.value)}
-                    placeholder="e.g: fedex_first_overnight"
+                    placeholder="z. B.: fedex_first_overnight"
                     className="text-sm h-8"
                   />
                 </div>
@@ -263,7 +263,7 @@ export const ShipmentsFilter = ({ context }: ShipmentsFilterComponent): JSX.Elem
                   onCheckedChange={(checked) => handleChange('hasCarrierName', '', checked as boolean)}
                 />
                 <Label htmlFor="hasCarrierName" className="text-sm font-medium">
-                  Carrier
+                  Paketdienst
                 </Label>
               </div>
               

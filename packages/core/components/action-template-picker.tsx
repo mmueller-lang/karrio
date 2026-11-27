@@ -78,7 +78,7 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
         <DialogHeader className="p-4 pb-2">
           <DialogTitle className="flex items-center gap-2 text-base">
             <Zap className="h-4 w-4" />
-            Choose an Action Template
+            Aktionsvorlage wählen
           </DialogTitle>
         </DialogHeader>
 
@@ -86,7 +86,7 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
         <div className="relative p-4 pb-8">
           <Search className="absolute left-7 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Search action templates..."
+            placeholder="Aktionsvorlagen suchen …"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10 h-8 text-sm"
@@ -97,12 +97,12 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
         <div className="flex-1 overflow-y-auto p-4 pb-8">
           {isLoading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="text-sm text-gray-500">Loading templates...</div>
+              <div className="text-sm text-gray-500">Vorlagen werden geladen …</div>
             </div>
           ) : filteredTemplates.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-32 space-y-2">
               <Zap className="h-8 w-8 text-gray-400" />
-              <div className="text-sm text-gray-500">No action templates found</div>
+              <div className="text-sm text-gray-500">Keine Aktionsvorlagen gefunden</div>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 px-4 pb-4">
@@ -138,7 +138,7 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
                       </div>
                       {template.method && (
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-600">Method:</span>
+                          <span className="text-slate-600">Methode:</span>
                           <code className="bg-slate-100 px-2 py-1 rounded text-xs">
                             {template.method?.toUpperCase()}
                           </code>
@@ -146,7 +146,7 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
                       )}
                       {template.content_type && (
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-slate-600">Content:</span>
+                          <span className="text-slate-600">Inhalt:</span>
                           <span className="text-slate-900 text-xs">
                             {template.content_type}
                           </span>
@@ -169,7 +169,7 @@ export function ActionTemplatePicker({ onSelectTemplate, children }: ActionTempl
             <CardContent className="flex items-center justify-center py-4 px-3">
               <div className="flex items-center gap-2 text-slate-600">
                 <Plus className="h-4 w-4" />
-                <span className="text-sm font-medium">Create custom action</span>
+                <span className="text-sm font-medium">Eigene Aktion erstellen</span>
               </div>
             </CardContent>
           </Card>

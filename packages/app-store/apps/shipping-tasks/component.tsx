@@ -141,9 +141,9 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
               <Package className="h-6 w-6 text-blue-600" />
             </div>
             <div>
-              <CardTitle className="text-xl">Welcome to Shipping Tasks</CardTitle>
+              <CardTitle className="text-xl">Willkommen bei Versandaufgaben</CardTitle>
               <CardDescription>
-                Manage your shipping workflow with {workspaceName}
+                Versandablauf verwalten mit {workspaceName}
               </CardDescription>
             </div>
           </div>
@@ -152,15 +152,15 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="text-center p-4 bg-blue-50 rounded-lg">
               <div className="text-2xl font-bold text-blue-600">{pendingTasks.length}</div>
-              <div className="text-sm text-blue-700">Pending Tasks</div>
+              <div className="text-sm text-blue-700">Offene Aufgaben</div>
             </div>
             <div className="text-center p-4 bg-green-50 rounded-lg">
               <div className="text-2xl font-bold text-green-600">{completedTasks.length}</div>
-              <div className="text-sm text-green-700">Completed Today</div>
+              <div className="text-sm text-green-700">Heute erledigt</div>
             </div>
             <div className="text-center p-4 bg-purple-50 rounded-lg">
               <div className="text-2xl font-bold text-purple-600">{taskCategories.length}</div>
-              <div className="text-sm text-purple-700">Categories</div>
+              <div className="text-sm text-purple-700">Kategorien</div>
             </div>
           </div>
         </CardContent>
@@ -169,15 +169,15 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
       {/* Add New Task */}
       <Card>
         <CardHeader className="p-4">
-          <CardTitle className="text-lg">Add New Task</CardTitle>
+          <CardTitle className="text-lg">Neue Aufgabe hinzufügen</CardTitle>
           <CardDescription>
-            Add a new task to your shipping workflow
+            Neue Aufgabe zum Versandablauf hinzufügen
           </CardDescription>
         </CardHeader>
         <CardContent className="p-4">
           <div className="space-y-3">
             <Input
-              placeholder="Enter task title..."
+              placeholder="Aufgabentitel eingeben …"
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}
               onKeyPress={(e) => e.key === "Enter" && addTask()}
@@ -193,7 +193,7 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
                   }}
                 >
                   <SelectTrigger className={`w-full ${!newTaskCategory ? "text-muted-foreground" : ""} ${categoryError ? "border-red-500 focus:ring-red-500 focus:border-red-500" : ""}`}>
-                    <SelectValue placeholder="Category" />
+                    <SelectValue placeholder="Kategorie" />
                   </SelectTrigger>
                   <SelectContent>
                     {taskCategories.map(category => (
@@ -216,13 +216,13 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
                   }}
                 >
                   <SelectTrigger className={`w-full ${!newTaskPriority ? "text-muted-foreground" : ""} ${priorityError ? "border-red-500 focus:ring-red-500 focus:border-red-500" : ""}`}>
-                    <SelectValue placeholder="Priority" />
+                    <SelectValue placeholder="Priorität" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="low">Low</SelectItem>
-                    <SelectItem value="medium">Medium</SelectItem>
-                    <SelectItem value="high">High</SelectItem>
-                    <SelectItem value="urgent">Urgent</SelectItem>
+                    <SelectItem value="low">Niedrig</SelectItem>
+                    <SelectItem value="medium">Mittel</SelectItem>
+                    <SelectItem value="high">Hoch</SelectItem>
+                    <SelectItem value="urgent">Dringend</SelectItem>
                   </SelectContent>
                 </Select>
                 {priorityError && (
@@ -231,7 +231,7 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
               </div>
               <Button onClick={addTask} disabled={!newTaskTitle.trim()}>
                 <Plus className="h-4 w-4 mr-1" />
-                Add
+                Hinzufügen
               </Button>
             </div>
           </div>
@@ -246,21 +246,21 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
             size="sm"
             onClick={() => setFilter("all")}
           >
-            All ({tasks.length})
+            Alle ({tasks.length})
           </Button>
           <Button
             variant={filter === "pending" ? "default" : "outline"}
             size="sm"
             onClick={() => setFilter("pending")}
           >
-            Pending ({pendingTasks.length})
+            Offen ({pendingTasks.length})
           </Button>
           <Button
             variant={filter === "completed" ? "default" : "outline"}
             size="sm"
             onClick={() => setFilter("completed")}
           >
-            Completed ({completedTasks.length})
+            Erledigt ({completedTasks.length})
           </Button>
         </div>
       </div>
@@ -270,9 +270,9 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
         {filteredTasks.length === 0 ? (
           <Card>
             <CardContent className="p-4 text-center text-gray-500">
-              {filter === "all" && "No tasks yet. Add your first shipping task above!"}
-              {filter === "pending" && "No pending tasks. Great job!"}
-              {filter === "completed" && "No completed tasks yet."}
+              {filter === "all" && "Noch keine Aufgaben. Erste Versandaufgabe oben hinzufügen!"}
+              {filter === "pending" && "Keine offenen Aufgaben. Gut gemacht!"}
+              {filter === "completed" && "Noch keine erledigten Aufgaben."}
             </CardContent>
           </Card>
         ) : (
@@ -302,8 +302,8 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
                       <span>•</span>
                       <span>
                         {task.completed
-                          ? `Completed ${new Date(task.completed_at!).toLocaleDateString()}`
-                          : `Created ${new Date(task.created_at).toLocaleDateString()}`
+                          ? `Erledigt ${new Date(task.completed_at!).toLocaleDateString()}`
+                          : `Erstellt ${new Date(task.created_at).toLocaleDateString()}`
                         }
                       </span>
                     </div>
@@ -325,9 +325,9 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
         {filteredTasks.length > dailyTaskLimit && (
           <Card>
             <CardContent className="p-4 text-center text-gray-500">
-              Showing {dailyTaskLimit} of {filteredTasks.length} tasks.
+              Zeige {dailyTaskLimit} of {filteredTasks.length} tasks.
               <br />
-              <span className="text-xs">Adjust the daily limit in app settings to see more.</span>
+              <span className="text-xs">Tageslimit in den App-Einstellungen anpassen, um mehr zu sehen.</span>
             </CardContent>
           </Card>
         )}

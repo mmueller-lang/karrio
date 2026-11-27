@@ -106,7 +106,7 @@ export function AppContainer({
           });
         }
       } catch (error) {
-        console.error(`Failed to load app ${appId}:`, error);
+        console.error(`App ${appId} konnte nicht geladen werden:`, error);
 
         if (isMounted) {
           setState({
@@ -325,7 +325,7 @@ function AppLoadingState() {
       <CardContent className="flex items-center justify-center py-8">
         <div className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span className="text-sm">Loading app...</span>
+          <span className="text-sm">App wird geladen …</span>
         </div>
       </CardContent>
     </Card>
@@ -345,10 +345,10 @@ function AppErrorState({ error }: AppErrorStateProps) {
       <AlertTriangle className="h-4 w-4" />
       <AlertDescription>
         <div>
-          <strong>App Error ({error.code}):</strong> {error.message}
+          <strong>App-Fehler ({error.code}):</strong> {error.message}
           {error.details && (
             <details className="mt-2">
-              <summary className="cursor-pointer text-sm">View details</summary>
+              <summary className="cursor-pointer text-sm">Details anzeigen</summary>
               <pre className="mt-1 text-xs bg-gray-100 p-2 rounded overflow-auto">
                 {JSON.stringify(error.details, null, 2)}
               </pre>
@@ -375,10 +375,10 @@ function AppNotInstalledState({ appId, manifest }: AppNotInstalledStateProps) {
         <div className="text-center text-muted-foreground">
           <AlertTriangle className="h-8 w-8 mx-auto mb-2" />
           <p className="text-sm">
-            {manifest ? `${manifest.name} is not installed` : `App ${appId} is not installed`}
+            {manifest ? `${manifest.name} ist nicht installiert` : `App ${appId} ist nicht installiert`}
           </p>
           <p className="text-xs mt-1">
-            Install this app from the marketplace to use it.
+            Diese App aus dem Marktplatz installieren, um sie zu verwenden.
           </p>
         </div>
       </CardContent>

@@ -143,7 +143,7 @@ const EditableCell = React.memo(
           disabled && "cursor-not-allowed opacity-50"
         )}
         onClick={() => !disabled && setIsEditing(true)}
-        title={disabled ? "Read only" : "Click to edit"}
+        title={disabled ? "Schreibgeschützt" : "Zum Bearbeiten klicken"}
       >
         <span>
           {localValue !== "" && !isNaN(Number(localValue))
@@ -251,9 +251,9 @@ export function WeightRateGrid({
     return (
       <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/50 rounded border-2 border-dashed">
         <div className="text-center p-8">
-          <p className="text-lg mb-2">No services configured</p>
+          <p className="text-lg mb-2">Keine Versandarten konfiguriert</p>
           <p className="text-sm">
-            Go to the Services tab to add services first
+            Zuerst im Reiter „Versandarten“ Versandarten hinzufügen
           </p>
         </div>
       </div>
@@ -264,9 +264,9 @@ export function WeightRateGrid({
     return (
       <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/50 rounded border-2 border-dashed">
         <div className="text-center p-8">
-          <p className="text-lg mb-2">No zones configured</p>
+          <p className="text-lg mb-2">Keine Zonen eingerichtet</p>
           <p className="text-sm">
-            Go to the Zones tab to add zones first
+            Zuerst im Reiter „Zonen“ Zonen hinzufügen
           </p>
         </div>
       </div>
@@ -281,7 +281,7 @@ export function WeightRateGrid({
             {/* Header */}
             <div className="flex border-b border-border bg-muted font-medium text-sm text-foreground sticky top-0 z-30 shadow-sm">
               <div className="w-48 p-3 border-r border-border flex-shrink-0 bg-muted sticky left-0 z-40 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                Service / Weight
+                Versandart / Gewicht
               </div>
               {sharedZones.map((zone, index) => (
                 <div
@@ -338,7 +338,7 @@ export function WeightRateGrid({
                             onRemoveWeightRange(wr.min_weight, wr.max_weight);
                           }}
                           className="p-0.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                          title="Remove weight range"
+                          title="Gewichtsbereich entfernen"
                         >
                           <TrashIcon className="h-3 w-3" />
                         </button>
@@ -363,7 +363,7 @@ export function WeightRateGrid({
                         className="text-sm font-medium text-foreground truncate"
                         title={service.service_name || ""}
                       >
-                        {service.service_name || "Unnamed"}
+                        {service.service_name || "Unbenannt"}
                       </span>
                       {service.service_code && (
                         <span className="text-xs text-muted-foreground truncate">
@@ -427,7 +427,7 @@ export function WeightRateGrid({
       <div className="mt-4 flex justify-center">
         <Button onClick={onAddWeightRange} variant="outline">
           <PlusIcon className="h-4 w-4 mr-2" />
-          Add Weight Range
+          Gewichtsbereich hinzufügen
         </Button>
       </div>
     </div>

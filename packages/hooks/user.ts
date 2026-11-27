@@ -90,7 +90,7 @@ export function useUserMutation() {
       const resp = await axios.post(graphqlUrl, body, { headers });
       const result = resp.data?.data?.update_user;
       if (!result || (result?.errors && result.errors.length)) {
-        throw resp.data?.errors || result?.errors || [{ message: "Unknown error" }];
+        throw resp.data?.errors || result?.errors || [{ message: "Unbekannter Fehler" }];
       }
       return { update_user: result } as any;
     },
@@ -132,7 +132,7 @@ export function useUserMutation() {
       const result = resp.data?.data?.confirm_email_change;
       if (!result) {
         // Bubble up top-level GraphQL errors in a consistent shape
-        throw resp.data?.errors || [{ message: "Unknown error" }];
+        throw resp.data?.errors || [{ message: "Unbekannter Fehler" }];
       }
       return { confirm_email_change: result } as any;
     },

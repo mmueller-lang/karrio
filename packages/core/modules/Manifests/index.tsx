@@ -124,7 +124,7 @@ export default function Page() {
       <>
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
           <div className="title is-4">
-            <span className="title is-4">Manifests</span>
+            <span className="title is-4">Manifeste</span>
             <span className="tag is-warning is-size-7 has-text-weight-bold mx-2">
               BETA
             </span>
@@ -135,11 +135,11 @@ export default function Page() {
         <div className="tabs">
           <ul>
             <li className={`is-capitalized has-text-weight-semibold is-active`}>
-              <a>Ready</a>
+              <a>Bereit</a>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/manifests/create_manifests">
-                <span>Pending Shipments</span>
+                <span>Offene Sendungen</span>
               </AppLink>
             </li>
           </ul>
@@ -176,7 +176,7 @@ export default function Page() {
                             disabled={documentPrinter.isLoading}
                           >
                             <span className="has-text-weight-semibold">
-                              Print Manifests
+                              Manifeste drucken
                             </span>
                           </button>
                         </div>
@@ -186,13 +186,13 @@ export default function Page() {
                     {selection.length === 0 && (
                       <>
                         <td className="carrier is-size-7 is-vcentered">
-                          CARRIER
+                          PAKETDIENST
                         </td>
                         <td className="address is-size-7 is-vcentered">
-                          ADDRESS
+                          ADRESSE
                         </td>
                         <td className="reference is-size-7 is-vcentered">
-                          REFERENCE
+                          REFERENZ
                         </td>
                         <td className="date is-size-7 is-vcentered">DATE</td>
                         <td className="action"></td>
@@ -302,7 +302,7 @@ export default function Page() {
                                 }
                               }}
                             >
-                              <span>Print Manifest</span>
+                              <span>Manifest drucken</span>
                             </a>
                           </MenuComponent.Menu>
                         </div>
@@ -326,7 +326,7 @@ export default function Page() {
                   }
                   disabled={filter.offset == 0}
                 >
-                  Previous
+                  Zurück
                 </button>
                 <button
                   className="button is-small"
@@ -335,7 +335,7 @@ export default function Page() {
                   }
                   disabled={!manifests?.page_info.has_next_page}
                 >
-                  Next
+                  Weiter
                 </button>
               </div>
             </div>
@@ -346,7 +346,7 @@ export default function Page() {
           <>
             <div className="card my-6">
               <div className="card-content has-text-centered">
-                <p>No manifest found.</p>
+                <p>Kein Manifest gefunden.</p>
               </div>
             </div>
           </>

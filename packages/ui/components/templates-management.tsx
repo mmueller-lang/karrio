@@ -83,12 +83,12 @@ export function TemplatesManagement() {
         await mutation.deleteDocumentTemplate.mutateAsync({ id: templateToDelete.id });
         notify({
           type: NotificationType.success,
-          message: "Template deleted successfully"
+          message: "Vorlage erfolgreich gelöscht"
         });
       } catch (error: any) {
         notify({
           type: NotificationType.error,
-          message: error.message || "Failed to delete template"
+          message: error.message || "Vorlage konnte nicht gelöscht werden"
         });
       }
       setDeleteConfirmOpen(false);
@@ -104,12 +104,12 @@ export function TemplatesManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: `Template ${!template.active ? "enabled" : "disabled"}!`,
+        message: `Vorlage ${!template.active ? "enabled" : "disabled"}!`,
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || "Failed to update template"
+        message: error.message || "Vorlage konnte nicht aktualisiert werden"
       });
     }
   };
@@ -121,11 +121,11 @@ export function TemplatesManagement() {
       {templates.length > 0 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Manage your document templates for shipments and labels.
+            Dokumentvorlagen für Sendungen und Etiketten verwalten.
           </p>
           <Button onClick={handleCreate} className="flex items-center gap-2">
             <Plus className="h-4 w-4" />
-            Create Template
+            Vorlage anlegen
           </Button>
         </div>
       )}
@@ -135,14 +135,14 @@ export function TemplatesManagement() {
           <div className="text-center py-12">
             <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-muted-foreground mb-2">
-              No templates yet
+              Noch keine Vorlagen
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Create your first document template to get started.
+              Erste Dokumentvorlage anlegen, um loszulegen.
             </p>
             <Button onClick={handleCreate}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Template
+              Vorlage anlegen
             </Button>
           </div>
         ) : (
@@ -151,8 +151,8 @@ export function TemplatesManagement() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Name</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Description</TableHead>
+                  <TableHead>Art</TableHead>
+                  <TableHead>Beschreibung</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
@@ -179,7 +179,7 @@ export function TemplatesManagement() {
                     <TableCell>
                       <div className="max-w-md">
                         <p className="text-sm text-muted-foreground truncate">
-                          {template.description || "No description"}
+                          {template.description || "Keine Beschreibung"}
                         </p>
                       </div>
                     </TableCell>
@@ -190,7 +190,7 @@ export function TemplatesManagement() {
                           onCheckedChange={() => toggleTemplate(template)}
                         />
                         <span className="text-sm text-muted-foreground">
-                          {template.active ? 'Active' : 'Inactive'}
+                          {template.active ? 'Aktiv' : 'Inaktiv'}
                         </span>
                       </div>
                     </TableCell>
@@ -204,11 +204,11 @@ export function TemplatesManagement() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => handleEdit(template)}>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit
+                            Bearbeiten
                           </DropdownMenuItem>
                           <DropdownMenuItem onClick={() => handlePreview(template)}>
                             <Eye className="h-4 w-4 mr-2" />
-                            Preview
+                            Vorschau
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -216,7 +216,7 @@ export function TemplatesManagement() {
                             className="text-destructive"
                           >
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
+                            Löschen
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -232,8 +232,8 @@ export function TemplatesManagement() {
       <ConfirmationDialog
         open={deleteConfirmOpen}
         onOpenChange={setDeleteConfirmOpen}
-        title="Delete Template"
-        description={`Are you sure you want to delete "${templateToDelete?.name}"? This action cannot be undone.`}
+        title="Vorlage löschen"
+        description={`„${templateToDelete?.name}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.`}
         onConfirm={confirmDelete}
         isLoading={mutation.deleteDocumentTemplate.isLoading}
       />

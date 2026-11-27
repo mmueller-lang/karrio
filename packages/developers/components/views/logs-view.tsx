@@ -129,7 +129,7 @@ const TimelineTab = ({ log, parseRecordData, copyToClipboard }: {
       {(log?.records || []).length === 0 && (
         <div className="text-center py-8 text-neutral-400">
           <Clock className="h-8 w-8 mx-auto mb-2 opacity-50" />
-          <p>No tracing records available</p>
+          <p>Keine Tracing-Einträge vorhanden</p>
         </div>
       )}
       {(log?.records || []).length > 0 && (
@@ -185,15 +185,15 @@ const TimelineTab = ({ log, parseRecordData, copyToClipboard }: {
                     </div>
                     <div className="text-xs text-neutral-400 space-y-1">
                       <div>URL: {(request?.record || response?.record)?.url}</div>
-                      <div>Request ID: {requestId}</div>
+                      <div>Anfrage-ID: {requestId}</div>
                       {request?.timestamp && (
                         <div>
-                          Request: {moment(request.timestamp * 1000).format("LTS")}
+                          Anfrage: {moment(request.timestamp * 1000).format("LTS")}
                         </div>
                       )}
                       {response?.timestamp && (
                         <div>
-                          Response: {moment(response.timestamp * 1000).format("LTS")}
+                          Antwort: {moment(response.timestamp * 1000).format("LTS")}
                         </div>
                       )}
                       {request && (() => {
@@ -208,7 +208,7 @@ const TimelineTab = ({ log, parseRecordData, copyToClipboard }: {
                               className="h-7 px-2 border-neutral-800 text-neutral-300 hover:bg-purple-900/20"
                             >
                               <Terminal className="h-3 w-3 mr-1" />
-                              <span className="text-xs">Copy</span>
+                              <span className="text-xs">Kopieren</span>
                             </Button>
                           </div>
                         ) : null;
@@ -220,7 +220,7 @@ const TimelineTab = ({ log, parseRecordData, copyToClipboard }: {
                   {request && requestData && (
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium text-neutral-300">Request</span>
+                        <span className="text-sm font-medium text-neutral-300">Anfrage</span>
                         <Button
                           variant="outline"
                           size="sm"
@@ -403,7 +403,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
       <div className="flex items-center justify-center h-64 text-gray-500">
         <div className="text-center">
           <Activity className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p>Select a log entry to view details</p>
+          <p>Protokolleintrag auswählen, um Details anzuzeigen</p>
         </div>
       </div>
     );
@@ -428,19 +428,19 @@ const LogDetailViewer = ({ log }: { log: any }) => {
               size="sm"
               onClick={copyFullLog}
               className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-              title="Copy full log as JSON"
+              title="Gesamtes Protokoll als JSON kopieren"
             >
               {copiedFull ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span className="ml-1 text-xs">{copiedFull ? "Copied" : "Copy"}</span>
+              <span className="ml-1 text-xs">{copiedFull ? "Kopiert" : "Kopieren"}</span>
             </Button>
           </div>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">
           <div className="text-sm font-medium truncate text-foreground">{log.method} {log.path}</div>
           <div>ID: {log.id}</div>
-          {log.request_id && <div>Request ID: {log.request_id}</div>}
-          {log.response_ms && <div>Response: {log.response_ms}ms</div>}
-          {log.remote_addr && <div>Remote: {log.remote_addr}</div>}
+          {log.request_id && <div>Anfrage-ID: {log.request_id}</div>}
+          {log.response_ms && <div>Antwort: {log.response_ms}ms</div>}
+          {log.remote_addr && <div>Gegenstelle: {log.remote_addr}</div>}
           <div>{formatDateTimeLong(log.requested_at)}</div>
         </div>
       </div>
@@ -456,7 +456,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
                 : "bg-transparent border-neutral-800 text-neutral-300 hover:bg-neutral-800/40 hover:text-white"
                 }`}
             >
-              Response
+              Antwort
             </button>
           )}
           <button
@@ -466,7 +466,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
               : "bg-transparent border-neutral-800 text-neutral-300 hover:bg-neutral-800/40 hover:text-white"
               }`}
           >
-            Request
+            Anfrage
           </button>
           {(log?.records || []).length > 0 && (
             <button
@@ -477,7 +477,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
                 }`}
             >
               <Clock className="h-3 w-3 mr-1 inline" />
-              Timeline
+              Zeitverlauf
             </button>
           )}
         </div>
@@ -489,7 +489,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
           <div className="p-4">
             <div className="mb-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-300">Response Body</span>
+                <span className="text-sm font-medium text-gray-300">Antwortinhalt</span>
                 <Button
                   variant="outline"
                   size="sm"
@@ -538,7 +538,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
                     className="h-7 px-2 border-neutral-800 text-neutral-300 hover:bg-purple-900/20"
                   >
                     <Terminal className="h-3 w-3 mr-1" />
-                    <span className="text-xs">Copy</span>
+                    <span className="text-xs">Kopieren</span>
                   </Button>
                 </div>
               ) : null;
@@ -547,7 +547,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
             {notEmptyJSON(queryParams) && queryParams !== data && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-gray-300">Query Parameters</span>
+                  <span className="text-sm font-medium text-gray-300">Abfrageparameter</span>
                   <Button
                     variant="outline"
                     size="sm"
@@ -583,7 +583,7 @@ const LogDetailViewer = ({ log }: { log: any }) => {
             {notEmptyJSON(data) && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-gray-300">Request {log?.method} Body</span>
+                  <span className="text-sm font-medium text-gray-300">Anfrage {log?.method} Inhalt</span>
                   <Button
                     variant="outline"
                     size="sm"
@@ -764,7 +764,7 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
         className="h-8 text-white border-neutral-800 hover:bg-neutral-800/40"
       >
         <Filter className="h-4 w-4 mr-2 text-white" />
-        Filters
+        Filter
         {hasActiveFilters() && (
           <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-xs">
             {Object.keys(filter).filter(k => k !== 'offset' && k !== 'first' && filter[k]).length}
@@ -778,7 +778,7 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
           <div className="absolute right-0 top-full mt-1 w-80 bg-popover border border-border rounded-md shadow-lg z-20 text-foreground">
             <div className="p-4">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-medium text-sm text-foreground">Filter Logs</h3>
+                <h3 className="font-medium text-sm text-foreground">Protokolle filtern</h3>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -792,10 +792,10 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
               <div className="space-y-4">
                 {/* Search */}
                 <div>
-                  <Label htmlFor="search" className="text-sm font-medium text-muted-foreground">Search</Label>
+                  <Label htmlFor="search" className="text-sm font-medium text-muted-foreground">Suchen</Label>
                   <Input
                     id="search"
-                    placeholder="Search logs..."
+                    placeholder="Protokolle suchen …"
                     value={tempFilters.query || ""}
                     onChange={(e) => handleTempFilterChange('query', e.target.value)}
                     className="mt-1 bg-input text-foreground border-border placeholder:text-muted-foreground"
@@ -804,32 +804,32 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
 
                 {/* Status Code */}
                 <div>
-                  <Label htmlFor="status" className="text-sm font-medium text-muted-foreground">Status Code</Label>
+                  <Label htmlFor="status" className="text-sm font-medium text-muted-foreground">Statuscode</Label>
                   <Select
                     value={tempFilters.status_code?.toString() || "all"}
                     onValueChange={(value) => handleTempFilterChange('status_code', value === 'all' ? undefined : parseInt(value))}
                   >
                     <SelectTrigger className="w-full mt-1 text-foreground">
-                      <SelectValue placeholder="All status codes" />
+                      <SelectValue placeholder="Alle Statuscodes" />
                     </SelectTrigger>
                     <SelectContent className="devtools-theme dark bg-popover text-foreground border-border">
-                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">All status codes</SelectItem>
+                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">Alle Statuscodes</SelectItem>
                       <SelectItem value="200" className="text-foreground focus:bg-primary/20 focus:text-foreground">200 - OK</SelectItem>
-                      <SelectItem value="201" className="text-foreground focus:bg-primary/20 focus:text-foreground">201 - Created</SelectItem>
-                      <SelectItem value="400" className="text-foreground focus:bg-primary/20 focus:text-foreground">400 - Bad Request</SelectItem>
-                      <SelectItem value="401" className="text-foreground focus:bg-primary/20 focus:text-foreground">401 - Unauthorized</SelectItem>
-                      <SelectItem value="404" className="text-foreground focus:bg-primary/20 focus:text-foreground">404 - Not Found</SelectItem>
-                      <SelectItem value="500" className="text-foreground focus:bg-primary/20 focus:text-foreground">500 - Server Error</SelectItem>
+                      <SelectItem value="201" className="text-foreground focus:bg-primary/20 focus:text-foreground">201 - Erstellt</SelectItem>
+                      <SelectItem value="400" className="text-foreground focus:bg-primary/20 focus:text-foreground">400 - Ungültige Anfrage</SelectItem>
+                      <SelectItem value="401" className="text-foreground focus:bg-primary/20 focus:text-foreground">401 - Nicht autorisiert</SelectItem>
+                      <SelectItem value="404" className="text-foreground focus:bg-primary/20 focus:text-foreground">404 - Nicht gefunden</SelectItem>
+                      <SelectItem value="500" className="text-foreground focus:bg-primary/20 focus:text-foreground">500 - Serverfehler</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 {/* Entity ID */}
                 <div>
-                  <Label htmlFor="entity_id" className="text-sm font-medium text-muted-foreground">Entity ID</Label>
+                  <Label htmlFor="entity_id" className="text-sm font-medium text-muted-foreground">Objekt-ID</Label>
                   <Input
                     id="entity_id"
-                    placeholder="e.g: shp_123456, trk_123456"
+                    placeholder="z. B.: shp_123456, trk_123456"
                     value={tempFilters.entity_id || ""}
                     onChange={(e) => handleTempFilterChange('entity_id', e.target.value)}
                     className="mt-1 bg-input text-foreground border-border placeholder:text-muted-foreground"
@@ -838,16 +838,16 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
 
                 {/* Method */}
                 <div>
-                  <Label htmlFor="method" className="text-sm font-medium text-muted-foreground">HTTP Method</Label>
+                  <Label htmlFor="method" className="text-sm font-medium text-muted-foreground">HTTP-Methode</Label>
                   <Select
                     value={tempFilters.method || "all"}
                     onValueChange={(value) => handleTempFilterChange('method', value === 'all' ? undefined : value)}
                   >
                     <SelectTrigger className="w-full mt-1 text-foreground">
-                      <SelectValue placeholder="All methods" />
+                      <SelectValue placeholder="Alle Methoden" />
                     </SelectTrigger>
                     <SelectContent className="devtools-theme dark bg-popover text-foreground border-border">
-                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">All methods</SelectItem>
+                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">Alle Methoden</SelectItem>
                       <SelectItem value="GET" className="text-foreground focus:bg-primary/20 focus:text-foreground">GET</SelectItem>
                       <SelectItem value="POST" className="text-foreground focus:bg-primary/20 focus:text-foreground">POST</SelectItem>
                       <SelectItem value="PUT" className="text-foreground focus:bg-primary/20 focus:text-foreground">PUT</SelectItem>
@@ -867,7 +867,7 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
                   disabled={!hasActiveFilters() && Object.keys(tempFilters).length === 0}
                   className="text-foreground border-border hover:bg-primary/10"
                 >
-                  Clear All
+                  Alle entfernen
                 </Button>
                 <div className="flex gap-2">
                   <Button
@@ -876,7 +876,7 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
                     onClick={() => setIsOpen(false)}
                     className="text-foreground hover:bg-primary/10"
                   >
-                    Cancel
+                    Abbrechen
                   </Button>
                   <Button
                     size="sm"
@@ -884,7 +884,7 @@ const LogsFilterDropdown = ({ context }: { context: ReturnType<typeof useLogs> }
                     disabled={query.isLoading}
                     className="text-foreground border-border hover:bg-primary/10"
                   >
-                    {query.isLoading ? 'Applying...' : 'Apply'}
+                    {query.isLoading ? 'Wird angewendet …' : 'Anwenden'}
                   </Button>
                 </div>
               </div>
@@ -933,7 +933,7 @@ export function LogsView() {
         {/* Header */}
         <div className="border-b border-border px-4 py-3 flex-shrink-0">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-semibold text-foreground">API Logs</h2>
+            <h2 className="text-lg font-semibold text-foreground">API-Protokolle</h2>
             <div className="flex items-center gap-2">
               {/* Use the custom LogsFilterDropdown component */}
               <LogsFilterDropdown context={logsContext} />
@@ -952,7 +952,7 @@ export function LogsView() {
           {/* Show active filters indicator */}
           {hasActiveFilters() && (
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs text-muted-foreground">Filters active:</span>
+              <span className="text-xs text-muted-foreground">Aktive Filter:</span>
               <Badge variant="secondary" className="text-xs">
                 {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
               </Badge>
@@ -963,7 +963,7 @@ export function LogsView() {
                 className="h-6 px-2 text-xs"
               >
                 <X className="h-3 w-3 mr-1" />
-                Clear all
+                Alle löschen
               </Button>
             </div>
           )}
@@ -980,9 +980,9 @@ export function LogsView() {
           {!query.isFetching && logs.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
               <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-              <p>No logs found</p>
+              <p>Keine Protokolle gefunden</p>
               {hasActiveFilters() && (
-                <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
               )}
             </div>
           )}
@@ -1005,7 +1005,7 @@ export function LogsView() {
         {logs.length > 0 && (
           <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm flex-shrink-0">
             <span className="text-muted-foreground">
-              Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + logs.length}
+              Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + logs.length}
               {query.data?.logs?.page_info.count != null && ` of ${query.data.logs.page_info.count}`}
             </span>
             <div className="flex gap-2">
@@ -1016,7 +1016,7 @@ export function LogsView() {
                 disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -1025,7 +1025,7 @@ export function LogsView() {
                 disabled={!query.data?.logs?.page_info.has_next_page}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -1047,9 +1047,9 @@ export function LogsView() {
                 size="default"
                 onClick={() => setSelectedLog(null)}
               >
-                ← Back
+                ← Zurück
               </Button>
-              <span className="text-sm font-medium text-foreground">Log Details</span>
+              <span className="text-sm font-medium text-foreground">Protokolldetails</span>
             </div>
             <div className="flex-1">
               <LogDetailViewer log={selectedLog} />
@@ -1060,7 +1060,7 @@ export function LogsView() {
             {/* Mobile Header */}
             <div className="border-b border-border px-4 py-3">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-semibold text-foreground">API Logs</h2>
+                <h2 className="text-lg font-semibold text-foreground">API-Protokolle</h2>
                 <div className="flex items-center gap-2">
                   {/* Use the custom LogsFilterDropdown component for mobile */}
                   <LogsFilterDropdown context={logsContext} />
@@ -1079,7 +1079,7 @@ export function LogsView() {
               {/* Show active filters indicator for mobile */}
               {hasActiveFilters() && (
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs text-muted-foreground">Filters active:</span>
+                  <span className="text-xs text-muted-foreground">Aktive Filter:</span>
                   <Badge variant="secondary" className="text-xs">
                     {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
                   </Badge>
@@ -1090,7 +1090,7 @@ export function LogsView() {
                     className="h-6 px-2 text-xs"
                   >
                     <X className="h-3 w-3 mr-1" />
-                    Clear all
+                    Alle löschen
                   </Button>
                 </div>
               )}
@@ -1107,9 +1107,9 @@ export function LogsView() {
               {!query.isFetching && logs.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
                   <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                  <p>No logs found</p>
+                  <p>Keine Protokolle gefunden</p>
                   {hasActiveFilters() && (
-                    <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                    <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
                   )}
                 </div>
               )}
@@ -1132,7 +1132,7 @@ export function LogsView() {
             {logs.length > 0 && (
               <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + logs.length}
+                  Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + logs.length}
                   {query.data?.logs?.page_info.count != null && ` of ${query.data.logs.page_info.count}`}
                 </span>
                 <div className="flex gap-2">
@@ -1143,7 +1143,7 @@ export function LogsView() {
                     disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Previous
+                    Zurück
                   </Button>
                   <Button
                     variant="outline"
@@ -1152,7 +1152,7 @@ export function LogsView() {
                     disabled={!query.data?.logs?.page_info.has_next_page}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Next
+                    Weiter
                   </Button>
                 </div>
               </div>

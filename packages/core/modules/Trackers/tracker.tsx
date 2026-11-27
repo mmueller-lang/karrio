@@ -98,12 +98,12 @@ export const TrackerComponent = ({
 
       notifier.notify({
         type: NotificationType.success,
-        message: "Metadata updated successfully",
+        message: "Metadaten erfolgreich aktualisiert",
       });
     } catch (error) {
       notifier.notify({
         type: NotificationType.error,
-        message: "Failed to update metadata",
+        message: "Metadaten konnten nicht aktualisiert werden",
       });
     }
   };
@@ -125,7 +125,7 @@ export const TrackerComponent = ({
                 href="/trackers"
                 className="text-sm font-semibold text-blue-600 tracking-wide hover:text-blue-800 transition-colors duration-150 flex items-center gap-1"
               >
-                Trackers <i className="fas fa-chevron-right text-xs"></i>
+                Sendungsverfolgungen <i className="fas fa-chevron-right text-xs"></i>
               </AppLink>
               <div className="flex items-center gap-2">
                 <span className="text-3xl font-bold">
@@ -184,11 +184,11 @@ export const TrackerComponent = ({
               <div className={isSheet ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-3'}>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Tracker ID</div>
-                    <CopiableLink text={tracker.id as string} title="Copy ID" variant="outline" />
+                    <div className="text-xs mb-1 font-bold">Sendungsverfolgungs-ID</div>
+                    <CopiableLink text={tracker.id as string} title="ID kopieren" variant="outline" />
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Carrier</div>
+                    <div className="text-xs mb-1 font-bold">Paketdienst</div>
                     <div className="flex items-center">
                       <CarrierImage
                         carrier_name={
@@ -216,28 +216,28 @@ export const TrackerComponent = ({
                     <ShipmentsStatusBadge status={tracker.status as string} />
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Test Mode</div>
+                    <div className="text-xs mb-1 font-bold">Testmodus</div>
                     <div className="text-sm font-medium">
-                      {tracker.test_mode ? "Yes" : "No"}
+                      {tracker.test_mode ? "Ja" : "Nein"}
                     </div>
                   </div>
                   {(tracker as any).request_id && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Request ID</div>
-                      <CopiableLink text={(tracker as any).request_id} title="Copy Request ID" variant="outline" />
+                      <div className="text-xs mb-1 font-bold">Anfrage-ID</div>
+                      <CopiableLink text={(tracker as any).request_id} title="Anfrage-ID kopieren" variant="outline" />
                     </div>
                   )}
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Tracking Number</div>
+                    <div className="text-xs mb-1 font-bold">Sendungsnummer</div>
                     <div className="text-sm font-medium text-blue-600">
                       {tracker.tracking_number}
                     </div>
                   </div>
                   {!isNone(tracker.estimated_delivery) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Estimated Delivery</div>
+                      <div className="text-xs mb-1 font-bold">Voraussichtliche Zustellung</div>
                       <div className="text-sm font-medium">
                         {formatDayDate(tracker.estimated_delivery as string)}
                       </div>
@@ -245,20 +245,20 @@ export const TrackerComponent = ({
                   )}
                   {!isNone(tracker.info?.signed_by) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Signed By</div>
+                      <div className="text-xs mb-1 font-bold">Unterzeichnet von</div>
                       <div className="text-sm font-medium">
                         {tracker.info?.signed_by}
                       </div>
                     </div>
                   )}
                   <div>
-                    <div className="text-xs mb-1 font-bold">Created At</div>
+                    <div className="text-xs mb-1 font-bold">Erstellt am</div>
                     <div className="text-sm font-medium">
                       {formatDateTime(tracker.created_at)}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Last update</div>
+                    <div className="text-xs mb-1 font-bold">Letzte Änderung</div>
                     <div className="text-sm">{formatDateTime(tracker.updated_at)}</div>
                   </div>
                 </div>
@@ -266,11 +266,11 @@ export const TrackerComponent = ({
 
               {/* Metadata Section - Part of sidebar on desktop only */}
               <div className={isSheet ? "hidden" : "hidden lg:block mt-6"}>
-                <h4 className="text-xl font-semibold mb-3">Metadata</h4>
+                <h4 className="text-xl font-semibold mb-3">Metadaten</h4>
                 <EnhancedMetadataEditor
                   value={tracker.metadata || {}}
                   onChange={handleMetadataChange}
-                  placeholder="No metadata configured"
+                  placeholder="Keine Metadaten konfiguriert"
                   emptyStateMessage="Add key-value pairs to configure metadata"
                   allowEdit={true}
                   showTypeInference={true}
@@ -285,7 +285,7 @@ export const TrackerComponent = ({
               {/* Tracking Events Timeline */}
               {!isNoneOrEmpty(tracker.events) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Tracking Events</h2>
+                  <h2 className="text-xl font-semibold my-4">Verfolgungsereignisse</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -350,12 +350,12 @@ export const TrackerComponent = ({
               {/* Shipment Details */}
               {!isNone(tracker.shipment) && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Shipment</h2>
+                  <h2 className="text-xl font-semibold my-4">Sendung</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6 space-y-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-sm text-gray-600">Shipment ID</span>
+                      <span className="text-sm text-gray-600">Sendungs-ID</span>
                       <AppLink
                         className="text-sm text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1"
                         href={`/shipments/${tracker.shipment?.id}`}
@@ -367,7 +367,7 @@ export const TrackerComponent = ({
                     </div>
                     {tracker.shipment?.service && (
                       <div className="flex items-center gap-3">
-                        <span className="text-sm text-gray-600">Service</span>
+                        <span className="text-sm text-gray-600">Versandart</span>
                         <span className="text-sm font-medium">
                           {formatRef(
                             tracker.shipment?.meta?.service_name ||
@@ -378,7 +378,7 @@ export const TrackerComponent = ({
                     )}
                     {tracker.shipment?.reference && (
                       <div className="flex items-center gap-3">
-                        <span className="text-sm text-gray-600">Reference</span>
+                        <span className="text-sm text-gray-600">Referenz</span>
                         <span className="text-sm font-medium">
                           {tracker.shipment?.reference}
                         </span>
@@ -391,7 +391,7 @@ export const TrackerComponent = ({
               {/* Messages */}
               {(tracker.messages || []).length > 0 && (
                 <>
-                  <h2 className="text-xl font-semibold my-4">Messages</h2>
+                  <h2 className="text-xl font-semibold my-4">Meldungen</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6 space-y-2">
@@ -409,14 +409,14 @@ export const TrackerComponent = ({
 
               {/* Metadata Section - Mobile only */}
               <div className={isSheet ? "" : "lg:hidden"}>
-                <h2 className="text-xl font-semibold my-4">Metadata</h2>
+                <h2 className="text-xl font-semibold my-4">Metadaten</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 <div className="my-4">
                   <EnhancedMetadataEditor
                     value={tracker.metadata || {}}
                     onChange={handleMetadataChange}
-                    placeholder="No metadata configured"
+                    placeholder="Keine Metadaten konfiguriert"
                     emptyStateMessage="Add key-value pairs to configure metadata"
                     allowEdit={true}
                     showTypeInference={true}
@@ -428,7 +428,7 @@ export const TrackerComponent = ({
           </div>
 
           {/* Activity Timeline section */}
-          <h2 className="text-xl font-semibold my-4">Activity</h2>
+          <h2 className="text-xl font-semibold my-4">Verlauf</h2>
           <ActivityTimeline
             logs={logs}
             events={events}
@@ -440,8 +440,8 @@ export const TrackerComponent = ({
       {query.isFetched && isNone(tracker) && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm my-6">
           <div className="p-6 text-center">
-            <p>Uh Oh!</p>
-            <p>{"We couldn't find any tracker with that reference"}</p>
+            <p>Hoppla!</p>
+            <p>{"Zu dieser Referenz wurde keine Sendungsverfolgung gefunden"}</p>
           </div>
         </div>
       )}

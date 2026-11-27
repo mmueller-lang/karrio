@@ -11,15 +11,12 @@ export default function Page(pageProps: any) {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8 text-center space-y-3">
-          <p className="text-lg font-medium">Password Reset Sent</p>
+          <p className="text-lg font-medium">Anleitung zum Zurücksetzen gesendet</p>
           <p>
-            We’ve emailed you instructions for setting your password, if an
-            account exists with the email you entered. You should receive them
-            shortly.
+            Falls ein Konto mit der eingegebenen E-Mail-Adresse existiert, wurde eine Anleitung zum Festlegen des Passworts gesendet. Sie sollte in Kürze eintreffen.
           </p>
           <p className="text-sm text-muted-foreground">
-            If you don’t receive an email, please make sure you’ve entered the
-            address you registered with, and check your spam folder.
+            Falls keine E-Mail ankommt, bitte prüfen, ob die bei der Registrierung verwendete Adresse eingegeben wurde, und den Spam-Ordner kontrollieren.
           </p>
           </CardContent>
         </Card>
@@ -27,7 +24,7 @@ export default function Page(pageProps: any) {
 
       <div className="my-4 text-center">
         <Link href="/signin" className="inline-block">
-          <Button>Sign in</Button>
+          <Button>Anmelden</Button>
         </Link>
       </div>
     </>

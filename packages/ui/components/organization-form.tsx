@@ -44,22 +44,22 @@ export function OrganizationForm({ initialName = "", onSave, isLoading }: Organi
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                     <Building className="h-5 w-5" />
-                    Organization Settings
+                    Organisationseinstellungen
                 </CardTitle>
                 <CardDescription>
-                    Manage your organization's basic information and settings.
+                    Grunddaten und Einstellungen Ihrer Organisation verwalten.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="space-y-2">
-                    <Label htmlFor="organization-name">Organization Name</Label>
+                    <Label htmlFor="organization-name">Name der Organisation</Label>
                     <div className="flex space-x-3">
                         <Input
                             id="organization-name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             onKeyPress={handleKeyPress}
-                            placeholder="Enter organization name"
+                            placeholder="Name der Organisation eingeben"
                             className="flex-1"
                             disabled={isLoading || isSaving}
                         />
@@ -68,11 +68,11 @@ export function OrganizationForm({ initialName = "", onSave, isLoading }: Organi
                             disabled={!hasChanges || isLoading || isSaving}
                             size="sm"
                         >
-                            {isSaving ? "Saving..." : "Save"}
+                            {isSaving ? "Wird gespeichert …" : "Speichern"}
                         </Button>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                        This name will be visible to all team members and in your organization settings.
+                        Dieser Name ist für alle Teammitglieder und in den Einstellungen Ihrer Organisation sichtbar.
                     </p>
                 </div>
             </CardContent>

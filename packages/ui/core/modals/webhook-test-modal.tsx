@@ -13,7 +13,7 @@ const PLAIN_EVENT = JSON.stringify(
   {
     event: "all",
     data: {
-      message: "this is a plain notification",
+      message: "Dies ist eine einfache Benachrichtigung",
     },
   },
   null,
@@ -71,7 +71,7 @@ export const WebhookTestModal = ({
       });
       notify({
         type: NotificationType.success,
-        message: `Webhook successfully Notified`,
+        message: `Webhook erfolgreich benachrichtigt`,
       });
     } catch (err: any) {
       notify({ type: NotificationType.error, message: err });
@@ -93,7 +93,7 @@ export const WebhookTestModal = ({
               <section className="modal-card-body modal-form">
                 <div className="form-floating-header p-4">
                   <span className="has-text-weight-bold is-size-6">
-                    Test a webhook endpoint
+                    Webhook-Endpunkt testen
                   </span>
                 </div>
                 <div className="p-3 my-4"></div>
@@ -103,12 +103,12 @@ export const WebhookTestModal = ({
                 </p>
 
                 <SelectField
-                  label="Notification Payload"
+                  label="Benachrichtigungsinhalt"
                   onChange={handleChange}
                   className="is-fullwidth"
                 >
                   <option key="plain" value={PLAIN_EVENT}>
-                    plain event
+                    Einfaches Ereignis
                   </option>
 
                   {Object.entries(NOTIFICATION_SAMPLE).map(([key, value]) => (
@@ -140,14 +140,14 @@ export const WebhookTestModal = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Dismiss</span>
+                    <span>Schließen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
                     disabled={loading}
                     type="submit"
                   >
-                    <span>Test Notification</span>
+                    <span>Testbenachrichtigung</span>
                   </button>
                 </div>
               </section>
@@ -178,7 +178,7 @@ function testPayloadSample() {
           status: "created",
           carrier_name: "canadapost",
           carrier_id: "canadapost",
-          label: "JVBERiqrnC --- truncated base64 label ---",
+          label: "JVBERiqrnC --- gekürztes Base64-Etikett ---",
           tracking_number: "123456789012",
           shipment_identifier: "123456789012",
           selected_rate: {
@@ -312,7 +312,7 @@ function testPayloadSample() {
             {
               code: "OF",
               date: "2024-12-17",
-              description: "Out For Delivery",
+              description: "In Zustellung",
               location: "Brandon, MB, CA",
               time: "13:28 PM",
             },
@@ -320,56 +320,56 @@ function testPayloadSample() {
               code: "OF",
               date: "2024-12-16",
               description:
-                "Due to weather, your package is delayed by one business day.",
+                "Wetterbedingt verzögert sich die Zustellung um einen Werktag.",
               location: "Winnipeg, MB, CA",
               time: "16:00 PM",
             },
             {
               code: "OF",
               date: "2024-12-15",
-              description: "Arrived at Facility",
+              description: "Im Paketzentrum eingetroffen",
               location: "Winnipeg, MB, CA",
               time: "12:00 PM",
             },
             {
               code: "OF",
               date: "2024-12-13",
-              description: "Departed from Facility",
+              description: "Paketzentrum verlassen",
               location: "Concord, ON, CA",
               time: "04:52 AM",
             },
             {
               code: "OF",
               date: "2024-12-11",
-              description: "Arrived at Facility",
+              description: "Im Paketzentrum eingetroffen",
               location: "Concord, ON, CA",
               time: "21:37 PM",
             },
             {
               code: "OF",
               date: "2024-12-11",
-              description: "Departed from Facility",
+              description: "Paketzentrum verlassen",
               location: "Caledon, ON, CA",
               time: "20:59 PM",
             },
             {
               code: "OF",
               date: "2024-12-11",
-              description: "Arrived at Facility",
+              description: "Im Paketzentrum eingetroffen",
               location: "Caledon, ON, CA",
               time: "06:57 AM",
             },
             {
               code: "OF",
               date: "2024-12-10",
-              description: "Departed from Facility",
+              description: "Paketzentrum verlassen",
               location: "Lachine, QC, CA",
               time: "23:16 PM",
             },
             {
               code: "OF",
               date: "2024-12-10",
-              description: "Arrived at Facility",
+              description: "Im Paketzentrum eingetroffen",
               location: "Lachine, QC, CA",
               time: "13:58 PM",
             },
@@ -377,7 +377,7 @@ function testPayloadSample() {
               code: "OF",
               date: "2024-12-09",
               description:
-                "Shipper created a label, UPS has not received the package yet. ",
+                "Absender hat ein Etikett erstellt, UPS hat das Paket noch nicht erhalten. ",
               location: "CA",
               time: "11:28 AM",
             },
@@ -434,14 +434,14 @@ function testPayloadSample() {
           events: [
             {
               date: "2024-12-17",
-              description: "International transit to destination country ",
+              description: "Internationaler Transport ins Zielland ",
               location: "EGHAM, SURREY,GB",
               code: "OP-4",
               time: "11:06 AM",
             },
             {
               date: "2024-12-17",
-              description: "Processed through Export Hub",
+              description: "Im Exportzentrum bearbeitet",
               location: "Egham, Surrey,GB",
               code: "OP-3",
               time: "09:18 AM",
@@ -449,14 +449,14 @@ function testPayloadSample() {
             {
               date: "2024-12-13",
               description:
-                "The parcel data was entered into the GLS IT system; the parcel was not yet handed over to GLS.",
+                "Die Paketdaten wurden im GLS-IT-System erfasst; das Paket wurde noch nicht an GLS übergeben.",
               location: "GB",
               code: "0.100",
               time: "10:55 AM",
             },
             {
               date: "2024-12-13",
-              description: "Tracking number allocated & order ready",
+              description: "Sendungsnummer vergeben & Auftrag bereit",
               location: "LONDON,EGHAM,GB",
               code: "OP-1",
               time: "09:55 AM",

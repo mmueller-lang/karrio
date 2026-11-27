@@ -64,12 +64,12 @@ export function SurchargesTab({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors">
           <PlusIcon className="h-4 w-4" />
-          Add Surcharge
+          Zuschlag hinzufügen
         </button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-56 p-2" sideOffset={8}>
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Add surcharge</p>
+          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Zuschlag hinzufügen</p>
 
           {surchargePresets && surchargePresets.length > 0 && (
             <>
@@ -91,16 +91,16 @@ export function SurchargesTab({
 
           {surcharges.length > 0 && onCloneSurcharge && (
             <>
-              <p className="text-xs text-muted-foreground px-2 py-0.5">Clone existing</p>
+              <p className="text-xs text-muted-foreground px-2 py-0.5">Bestehende duplizieren</p>
               <div className="max-h-32 overflow-y-auto space-y-0.5">
                 {surcharges.map((surcharge) => (
                   <button
                     key={surcharge.id}
                     onClick={() => onCloneSurcharge(surcharge)}
                     className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors truncate text-muted-foreground"
-                    title={`Clone ${surcharge.name}`}
+                    title={`${surcharge.name} duplizieren`}
                   >
-                    {surcharge.name || "Unnamed"}
+                    {surcharge.name || "Unbenannt"}
                   </button>
                 ))}
               </div>
@@ -113,7 +113,7 @@ export function SurchargesTab({
             className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
           >
             <PlusIcon className="h-3.5 w-3.5" />
-            Create new surcharge
+            Neuen Zuschlag anlegen
           </button>
         </div>
       </PopoverContent>
@@ -123,7 +123,7 @@ export function SurchargesTab({
   if (surcharges.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-muted-foreground p-8">
-        <p className="mb-4">No surcharges configured yet.</p>
+        <p className="mb-4">Noch keine Zuschläge konfiguriert.</p>
         <AddSurchargePopover align="center" />
       </div>
     );
@@ -132,7 +132,7 @@ export function SurchargesTab({
   return (
     <div className="space-y-4 h-full overflow-y-auto pr-2">
       <div className="flex items-center justify-between sticky top-0 bg-background z-10 py-2">
-        <h3 className="text-lg font-medium">Surcharge Configuration</h3>
+        <h3 className="text-lg font-medium">Zuschlagskonfiguration</h3>
         <AddSurchargePopover />
       </div>
 
@@ -149,7 +149,7 @@ export function SurchargesTab({
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <h4 className="font-semibold text-foreground text-base">
-                    {surcharge.name || `Surcharge ${index + 1}`}
+                    {surcharge.name || `Zuschlag ${index + 1}`}
                   </h4>
                   <span
                     className={cn(
@@ -159,21 +159,21 @@ export function SurchargesTab({
                         : "bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300"
                     )}
                   >
-                    {surcharge.active ? "Active" : "Inactive"}
+                    {surcharge.active ? "Aktiv" : "Inaktiv"}
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => onEditSurcharge(surcharge)}
                     className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
-                    title="Edit Surcharge"
+                    title="Zuschlag bearbeiten"
                   >
                     <Pencil1Icon className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => onRemoveSurcharge(surcharge.id)}
                     className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                    title="Delete Surcharge"
+                    title="Zuschlag löschen"
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>
@@ -184,7 +184,7 @@ export function SurchargesTab({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Type:
+                    Typ:
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {formatType(surcharge)}
@@ -193,7 +193,7 @@ export function SurchargesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Amount:
+                    Betrag:
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {formatAmount(surcharge)}
@@ -202,7 +202,7 @@ export function SurchargesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Cost (COGS):
+                    Kosten (COGS):
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {surcharge.cost != null ? surcharge.cost : "\u2014"}
@@ -211,7 +211,7 @@ export function SurchargesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Linked Services:
+                    Verknüpfte Versandarten:
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {linkedCount} of {services.length}

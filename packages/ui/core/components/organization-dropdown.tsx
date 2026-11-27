@@ -125,7 +125,7 @@ export const OrganizationDropdown = (): JSX.Element => {
               {ALLOW_MULTI_ACCOUNT && (
                 <a onClick={() => create()} className="dropdown-item">
                   <i className="fas fa-plus"></i>
-                  <span className="px-2">New organization</span>
+                  <span className="px-2">Neue Organisation</span>
                 </a>
               )}
             </div>

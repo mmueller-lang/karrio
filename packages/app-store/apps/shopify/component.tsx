@@ -57,9 +57,9 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
           <Store className="h-6 w-6 text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">Shopify Integration</h1>
+          <h1 className="text-2xl font-bold">Shopify-Integration</h1>
           <p className="text-muted-foreground">
-            Connect your Shopify store for automated shipping rate calculations
+            Shopify-Shop für automatische Versandpreisberechnung verbinden
           </p>
         </div>
       </div>
@@ -68,16 +68,16 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            Connection Status
+            Verbindungsstatus
             {isConnected ? (
               <Badge variant="default" className="bg-green-100 text-green-800">
                 <CheckCircle className="h-3 w-3 mr-1" />
-                Connected
+                Verbunden
               </Badge>
             ) : (
               <Badge variant="destructive">
                 <AlertCircle className="h-3 w-3 mr-1" />
-                Not Connected
+                Nicht verbunden
               </Badge>
             )}
           </CardTitle>
@@ -88,16 +88,16 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
               <div className="p-3 bg-green-50 rounded-lg border border-green-200">
                 <div className="flex items-center gap-2 mb-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span className="text-sm font-medium text-green-800">Successfully Connected</span>
+                  <span className="text-sm font-medium text-green-800">Erfolgreich verbunden</span>
                 </div>
                 <p className="text-xs text-green-700">
-                  Your Shopify store is connected and ready for shipping rate calculations
+                  Der Shopify-Shop ist verbunden und bereit für die Versandpreisberechnung
                 </p>
               </div>
 
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium">Shop Domain:</span>
+                  <span className="text-sm font-medium">Shop-Domain:</span>
                   <span className="text-sm text-muted-foreground">{shopDomain}</span>
                 </div>
 
@@ -107,9 +107,9 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-medium">Rate Calculation:</span>
+                  <span className="text-sm font-medium">Preisberechnung:</span>
                   <Badge variant={rateCalculationEnabled ? "default" : "secondary"}>
-                    {rateCalculationEnabled ? "Enabled" : "Disabled"}
+                    {rateCalculationEnabled ? "Aktiviert" : "Deaktiviert"}
                   </Badge>
                 </div>
 
@@ -121,7 +121,7 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
                     >
-                      Open Shopify Admin
+                      Shopify-Admin öffnen
                       <ExternalLink className="h-3 w-3" />
                     </a>
                   </div>
@@ -132,7 +132,7 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
             <Alert>
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
-                Configure your Shopify store connection in the app settings to enable rate calculations.
+                Shopify-Shop-Verbindung in den App-Einstellungen konfigurieren, um Preisberechnungen zu aktivieren.
               </AlertDescription>
             </Alert>
           )}
@@ -143,15 +143,15 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
       {isConnected && (
         <Card>
           <CardHeader>
-            <CardTitle>Webhook Configuration</CardTitle>
+            <CardTitle>Webhook-Konfiguration</CardTitle>
             <CardDescription>
-              Use this URL in your Shopify carrier service configuration
+              Diese URL in der Carrier-Service-Konfiguration von Shopify verwenden
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
               <div>
-                <label className="text-sm font-medium">Carrier Service URL:</label>
+                <label className="text-sm font-medium">Carrier-Service-URL:</label>
                 <div className="mt-1 p-2 bg-gray-50 rounded border text-sm font-mono break-all">
                   {webhookUrl}
                 </div>
@@ -160,8 +160,7 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
               <Alert>
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>
-                  Configure this URL in your Shopify admin under Settings → Shipping and delivery → Carrier services.
-                  Set the service discovery to enabled.
+                  Diese URL im Shopify-Admin unter Einstellungen → Versand und Zustellung → Carrier Services eintragen. Service Discovery aktivieren.
                 </AlertDescription>
               </Alert>
             </div>
@@ -172,32 +171,32 @@ export default function ShopifyComponent({ app, context }: AppComponentProps) {
       {/* Quick Setup Guide */}
       <Card>
         <CardHeader>
-          <CardTitle>Setup Guide</CardTitle>
+          <CardTitle>Einrichtungsanleitung</CardTitle>
           <CardDescription>
-            Follow these steps to integrate Shopify with Karrio
+            Mit diesen Schritten Shopify mit Karrio verbinden
           </CardDescription>
         </CardHeader>
         <CardContent>
           <ol className="space-y-3 text-sm">
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-xs font-medium">1</span>
-              <span>Configure your Shopify store credentials in the app settings</span>
+              <span>Shopify-Zugangsdaten in den App-Einstellungen konfigurieren</span>
             </li>
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-xs font-medium">2</span>
-              <span>In Shopify admin, go to Settings → Shipping and delivery</span>
+              <span>Im Shopify-Admin zu Einstellungen → Versand und Zustellung wechseln</span>
             </li>
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-xs font-medium">3</span>
-              <span>Add a new carrier service with the webhook URL above</span>
+              <span>Neuen Carrier Service mit der obigen Webhook-URL hinzufügen</span>
             </li>
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-xs font-medium">4</span>
-              <span>Enable service discovery and save</span>
+              <span>Service Discovery aktivieren und speichern</span>
             </li>
             <li className="flex gap-3">
               <span className="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-800 rounded-full flex items-center justify-center text-xs font-medium">5</span>
-              <span>Test by creating a test order in Shopify checkout</span>
+              <span>Mit einer Testbestellung im Shopify-Checkout testen</span>
             </li>
           </ol>
         </CardContent>

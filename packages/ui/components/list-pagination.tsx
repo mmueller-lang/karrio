@@ -42,9 +42,9 @@ export const ListPagination: React.FC<ListPaginationProps> = ({
       {/* Results count - left side */}
       <div className="text-sm font-medium text-gray-700">
         {totalCount > 0 ? (
-          <span>Viewing {startItem}–{endItem} of {totalCount} results</span>
+          <span>Zeige {startItem}–{endItem} of {totalCount} results</span>
         ) : (
-          <span>0 results</span>
+          <span>0 Ergebnisse</span>
         )}
       </div>
 
@@ -57,7 +57,7 @@ export const ListPagination: React.FC<ListPaginationProps> = ({
           disabled={currentOffset === 0}
           className="px-3"
         >
-          Previous
+          Zurück
         </Button>
         <Button
           variant="outline"
@@ -66,7 +66,7 @@ export const ListPagination: React.FC<ListPaginationProps> = ({
           disabled={!hasNextPage}
           className="px-3"
         >
-          Next
+          Weiter
         </Button>
       </div>
     </div>

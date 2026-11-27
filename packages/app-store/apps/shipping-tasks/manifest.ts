@@ -5,7 +5,7 @@ const manifest: AppManifest = {
   name: "Shipping Tasks",
   slug: "shipping-tasks",
   version: "1.0.0",
-  description: "Manage your shipping-related tasks and workflows with a simple TODO list integrated into your Karrio workspace",
+  description: "Versandaufgaben und Abläufe mit einer einfachen, in den Karrio-Arbeitsbereich integrierten TODO-Liste verwalten",
   developer: {
     name: "Karrio",
     email: "hello@karrio.io",
@@ -46,16 +46,16 @@ const manifest: AppManifest = {
   metafields: [
     {
       key: "default_priority",
-      label: "Default Task Priority",
+      label: "Standard-Aufgabenpriorität",
       type: "text",
-      description: "Choose the default priority level for new tasks",
+      description: "Standardpriorität für neue Aufgaben wählen",
       is_required: true,
       default_value: "medium",
       options: [
-        { value: "low", label: "Low Priority" },
-        { value: "medium", label: "Medium Priority" },
-        { value: "high", label: "High Priority" },
-        { value: "urgent", label: "Urgent" }
+        { value: "low", label: "Niedrige Priorität" },
+        { value: "medium", label: "Mittlere Priorität" },
+        { value: "high", label: "Hohe Priorität" },
+        { value: "urgent", label: "Dringend" }
       ],
       validation: {
         enum: ["low", "medium", "high", "urgent"]
@@ -63,18 +63,18 @@ const manifest: AppManifest = {
     },
     {
       key: "task_categories",
-      label: "Task Categories",
+      label: "Aufgabenkategorien",
       type: "text",
-      description: "Define custom task categories (comma-separated)",
+      description: "Eigene Aufgabenkategorien festlegen (kommagetrennt)",
       is_required: false,
       default_value: "Pickup, Delivery, Documentation, Customer Service",
-      placeholder: "Pickup, Delivery, Documentation, Customer Service"
+      placeholder: "Abholung, Zustellung, Dokumentation, Kundendienst"
     },
     {
       key: "auto_archive_days",
-      label: "Auto-Archive Completed Tasks (days)",
+      label: "Erledigte Aufgaben automatisch archivieren (Tage)",
       type: "number",
-      description: "Automatically archive completed tasks after this many days (0 to disable)",
+      description: "Erledigte Aufgaben nach dieser Anzahl Tage automatisch archivieren (0 zum Deaktivieren)",
       is_required: false,
       default_value: 30,
       validation: {
@@ -84,17 +84,17 @@ const manifest: AppManifest = {
     },
     {
       key: "enable_notifications",
-      label: "Enable Task Notifications",
+      label: "Aufgabenbenachrichtigungen aktivieren",
       type: "boolean",
-      description: "Show browser notifications for task reminders and updates",
+      description: "Browser-Benachrichtigungen für Aufgabenerinnerungen und Änderungen anzeigen",
       is_required: false,
       default_value: true
     },
     {
       key: "daily_task_limit",
-      label: "Daily Task Limit",
+      label: "Tägliches Aufgabenlimit",
       type: "number",
-      description: "Maximum number of tasks to show per day (helps focus)",
+      description: "Maximale Anzahl angezeigter Aufgaben pro Tag (hilft beim Fokussieren)",
       is_required: false,
       default_value: 10,
       validation: {
@@ -104,11 +104,11 @@ const manifest: AppManifest = {
     },
     {
       key: "workspace_name",
-      label: "Workspace Display Name",
+      label: "Anzeigename des Arbeitsbereichs",
       type: "text",
-      description: "Custom name to display in the task list header",
+      description: "Eigener Name für die Kopfzeile der Aufgabenliste",
       is_required: false,
-      placeholder: "My Shipping Workspace"
+      placeholder: "Mein Versand-Arbeitsbereich"
     }
   ]
 };

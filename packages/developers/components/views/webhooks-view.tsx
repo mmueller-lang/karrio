@@ -34,7 +34,7 @@ const TEST_PAYLOADS: Record<string, string> = {
     {
       event: "all",
       data: {
-        message: "this is a plain notification",
+        message: "Dies ist eine einfache Benachrichtigung",
       },
     },
     null,
@@ -48,7 +48,7 @@ const TEST_PAYLOADS: Record<string, string> = {
         status: "created",
         carrier_name: "canadapost",
         carrier_id: "canadapost",
-        label: "JVBERiqrnC --- truncated base64 label ---",
+        label: "JVBERiqrnC --- gekürztes Base64-Etikett ---",
         tracking_number: "123456789012",
         shipment_identifier: "123456789012",
         selected_rate: {
@@ -112,9 +112,9 @@ const TEST_PAYLOADS: Record<string, string> = {
         carrier_name: "ups",
         delivered: false,
         events: [
-          { code: "OF", date: "2024-12-17", description: "Out For Delivery", location: "Brandon, MB, CA", time: "13:28 PM" },
-          { code: "OF", date: "2024-12-16", description: "Due to weather, your package is delayed by one business day.", location: "Winnipeg, MB, CA", time: "16:00 PM" },
-          { code: "OF", date: "2024-12-15", description: "Arrived at Facility", location: "Winnipeg, MB, CA", time: "12:00 PM" },
+          { code: "OF", date: "2024-12-17", description: "In Zustellung", location: "Brandon, MB, CA", time: "13:28 PM" },
+          { code: "OF", date: "2024-12-16", description: "Wetterbedingt verzögert sich die Zustellung um einen Werktag.", location: "Winnipeg, MB, CA", time: "16:00 PM" },
+          { code: "OF", date: "2024-12-15", description: "Im Paketzentrum eingetroffen", location: "Winnipeg, MB, CA", time: "12:00 PM" },
         ],
         id: "trk_174406e4601f40e6abe9d68e42d877a0",
         info: {
@@ -149,8 +149,8 @@ const TEST_PAYLOADS: Record<string, string> = {
           source: "api",
         },
         events: [
-          { date: "2024-12-17", description: "International transit to destination country", location: "EGHAM, SURREY,GB", code: "OP-4", time: "11:06 AM" },
-          { date: "2024-12-17", description: "Processed through Export Hub", location: "Egham, Surrey,GB", code: "OP-3", time: "09:18 AM" },
+          { date: "2024-12-17", description: "Internationaler Transport ins Zielland", location: "EGHAM, SURREY,GB", code: "OP-4", time: "11:06 AM" },
+          { date: "2024-12-17", description: "Im Exportzentrum bearbeitet", location: "Egham, Surrey,GB", code: "OP-3", time: "09:18 AM" },
         ],
         delivered: false,
         test_mode: false,
@@ -188,7 +188,7 @@ export function WebhooksView() {
       await createWebhook.mutateAsync(formData);
       notifier.notify({
         type: NotificationType.success,
-        message: "Webhook created successfully"
+        message: "Webhook erfolgreich angelegt"
       });
       setIsCreateOpen(false);
       setFormData({
@@ -202,7 +202,7 @@ export function WebhooksView() {
     } catch (error: any) {
       notifier.notify({
         type: NotificationType.error,
-        message: error?.message || "Failed to create webhook"
+        message: error?.message || "Webhook konnte nicht angelegt werden"
       });
     }
   };
@@ -218,14 +218,14 @@ export function WebhooksView() {
       });
       notifier.notify({
         type: NotificationType.success,
-        message: "Webhook updated successfully"
+        message: "Webhook erfolgreich aktualisiert"
       });
       setEditingWebhook(null);
       query.refetch();
     } catch (error: any) {
       notifier.notify({
         type: NotificationType.error,
-        message: error?.message || "Failed to update webhook"
+        message: error?.message || "Webhook konnte nicht aktualisiert werden"
       });
     }
   };
@@ -237,10 +237,10 @@ export function WebhooksView() {
     if (!pendingDelete) return;
     try {
       await deleteWebhook.mutateAsync({ id: pendingDelete.id });
-      notifier.notify({ type: NotificationType.success, message: "Webhook deleted successfully" });
+      notifier.notify({ type: NotificationType.success, message: "Webhook erfolgreich gelöscht" });
       query.refetch();
     } catch (error: any) {
-      notifier.notify({ type: NotificationType.error, message: error?.message || "Failed to delete webhook" });
+      notifier.notify({ type: NotificationType.error, message: error?.message || "Webhook konnte nicht gelöscht werden" });
     } finally {
       setPendingDelete(null);
     }
@@ -272,12 +272,12 @@ export function WebhooksView() {
       });
       notifier.notify({
         type: NotificationType.success,
-        message: "Webhook successfully notified",
+        message: "Webhook erfolgreich benachrichtigt",
       });
     } catch (error: any) {
       notifier.notify({
         type: NotificationType.error,
-        message: error?.message || "Failed to test webhook",
+        message: error?.message || "Webhook konnte nicht getestet werden",
       });
     } finally {
       setIsTesting(false);
@@ -295,7 +295,7 @@ export function WebhooksView() {
     navigator.clipboard.writeText(text);
     notifier.notify({
       type: NotificationType.success,
-      message: "Copied to clipboard"
+      message: "In die Zwischenablage kopiert"
     });
   };
 
@@ -307,15 +307,15 @@ export function WebhooksView() {
   };
 
   const eventTypeOptions = [
-    { value: EventTypes.order_created, label: "Order Created" },
-    { value: EventTypes.order_updated, label: "Order Updated" },
-    { value: EventTypes.order_fulfilled, label: "Order Fulfilled" },
-    { value: EventTypes.order_cancelled, label: "Order Cancelled" },
-    { value: EventTypes.shipment_purchased, label: "Shipment Purchased" },
-    { value: EventTypes.shipment_cancelled, label: "Shipment Cancelled" },
-    { value: EventTypes.shipment_fulfilled, label: "Shipment Fulfilled" },
-    { value: EventTypes.tracker_created, label: "Tracker Created" },
-    { value: EventTypes.tracker_updated, label: "Tracker Updated" },
+    { value: EventTypes.order_created, label: "Bestellung angelegt" },
+    { value: EventTypes.order_updated, label: "Bestellung aktualisiert" },
+    { value: EventTypes.order_fulfilled, label: "Bestellung erfüllt" },
+    { value: EventTypes.order_cancelled, label: "Bestellung storniert" },
+    { value: EventTypes.shipment_purchased, label: "Sendung gekauft" },
+    { value: EventTypes.shipment_cancelled, label: "Sendung storniert" },
+    { value: EventTypes.shipment_fulfilled, label: "Sendung erfüllt" },
+    { value: EventTypes.tracker_created, label: "Sendungsverfolgung angelegt" },
+    { value: EventTypes.tracker_updated, label: "Sendungsverfolgung aktualisiert" },
   ];
 
   return (
@@ -325,27 +325,27 @@ export function WebhooksView() {
           <div>
             <h2 className="text-lg font-semibold text-foreground">Webhooks</h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Manage webhook endpoints and event subscriptions
+              Webhook-Endpunkte und Ereignis-Abonnements verwalten
             </p>
           </div>
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
             <DialogTrigger asChild>
               <Button size="sm">
                 <Plus className="h-4 w-4 mr-2" />
-                Create Webhook
+                Webhook anlegen
               </Button>
             </DialogTrigger>
             <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
               <DialogContent className="devtools-theme dark bg-popover border-border text-foreground">
                 <DialogHeader className="bg-popover border-b border-border px-4 py-3">
-                  <DialogTitle className="text-foreground">Create New Webhook</DialogTitle>
+                  <DialogTitle className="text-foreground">Neuen Webhook anlegen</DialogTitle>
                   <DialogDescription className="text-muted-foreground">
-                    Add a new webhook endpoint to receive event notifications
+                    Neuen Webhook-Endpunkt hinzufügen, um Ereignisbenachrichtigungen zu empfangen
                   </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleCreateSubmit} className="space-y-4 p-4 pb-8">
                   <div>
-                    <Label htmlFor="url" className="text-muted-foreground">Endpoint URL</Label>
+                    <Label htmlFor="url" className="text-muted-foreground">Endpunkt-URL</Label>
                     <Input
                       id="url"
                       type="url"
@@ -357,17 +357,17 @@ export function WebhooksView() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="description" className="text-muted-foreground">Description</Label>
+                    <Label htmlFor="description" className="text-muted-foreground">Beschreibung</Label>
                     <Input
                       id="description"
-                      placeholder="Optional description"
+                      placeholder="Optionale Beschreibung"
                       value={formData.description}
                       onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                       className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                     />
                   </div>
                   <div>
-                    <Label className="text-muted-foreground">Events to Subscribe</Label>
+                    <Label className="text-muted-foreground">Zu abonnierende Ereignisse</Label>
                     <div className="grid grid-cols-2 gap-2 mt-2">
                       {eventTypeOptions.map((option) => (
                         <div key={option.value} className="flex items-center space-x-2">
@@ -396,10 +396,10 @@ export function WebhooksView() {
                     </div>
                   </div>
                   <div>
-                    <Label htmlFor="secret" className="text-muted-foreground">Secret (Optional)</Label>
+                    <Label htmlFor="secret" className="text-muted-foreground">Geheimnis (optional)</Label>
                     <Input
                       id="secret"
-                      placeholder="Webhook secret for signature validation"
+                      placeholder="Webhook-Geheimnis zur Signaturprüfung"
                       value={formData.secret}
                       onChange={(e) => setFormData(prev => ({ ...prev, secret: e.target.value }))}
                       className="bg-input border-border text-foreground placeholder:text-muted-foreground"
@@ -412,15 +412,15 @@ export function WebhooksView() {
                       onCheckedChange={(checked) => setFormData(prev => ({ ...prev, disabled: !!checked }))}
                     />
                     <Label htmlFor="disabled" className="text-sm text-muted-foreground">
-                      Create as disabled
+                      Deaktiviert anlegen
                     </Label>
                   </div>
                   <div className="flex justify-end space-x-2">
                     <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">
-                      Cancel
+                      Abbrechen
                     </Button>
                     <Button type="submit" disabled={createWebhook.isLoading}>
-                      {createWebhook.isLoading ? "Creating..." : "Create Webhook"}
+                      {createWebhook.isLoading ? "Wird angelegt …" : "Webhook anlegen"}
                     </Button>
                   </div>
                 </form>
@@ -442,11 +442,11 @@ export function WebhooksView() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-foreground mb-2">No webhooks configured</h3>
-            <p className="text-muted-foreground mb-4">Create your first webhook to start receiving event notifications.</p>
+            <h3 className="text-lg font-medium text-foreground mb-2">Keine Webhooks eingerichtet</h3>
+            <p className="text-muted-foreground mb-4">Ersten Webhook anlegen, um Ereignisbenachrichtigungen zu empfangen.</p>
             <Button onClick={() => setIsCreateOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Webhook
+              Webhook anlegen
             </Button>
           </div>
         ) : (
@@ -455,10 +455,10 @@ export function WebhooksView() {
               <Table className="w-full table-auto">
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-foreground">Endpoint</TableHead>
+                    <TableHead className="text-foreground">Endpunkt</TableHead>
                     <TableHead className="text-foreground">Status</TableHead>
-                    <TableHead className="text-foreground">Events</TableHead>
-                    <TableHead className="text-foreground">Created</TableHead>
+                    <TableHead className="text-foreground">Ereignisse</TableHead>
+                    <TableHead className="text-foreground">Erstellt</TableHead>
                     <TableHead className="w-12 text-foreground"></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -480,7 +480,7 @@ export function WebhooksView() {
                       </TableCell>
                       <TableCell>
                         <Badge variant={webhook.disabled ? "destructive" : "default"}>
-                          {webhook.disabled ? "Disabled" : "Active"}
+                          {webhook.disabled ? "Deaktiviert" : "Aktiv"}
                         </Badge>
                       </TableCell>
                       <TableCell>
@@ -534,7 +534,7 @@ export function WebhooksView() {
                               )}
                             </div>
                           ) : (
-                            <span className="text-xs text-muted-foreground">No events</span>
+                            <span className="text-xs text-muted-foreground">Keine Ereignisse</span>
                           )}
                         </div>
                       </TableCell>
@@ -554,7 +554,7 @@ export function WebhooksView() {
                             <DropdownMenuContent align="end" className="devtools-theme dark bg-popover text-foreground border-border">
                               <DropdownMenuItem onClick={() => handleEdit(webhook)} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                 <Settings className="h-4 w-4 mr-2" />
-                                Configure
+                                Konfigurieren
                               </DropdownMenuItem>
                               <DropdownMenuItem onClick={() => handleTest(webhook)} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                 <Zap className="h-4 w-4 mr-2" />
@@ -563,19 +563,19 @@ export function WebhooksView() {
                               {webhook.secret && (
                                 <DropdownMenuItem onClick={() => copyToClipboard(webhook.secret || "")} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                   <Copy className="h-4 w-4 mr-2" />
-                                  Copy Secret
+                                  Geheimnis kopieren
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuItem onClick={() => copyToClipboard(webhook.url || "")} className="text-foreground focus:bg-primary/20 focus:text-foreground">
                                 <Copy className="h-4 w-4 mr-2" />
-                                Copy URL
+                                URL kopieren
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => askDelete(webhook)}
                                 className="text-destructive"
                               >
                                 <Trash2 className="h-4 w-4 mr-2" />
-                                Delete
+                                Löschen
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenuPortal>
@@ -595,14 +595,14 @@ export function WebhooksView() {
         <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
           <DialogContent className="devtools-theme dark bg-popover border-border text-foreground">
             <DialogHeader className="bg-popover border-b border-border px-4 py-3">
-              <DialogTitle className="text-foreground">Edit Webhook</DialogTitle>
+              <DialogTitle className="text-foreground">Webhook bearbeiten</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                Update webhook endpoint configuration
+                Konfiguration des Webhook-Endpunkts aktualisieren
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleUpdateSubmit} className="space-y-4 p-4 pb-8">
               <div>
-                <Label htmlFor="edit-url" className="text-muted-foreground">Endpoint URL</Label>
+                <Label htmlFor="edit-url" className="text-muted-foreground">Endpunkt-URL</Label>
                 <Input
                   id="edit-url"
                   type="url"
@@ -613,7 +613,7 @@ export function WebhooksView() {
                 />
               </div>
               <div>
-                <Label htmlFor="edit-description" className="text-muted-foreground">Description</Label>
+                <Label htmlFor="edit-description" className="text-muted-foreground">Beschreibung</Label>
                 <Input
                   id="edit-description"
                   value={formData.description}
@@ -622,7 +622,7 @@ export function WebhooksView() {
                 />
               </div>
               <div>
-                <Label className="text-muted-foreground">Events to Subscribe</Label>
+                <Label className="text-muted-foreground">Zu abonnierende Ereignisse</Label>
                 <div className="grid grid-cols-2 gap-2 mt-2">
                   {eventTypeOptions.map((option) => (
                     <div key={option.value} className="flex items-center space-x-2">
@@ -651,7 +651,7 @@ export function WebhooksView() {
                 </div>
               </div>
               <div>
-                <Label htmlFor="edit-secret" className="text-muted-foreground">Secret</Label>
+                <Label htmlFor="edit-secret" className="text-muted-foreground">Geheimschlüssel</Label>
                 <Input
                   id="edit-secret"
                   value={formData.secret}
@@ -666,15 +666,15 @@ export function WebhooksView() {
                   onCheckedChange={(checked) => setFormData(prev => ({ ...prev, disabled: !!checked }))}
                 />
                 <Label htmlFor="edit-disabled" className="text-sm text-muted-foreground">
-                  Disabled
+                  Deaktiviert
                 </Label>
               </div>
               <div className="flex justify-end space-x-2">
                 <Button type="button" variant="outline" onClick={() => setEditingWebhook(null)} className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary">
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button type="submit" disabled={updateWebhook.isLoading}>
-                  {updateWebhook.isLoading ? "Updating..." : "Update Webhook"}
+                  {updateWebhook.isLoading ? "Wird aktualisiert …" : "Webhook aktualisieren"}
                 </Button>
               </div>
             </form>
@@ -687,9 +687,9 @@ export function WebhooksView() {
         <DialogPortal container={typeof document !== 'undefined' ? document.getElementById('devtools-portal') as any : undefined}>
           <DialogContent className="devtools-theme dark bg-popover border-border text-foreground sm:max-w-lg">
             <DialogHeader className="bg-popover border-b border-border px-4 py-3">
-              <DialogTitle className="text-foreground">Test Webhook Endpoint</DialogTitle>
+              <DialogTitle className="text-foreground">Webhook-Endpunkt testen</DialogTitle>
               <DialogDescription className="text-muted-foreground">
-                Send a test notification to your webhook endpoint
+                Testbenachrichtigung an den Webhook-Endpunkt senden
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 p-4 pb-8">
@@ -698,7 +698,7 @@ export function WebhooksView() {
               </div>
 
               <div>
-                <Label className="text-muted-foreground">Notification Payload</Label>
+                <Label className="text-muted-foreground">Benachrichtigungsinhalt</Label>
                 <Select value={testPayloadKey} onValueChange={setTestPayloadKey}>
                   <SelectTrigger className="w-full mt-1 text-foreground bg-input border-border">
                     <SelectValue />
@@ -742,13 +742,13 @@ export function WebhooksView() {
                   disabled={isTesting}
                   className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary"
                 >
-                  Dismiss
+                  Schließen
                 </Button>
                 <Button
                   onClick={handleTestSubmit}
                   disabled={isTesting}
                 >
-                  {isTesting ? "Sending..." : "Test Notification"}
+                  {isTesting ? "Wird gesendet …" : "Testbenachrichtigung"}
                 </Button>
               </div>
             </div>
@@ -760,8 +760,8 @@ export function WebhooksView() {
       <ConfirmationDialog
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
-        title="Delete Webhook"
-        description={`Are you sure you want to delete the webhook for ${pendingDelete?.url}? This action cannot be undone.`}
+        title="Webhook löschen"
+        description={`Webhook für ${pendingDelete?.url} wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`}
         onConfirm={handleDeleteConfirmed}
         confirmLabel="Delete"
       />

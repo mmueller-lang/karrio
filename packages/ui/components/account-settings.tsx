@@ -64,7 +64,7 @@ function WorkspaceConfigField({
               disabled={loading}
             >
               <X className="h-3 w-3 mr-1" />
-              Cancel
+              Abbrechen
             </Button>
             <Button
               size="sm"
@@ -72,7 +72,7 @@ function WorkspaceConfigField({
               disabled={loading}
             >
               <Save className="h-3 w-3 mr-1" />
-              Save
+              Speichern
             </Button>
           </div>
         )}
@@ -105,7 +105,7 @@ function CloseAccountDialog({ open, onOpenChange }: CloseAccountDialogProps) {
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || "Failed to close account"
+        message: error.message || "Konto konnte nicht geschlossen werden"
       });
       return setLoading(false);
     }
@@ -114,7 +114,7 @@ function CloseAccountDialog({ open, onOpenChange }: CloseAccountDialogProps) {
     try {
       notify({
         type: NotificationType.success,
-        message: "Account closed successfully"
+        message: "Konto erfolgreich geschlossen"
       });
       await signOut({ callbackUrl: "/signin" });
       router.push("/signin");
@@ -131,16 +131,16 @@ function CloseAccountDialog({ open, onOpenChange }: CloseAccountDialogProps) {
       <div className="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 sm:rounded-lg">
         <div className="space-y-4">
           <div className="space-y-2">
-            <h2 className="text-lg font-semibold">Close Account</h2>
+            <h2 className="text-lg font-semibold">Konto schließen</h2>
             <p className="text-sm text-muted-foreground">
-              This action cannot be undone. You will lose access to all your data and services.
+              Dieser Vorgang kann nicht rückgängig gemacht werden. Sie verlieren den Zugriff auf alle Ihre Daten und Dienste.
             </p>
           </div>
 
           <Alert>
             <AlertTriangle className="h-4 w-4" />
             <AlertDescription>
-              All your data, shipments, and configurations will be permanently deleted.
+              Alle Ihre Daten, Sendungen und Konfigurationen werden endgültig gelöscht.
             </AlertDescription>
           </Alert>
 
@@ -151,14 +151,14 @@ function CloseAccountDialog({ open, onOpenChange }: CloseAccountDialogProps) {
               onClick={() => onOpenChange(false)}
               disabled={loading}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button
               type="submit"
               variant="destructive"
               disabled={loading}
             >
-              {loading ? "Closing..." : "Close Account"}
+              {loading ? "Wird geschlossen …" : "Konto schließen"}
             </Button>
           </form>
         </div>
@@ -238,12 +238,12 @@ export function AccountSettings() {
       });
       notify({
         type: NotificationType.success,
-        message: "Settings updated successfully"
+        message: "Einstellungen erfolgreich aktualisiert"
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || "Failed to update settings"
+        message: error.message || "Einstellungen konnten nicht aktualisiert werden"
       });
     } finally {
       setLoadingFields(prev => {
@@ -283,17 +283,17 @@ export function AccountSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Settings className="h-5 w-5" />
-            General Defaults
+            Allgemeine Standards
           </CardTitle>
           <CardDescription>
-            Set up preferences for your {references?.APP_NAME || "Karrio"} account.
+            Einstellungen festlegen für {references?.APP_NAME || "Karrio"} account.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="max-w-md space-y-6">
             <WorkspaceConfigField
-              label="Default Currency"
-              description="Currency used for pricing and billing"
+              label="Standardwährung"
+              description="Währung für Preise und Abrechnung"
               value={formData.default_currency}
               originalValue={workspace_config?.default_currency || ''}
               onSave={() => saveField('default_currency')}
@@ -305,7 +305,7 @@ export function AccountSettings() {
                 onValueChange={(value) => updateField('default_currency', value)}
               >
                 <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select a currency" />
+                  <SelectValue placeholder="Währung auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {CURRENCY_OPTIONS.map((currency) => (
@@ -318,8 +318,8 @@ export function AccountSettings() {
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Default Country"
-              description="Default country for shipping addresses"
+              label="Standardland"
+              description="Standardland für Versandadressen"
               value={formData.default_country_code}
               originalValue={workspace_config?.default_country_code || ''}
               onSave={() => saveField('default_country_code')}
@@ -331,7 +331,7 @@ export function AccountSettings() {
                 onValueChange={(value) => updateField('default_country_code', value)}
               >
                 <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select a country" />
+                  <SelectValue placeholder="Land auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {COUNTRY_OPTIONS.map((country) => (
@@ -344,8 +344,8 @@ export function AccountSettings() {
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Default Label Type"
-              description="Default format for shipping labels"
+              label="Standard-Etikettenformat"
+              description="Standardformat für Versandetiketten"
               value={formData.default_label_type}
               originalValue={workspace_config?.default_label_type || ''}
               onSave={() => saveField('default_label_type')}
@@ -357,7 +357,7 @@ export function AccountSettings() {
                 onValueChange={(value) => updateField('default_label_type', value)}
               >
                 <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select a label type" />
+                  <SelectValue placeholder="Etikettenformat auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {LABEL_TYPE_OPTIONS.map((type) => (
@@ -370,8 +370,8 @@ export function AccountSettings() {
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Default Weight Unit"
-              description="Unit of measurement for package weights"
+              label="Standard-Gewichtseinheit"
+              description="Maßeinheit für Paketgewichte"
               value={formData.default_weight_unit}
               originalValue={workspace_config?.default_weight_unit || ''}
               onSave={() => saveField('default_weight_unit')}
@@ -383,7 +383,7 @@ export function AccountSettings() {
                 onValueChange={(value) => updateField('default_weight_unit', value)}
               >
                 <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select weight unit" />
+                  <SelectValue placeholder="Gewichtseinheit auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {WEIGHT_UNIT_OPTIONS.map((unit) => (
@@ -396,8 +396,8 @@ export function AccountSettings() {
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Default Dimension Unit"
-              description="Unit of measurement for package dimensions"
+              label="Standard-Maßeinheit"
+              description="Maßeinheit für Paketmaße"
               value={formData.default_dimension_unit}
               originalValue={workspace_config?.default_dimension_unit || ''}
               onSave={() => saveField('default_dimension_unit')}
@@ -409,7 +409,7 @@ export function AccountSettings() {
                 onValueChange={(value) => updateField('default_dimension_unit', value)}
               >
                 <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select dimension unit" />
+                  <SelectValue placeholder="Maßeinheit auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {DIMENSION_UNIT_OPTIONS.map((unit) => (
@@ -429,16 +429,16 @@ export function AccountSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <FileText className="h-5 w-5" />
-            Shipping Tax Identifiers
+            Steuerkennungen für den Versand
           </CardTitle>
           <CardDescription>
-            Set up tax identifiers for your account.
+            Steuerkennungen für Ihr Konto festlegen.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="max-w-md space-y-6">
             <WorkspaceConfigField
-              label="State Tax ID"
+              label="Landes-Steuernummer"
               value={formData.state_tax_id}
               originalValue={workspace_config?.state_tax_id || ''}
               onSave={() => saveField('state_tax_id')}
@@ -449,12 +449,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.state_tax_id}
                 onChange={(e) => updateField('state_tax_id', e.target.value)}
-                placeholder="Enter state tax ID"
+                placeholder="Landes-Steuernummer eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Federal Tax ID"
+              label="Bundes-Steuernummer"
               value={formData.federal_tax_id}
               originalValue={workspace_config?.federal_tax_id || ''}
               onSave={() => saveField('federal_tax_id')}
@@ -465,7 +465,7 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.federal_tax_id}
                 onChange={(e) => updateField('federal_tax_id', e.target.value)}
-                placeholder="Enter federal tax ID"
+                placeholder="Bundes-Steuernummer eingeben"
               />
             </WorkspaceConfigField>
           </div>
@@ -477,17 +477,17 @@ export function AccountSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Package className="h-5 w-5" />
-            Shipping Options
+            Versandoptionen
           </CardTitle>
           <CardDescription>
-            Configure default shipping preferences.
+            Standard-Versandeinstellungen konfigurieren.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="max-w-md">
             <WorkspaceConfigField
-              label="Insure Shipments by Default"
-              description="Automatically add insurance to all shipments"
+              label="Sendungen standardmäßig versichern"
+              description="Alle Sendungen automatisch versichern"
               value={formData.insured_by_default}
               originalValue={workspace_config?.insured_by_default || false}
               onSave={() => saveField('insured_by_default')}
@@ -500,7 +500,7 @@ export function AccountSettings() {
                   onCheckedChange={(checked) => updateField('insured_by_default', checked)}
                 />
                 <span className="text-sm text-muted-foreground">
-                  {formData.insured_by_default ? 'Enabled' : 'Disabled'}
+                  {formData.insured_by_default ? 'Aktiviert' : 'Deaktiviert'}
                 </span>
               </div>
             </WorkspaceConfigField>
@@ -513,10 +513,10 @@ export function AccountSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Globe className="h-5 w-5" />
-            Customs Settings
+            Zolleinstellungen
           </CardTitle>
           <CardDescription>
-            Configure customs and international shipping settings.
+            Zoll- und internationale Versandeinstellungen konfigurieren.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -533,7 +533,7 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_aes}
                 onChange={(e) => updateField('customs_aes', e.target.value)}
-                placeholder="Enter AES"
+                placeholder="AES eingeben"
               />
             </WorkspaceConfigField>
 
@@ -549,12 +549,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_eel_pfc}
                 onChange={(e) => updateField('customs_eel_pfc', e.target.value)}
-                placeholder="Enter EEL PFC"
+                placeholder="EEL PFC eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="License Number"
+              label="Lizenznummer"
               value={formData.customs_license_number}
               originalValue={workspace_config?.customs_license_number || ''}
               onSave={() => saveField('customs_license_number')}
@@ -565,12 +565,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_license_number}
                 onChange={(e) => updateField('customs_license_number', e.target.value)}
-                placeholder="Enter license number"
+                placeholder="Lizenznummer eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="Certificate Number"
+              label="Zertifikatsnummer"
               value={formData.customs_certificate_number}
               originalValue={workspace_config?.customs_certificate_number || ''}
               onSave={() => saveField('customs_certificate_number')}
@@ -581,12 +581,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_certificate_number}
                 onChange={(e) => updateField('customs_certificate_number', e.target.value)}
-                placeholder="Enter certificate number"
+                placeholder="Zertifikatsnummer eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="NIP Number"
+              label="NIP-Nummer"
               value={formData.customs_nip_number}
               originalValue={workspace_config?.customs_nip_number || ''}
               onSave={() => saveField('customs_nip_number')}
@@ -597,12 +597,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_nip_number}
                 onChange={(e) => updateField('customs_nip_number', e.target.value)}
-                placeholder="Enter NIP number"
+                placeholder="NIP-Nummer eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="EORI Number"
+              label="EORI-Nummer"
               value={formData.customs_eori_number}
               originalValue={workspace_config?.customs_eori_number || ''}
               onSave={() => saveField('customs_eori_number')}
@@ -613,12 +613,12 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_eori_number}
                 onChange={(e) => updateField('customs_eori_number', e.target.value)}
-                placeholder="Enter EORI number"
+                placeholder="EORI-Nummer eingeben"
               />
             </WorkspaceConfigField>
 
             <WorkspaceConfigField
-              label="VAT Registration Number"
+              label="UID-Nummer"
               value={formData.customs_vat_registration_number}
               originalValue={workspace_config?.customs_vat_registration_number || ''}
               onSave={() => saveField('customs_vat_registration_number')}
@@ -629,7 +629,7 @@ export function AccountSettings() {
                 className="h-8"
                 value={formData.customs_vat_registration_number}
                 onChange={(e) => updateField('customs_vat_registration_number', e.target.value)}
-                placeholder="Enter VAT registration number"
+                placeholder="UID-Nummer eingeben"
               />
             </WorkspaceConfigField>
           </div>
@@ -641,10 +641,10 @@ export function AccountSettings() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-destructive">
             <AlertTriangle className="h-5 w-5" />
-            Close Account
+            Konto schließen
           </CardTitle>
           <CardDescription>
-            Permanently delete your account and all associated data.
+            Ihr Konto und alle zugehörigen Daten endgültig löschen.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -654,7 +654,7 @@ export function AccountSettings() {
               onClick={() => setIsCloseAccountOpen(true)}
               size="sm"
             >
-              Close Account
+              Konto schließen
             </Button>
           </div>
         </CardContent>

@@ -44,7 +44,7 @@ async function loadAppRoute(appId: string, apiPath: string) {
       routeCache.set(cacheKey, routeModule);
       return routeModule;
     } catch (directError) {
-      console.error(`Failed to load app route ${appId}/${apiPath}:`, { error, directError });
+      console.error(`App-Route ${appId}/${apiPath} konnte nicht geladen werden:`, { error, directError });
       throw new Error(`Route not found: ${appId}/${apiPath}`);
     }
   }
@@ -76,7 +76,7 @@ async function handleRequest(
     return await routeModule[method](request, { params: Promise.resolve(params) });
 
   } catch (error) {
-    console.error('App API route error:', error);
+    console.error('Fehler in der App-API-Route:', error);
 
     if (error instanceof Error && error.message.includes('Route not found')) {
       return new NextResponse('Not Found', { status: 404 });

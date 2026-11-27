@@ -103,16 +103,16 @@ export function ZoneEditorDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Zone</DialogTitle>
+          <DialogTitle>Zone bearbeiten</DialogTitle>
           <DialogDescription>
-            Configure zone details and linked services
+            Zonendetails und verknüpfte Versandarten festlegen
           </DialogDescription>
         </DialogHeader>
 
         <DialogBody>
           <form id="zone-form" onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <Label className="text-xs">Label</Label>
+              <Label className="text-xs">Bezeichnung</Label>
               <Input
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
@@ -122,7 +122,7 @@ export function ZoneEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Transit Days</Label>
+              <Label className="text-xs">Laufzeit (Tage)</Label>
               <Input
                 type="number"
                 min={0}
@@ -134,27 +134,27 @@ export function ZoneEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Country Codes</Label>
+              <Label className="text-xs">Ländercodes</Label>
               <MultiSelect
                 options={countryOptions}
                 value={countryCodes}
                 onValueChange={setCountryCodes}
-                placeholder="Select countries"
+                placeholder="Länder auswählen"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Cities (comma separated)</Label>
+              <Label className="text-xs">Orte (durch Komma getrennt)</Label>
               <Input
                 value={citiesText}
                 onChange={(e) => setCitiesText(e.target.value)}
-                placeholder="New York, Toronto"
+                placeholder="Wien, Graz"
                 className="h-9"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Postal Codes (comma separated)</Label>
+              <Label className="text-xs">PLZ (durch Komma getrennt)</Label>
               <Input
                 value={postalCodesText}
                 onChange={(e) => setPostalCodesText(e.target.value)}
@@ -167,7 +167,7 @@ export function ZoneEditorDialog({
             {services.length > 0 && onToggleServiceZone && zone && (
               <div className="pt-3 border-t border-border">
                 <Label className="text-xs text-muted-foreground block mb-2">
-                  Linked Services ({getLinkedServicesCount()} of {services.length})
+                  Verknüpfte Versandarten ({getLinkedServicesCount()} of {services.length})
                 </Label>
                 <div className="space-y-2 max-h-40 overflow-y-auto">
                   {services.map((service) => {
@@ -200,10 +200,10 @@ export function ZoneEditorDialog({
 
         <DialogFooter>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" size="sm" form="zone-form">
-            Save
+            Speichern
           </Button>
         </DialogFooter>
       </DialogContent>

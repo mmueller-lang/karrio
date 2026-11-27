@@ -76,7 +76,7 @@ export const TrackerModalProvider = ({
       });
       notify({
         type: NotificationType.success,
-        message: "Tracker successfully added!",
+        message: "Sendungsverfolgung erfolgreich hinzugefügt!",
       });
       close({ updated: true });
     } catch (error: any) {
@@ -129,13 +129,13 @@ export const TrackerModalProvider = ({
               <section className="modal-card-body modal-form">
                 <div className="form-floating-header p-4">
                   <span className="has-text-weight-bold is-size-6">
-                    Track package
+                    Paket verfolgen
                   </span>
                 </div>
                 <div className="p-3 my-4"></div>
 
                 <InputField
-                  label="Tracking Number"
+                  label="Sendungsnummer"
                   defaultValue=""
                   onChange={(e) => setTrackingNumber(e.target.value)}
                   wrapperClass="mt-6"
@@ -144,12 +144,12 @@ export const TrackerModalProvider = ({
 
                 {carrierList.length > 0 && (
                   <SelectField
-                    label="Carrier"
+                    label="Paketdienst"
                     onChange={(e) => updateCarrier(e.target.value)}
                     className="is-fullwidth"
                     required
                   >
-                    <option value="">Select a carrier</option>
+                    <option value="">Paketdienst auswählen</option>
 
                     {carrierList.map((carrier, index) => (
                       <option key={index} value={carrier.carrier_id}>
@@ -163,8 +163,7 @@ export const TrackerModalProvider = ({
                   system.isFetched &&
                   carrierList.length === 0 && (
                     <div className="notification is-warning">
-                      No carrier connections available to process tracking
-                      requests.
+                      Keine Paketdienst-Verbindungen für die Sendungsverfolgung verfügbar.
                     </div>
                   )}
 
@@ -175,14 +174,14 @@ export const TrackerModalProvider = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
                     disabled={loading}
                     type="submit"
                   >
-                    <span>Submit</span>
+                    <span>Absenden</span>
                   </button>
                 </div>
               </section>

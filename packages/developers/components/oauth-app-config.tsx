@@ -53,22 +53,22 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
         if (result.update_oauth_app?.errors?.length) {
           const error = result.update_oauth_app.errors[0];
           toast({
-            title: "Error updating OAuth app",
+            title: "Fehler beim Aktualisieren der OAuth-App",
             description: error.messages?.join(", "),
             variant: "destructive",
           });
         } else {
           toast({
-            title: "OAuth app updated successfully",
-            description: `${value.display_name} has been updated`,
+            title: "OAuth-App erfolgreich aktualisiert",
+            description: `${value.display_name} wurde aktualisiert`,
           });
           onSave();
           onClose();
         }
       } catch (error: any) {
         toast({
-          title: "Error updating OAuth app",
-          description: error.message || "An unexpected error occurred",
+          title: "Fehler beim Aktualisieren der OAuth-App",
+          description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
           variant: "destructive",
         });
       } finally {
@@ -79,7 +79,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
 
   const copyToClipboard = (text: string, label: string) => {
     navigator.clipboard.writeText(text);
-    toast({ title: `${label} copied to clipboard` });
+    toast({ title: `${label} in die Zwischenablage kopiert` });
   };
 
   return (
@@ -87,11 +87,11 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
       <SheetHeader className="sticky top-0 z-10 bg-popover px-4 py-3 border-b border-border">
         <div className="flex items-center justify-between">
           <SheetTitle className="text-lg font-semibold text-foreground">
-            Configure OAuth App
+            OAuth-App konfigurieren
           </SheetTitle>
         </div>
         <SheetDescription className="sr-only">
-          Configure and update your OAuth application settings including credentials and endpoints.
+          Einstellungen der OAuth-Anwendung konfigurieren und aktualisieren, einschließlich Zugangsdaten und Endpunkten.
         </SheetDescription>
       </SheetHeader>
 
@@ -107,7 +107,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
                 {app.display_name}
               </h2>
               <p className="text-sm text-muted-foreground mb-2">
-                OAuth Application
+                OAuth-Anwendung
               </p>
             </div>
           </div>
@@ -115,11 +115,11 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
 
         {/* OAuth Credentials */}
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold text-foreground mb-4">OAuth Credentials</h3>
+          <h3 className="text-sm font-semibold text-foreground mb-4">OAuth-Zugangsdaten</h3>
 
           {/* Client ID */}
           <div className="space-y-2">
-            <Label className="text-sm font-medium text-muted-foreground">Client ID</Label>
+            <Label className="text-sm font-medium text-muted-foreground">Client-ID</Label>
             <div className="flex gap-2">
               <Input
                 value={app.client_id}
@@ -140,7 +140,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
           {/* Client Secret - only show if available */}
           {app.client_secret && (
             <div className="space-y-2">
-              <Label className="text-sm font-medium text-muted-foreground">Client Secret</Label>
+              <Label className="text-sm font-medium text-muted-foreground">Client-Secret</Label>
               <div className="flex gap-2">
                 <Input
                   value={app.client_secret}
@@ -164,8 +164,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
           {!app.client_secret && (
             <div className="p-3 bg-amber-900/20 rounded-md border border-amber-900/40">
               <p className="text-xs text-amber-200 leading-relaxed">
-                <span className="font-bold text-red-400">Client Secret:</span> The client secret is only displayed once during app creation for security reasons.
-                If you need to access it again, you'll need to regenerate your OAuth credentials.
+                <span className="font-bold text-red-400">Client-Secret:</span> Das Client-Secret wird aus Sicherheitsgründen nur einmal beim Anlegen der App angezeigt. Wird es später erneut benötigt, müssen die OAuth-Zugangsdaten neu erzeugt werden.
               </p>
             </div>
           )}
@@ -181,7 +180,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
           className="space-y-6"
         >
           <div className="space-y-4">
-            <h3 className="text-sm font-semibold text-foreground">App Configuration</h3>
+            <h3 className="text-sm font-semibold text-foreground">App-Konfiguration</h3>
 
             <updateForm.Field
               name="display_name"
@@ -191,14 +190,14 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
               }}
               children={(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name} className="text-muted-foreground">App Name</Label>
+                  <Label htmlFor={field.name} className="text-muted-foreground">App-Name</Label>
                   <Input
                     id={field.name}
                     name={field.name}
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="My Integration App"
+                    placeholder="Meine Integrations-App"
                     className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                   />
                   {field.state.meta.errors && (
@@ -214,14 +213,14 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
               name="description"
               children={(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name} className="text-muted-foreground">Description</Label>
+                  <Label htmlFor={field.name} className="text-muted-foreground">Beschreibung</Label>
                   <Textarea
                     id={field.name}
                     name={field.name}
                     value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
-                    placeholder="Brief description of your app..."
+                    placeholder="Kurze Beschreibung der App …"
                     rows={3}
                     className="bg-input border-border text-foreground placeholder:text-muted-foreground"
                   />
@@ -237,7 +236,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
               }}
               children={(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name} className="text-muted-foreground">Launch URL</Label>
+                  <Label htmlFor={field.name} className="text-muted-foreground">Start-URL</Label>
                   <Input
                     id={field.name}
                     name={field.name}
@@ -264,7 +263,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
               }}
               children={(field) => (
                 <div className="space-y-2">
-                  <Label htmlFor={field.name} className="text-muted-foreground">Redirect URI</Label>
+                  <Label htmlFor={field.name} className="text-muted-foreground">Weiterleitungs-URI</Label>
                   <Input
                     id={field.name}
                     name={field.name}
@@ -289,8 +288,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
         <div className="space-y-4">
           <div className="p-3 bg-amber-900/20 rounded-md border border-amber-900/40">
             <p className="text-xs text-amber-200 leading-relaxed">
-              <span className="font-bold text-red-400">Security Notice:</span> Keep your client secret secure and never expose it in client-side code.
-              Only use it in server-to-server communications.
+              <span className="font-bold text-red-400">Sicherheitshinweis:</span> Das Client-Secret sicher aufbewahren und niemals in clientseitigem Code offenlegen. Nur für Server-zu-Server-Kommunikation verwenden.
             </p>
           </div>
         </div>
@@ -305,7 +303,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
             onClick={onClose}
             className="!text-foreground !bg-card !border-border hover:!bg-primary/10 hover:!border-primary hover:!text-primary"
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button
             onClick={() => updateForm.handleSubmit()}
@@ -316,7 +314,7 @@ export function OAuthAppConfig({ app, onClose, onSave }: OAuthAppConfigProps) {
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             )}
             <Save className="h-4 w-4 mr-1" />
-            Save Changes
+            Änderungen speichern
           </Button>
         </div>
       </div>

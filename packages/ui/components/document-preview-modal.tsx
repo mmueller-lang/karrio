@@ -70,7 +70,7 @@ export function DocumentPreviewDialog({
               disabled={!state.url || isLoading}
             >
               <Download className="h-4 w-4 mr-1" />
-              Download
+              Herunterladen
             </Button>
             <Button
               variant="outline"
@@ -79,7 +79,7 @@ export function DocumentPreviewDialog({
               disabled={!state.url || isLoading}
             >
               <ExternalLink className="h-4 w-4 mr-1" />
-              Open in New Tab
+              In neuem Tab öffnen
             </Button>
           </div>
         </DialogHeader>
@@ -88,7 +88,7 @@ export function DocumentPreviewDialog({
           {isLoading && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-background/80 z-10 gap-3">
               <Loader2 className="h-10 w-10 animate-spin text-muted-foreground" />
-              <p className="text-sm text-muted-foreground">Loading document...</p>
+              <p className="text-sm text-muted-foreground">Dokument wird geladen …</p>
             </div>
           )}
           {state.url && (
@@ -110,7 +110,7 @@ export function useDocumentPreviewState() {
   const [state, setState] = React.useState<DocumentPreviewState>({
     isOpen: false,
     url: null,
-    title: "Document Preview",
+    title: "Dokumentvorschau",
     isLoading: false,
   });
 
@@ -119,7 +119,7 @@ export function useDocumentPreviewState() {
   }, []);
 
   const closeDocument = React.useCallback(() => {
-    setState({ isOpen: false, url: null, title: "Document Preview", isLoading: false });
+    setState({ isOpen: false, url: null, title: "Dokumentvorschau", isLoading: false });
   }, []);
 
   const setLoading = React.useCallback((isLoading: boolean) => {

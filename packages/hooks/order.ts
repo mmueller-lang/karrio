@@ -373,7 +373,7 @@ export function useOrderForm({ id = "new" }: { id?: string }) {
         );
         notifier.notify({
           type: NotificationType.success,
-          message: "Order saved!",
+          message: "Bestellung gespeichert!",
         });
         loader.setLoading(false);
         router.push(
@@ -386,7 +386,7 @@ export function useOrderForm({ id = "new" }: { id?: string }) {
         } as UpdateOrderMutationInput);
         notifier.notify({
           type: NotificationType.success,
-          message: "Order saved!",
+          message: "Bestellung gespeichert!",
         });
         loader.setLoading(false);
       }

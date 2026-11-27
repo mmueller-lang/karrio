@@ -84,12 +84,12 @@ export const TrackersFilter= ({ context }): JSX.Element =>  {
         <div className="py-5"></div>
         <p className="panel-heading is-flex is-justify-content-space-between p-2 has-background-light"
           style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 2 }}>
-          <button className="button is-small is-default" onClick={handleClear}>Clear</button>
-          <span className="is-size-6 has-text-weight-semibold p-1">Filters</span>
+          <button className="button is-small is-default" onClick={handleClear}>Leeren</button>
+          <span className="is-size-6 has-text-weight-semibold p-1">Filter</span>
           <button
             className={"button is-small is-info" + (query.isFetching ? " is-loading" : "")}
             disabled={query.isFetching}
-            onClick={handleApply}>Done</button>
+            onClick={handleApply}>Fertig</button>
         </p>
 
         {!isReady && <Spinner className="my-0 p-4 has-text-centered" />}
@@ -100,7 +100,7 @@ export const TrackersFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.created_before) || !isNone(filters?.created_after)} onChange={handleChange} name="hasDate" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Date</span>
+              <span>Datum</span>
             </CheckBoxField>
 
             {(!isNone(filters?.created_before) || !isNone(filters?.created_after)) && <div className="column is-12 px-2 has-background-light">
@@ -142,7 +142,7 @@ export const TrackersFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.carrier_name)} onChange={handleChange} name="hasCarrierName" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Carrier</span>
+              <span>Paketdienst</span>
             </CheckBoxField>
 
             {!isNone(filters?.carrier_name) && <div className="column is-12 px-2 has-background-light">

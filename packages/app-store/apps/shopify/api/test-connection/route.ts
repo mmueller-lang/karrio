@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (!installation_id || !shop_domain || !access_token) {
-      console.error('Missing parameters:', { installation_id, shop_domain, has_token: !!access_token });
+      console.error('Fehlende Parameter:', { installation_id, shop_domain, has_token: !!access_token });
       return NextResponse.json(
         {
           success: false,
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
 
     if (!shopResponse.ok) {
       const errorText = await shopResponse.text();
-      console.error('Shopify API error:', {
+      console.error('Shopify-API-Fehler:', {
         status: shopResponse.status,
         statusText: shopResponse.statusText,
         body: errorText
@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error) {
-    console.error('Connection test error:', error);
+    console.error('Fehler beim Verbindungstest:', error);
 
     return NextResponse.json(
       {

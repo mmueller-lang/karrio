@@ -92,7 +92,7 @@ export const AddressForm = ({
       address.id &&
         notify({
           type: NotificationType.success,
-          message: "Address successfully updated!",
+          message: "Adresse erfolgreich aktualisiert!",
         });
     } catch (err: any) {
       notify({ type: NotificationType.error, message: err });
@@ -173,7 +173,7 @@ export const AddressForm = ({
 
       <div className="columns mb-0">
         <AddressAutocompleteInput
-          label="Street (Line 1)"
+          label="Straße (Zeile 1)"
           name="address_line1"
           onValueChange={(value) => dispatch({ name: "partial", value })}
           value={address.address_line1}
@@ -187,7 +187,7 @@ export const AddressForm = ({
 
       <div className="columns is-multiline mb-0">
         <InputField
-          label="Unit (Line 2)"
+          label="Zusatz (Zeile 2)"
           name="address_line2"
           onChange={handleChange}
           value={address.address_line2}
@@ -209,7 +209,7 @@ export const AddressForm = ({
         />
 
         <StateInput
-          label="province or state"
+          label="Bundesland oder Region"
           onValueChange={(value) =>
             dispatch({ name: "state_code", value: value as string })
           }
@@ -224,7 +224,7 @@ export const AddressForm = ({
         />
 
         <PostalInput
-          label="postal code"
+          label="PLZ"
           onValueChange={(value: string) =>
             dispatch({ name: "postal_code", value })
           }
@@ -269,7 +269,7 @@ export const AddressForm = ({
           defaultChecked={address.residential}
           fieldClass="column mb-0 is-12 px-2 py-3"
         >
-          <span>Residential address</span>
+          <span>Privatadresse</span>
         </CheckBoxField>
       </div>
 
@@ -279,7 +279,7 @@ export const AddressForm = ({
           className="column is-12 is-size-7 has-text-weight-bold has-text-info px-2 my-1 is-clickable"
           onClick={() => setAdvancedExpanded(!advancedExpanded)}
         >
-          Advanced
+          Erweitert
           <span className="icon is-small">
             {advancedExpanded ? (
               <i className="fas fa-chevron-down"></i>
@@ -297,7 +297,7 @@ export const AddressForm = ({
           }}
         >
           <InputField
-            label="federal tax id"
+            label="Bundes-Steuernummer"
             name="federal_tax_id"
             onChange={handleChange}
             value={address.federal_tax_id}
@@ -308,7 +308,7 @@ export const AddressForm = ({
           />
 
           <InputField
-            label="state tax id"
+            label="Landes-Steuernummer"
             name="state_tax_id"
             onChange={handleChange}
             value={address.state_tax_id}
@@ -329,7 +329,7 @@ export const AddressForm = ({
         disabled={computeDisableState(address)}
       >
         <span>
-          {isNone(shipment?.id) && name !== "template" ? "Next" : "Save"}
+          {isNone(shipment?.id) && name !== "template" ? "Weiter" : "Speichern"}
         </span>
       </ButtonField>
     </form>

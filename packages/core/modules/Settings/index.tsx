@@ -27,46 +27,46 @@ interface SettingSection {
 
 const settingSections: SettingSection[] = [
   {
-    title: "Account settings",
+    title: "Kontoeinstellungen",
     items: [
       {
-        title: "Personal details",
-        description: "Personal details, password, and active sessions.",
+        title: "Persönliche Daten",
+        description: "Persönliche Daten, Passwort und aktive Sitzungen.",
         icon: User,
         href: "/settings/profile",
       },
       {
-        title: "Account details",
-        description: "Account shipping preferences, print settings, and more.",
+        title: "Kontodaten",
+        description: "Versandeinstellungen des Kontos, Druckeinstellungen und mehr.",
         icon: Building2,
         href: "/settings/account",
       },
       {
-        title: "Team and security",
-        description: "Team members, roles, and account security.",
+        title: "Team und Sicherheit",
+        description: "Teammitglieder, Rollen und Kontosicherheit.",
         icon: Users,
         href: "/settings/organization",
       },
     ],
   },
   {
-    title: "Workspace settings",
+    title: "Arbeitsbereich-Einstellungen",
     items: [
       {
-        title: "Location & addresses",
-        description: "Manage your business locations, shipping addresses, and warehouse information.",
+        title: "Standort & Adressen",
+        description: "Standorte, Versandadressen und Lagerinformationen verwalten.",
         icon: MapPin,
         href: "/settings/addresses",
       },
       {
-        title: "Parcel presets",
-        description: "Create and manage parcel templates for faster shipping operations.",
+        title: "Paketvorlagen",
+        description: "Paketvorlagen für schnelleren Versand erstellen und verwalten.",
         icon: Package,
         href: "/settings/parcels",
       },
       {
-        title: "Document templates",
-        description: "Customize shipping labels, invoices, and other document templates.",
+        title: "Dokumentvorlagen",
+        description: "Versandetiketten, Rechnungen und andere Dokumentvorlagen anpassen.",
         icon: FileText,
         href: "/settings/templates",
       },
@@ -119,7 +119,7 @@ export default function Settings() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-gray-900">Settings</h1>
+        <h1 className="text-2xl font-semibold text-gray-900">Einstellungen</h1>
       </div>
 
       <div className="space-y-8">

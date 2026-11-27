@@ -91,7 +91,7 @@ const EditableCell = React.memo(
       return (
         <div
           className="w-full h-full px-2 py-2 text-center flex items-center justify-center group"
-          title="Click to add rate for this zone"
+          title="Klicken, um einen Tarif für diese Zone hinzuzufügen"
         >
           <button
             onClick={onLink}
@@ -127,7 +127,7 @@ const EditableCell = React.memo(
           disabled && "cursor-not-allowed opacity-50"
         )}
         onClick={() => !disabled && setIsEditing(true)}
-        title={disabled ? "Read only" : "Click to edit"}
+        title={disabled ? "Schreibgeschützt" : "Zum Bearbeiten klicken"}
       >
         <span>
           {localValue !== "" && !isNaN(Number(localValue))
@@ -142,7 +142,7 @@ const EditableCell = React.memo(
               onUnlink();
             }}
             className="absolute right-1 top-1/2 -translate-y-1/2 p-0.5 text-muted-foreground/50 hover:text-destructive hover:bg-destructive/10 rounded opacity-0 group-hover:opacity-100 transition-opacity"
-            title="Remove zone from this service"
+            title="Zone aus dieser Versandart entfernen"
           >
             <MinusIcon className="h-3 w-3" />
           </button>
@@ -278,9 +278,9 @@ export function RateSheetTable({
     return (
       <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/50 rounded border-2 border-dashed">
         <div className="text-center p-8">
-          <p className="text-lg mb-2">No services configured</p>
+          <p className="text-lg mb-2">Keine Versandarten konfiguriert</p>
           <p className="text-sm mb-4">
-            Go to the Services tab to add services first
+            Zuerst im Reiter „Versandarten“ Versandarten hinzufügen
           </p>
         </div>
       </div>
@@ -299,7 +299,7 @@ export function RateSheetTable({
             <div className="flex border-b border-border bg-muted font-medium text-sm text-foreground sticky top-0 z-30 shadow-sm">
               {/* Service Name Column Header - Sticky left + top (corner cell) */}
               <div className="w-48 p-3 border-r border-border flex-shrink-0 bg-muted sticky left-0 z-40 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
-                Service Level
+                Servicelevel
               </div>
 
               {/* Zone Headers - shows all shared zones */}
@@ -317,7 +317,7 @@ export function RateSheetTable({
                   <button
                     onClick={() => onRemoveZone(zone.label || zone.id)}
                     className="opacity-0 group-hover:opacity-100 p-1 hover:bg-accent rounded text-muted-foreground hover:text-destructive transition-opacity"
-                    title="Remove Zone"
+                    title="Zone entfernen"
                   >
                     <Cross2Icon className="h-3 w-3" />
                   </button>
@@ -350,7 +350,7 @@ export function RateSheetTable({
                           className="text-sm font-semibold text-foreground truncate"
                           title={service.service_name || ""}
                         >
-                          {service.service_name || "Unnamed service"}
+                          {service.service_name || "Unbenannte Versandart"}
                         </span>
                         {service.service_code && (
                           <span
@@ -415,7 +415,7 @@ export function RateSheetTable({
         <div className="mt-4 flex justify-center p-2">
           <Button onClick={onAddZone} variant="outline">
             <PlusIcon className="h-4 w-4 mr-2" />
-            Add Zone
+            Zone hinzufügen
           </Button>
         </div>
       )}

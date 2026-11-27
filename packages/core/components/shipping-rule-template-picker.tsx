@@ -47,10 +47,10 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
           <DialogHeader className="p-4 pb-2">
             <div className="flex items-center gap-2">
               <Truck className="h-5 w-5" />
-              <DialogTitle className="text-base">Choose a Shipping Rule Template</DialogTitle>
+              <DialogTitle className="text-base">Versandregel-Vorlage wählen</DialogTitle>
             </div>
             <p className="text-sm text-slate-600 mt-1">
-              Start with a pre-configured rule or create your own from scratch
+              Mit einer vorkonfigurierten Regel beginnen oder eine eigene von Grund auf erstellen
             </p>
           </DialogHeader>
 
@@ -59,7 +59,7 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
             <div className="flex h-8 w-full items-center rounded-md border border-input bg-transparent shadow-sm">
               <Search className="ml-3 h-4 w-4 text-slate-400 flex-shrink-0" />
               <input
-                placeholder="Search templates..."
+                placeholder="Vorlagen suchen …"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="flex-1 bg-transparent border-0 px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0"
@@ -85,7 +85,7 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
                         </CardTitle>
                         <div className="flex items-center gap-1 mt-1">
                           <Badge variant="outline" className="text-xs h-5">
-                            Priority {template.priority}
+                            Priorität {template.priority}
                           </Badge>
                         </div>
                       </div>
@@ -100,29 +100,29 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
                     <div className="mt-3 space-y-2">
                       {Object.keys(template.conditions).length > 0 && (
                         <div>
-                          <p className="text-xs font-medium text-slate-700">Conditions:</p>
+                          <p className="text-xs font-medium text-slate-700">Bedingungen:</p>
                           <div className="text-xs text-slate-500">
                             {template.conditions.destination?.country_code && (
-                              <span>Country: {template.conditions.destination.country_code} </span>
+                              <span>Land: {template.conditions.destination.country_code} </span>
                             )}
                             {template.conditions.weight && (
-                              <span>Weight: {template.conditions.weight.min || 0}-{template.conditions.weight.max || '∞'}{template.conditions.weight.unit} </span>
+                              <span>Gewicht: {template.conditions.weight.min || 0}-{template.conditions.weight.max || '∞'}{template.conditions.weight.unit} </span>
                             )}
                             {template.conditions.address_type && (
-                              <span>Address: {template.conditions.address_type.type} </span>
+                              <span>Adresse: {template.conditions.address_type.type} </span>
                             )}
                           </div>
                         </div>
                       )}
 
                       <div>
-                        <p className="text-xs font-medium text-slate-700">Actions:</p>
+                        <p className="text-xs font-medium text-slate-700">Aktionen:</p>
                         <div className="text-xs text-slate-500">
                           {template.actions.select_service && (
-                            <span>Select: {template.actions.select_service.strategy} </span>
+                            <span>Auswahl: {template.actions.select_service.strategy} </span>
                           )}
                           {template.actions.block_service && (
-                            <span>Block service </span>
+                            <span>Versandart sperren </span>
                           )}
                         </div>
                       </div>
@@ -140,9 +140,9 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
                   <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mb-3">
                     <Plus className="h-6 w-6 text-slate-500" />
                   </div>
-                  <h3 className="text-sm font-medium text-slate-900">Create Custom Rule</h3>
+                  <h3 className="text-sm font-medium text-slate-900">Eigene Regel erstellen</h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Start from scratch with your own conditions and actions
+                    Von Grund auf mit eigenen Bedingungen und Aktionen beginnen
                   </p>
                 </CardContent>
               </Card>
@@ -152,14 +152,14 @@ export function ShippingRuleTemplatePicker({ onSelectTemplate, children }: Shipp
             {filteredTemplates.length === 0 && searchTerm && (
               <div className="text-center py-8">
                 <Settings className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                <p className="text-sm text-slate-600">No templates found for "{searchTerm}"</p>
+                <p className="text-sm text-slate-600">Keine Vorlagen gefunden für &quot;{searchTerm}"</p>
                 <Button
                   variant="outline"
                   size="sm"
                   className="mt-2"
                   onClick={handleCreateCustom}
                 >
-                  Create Custom Rule Instead
+                  Stattdessen eigene Regel erstellen
                 </Button>
               </div>
             )}

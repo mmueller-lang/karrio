@@ -54,14 +54,14 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl p-4 pb-8 gap-0">
         <VisuallyHidden>
-          <DialogTitle>Search</DialogTitle>
+          <DialogTitle>Suchen</DialogTitle>
         </VisuallyHidden>
         <div className="flex items-center border-b px-4 py-4">
           <Search className="mr-3 h-5 w-5 text-gray-400" />
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search shipments, orders, tracking numbers..."
+            placeholder="Sendungen, Bestellungen, Sendungsnummern suchen …"
             value={searchValue}
             onChange={(e) => setSearchValue(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -86,7 +86,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
               <CommandEmpty>
                 <div className="flex items-center justify-center py-8">
                   <Loader2 className="h-4 w-4 animate-spin mr-2 text-gray-400" />
-                  <span className="text-sm text-gray-600">Searching...</span>
+                  <span className="text-sm text-gray-600">Suche läuft …</span>
                 </div>
               </CommandEmpty>
             ) : hasResults ? (
@@ -106,7 +106,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
                             <div className="font-medium text-gray-900 truncate">
                               {formatAddressShort((result as any).recipient)}
                             </div>
-                            <div className="text-xs text-gray-500">Shipment</div>
+                            <div className="text-xs text-gray-500">Sendung</div>
                           </div>
                           <div className="flex items-center gap-2 ml-3">
                             <StatusBadge status={result.status as string} className="text-xs" />
@@ -130,7 +130,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
                             <div className="font-medium text-gray-900 truncate">
                               {formatAddressShort((result as any).shipping_to)}
                             </div>
-                            <div className="text-xs text-gray-500">Order</div>
+                            <div className="text-xs text-gray-500">Bestellung</div>
                           </div>
                           <div className="flex items-center gap-2 ml-3">
                             <StatusBadge status={result.status as string} className="text-xs" />
@@ -154,7 +154,7 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
                             <div className="font-medium text-gray-900 truncate">
                               {(result as any).tracking_number}
                             </div>
-                            <div className="text-xs text-gray-500">Tracker</div>
+                            <div className="text-xs text-gray-500">Sendungsverfolgung</div>
                           </div>
                           <div className="flex items-center gap-2 ml-3">
                             <StatusBadge status={result.status as string} className="text-xs" />
@@ -172,13 +172,13 @@ export function SearchModal({ open, onOpenChange }: SearchModalProps) {
               <CommandEmpty>
                 <div className="py-8 text-center">
                   <div className="text-sm text-gray-500">
-                    {isNoneOrEmpty(searchValue) ? "Start typing to search..." :
-                      searchValue.length < 2 ? "Type at least 2 characters..." :
-                        "No results found."}
+                    {isNoneOrEmpty(searchValue) ? "Zum Suchen tippen …" :
+                      searchValue.length < 2 ? "Mindestens 2 Zeichen eingeben …" :
+                        "Keine Ergebnisse gefunden."}
                   </div>
                   {searchValue.length >= 2 && !isLoading && (
                     <div className="text-xs text-gray-400 mt-1">
-                      Try searching for shipments, orders, or tracking numbers
+                      Nach Sendungen, Bestellungen oder Sendungsnummern suchen
                     </div>
                   )}
                 </div>

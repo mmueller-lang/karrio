@@ -645,7 +645,7 @@ export function useBatchShipmentForm({ shipmentList }: BatchShipmentFormProps) {
       await mutation.createShipments.mutateAsync(data);
       notifier.notify({
         type: NotificationType.success,
-        message: `Batch shipments created.`,
+        message: `Sammelsendungen angelegt.`,
       });
     } catch (error: any) {
       notifier.notify({ type: NotificationType.error, message: error });

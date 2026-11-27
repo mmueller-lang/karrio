@@ -121,27 +121,27 @@ export default function TrackersPage(pageProps: any) {
     // Define filter options for the cards
     const getFilterOptions = () => [
       {
-        label: "All",
+        label: "Alle",
         value: []
       },
       {
-        label: "In-Transit",
+        label: "Unterwegs",
         value: ["in_transit", "on_hold", "out_for_delivery", "ready_for_pickup"]
       },
       {
-        label: "Pending",
+        label: "Ausstehend",
         value: ["pending"]
       },
       {
-        label: "Exception",
+        label: "Ausnahme",
         value: ["delivery_delayed", "delivery_failed", "on_hold"]
       },
       {
-        label: "Delivered",
+        label: "Zugestellt",
         value: ["delivered"]
       },
       {
-        label: "Failed",
+        label: "Fehlgeschlagen",
         value: ["delivery_failed", "unknown"]
       }
     ];
@@ -171,7 +171,7 @@ export default function TrackersPage(pageProps: any) {
       <>
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-0 pb-0 pt-4 mb-2">
           <div className="mb-4 sm:mb-0">
-            <h1 className="text-2xl font-semibold text-gray-900">Trackers</h1>
+            <h1 className="text-2xl font-semibold text-gray-900">Sendungsverfolgungen</h1>
           </div>
           <div className="flex flex-row items-center gap-1 flex-wrap">
             <TrackersFilter context={context} />
@@ -180,7 +180,7 @@ export default function TrackersPage(pageProps: any) {
               className="mx-1 w-auto"
               onClick={() => addTracker({ onChange: updateFilter })}
             >
-              Track a Shipment
+              Sendung verfolgen
             </Button>
           </div>
         </header>
@@ -228,7 +228,7 @@ export default function TrackersPage(pageProps: any) {
                             {mutation.resendWebhooks.isLoading && (
                               <Loader2 className="h-3 w-3 mr-1 animate-spin" />
                             )}
-                            Resend to All Webhooks
+                            An alle Webhooks erneut senden
                           </Button>
                           <div className="relative">
                             <Button
@@ -238,14 +238,14 @@ export default function TrackersPage(pageProps: any) {
                               className="px-3"
                               onClick={() => setWebhookMenuOpen(!webhookMenuOpen)}
                             >
-                              Send to Webhook
+                              An Webhook senden
                               <ChevronDown className="h-3 w-3 ml-1" />
                             </Button>
                             {webhookMenuOpen && (
                               <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-md shadow-lg z-50 min-w-[200px]">
                                 {webhooks.length === 0 && (
                                   <div className="px-3 py-2 text-xs text-gray-500">
-                                    No webhooks configured
+                                    Keine Webhooks eingerichtet
                                   </div>
                                 )}
                                 {webhooks.map(({ node: webhook }) => (
@@ -264,7 +264,7 @@ export default function TrackersPage(pageProps: any) {
                                       {webhook.url}
                                     </p>
                                     <p className="text-gray-400 truncate">
-                                      {(webhook as any).enabled_events?.join(", ") || "all events"}
+                                      {(webhook as any).enabled_events?.join(", ") || "alle Ereignisse"}
                                     </p>
                                   </button>
                                 ))}
@@ -278,14 +278,14 @@ export default function TrackersPage(pageProps: any) {
                     {selection.length === 0 && (
                       <>
                         <TableHead className="service text-xs items-center">
-                          SHIPPING SERVICE
+                          VERSANDART
                         </TableHead>
                         <TableHead className="status items-center"></TableHead>
                         <TableHead className="destination text-xs items-center">
-                          DESTINATION
+                          ZIELORT
                         </TableHead>
                         <TableHead className="last-event text-xs items-center">
-                          LAST EVENT
+                          LETZTES EREIGNIS
                         </TableHead>
                         <TableHead className="date text-xs items-center">DATE</TableHead>
                         <TableHead className="action sticky-right"></TableHead>
@@ -457,7 +457,7 @@ export default function TrackersPage(pageProps: any) {
         {query.isFetched && (trackers?.edges || []).length == 0 && (
           <div className="bg-white rounded-lg shadow-sm border my-6">
             <div className="p-6 text-center">
-              <p>No shipment trackers found.</p>
+              <p>Keine Sendungsverfolgungen gefunden.</p>
             </div>
           </div>
         )}
@@ -465,8 +465,8 @@ export default function TrackersPage(pageProps: any) {
         <DeleteConfirmationDialog
           open={deleteDialogOpen}
           onOpenChange={setDeleteDialogOpen}
-          title="Delete Tracker"
-          description="Are you sure you want to delete this tracker? This action cannot be undone."
+          title="Sendungsverfolgung löschen"
+          description="Diese Sendungsverfolgung wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden."
           onConfirm={async () => {
             if (trackerToDelete) {
               await remove(trackerToDelete)();

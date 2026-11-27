@@ -96,7 +96,7 @@ export const WebhookEditModal = ({
       }
       notify({
         type: NotificationType.success,
-        message: `Webhook ${isNew ? "added" : "updated"} successfully`,
+        message: `Webhook erfolgreich ${isNew ? "added" : "updated"}`,
       });
       setTimeout(() => close(), 2000);
       operation?.onConfirm && operation.onConfirm();
@@ -118,13 +118,13 @@ export const WebhookEditModal = ({
           <section className="modal-card-body modal-form">
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                {isNew ? "Add " : "Update "} a webhook endpoint
+                {isNew ? "Neu: " : "Bearbeiten: "} Webhook-Endpunkt
               </span>
             </div>
             <div className="p-3 my-4"></div>
 
             <InputField
-              label="Endpoint URL"
+              label="Endpunkt-URL"
               name="url"
               value={payload?.url}
               onChange={handleChange}
@@ -133,7 +133,7 @@ export const WebhookEditModal = ({
             />
             {/* @ts-ignore */}
             <TextAreaField
-              label="Description"
+              label="Beschreibung"
               name="description"
               value={payload?.description as string}
               onChange={handleChange}
@@ -145,7 +145,7 @@ export const WebhookEditModal = ({
                 className="label is-capitalized"
                 style={{ fontSize: ".8em" }}
               >
-                <span>Events</span>
+                <span>Ereignisse</span>
                 <span className="icon is-small has-text-danger small-icon">
                   <i className="fas fa-asterisk"></i>
                 </span>
@@ -176,7 +176,7 @@ export const WebhookEditModal = ({
                 <hr className="my-4" style={{ height: "1px" }} />
 
                 <InputField
-                  label="Secret"
+                  label="Geheimschlüssel"
                   name="secret"
                   value={payload?.secret}
                   className="is-small"
@@ -193,14 +193,14 @@ export const WebhookEditModal = ({
                 onClick={close}
                 disabled={loading}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
                 disabled={isEqual(payload, operation?.webhook) || loading}
                 type="submit"
               >
-                <span>Submit</span>
+                <span>Absenden</span>
               </button>
             </div>
           </section>

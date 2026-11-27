@@ -78,7 +78,7 @@ function SignInPage(pageProps: any) {
         const target = nextUrl ? p`${nextUrl}` : "/";
         window.location.replace(target);
       } else {
-        setAuthError("Unable to sign in. Please try again.");
+        setAuthError("Anmeldung nicht möglich. Bitte erneut versuchen.");
       }
     },
   });
@@ -107,7 +107,7 @@ function SignInPage(pageProps: any) {
       <div className="px-4">
         <Card className="mx-auto mt-6 w-full max-w-md md:max-w-lg lg:max-w-xl border-0 bg-transparent shadow-none sm:border sm:bg-card sm:shadow">
           <CardContent className="p-6 sm:p-6 md:p-8">
-            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Sign in to your account</h2>
+            <h2 className="mb-4 text-center text-xl font-semibold md:text-2xl">Am Konto anmelden</h2>
 
             {authError && (
               <Alert variant="destructive" className="mb-4">
@@ -125,7 +125,7 @@ function SignInPage(pageProps: any) {
               >
                 {(field) => (
                   <div className="space-y-2 py-1">
-                    <Label htmlFor={field.name}>Email</Label>
+                    <Label htmlFor={field.name}>E-Mail</Label>
                     <Input
                       id={field.name}
                       name={field.name}
@@ -162,9 +162,9 @@ function SignInPage(pageProps: any) {
                 {(field) => (
                   <div className="space-y-2 pt-1 pb-4">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor={field.name}>Password</Label>
+                      <Label htmlFor={field.name}>Passwort</Label>
                       <Link href="/password/reset/request" className="text-sm text-primary hover:underline" tabIndex={-1}>
-                        Forgot your password?
+                        Passwort vergessen?
                       </Link>
                     </div>
                     <Input
@@ -184,7 +184,7 @@ function SignInPage(pageProps: any) {
                         }
                       }}
                       type="password"
-                      placeholder="Password"
+                      placeholder="Passwort"
                       required
                     />
                     <div className="text-sm text-red-500">
@@ -207,7 +207,7 @@ function SignInPage(pageProps: any) {
                       form.handleSubmit();
                     }}
                   >
-                    {isSubmitting ? "Signing in..." : "Sign in"}
+                    {isSubmitting ? "Anmeldung läuft …" : "Anmelden"}
                   </Button>
                 )}
               </form.Subscribe>
@@ -235,7 +235,7 @@ function SignInPage(pageProps: any) {
 
       {metadata?.ALLOW_SIGNUP && (
         <div className="my-4 text-center text-sm">
-          Don't have an account? <Link href="/signup" className="font-semibold text-primary hover:underline">Sign Up</Link>
+          Noch kein Konto? <Link href="/signup" className="font-semibold text-primary hover:underline">Registrieren</Link>
         </div>
       )}
     </>
@@ -248,7 +248,7 @@ export default function Page(pageProps: any) {
     <Suspense fallback={
       <div className="card isolated-card">
         <div className="card-content has-text-centered">
-          <p className="subtitle">Loading...</p>
+          <p className="subtitle">Wird geladen …</p>
         </div>
       </div>
     }>

@@ -66,7 +66,7 @@ export const Navbar = ({ }): JSX.Element => {
               <input
                 type="text"
                 className="input search-field"
-                placeholder="Search for shipments..."
+                placeholder="Sendungen suchen …"
               />
               <div className="form-icon">
                 <i className="fas fa-search"></i>

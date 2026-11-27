@@ -32,11 +32,11 @@ export const WorkflowMenu = ({
             <span className="icon">
               <i className="fas fa-pen"></i>
             </span>
-            <span>Edit</span>
+            <span>Bearbeiten</span>
           </div>
         </AppLink>
         <ConfirmModalWrapper
-          header="Confirm workflow deletion"
+          header="Löschen des Workflows bestätigen"
           onSubmit={() =>
             mutation.deleteWorkflow.mutateAsync({ id: workflow.id })
           }
@@ -46,7 +46,7 @@ export const WorkflowMenu = ({
                 <span className="icon">
                   <i className="fas fa-trash"></i>
                 </span>
-                <span>Delete</span>
+                <span>Löschen</span>
               </div>
             </MenuComponent.Item>
           }

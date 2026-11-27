@@ -52,13 +52,13 @@ export function EditWeightRangeDialog({
     const newMax = parseFloat(maxWeight);
 
     if (isNaN(newMax) || newMax <= 0) {
-      setError("Max weight must be a positive number");
+      setError("Das Maximalgewicht muss eine positive Zahl sein");
       return;
     }
 
     if (newMax <= weightRange.min_weight) {
       setError(
-        `Max weight must be greater than ${weightRange.min_weight} ${weightUnit}`
+        `Höchstgewicht muss größer als ${weightRange.min_weight} ${weightUnit} sein`
       );
       return;
     }
@@ -75,7 +75,7 @@ export function EditWeightRangeDialog({
       (r) => weightRange.min_weight < r.max_weight && newMax > r.min_weight
     );
     if (overlapping) {
-      setError("This weight range would overlap with an existing range");
+      setError("Dieser Gewichtsbereich würde sich mit einem vorhandenen Bereich überschneiden");
       return;
     }
 
@@ -94,10 +94,9 @@ export function EditWeightRangeDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
-          <DialogTitle>Edit Weight Range</DialogTitle>
+          <DialogTitle>Gewichtsbereich bearbeiten</DialogTitle>
           <DialogDescription>
-            Modify the max weight for this bracket. Existing rates will be
-            re-keyed automatically.
+            Höchstgewicht für diese Gewichtsstufe ändern. Vorhandene Tarife werden automatisch neu zugeordnet.
           </DialogDescription>
         </DialogHeader>
 
@@ -105,7 +104,7 @@ export function EditWeightRangeDialog({
           <form id="edit-weight-range-form" onSubmit={handleSubmit} className="space-y-4">
             {/* Min weight (read-only) */}
             <div className="space-y-1.5">
-              <Label className="text-xs">Min Weight ({weightUnit})</Label>
+              <Label className="text-xs">Min. Gewicht ({weightUnit})</Label>
               <Input
                 type="number"
                 value={weightRange.min_weight}
@@ -116,7 +115,7 @@ export function EditWeightRangeDialog({
 
             {/* Max weight (editable) */}
             <div className="space-y-1.5">
-              <Label className="text-xs">Max Weight ({weightUnit})</Label>
+              <Label className="text-xs">Max. Gewicht ({weightUnit})</Label>
               <Input
                 type="number"
                 step="any"
@@ -141,7 +140,7 @@ export function EditWeightRangeDialog({
             size="sm"
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button
             type="submit"
@@ -149,7 +148,7 @@ export function EditWeightRangeDialog({
             form="edit-weight-range-form"
             disabled={isLoading || !maxWeight}
           >
-            {isLoading ? "Saving..." : "Save"}
+            {isLoading ? "Wird gespeichert …" : "Speichern"}
           </Button>
         </DialogFooter>
       </DialogContent>

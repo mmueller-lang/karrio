@@ -52,7 +52,7 @@ export const AccountDropdown = ({
               <AppLink href="/settings/account" className="options-item px-0">
                 <i className="fas fa-cog"></i>
                 <div className="option-content">
-                  <span>My Account</span>
+                  <span>Mein Konto</span>
                 </div>
               </AppLink>
 
@@ -65,7 +65,7 @@ export const AccountDropdown = ({
                 >
                   <i className="fas fa-tools"></i>
                   <div className="option-content">
-                    <span>Admin Console</span>
+                    <span>Admin-Konsole</span>
                   </div>
                   <span className="icon is-small is-size-7 ml-2">
                     <i className="fas fa-external-link-alt"></i>
@@ -81,7 +81,7 @@ export const AccountDropdown = ({
               >
                 <i className="fas fa-power-off"></i>
                 <div className="option-content">
-                  <span>Logout</span>
+                  <span>Abmelden</span>
                 </div>
               </a>
             </div>

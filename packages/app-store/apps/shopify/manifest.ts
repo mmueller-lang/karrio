@@ -5,7 +5,7 @@ export const manifest: AppManifest = {
   id: 'shopify',
   name: 'Shopify',
   slug: 'shopify',
-  description: 'Connect your Shopify store to Karrio for automated shipping rate calculations and label generation',
+  description: 'Shopify-Shop mit Karrio verbinden für automatische Versandpreisberechnung und Etikettenerstellung',
   version: '1.0.0',
   type: 'builtin',
   category: 'ecommerce',
@@ -42,9 +42,9 @@ export const manifest: AppManifest = {
     // Shopify Store Connection
     {
       key: 'shopify_shop_domain',
-      label: 'Shop Domain',
+      label: 'Shop-Domain',
       type: 'text',
-      description: 'Your Shopify store domain (e.g., mystore.myshopify.com)',
+      description: 'Shopify-Shop-Domain (z. B. mystore.myshopify.com)',
       is_required: true,
       validation: {
         format: '^[a-zA-Z0-9][a-zA-Z0-9-]*\\.myshopify\\.com$',
@@ -52,9 +52,9 @@ export const manifest: AppManifest = {
     },
     {
       key: 'shopify_access_token',
-      label: 'Access Token',
+      label: 'Zugriffstoken',
       type: 'password',
-      description: 'Shopify private app access token',
+      description: 'Zugriffstoken der privaten Shopify-App',
       is_required: true,
       sensitive: true,
     },
@@ -62,17 +62,17 @@ export const manifest: AppManifest = {
     // Carrier Service Configuration
     {
       key: 'carrier_service_name',
-      label: 'Carrier Service Name',
+      label: 'Name des Carrier Service',
       type: 'text',
-      description: 'Name displayed in Shopify checkout',
+      description: 'Im Shopify-Checkout angezeigter Name',
       default_value: 'Karrio Shipping',
       is_required: false,
     },
     {
       key: 'enable_rate_calculation',
-      label: 'Enable Rate Calculation',
+      label: 'Preisberechnung aktivieren',
       type: 'boolean',
-      description: 'Allow Shopify to request shipping rates from Karrio',
+      description: 'Shopify erlauben, Versandpreise von Karrio abzufragen',
       default_value: true,
       is_required: false,
     },
@@ -80,17 +80,17 @@ export const manifest: AppManifest = {
     // Operational Settings
     {
       key: 'default_package_weight',
-      label: 'Default Package Weight (kg)',
+      label: 'Standard-Paketgewicht (kg)',
       type: 'number',
-      description: 'Default weight for items without weight specified',
+      description: 'Standardgewicht für Artikel ohne Gewichtsangabe',
       default_value: 0.5,
       is_required: false,
     },
     {
       key: 'rate_markup_percentage',
-      label: 'Rate Markup (%)',
+      label: 'Preisaufschlag (%)',
       type: 'number',
-      description: 'Percentage markup to add to shipping rates',
+      description: 'Prozentualer Aufschlag auf Versandpreise',
       default_value: 0,
       is_required: false,
     },

@@ -36,7 +36,7 @@ export function AccountDropdown() {
         <DropdownMenuItem asChild>
           <AppLink href="/settings/account" className="flex items-center">
             <User className="h-4 w-4 mr-2" />
-            My Account
+            Mein Konto
           </AppLink>
         </DropdownMenuItem>
         {user?.is_staff && (
@@ -48,7 +48,7 @@ export function AccountDropdown() {
               className="flex items-center"
             >
               <Wrench className="h-4 w-4 mr-2" />
-              Admin Console
+              Admin-Konsole
               <ExternalLink className="h-3 w-3 ml-auto" />
             </a>
           </DropdownMenuItem>
@@ -56,7 +56,7 @@ export function AccountDropdown() {
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => signOut()} className="flex items-center">
           <LogOut className="h-4 w-4 mr-2" />
-          Logout
+          Abmelden
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

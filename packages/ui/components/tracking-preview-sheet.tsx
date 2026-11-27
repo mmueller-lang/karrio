@@ -178,11 +178,11 @@ export const TrackingPreview = ({
             <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
               <div className="flex items-center justify-between">
                 <SheetTitle className="text-lg font-semibold">
-                  Tracking Details
+                  Verfolgungsdetails
                 </SheetTitle>
                 <SheetClose className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
                   <X className="h-4 w-4" />
-                  <span className="sr-only">Close</span>
+                  <span className="sr-only">Schließen</span>
                 </SheetClose>
               </div>
             </SheetHeader>
@@ -209,7 +209,7 @@ export const TrackingPreview = ({
                     <div className="space-y-1">
                       <div className="flex justify-center items-center gap-1 text-xs text-gray-500">
                         <Package className="h-3 w-3" />
-                        <span>Tracking Number</span>
+                        <span>Sendungsnummer</span>
                       </div>
                       <div className="font-mono text-sm font-bold text-gray-900 bg-gray-50 px-3 py-1 rounded inline-block">
                         {tracker?.tracking_number}
@@ -221,7 +221,7 @@ export const TrackingPreview = ({
                   {!isNone(tracker?.estimated_delivery) && (
                     <div className="text-center mb-3">
                       <div className="text-xs text-gray-500">
-                        {tracker?.delivered ? "Delivered on" : "Estimated Delivery"}
+                        {tracker?.delivered ? "Zugestellt am" : "Voraussichtliche Zustellung"}
                       </div>
                       <div className="font-medium text-gray-900 text-sm">
                         {formatDayDate(tracker!.estimated_delivery as string)}
@@ -239,7 +239,7 @@ export const TrackingPreview = ({
 
                   {/* Events Timeline */}
                   <div className="border-t pt-4 space-y-4">
-                    <h3 className="text-lg font-semibold">Tracking Timeline</h3>
+                    <h3 className="text-lg font-semibold">Verfolgungsverlauf</h3>
                     <div className="max-h-96 overflow-y-auto">
                       {Object.entries(computeEvents(tracker as TrackerType)).map(
                         ([day, events], dayIndex) => (
@@ -320,11 +320,11 @@ export const TrackingPreview = ({
                   {/* Shipment Details */}
                   {!isNone(tracker?.shipment) && (
                     <div className="border-t pt-4 space-y-4">
-                      <h3 className="text-lg font-semibold">Shipment Details</h3>
+                      <h3 className="text-lg font-semibold">Sendungsdetails</h3>
 
                       {/* Shipment ID */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 sm:items-center">
-                        <div className="text-sm text-gray-600">Shipment ID</div>
+                        <div className="text-sm text-gray-600">Sendungs-ID</div>
                         <div className="col-span-2">
                           <AppLink
                             className="text-blue-600 hover:text-blue-800 text-sm font-medium inline-flex items-center gap-1"
@@ -339,7 +339,7 @@ export const TrackingPreview = ({
 
                       {/* Origin/Destination */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 sm:items-center">
-                        <div className="text-sm text-gray-600">Origin/Destination</div>
+                        <div className="text-sm text-gray-600">Herkunft/Ziel</div>
                         <div className="col-span-2 text-sm font-medium flex items-center gap-2">
                           <span>{formatAddressRegion(tracker?.shipment?.shipper as any)}</span>
                           <span>→</span>
@@ -349,7 +349,7 @@ export const TrackingPreview = ({
 
                       {/* Service */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 sm:items-center">
-                        <div className="text-sm text-gray-600">Service</div>
+                        <div className="text-sm text-gray-600">Versandart</div>
                         <div className="col-span-2 text-sm font-medium">
                           {formatRef(
                             tracker?.info?.shipment_service ||
@@ -362,7 +362,7 @@ export const TrackingPreview = ({
                       {/* Reference */}
                       {tracker?.shipment?.reference && (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 sm:items-center">
-                          <div className="text-sm text-gray-600">Reference</div>
+                          <div className="text-sm text-gray-600">Referenz</div>
                           <div className="col-span-2 text-sm font-medium">
                             {tracker?.shipment?.reference}
                           </div>
@@ -376,12 +376,12 @@ export const TrackingPreview = ({
                   {tracker?.id && (
                     <div className="border-t pt-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-semibold">Activity</h3>
+                        <h3 className="text-lg font-semibold">Verlauf</h3>
                         <AppLink
                           href={`/trackers/${tracker.id}`}
                           className="text-sm text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1"
                         >
-                          View all
+                          Alle anzeigen
                           <ExternalLink className="w-3 h-3" />
                         </AppLink>
                       </div>
@@ -391,14 +391,14 @@ export const TrackingPreview = ({
 
                   {/* Share Section */}
                   <div className="border-t pt-4 space-y-3">
-                    <Label className="text-sm font-medium">Share</Label>
+                    <Label className="text-sm font-medium">Teilen</Label>
                     <div className="flex gap-2">
                       <Input
                         type="text"
                         value={sharingLink}
                         readOnly
                         className="flex-1"
-                        title="Click to Copy"
+                        title="Zum Kopieren klicken"
                       />
                       <Button
                         type="button"

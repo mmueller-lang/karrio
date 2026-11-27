@@ -13,7 +13,7 @@ export default function OrganizationPage(pageProps: any) {
           <div className="container mx-auto p-0">
             <SettingsLayout>
               <div className="text-center py-12">
-                <p className="text-muted-foreground">Organization management is not available.</p>
+                <p className="text-muted-foreground">Organisationsverwaltung ist nicht verfügbar.</p>
               </div>
             </SettingsLayout>
           </div>

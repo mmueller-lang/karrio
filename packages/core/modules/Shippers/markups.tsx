@@ -54,8 +54,8 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
     if (!formData.name || !formData.amount) {
       toast({
-        title: "Validation Error",
-        description: "Please fill in all required fields",
+        title: "Validierungsfehler",
+        description: "Bitte alle Pflichtfelder ausfüllen",
         variant: "destructive",
       });
       return;
@@ -68,8 +68,8 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
       onOpenChange(false);
     } catch (error: any) {
       toast({
-        title: "Error creating markup",
-        description: error.message || "An error occurred",
+        title: "Fehler beim Anlegen des Aufschlags",
+        description: error.message || "Ein Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -81,9 +81,9 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[700px] max-h-[90vh] p-0 flex flex-col">
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
-          <DialogTitle>Create New Markup</DialogTitle>
+          <DialogTitle>Neuen Aufschlag anlegen</DialogTitle>
           <DialogDescription>
-            Configure a new markup that will be applied to shipping rates
+            Neuen Aufschlag einrichten, der auf Versandtarife angewendet wird
           </DialogDescription>
         </DialogHeader>
 
@@ -91,18 +91,18 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
           <form id="create-markup-form" onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="sm:col-span-2">
-                <Label htmlFor="name">Markup Name *</Label>
+                <Label htmlFor="name">Name des Aufschlags *</Label>
                 <Input
                   id="name"
                   value={formData.name}
                   onChange={(e) => updateFormData({ name: e.target.value })}
-                  placeholder="e.g., Fuel Surcharge, Handling Fee"
+                  placeholder="z. B. Treibstoffzuschlag, Bearbeitungsgebühr"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="markup_type">Charge Type *</Label>
+                <Label htmlFor="markup_type">Aufschlagsart *</Label>
                 <Select
                   value={formData.markup_type}
                   onValueChange={(value) => updateFormData({ markup_type: value as MarkupTypeEnum })}
@@ -111,15 +111,15 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={MarkupTypeEnum.AMOUNT}>Fixed Amount ($)</SelectItem>
-                    <SelectItem value={MarkupTypeEnum.PERCENTAGE}>Percentage (%)</SelectItem>
+                    <SelectItem value={MarkupTypeEnum.AMOUNT}>Fester Betrag ($)</SelectItem>
+                    <SelectItem value={MarkupTypeEnum.PERCENTAGE}>Prozentsatz (%)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div>
                 <Label htmlFor="amount">
-                  Amount * {formData.markup_type === MarkupTypeEnum.PERCENTAGE ? '(%)' : '($)'}
+                  Betrag * {formData.markup_type === MarkupTypeEnum.PERCENTAGE ? '(%)' : '($)'}
                 </Label>
                 <Input
                   id="amount"
@@ -135,8 +135,8 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div className="flex items-center justify-between">
               <div className="space-y-1">
-                <Label htmlFor="active">Active Status</Label>
-                <p className="text-xs text-muted-foreground">Enable to apply this markup to rates</p>
+                <Label htmlFor="active">Aktivstatus</Label>
+                <p className="text-xs text-muted-foreground">Aktivieren, um diesen Aufschlag auf Tarife anzuwenden</p>
               </div>
               <Switch
                 id="active"
@@ -147,8 +147,8 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div className="flex items-center justify-between">
               <div className="space-y-1">
-                <Label htmlFor="is_visible">Visible to Users</Label>
-                <p className="text-xs text-muted-foreground">Show this markup in rate breakdowns</p>
+                <Label htmlFor="is_visible">Für Benutzer sichtbar</Label>
+                <p className="text-xs text-muted-foreground">Diesen Aufschlag in der Tarifaufschlüsselung anzeigen</p>
               </div>
               <Switch
                 id="is_visible"
@@ -159,21 +159,21 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="meta_type">Category</Label>
+                <Label htmlFor="meta_type">Kategorie</Label>
                 <Select
                   value={formData.meta?.type || "none"}
                   onValueChange={(value) => updateFormData({ meta: { ...formData.meta, type: value === "none" ? undefined : value } as any })}
                 >
                   <SelectTrigger id="meta_type">
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="Kategorie auswählen" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">None</SelectItem>
-                    <SelectItem value="brokerage-fee">Brokerage Fee</SelectItem>
-                    <SelectItem value="insurance">Insurance</SelectItem>
-                    <SelectItem value="surcharge">Surcharge</SelectItem>
-                    <SelectItem value="notification">Notification</SelectItem>
-                    <SelectItem value="address-validation">Address Validation</SelectItem>
+                    <SelectItem value="none">Keine</SelectItem>
+                    <SelectItem value="brokerage-fee">Vermittlungsgebühr</SelectItem>
+                    <SelectItem value="insurance">Versicherung</SelectItem>
+                    <SelectItem value="surcharge">Zuschlag</SelectItem>
+                    <SelectItem value="notification">Benachrichtigung</SelectItem>
+                    <SelectItem value="address-validation">Adressprüfung</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -184,28 +184,28 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                   id="meta_plan"
                   value={formData.meta?.plan || ""}
                   onChange={(e) => updateFormData({ meta: { ...formData.meta, plan: e.target.value || undefined } as any })}
-                  placeholder="e.g. scale, pro, enterprise"
+                  placeholder="z. B. scale, pro, enterprise"
                 />
               </div>
             </div>
 
             <div>
-              <Label htmlFor="feature_gate">Feature Gate</Label>
+              <Label htmlFor="feature_gate">Funktionsfreigabe</Label>
               <Input
                 id="feature_gate"
                 value={formData.meta?.feature_gate || ""}
                 onChange={(e) => updateFormData({ meta: { ...formData.meta, feature_gate: e.target.value || undefined } as any })}
-                placeholder="e.g. insurance, notification, address_validation"
+                placeholder="z. B. insurance, notification, address_validation"
               />
               <p className="text-xs text-muted-foreground mt-1">
-                Service feature key required for this markup to apply at runtime
+                Merkmalsschlüssel der Versandart, damit dieser Aufschlag zur Laufzeit angewendet wird
               </p>
             </div>
 
             <div className="flex items-center justify-between">
               <div className="space-y-1">
-                <Label htmlFor="show_in_preview">Show in Rate Sheet Preview</Label>
-                <p className="text-xs text-muted-foreground">Display computed column in rate sheet preview</p>
+                <Label htmlFor="show_in_preview">In Preislisten-Vorschau anzeigen</Label>
+                <p className="text-xs text-muted-foreground">Berechnete Spalte in der Preislisten-Vorschau anzeigen</p>
               </div>
               <Switch
                 id="show_in_preview"
@@ -216,14 +216,14 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Carriers (leave empty for all carriers)</Label>
+                <Label>Paketdienste (leer lassen für alle Paketdienste)</Label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     className="text-xs text-primary hover:text-primary/80 font-medium"
                     onClick={() => availableCarriers.forEach(c => { if (!formData.carrier_codes.includes(c)) handleCarrierChange(c, true); })}
                   >
-                    Select All
+                    Alle auswählen
                   </button>
                   <span className="text-xs text-muted-foreground">|</span>
                   <button
@@ -231,7 +231,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                     className="text-xs text-primary hover:text-primary/80 font-medium"
                     onClick={() => formData.carrier_codes.forEach(c => handleCarrierChange(c, false))}
                   >
-                    Clear
+                    Leeren
                   </button>
                 </div>
               </div>
@@ -256,7 +256,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Services (leave empty for all services)</Label>
+                <Label>Versandarten (leer lassen für alle Versandarten)</Label>
                 {availableServices.length > 0 && (
                   <div className="flex items-center gap-2">
                     <button
@@ -264,7 +264,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => availableServices.forEach(s => { if (!formData.service_codes.includes(s)) handleServiceChange(s, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -272,7 +272,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.service_codes.forEach(s => handleServiceChange(s, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 )}
@@ -298,8 +298,8 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
               ) : (
                 <div className="text-xs text-muted-foreground border rounded-md p-3">
                   {formData.carrier_codes.length > 0
-                    ? "No services available for selected carriers"
-                    : "Select carriers to filter by specific services"
+                    ? "Keine Versandarten für die gewählten Paketdienste verfügbar"
+                    : "Paketdienste wählen, um nach bestimmten Versandarten zu filtern"
                   }
                 </div>
               )}
@@ -307,7 +307,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Connections (leave empty for all connections)</Label>
+                <Label>Verbindungen (leer lassen für alle Verbindungen)</Label>
                 {systemConnections.length > 0 && (
                   <div className="flex items-center gap-2">
                     <button
@@ -315,7 +315,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => systemConnections.forEach(({ node: c }: any) => { if (!formData.connection_ids.includes(c.id)) handleConnectionChange(c.id, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -323,7 +323,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.connection_ids.forEach(id => handleConnectionChange(id, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 )}
@@ -348,7 +348,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                 </div>
               ) : (
                 <div className="text-xs text-muted-foreground border rounded-md p-3">
-                  No system connections configured
+                  Keine System-Verbindungen eingerichtet
                 </div>
               )}
             </div>
@@ -356,14 +356,14 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
             {organizations.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <Label>Organizations (leave empty for all organizations)</Label>
+                  <Label>Organisationen (leer lassen für alle Organisationen)</Label>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => organizations.forEach(({ node: o }: any) => { if (!formData.organization_ids.includes(o.id)) handleOrganizationChange(o.id, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -371,7 +371,7 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.organization_ids.forEach(id => handleOrganizationChange(id, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 </div>
@@ -406,10 +406,10 @@ function CreateMarkupDialog({ open, onOpenChange, onSubmit }: CreateMarkupDialog
               onOpenChange(false);
             }}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" form="create-markup-form" disabled={isSubmitting}>
-            {isSubmitting ? "Creating..." : "Create Markup"}
+            {isSubmitting ? "Wird angelegt …" : "Aufschlag anlegen"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -462,8 +462,8 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
     if (!formData.name || !formData.amount) {
       toast({
-        title: "Validation Error",
-        description: "Please fill in all required fields",
+        title: "Validierungsfehler",
+        description: "Bitte alle Pflichtfelder ausfüllen",
         variant: "destructive",
       });
       return;
@@ -475,8 +475,8 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
       onOpenChange(false);
     } catch (error: any) {
       toast({
-        title: "Error updating markup",
-        description: error.message || "An error occurred",
+        title: "Fehler beim Aktualisieren des Aufschlags",
+        description: error.message || "Ein Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -488,9 +488,9 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[700px] max-h-[90vh] p-0 flex flex-col">
         <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
-          <DialogTitle>Edit Markup</DialogTitle>
+          <DialogTitle>Aufschlag bearbeiten</DialogTitle>
           <DialogDescription>
-            Update markup configuration and settings
+            Konfiguration und Einstellungen des Aufschlags aktualisieren
           </DialogDescription>
         </DialogHeader>
 
@@ -498,18 +498,18 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
           <form id="edit-markup-form" onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">
-                <Label htmlFor="edit-name">Markup Name *</Label>
+                <Label htmlFor="edit-name">Name des Aufschlags *</Label>
                 <Input
                   id="edit-name"
                   value={formData.name}
                   onChange={(e) => updateFormData({ name: e.target.value })}
-                  placeholder="e.g., Fuel Surcharge, Handling Fee"
+                  placeholder="z. B. Treibstoffzuschlag, Bearbeitungsgebühr"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="edit-markup_type">Charge Type *</Label>
+                <Label htmlFor="edit-markup_type">Aufschlagsart *</Label>
                 <Select
                   value={formData.markup_type}
                   onValueChange={(value) => updateFormData({ markup_type: value as MarkupTypeEnum })}
@@ -518,15 +518,15 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value={MarkupTypeEnum.AMOUNT}>Fixed Amount ($)</SelectItem>
-                    <SelectItem value={MarkupTypeEnum.PERCENTAGE}>Percentage (%)</SelectItem>
+                    <SelectItem value={MarkupTypeEnum.AMOUNT}>Fester Betrag ($)</SelectItem>
+                    <SelectItem value={MarkupTypeEnum.PERCENTAGE}>Prozentsatz (%)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div>
                 <Label htmlFor="edit-amount">
-                  Amount * {formData.markup_type === MarkupTypeEnum.PERCENTAGE ? '(%)' : '($)'}
+                  Betrag * {formData.markup_type === MarkupTypeEnum.PERCENTAGE ? '(%)' : '($)'}
                 </Label>
                 <Input
                   id="edit-amount"
@@ -541,7 +541,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
             </div>
 
             <div className="flex items-center justify-between">
-              <Label htmlFor="edit-active">Active Status</Label>
+              <Label htmlFor="edit-active">Aktivstatus</Label>
               <Switch
                 id="edit-active"
                 checked={formData.active}
@@ -550,7 +550,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
             </div>
 
             <div className="flex items-center justify-between">
-              <Label htmlFor="edit-is_visible">Visible to Users</Label>
+              <Label htmlFor="edit-is_visible">Für Benutzer sichtbar</Label>
               <Switch
                 id="edit-is_visible"
                 checked={formData.is_visible}
@@ -560,21 +560,21 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label htmlFor="edit-meta_type">Category</Label>
+                <Label htmlFor="edit-meta_type">Kategorie</Label>
                 <Select
                   value={formData.meta?.type || "none"}
                   onValueChange={(value) => updateFormData({ meta: { ...formData.meta, type: value === "none" ? undefined : value } as any })}
                 >
                   <SelectTrigger id="edit-meta_type">
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="Kategorie auswählen" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">None</SelectItem>
-                    <SelectItem value="brokerage-fee">Brokerage Fee</SelectItem>
-                    <SelectItem value="insurance">Insurance</SelectItem>
-                    <SelectItem value="surcharge">Surcharge</SelectItem>
-                    <SelectItem value="notification">Notification</SelectItem>
-                    <SelectItem value="address-validation">Address Validation</SelectItem>
+                    <SelectItem value="none">Keine</SelectItem>
+                    <SelectItem value="brokerage-fee">Vermittlungsgebühr</SelectItem>
+                    <SelectItem value="insurance">Versicherung</SelectItem>
+                    <SelectItem value="surcharge">Zuschlag</SelectItem>
+                    <SelectItem value="notification">Benachrichtigung</SelectItem>
+                    <SelectItem value="address-validation">Adressprüfung</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -585,13 +585,13 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                   id="edit-meta_plan"
                   value={formData.meta?.plan || ""}
                   onChange={(e) => updateFormData({ meta: { ...formData.meta, plan: e.target.value || undefined } as any })}
-                  placeholder="e.g. scale, pro, enterprise"
+                  placeholder="z. B. scale, pro, enterprise"
                 />
               </div>
             </div>
 
             <div className="flex items-center justify-between">
-              <Label htmlFor="edit-show_in_preview">Show in Rate Sheet Preview</Label>
+              <Label htmlFor="edit-show_in_preview">In Preislisten-Vorschau anzeigen</Label>
               <Switch
                 id="edit-show_in_preview"
                 checked={formData.meta?.show_in_preview ?? false}
@@ -601,14 +601,14 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Carriers (leave empty for all carriers)</Label>
+                <Label>Paketdienste (leer lassen für alle Paketdienste)</Label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     className="text-xs text-primary hover:text-primary/80 font-medium"
                     onClick={() => availableCarriers.forEach(c => { if (!formData.carrier_codes.includes(c)) handleCarrierChange(c, true); })}
                   >
-                    Select All
+                    Alle auswählen
                   </button>
                   <span className="text-xs text-muted-foreground">|</span>
                   <button
@@ -616,7 +616,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                     className="text-xs text-primary hover:text-primary/80 font-medium"
                     onClick={() => formData.carrier_codes.forEach(c => handleCarrierChange(c, false))}
                   >
-                    Clear
+                    Leeren
                   </button>
                 </div>
               </div>
@@ -641,7 +641,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Services (leave empty for all services)</Label>
+                <Label>Versandarten (leer lassen für alle Versandarten)</Label>
                 {availableServices.length > 0 && (
                   <div className="flex items-center gap-2">
                     <button
@@ -649,7 +649,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => availableServices.forEach(s => { if (!formData.service_codes.includes(s)) handleServiceChange(s, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -657,7 +657,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.service_codes.forEach(s => handleServiceChange(s, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 )}
@@ -683,8 +683,8 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
               ) : (
                 <div className="text-xs text-muted-foreground border rounded-md p-3">
                   {formData.carrier_codes.length > 0
-                    ? "No services available for selected carriers"
-                    : "Select carriers to filter by specific services"
+                    ? "Keine Versandarten für die gewählten Paketdienste verfügbar"
+                    : "Paketdienste wählen, um nach bestimmten Versandarten zu filtern"
                   }
                 </div>
               )}
@@ -692,7 +692,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <Label>Connections (leave empty for all connections)</Label>
+                <Label>Verbindungen (leer lassen für alle Verbindungen)</Label>
                 {systemConnections.length > 0 && (
                   <div className="flex items-center gap-2">
                     <button
@@ -700,7 +700,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => systemConnections.forEach(({ node: c }: any) => { if (!formData.connection_ids.includes(c.id)) handleConnectionChange(c.id, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -708,7 +708,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.connection_ids.forEach(id => handleConnectionChange(id, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 )}
@@ -733,7 +733,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                 </div>
               ) : (
                 <div className="text-xs text-muted-foreground border rounded-md p-3">
-                  No system connections configured
+                  Keine System-Verbindungen eingerichtet
                 </div>
               )}
             </div>
@@ -741,14 +741,14 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
             {organizations.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <Label>Organizations (leave empty for all organizations)</Label>
+                  <Label>Organisationen (leer lassen für alle Organisationen)</Label>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => organizations.forEach(({ node: o }: any) => { if (!formData.organization_ids.includes(o.id)) handleOrganizationChange(o.id, true); })}
                     >
-                      Select All
+                      Alle auswählen
                     </button>
                     <span className="text-xs text-muted-foreground">|</span>
                     <button
@@ -756,7 +756,7 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
                       className="text-xs text-primary hover:text-primary/80 font-medium"
                       onClick={() => formData.organization_ids.forEach(id => handleOrganizationChange(id, false))}
                     >
-                      Clear
+                      Leeren
                     </button>
                   </div>
                 </div>
@@ -784,10 +784,10 @@ function EditMarkupDialog({ open, onOpenChange, markup, onSubmit }: EditMarkupDi
 
         <DialogFooter className="px-4 py-3 border-t sticky bottom-0 bg-background">
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" form="edit-markup-form" disabled={isSubmitting}>
-            {isSubmitting ? "Saving..." : "Save Changes"}
+            {isSubmitting ? "Wird gespeichert …" : "Änderungen speichern"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -811,11 +811,11 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
     try {
       await onConfirm();
       onOpenChange(false);
-      toast({ title: "Markup deleted successfully" });
+      toast({ title: "Aufschlag erfolgreich gelöscht" });
     } catch (error: any) {
       toast({
-        title: "Error deleting markup",
-        description: error.message || "An error occurred",
+        title: "Fehler beim Löschen des Aufschlags",
+        description: error.message || "Ein Fehler ist aufgetreten",
         variant: "destructive",
       });
     } finally {
@@ -827,9 +827,9 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Delete Markup</DialogTitle>
+          <DialogTitle>Aufschlag löschen</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete this markup? This action cannot be undone.
+            Diesen Aufschlag wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
           </DialogDescription>
         </DialogHeader>
 
@@ -838,7 +838,7 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
             <Alert>
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
-                You are about to delete <strong>{markup.name}</strong>.
+                Sie sind dabei, Folgendes zu löschen: <strong>{markup.name}</strong>.
                 This will remove the markup from all organizations and cannot be reversed.
               </AlertDescription>
             </Alert>
@@ -849,7 +849,7 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
                 <span className="text-sm font-medium">{markup.name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-sm text-gray-600">Amount:</span>
+                <span className="text-sm text-gray-600">Betrag:</span>
                 <span className="text-sm font-medium">
                   {markup.markup_type === 'PERCENTAGE' ? `${markup.amount}%` : `$${markup.amount}`}
                 </span>
@@ -864,14 +864,14 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
             disabled={isDeleting}
           >
-            {isDeleting ? "Deleting..." : "Delete Markup"}
+            {isDeleting ? "Wird gelöscht …" : "Aufschlag löschen"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -907,13 +907,13 @@ export default function MarkupsPage() {
 
   const handleCreateMarkup = async (data: any) => {
     await createMarkup.mutateAsync(data);
-    toast({ title: "Markup created successfully" });
+    toast({ title: "Aufschlag erfolgreich angelegt" });
     setIsCreateOpen(false);
   };
 
   const handleEditMarkup = async (data: any) => {
     await updateMarkup.mutateAsync(data);
-    toast({ title: "Markup updated successfully" });
+    toast({ title: "Aufschlag erfolgreich aktualisiert" });
     setIsEditOpen(false);
     setSelectedMarkup(null);
   };
@@ -964,7 +964,7 @@ export default function MarkupsPage() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading markups...</p>
+          <p className="text-muted-foreground">Aufschläge werden geladen …</p>
         </div>
       </div>
     );
@@ -974,7 +974,7 @@ export default function MarkupsPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Markups</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Aufschläge</h1>
           <p className="text-sm text-gray-600 mt-1">
             ${stats.totalMarkupsCharges.toLocaleString()}
           </p>
@@ -992,7 +992,7 @@ export default function MarkupsPage() {
             )}
             onClick={() => setSelectedTab("overview")}
           >
-            Overview
+            Übersicht
           </button>
           <button
             className={cn(
@@ -1003,7 +1003,7 @@ export default function MarkupsPage() {
             )}
             onClick={() => setSelectedTab("markups")}
           >
-            Markups
+            Aufschläge
           </button>
         </nav>
 
@@ -1023,7 +1023,7 @@ export default function MarkupsPage() {
           {selectedTab === 'markups' && (
             <Button onClick={() => setIsCreateOpen(true)}>
               <Plus className="mr-2 h-4 w-4" />
-              Create Markup
+              Aufschlag anlegen
             </Button>
           )}
         </div>
@@ -1034,19 +1034,19 @@ export default function MarkupsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <Card className="border shadow-none">
               <CardContent className="p-4">
-                <p className="text-sm text-gray-600">Active Markups</p>
+                <p className="text-sm text-gray-600">Aktive Aufschläge</p>
                 <p className="text-2xl font-semibold text-gray-900">{stats.activeMarkups} / {stats.totalMarkups}</p>
               </CardContent>
             </Card>
             <Card className="border shadow-none">
               <CardContent className="p-4">
-                <p className="text-sm text-gray-600">Total Charges</p>
+                <p className="text-sm text-gray-600">Summe Aufschläge</p>
                 <p className="text-2xl font-semibold text-gray-900">${stats.totalMarkupsCharges.toLocaleString()}</p>
               </CardContent>
             </Card>
             <Card className="border shadow-none">
               <CardContent className="p-4">
-                <p className="text-sm text-gray-600">System Connections</p>
+                <p className="text-sm text-gray-600">System-Verbindungen</p>
                 <p className="text-2xl font-semibold text-gray-900">{sysConnQuery.data?.system_carrier_connections?.page_info?.count || 0}</p>
               </CardContent>
             </Card>
@@ -1056,7 +1056,7 @@ export default function MarkupsPage() {
             <div className="flex items-center gap-4 mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                <span className="text-sm font-medium">${stats.totalMarkupsCharges.toLocaleString()} total markup charges</span>
+                <span className="text-sm font-medium">${stats.totalMarkupsCharges.toLocaleString()} Aufschläge gesamt</span>
               </div>
             </div>
             <div style={{ width: "100%", height: "300px" }}>
@@ -1073,7 +1073,7 @@ export default function MarkupsPage() {
                 <div className="flex items-center justify-center h-full bg-gray-50 rounded">
                   <div className="text-center">
                     <Zap className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-sm text-gray-500">No markup charges data available</p>
+                    <p className="text-sm text-gray-500">Keine Daten zu Aufschlägen vorhanden</p>
                   </div>
                 </div>
               )}
@@ -1081,9 +1081,9 @@ export default function MarkupsPage() {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-lg font-medium text-gray-900">System Connections</h3>
+            <h3 className="text-lg font-medium text-gray-900">System-Verbindungen</h3>
             {(systemConnections || []).length === 0 ? (
-              <div className="text-sm text-gray-500">No system connections</div>
+              <div className="text-sm text-gray-500">Keine System-Verbindungen</div>
             ) : (
               <div className="space-y-3">
                 {systemConnections.map((connection: any) => (
@@ -1111,15 +1111,15 @@ export default function MarkupsPage() {
                     </div>
                     <div className="grid grid-cols-3 gap-4 sm:gap-6 text-center sm:text-right w-full sm:w-auto">
                       <div>
-                        <div className="text-xs text-gray-500">Shipments</div>
+                        <div className="text-xs text-gray-500">Sendungen</div>
                         <div className="text-sm font-medium text-gray-900">{(connection.usage?.total_shipments || 0).toLocaleString()}</div>
                       </div>
                       <div>
-                        <div className="text-xs text-gray-500">Shipping Spend</div>
+                        <div className="text-xs text-gray-500">Versandkosten</div>
                         <div className="text-sm font-medium text-gray-900">${(connection.usage?.total_shipping_spend || 0).toLocaleString()}</div>
                       </div>
                       <div>
-                        <div className="text-xs text-gray-500">Markups</div>
+                        <div className="text-xs text-gray-500">Aufschläge</div>
                         <div className="text-sm font-medium text-gray-900">${(connection.usage?.total_addons_charges || 0).toLocaleString()}</div>
                       </div>
                     </div>
@@ -1135,12 +1135,12 @@ export default function MarkupsPage() {
         <div className="space-y-6">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
-              <h2 className="text-lg font-medium text-gray-900">Markup management</h2>
+              <h2 className="text-lg font-medium text-gray-900">Aufschläge verwalten</h2>
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="flex h-9 w-full sm:w-[200px] items-center rounded-md border border-input bg-transparent shadow-sm">
                   <Search className="ml-3 h-4 w-4 text-muted-foreground flex-shrink-0" />
                   <input
-                    placeholder="Search markups..."
+                    placeholder="Aufschläge suchen …"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="flex-1 bg-transparent border-0 px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-0"
@@ -1148,12 +1148,12 @@ export default function MarkupsPage() {
                 </div>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger className="w-full sm:w-[140px]">
-                    <SelectValue placeholder="Filter by status" />
+                    <SelectValue placeholder="Nach Status filtern" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="inactive">Inactive</SelectItem>
+                    <SelectItem value="all">Alle Status</SelectItem>
+                    <SelectItem value="active">Aktiv</SelectItem>
+                    <SelectItem value="inactive">Inaktiv</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -1164,18 +1164,18 @@ export default function MarkupsPage() {
                 <div className="text-center py-12">
                   <Zap className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                   <h3 className="text-lg font-medium text-gray-500 mb-2">
-                    No markups found
+                    Keine Aufschläge gefunden
                   </h3>
                   <p className="text-sm text-gray-400">
                     {searchTerm || statusFilter !== 'all'
-                      ? "No markups match your current filters."
-                      : "Get started by creating your first markup."
+                      ? "Keine Aufschläge entsprechen den aktuellen Filtern."
+                      : "Legen Sie zum Start Ihren ersten Aufschlag an."
                     }
                   </p>
                   {!searchTerm && statusFilter === 'all' && (
                     <Button className="mt-4" onClick={() => setIsCreateOpen(true)}>
                       <Plus className="mr-2 h-4 w-4" />
-                      Create Your First Markup
+                      Ersten Aufschlag anlegen
                     </Button>
                   )}
                 </div>
@@ -1183,15 +1183,15 @@ export default function MarkupsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Markup</TableHead>
-                      <TableHead>Type & Amount</TableHead>
-                      <TableHead>Category</TableHead>
+                      <TableHead>Aufschlag</TableHead>
+                      <TableHead>Art & Betrag</TableHead>
+                      <TableHead>Kategorie</TableHead>
                       <TableHead>Plan</TableHead>
-                      <TableHead>Coverage</TableHead>
-                      <TableHead>Visibility</TableHead>
+                      <TableHead>Geltungsbereich</TableHead>
+                      <TableHead>Sichtbarkeit</TableHead>
                       <TableHead>Status</TableHead>
-                      <TableHead className="text-right">Applied Count</TableHead>
-                      <TableHead className="text-right">Total Charges</TableHead>
+                      <TableHead className="text-right">Anzahl Anwendungen</TableHead>
+                      <TableHead className="text-right">Summe Aufschläge</TableHead>
                       <TableHead className="w-12"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -1239,7 +1239,7 @@ export default function MarkupsPage() {
                               <span className="text-xs text-gray-400">&mdash;</span>
                             )}
                             {(markup as any).meta?.show_in_preview && (
-                              <span title="Shown in rate sheet preview"><Eye className="h-3.5 w-3.5 text-blue-500" /></span>
+                              <span title="In Preislisten-Vorschau angezeigt"><Eye className="h-3.5 w-3.5 text-blue-500" /></span>
                             )}
                           </div>
                         </TableCell>
@@ -1262,7 +1262,7 @@ export default function MarkupsPage() {
                                 )}
                               </>
                             ) : (
-                              <span className="text-xs text-gray-500">All carriers</span>
+                              <span className="text-xs text-gray-500">Alle Paketdienste</span>
                             )}
                           </div>
                         </TableCell>
@@ -1271,7 +1271,7 @@ export default function MarkupsPage() {
                             "text-xs px-2 py-1 rounded",
                             markup.is_visible ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-500"
                           )}>
-                            {markup.is_visible ? "Visible" : "Hidden"}
+                            {markup.is_visible ? "Sichtbar" : "Ausgeblendet"}
                           </span>
                         </TableCell>
                         <TableCell>
@@ -1288,17 +1288,17 @@ export default function MarkupsPage() {
                             <DropdownMenuTrigger asChild>
                               <Button variant="ghost" size="icon" className="h-8 w-8 p-0 hover:bg-muted">
                                 <MoreHorizontal className="h-4 w-4" />
-                                <span className="sr-only">Open menu</span>
+                                <span className="sr-only">Menü öffnen</span>
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuLabel>Aktionen</DropdownMenuLabel>
                               <DropdownMenuItem onClick={() => {
                                 setSelectedMarkup(markup);
                                 setIsEditOpen(true);
                               }}>
                                 <Edit3 className="mr-2 h-4 w-4" />
-                                Edit Markup
+                                Aufschlag bearbeiten
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
@@ -1309,7 +1309,7 @@ export default function MarkupsPage() {
                                 }}
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
-                                Delete Markup
+                                Aufschlag löschen
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>

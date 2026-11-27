@@ -11,14 +11,14 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       supported,
       message: supported
-        ? 'OAuth flow is available'
-        : 'OAuth environment variables not configured - manual setup required'
+        ? 'OAuth-Ablauf ist verfügbar'
+        : 'OAuth-Umgebungsvariablen nicht konfiguriert – manuelle Einrichtung erforderlich'
     });
   } catch (error) {
-    console.error('OAuth support check error:', error);
+    console.error('Fehler bei der Prüfung der OAuth-Unterstützung:', error);
     return NextResponse.json({
       supported: false,
-      message: 'Failed to check OAuth support'
+      message: 'OAuth-Unterstützung konnte nicht geprüft werden'
     });
   }
 }

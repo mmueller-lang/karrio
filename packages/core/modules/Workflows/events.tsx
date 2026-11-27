@@ -84,7 +84,7 @@ export const WorkflowEventList = ({
                             className="text-ellipsis"
                             title={event.event_type || ""}
                           >
-                            {`${event.event_type} trigger of ${event.workflow.name}`}
+                            {`${event.event_type}-Auslöser von ${event.workflow.name}`}
                           </span>
                         </td>
                         <td className="date has-text-right pr-0">
@@ -113,7 +113,7 @@ export const WorkflowEventList = ({
                 }
                 disabled={filter.offset == 0}
               >
-                Previous
+                Zurück
               </button>
               <button
                 className="button is-small"
@@ -122,7 +122,7 @@ export const WorkflowEventList = ({
                 }
                 disabled={!workflow_events?.page_info.has_next_page}
               >
-                Next
+                Weiter
               </button>
             </div>
           </footer>
@@ -132,7 +132,7 @@ export const WorkflowEventList = ({
       {query.isFetched && (workflow_events?.edges || []).length == 0 && (
         <div className="card my-6">
           <div className="card-content has-text-centered">
-            <p>No Workflow events found.</p>
+            <p>Keine Workflow-Ereignisse gefunden.</p>
           </div>
         </div>
       )}
@@ -158,7 +158,7 @@ export default function Page(pageProps: any) {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/workflows" shallow={false} prefetch={false}>
-                <span>Overview</span>
+                <span>Übersicht</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold is-active`}>
@@ -167,7 +167,7 @@ export default function Page(pageProps: any) {
                 shallow={false}
                 prefetch={false}
               >
-                <span>Event history</span>
+                <span>Ereignisverlauf</span>
               </AppLink>
             </li>
           </ul>

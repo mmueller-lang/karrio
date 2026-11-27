@@ -159,8 +159,8 @@ function AddressEditDialog({
     if (duplicateAddress) {
       toast({
         variant: "destructive",
-        title: "Duplicate Address",
-        description: "An identical address already exists. Please use a different address or edit the existing template.",
+        title: "Doppelte Adresse",
+        description: "Eine identische Adresse ist bereits vorhanden. Bitte eine andere Adresse verwenden oder die bestehende Vorlage bearbeiten.",
       });
       return;
     }
@@ -178,14 +178,14 @@ function AddressEditDialog({
       if (addressTemplate) {
         await updateAddress.mutateAsync({ ...payload, id: addressTemplate.id } as any);
         toast({
-          title: "Success",
-          description: "Address updated successfully!",
+          title: "Erfolg",
+          description: "Adresse erfolgreich aktualisiert!",
         });
       } else {
         await createAddress.mutateAsync(payload as any);
         toast({
-          title: "Success",
-          description: "Address created successfully!",
+          title: "Erfolg",
+          description: "Adresse erfolgreich angelegt!",
         });
       }
 
@@ -195,10 +195,10 @@ function AddressEditDialog({
       const detailed = error?.data || error?.response?.data || error;
       toast({
         variant: "destructive",
-        title: "Error",
+        title: "Fehler",
         description: typeof detailed === 'string'
           ? detailed
-          : (detailed?.message || error?.message || "Failed to save address"),
+          : (detailed?.message || error?.message || "Adresse konnte nicht gespeichert werden"),
       });
     }
   };
@@ -212,12 +212,12 @@ function AddressEditDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>
-            {addressTemplate ? "Edit Address" : "Create Address"}
+            {addressTemplate ? "Adresse bearbeiten" : "Adresse anlegen"}
           </DialogTitle>
           <DialogDescription>
             {addressTemplate
-              ? "Update the address details."
-              : "Create a new address for reuse."
+              ? "Adressdaten aktualisieren."
+              : "Neue Adresse zur Wiederverwendung anlegen."
             }
           </DialogDescription>
         </DialogHeader>
@@ -226,11 +226,11 @@ function AddressEditDialog({
           <div className="space-y-3">
             <div className="space-y-1">
               <Label htmlFor="label" className="text-xs text-slate-700">
-                Label <span className="text-red-500">*</span>
+                Bezeichnung <span className="text-red-500">*</span>
               </Label>
               <Input
                 id="label"
-                placeholder="e.g., Home, Office, Warehouse"
+                placeholder="z. B. Zuhause, Büro, Lager"
                 value={formData.label}
                 onChange={(e) => setFormData(prev => ({ ...prev, label: e.target.value }))}
                 required
@@ -247,7 +247,7 @@ function AddressEditDialog({
                 checked={formData.is_default}
                 onCheckedChange={(checked) => setFormData(prev => ({ ...prev, is_default: !!checked }))}
               />
-              <Label htmlFor="is_default" className="text-xs text-slate-700">Set as default address</Label>
+              <Label htmlFor="is_default" className="text-xs text-slate-700">Als Standardadresse festlegen</Label>
             </div>
 
             <div className="border-t pt-3">
@@ -264,10 +264,10 @@ function AddressEditDialog({
 
         <DialogFooter>
           <Button variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button size="sm" onClick={handleSaveClick} disabled={!formData.label.trim() || !!labelError}>
-            {addressTemplate ? "Update Address" : "Create Address"}
+            {addressTemplate ? "Adresse aktualisieren" : "Adresse anlegen"}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -327,11 +327,11 @@ export function AddressesManagement() {
       {addressList.length > 0 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Manage your address templates for shipping and billing.
+            Adressvorlagen für Versand und Rechnung verwalten.
           </p>
           <Button onClick={handleCreate} className="flex items-center gap-2">
             <Plus className="h-4 w-4" />
-            Create Address
+            Adresse anlegen
           </Button>
         </div>
       )}
@@ -341,14 +341,14 @@ export function AddressesManagement() {
           <div className="text-center py-12">
             <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-muted-foreground mb-2">
-              No addresses yet
+              Noch keine Adressen
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Create your first address template to get started.
+              Erste Adressvorlage anlegen, um loszulegen.
             </p>
             <Button onClick={handleCreate}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Address
+              Adresse anlegen
             </Button>
           </div>
         ) : (
@@ -356,9 +356,9 @@ export function AddressesManagement() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Label</TableHead>
-                  <TableHead>Address</TableHead>
-                  <TableHead>Contact</TableHead>
+                  <TableHead>Bezeichnung</TableHead>
+                  <TableHead>Adresse</TableHead>
+                  <TableHead>Kontakt</TableHead>
                   <TableHead className="w-12"></TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
@@ -372,7 +372,7 @@ export function AddressesManagement() {
                         {template.meta?.is_default && (
                           <Badge variant="secondary" className="text-xs">
                             <CheckCircle className="h-3 w-3 mr-1" />
-                            Default
+                            Standard
                           </Badge>
                         )}
                       </div>
@@ -418,14 +418,14 @@ export function AddressesManagement() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => handleEdit(template)}>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit
+                            Bearbeiten
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => handleDelete(template)}
                             className="text-destructive"
                           >
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
+                            Löschen
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -454,7 +454,7 @@ export function AddressesManagement() {
                   offset: Math.max(0, (filter.offset || 0) - 20)
                 })}
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -465,7 +465,7 @@ export function AddressesManagement() {
                   offset: (filter.offset || 0) + 20
                 })}
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -483,8 +483,8 @@ export function AddressesManagement() {
       <ConfirmationDialog
         open={deleteConfirmOpen}
         onOpenChange={setDeleteConfirmOpen}
-        title="Delete Address"
-        description={`Are you sure you want to delete "${addressToDelete?.meta?.label}"? This action cannot be undone.`}
+        title="Adresse löschen"
+        description={`„${addressToDelete?.meta?.label}“ wirklich löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.`}
         onConfirm={confirmDelete}
       />
     </div>

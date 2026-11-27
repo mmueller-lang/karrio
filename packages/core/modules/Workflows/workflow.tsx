@@ -120,7 +120,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                 </span>
               </AppLink>
               <span className="title is-6 has-text-weight-semibold px-2 py-3">
-                Edit workflow
+                Workflow bearbeiten
               </span>
             </div>
             <div className="column is-flex is-justify-content-end">
@@ -132,7 +132,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                   loader.loading || isEqual(workflow, current || DEFAULT_STATE)
                 }
               >
-                Save
+                Speichern
               </button>
             </div>
           </header>
@@ -152,7 +152,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                       name="name"
                       value={workflow.name as string}
                       onChange={(e) => handleChange({ name: e.target.value })}
-                      placeholder="ERP orders sync"
+                      placeholder="ERP-Bestellsynchronisation"
                       className="is-small"
                       required
                     />
@@ -164,7 +164,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                       onChange={(e) =>
                         handleChange({ description: e.target.value })
                       }
-                      placeholder="Automate ERP orders syncing for fulfillment"
+                      placeholder="ERP-Bestellungen automatisch für die Abwicklung synchronisieren"
                       className="is-small"
                     />
                   </div>
@@ -193,10 +193,10 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                           >
                             <div className="is-title is-size-6 is-vcentered my-2">
                               <span className="has-text-weight-bold">
-                                Trigger
+                                Auslöser
                               </span>
                               <p className="is-size-7 has-text-weight-semibold has-text-grey my-1">
-                                How the workflow is tiggered
+                                Wie der Workflow ausgelöst wird
                               </p>
                             </div>
                           </CollapsibleTrigger>
@@ -208,7 +208,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                               <SelectField
                                 name="trigger_type"
                                 required={true}
-                                label="Trigger type"
+                                label="Auslösertyp"
                                 className="is-fullwidth"
                                 fieldClass="column mb-0 px-0 py-2"
                                 value={workflow.trigger?.trigger_type || ""}
@@ -245,7 +245,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                               >
                                 <InputField
                                   name="schedule"
-                                  label="Schedule (cron)"
+                                  label="Zeitplan (cron)"
                                   wrapperClass="px-1 py-2"
                                   fieldClass="column mb-0 p-0"
                                   defaultValue={workflow.trigger?.schedule || ""}
@@ -273,7 +273,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                               >
                                 <InputField
                                   name="secret"
-                                  label="Webhook secret"
+                                  label="Webhook-Geheimnis"
                                   wrapperClass="px-1 py-2"
                                   fieldClass="column mb-0 p-0"
                                   defaultValue={workflow.trigger?.secret || ""}
@@ -289,7 +289,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
 
                                 <InputField
                                   name="secret_key"
-                                  label="Webhook secret key"
+                                  label="Geheimer Webhook-Schlüssel"
                                   wrapperClass="px-1 py-2"
                                   fieldClass="column mb-0 p-0"
                                   defaultValue={
@@ -314,7 +314,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
 
                             {/* webhook URL */}
                             <InputField
-                              label="Webhook URL"
+                              label="Webhook-URL"
                               className="is-small"
                               wrapperClass="column p-3"
                               fieldClass="mb-0 p-0"
@@ -353,10 +353,10 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                 <div>
                                   <div className="is-title is-size-6 is-vcentered my-2">
                                     <span className="has-text-weight-bold">
-                                      Action
+                                      Aktion
                                     </span>
                                     <p className="is-size-7 has-text-weight-semibold has-text-grey my-1">
-                                      {action.name || "An action to perform"}
+                                      {action.name || "Eine auszuführende Aktion"}
                                     </p>
                                   </div>
                                   <div>
@@ -449,7 +449,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                           _.key === "action-input",
                                       ).length == 0 && (
                                           <div className="notification is-default p-2 is-size-6">
-                                            No input data sample...
+                                            Keine Beispiel-Eingabedaten …
                                           </div>
                                         )}
 
@@ -496,7 +496,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                           _.key === "action-output",
                                       ).length == 0 && (
                                           <div className="notification is-default p-2 is-size-6">
-                                            No output data sample...
+                                            Keine Beispiel-Ausgabedaten …
                                           </div>
                                         )}
 
@@ -539,7 +539,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                       {(debug_event?.records || []).length ==
                                         0 && (
                                           <div className="notification is-default p-2 is-size-6">
-                                            No tracing records...
+                                            Keine Tracing-Einträge …
                                           </div>
                                         )}
 
@@ -561,7 +561,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                     <div className="p-3 is-size-7 has-text-weight-semibold has-text-grey">
                                                       <p className="my-1">
                                                         <span>
-                                                          Record type:{" "}
+                                                          Eintragsart:{" "}
                                                           <strong>
                                                             {trace.key}
                                                           </strong>
@@ -581,7 +581,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                         .request_id && (
                                                           <p className="my-1">
                                                             <span>
-                                                              Request id:{" "}
+                                                              Anfrage-ID:{" "}
                                                               <strong>
                                                                 {
                                                                   trace.record
@@ -594,7 +594,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                       {trace?.timestamp && (
                                                         <p className="my-1">
                                                           <span>
-                                                            Request timestamp:{" "}
+                                                            Zeitpunkt der Anfrage:{" "}
                                                             <strong>
                                                               {moment(
                                                                 trace.timestamp *
@@ -607,7 +607,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                       {!!trace.record.status && (
                                                         <p className="my-1">
                                                           <span>
-                                                            Step status:{" "}
+                                                            Schrittstatus:{" "}
                                                             <strong>
                                                               {trace.record.status}
                                                             </strong>
@@ -675,7 +675,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                         <div className="columns my-0 px-3">
                                           <div className="column is-4 py-1">
                                             <span className="has-text-weight-bold has-text-grey">
-                                              Action type
+                                              Aktionsart
                                             </span>
                                           </div>
                                           <div className="column is-8 py-1">
@@ -723,7 +723,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns my-0 px-3">
                                                 <div className="column is-4 py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Method
+                                                    Methode
                                                   </span>
                                                 </div>
                                                 <div className="column is-8 py-1">
@@ -764,7 +764,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                 <div className="columns my-0 px-3">
                                                   <div className="column is-4 py-1">
                                                     <span className="has-text-weight-bold has-text-grey">
-                                                      Endpoint
+                                                      Endpunkt
                                                     </span>
                                                   </div>
                                                   <div className="column is-8 py-1">
@@ -777,7 +777,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns my-0 px-3">
                                                 <div className="column is-4 py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Content Type
+                                                    Inhaltstyp
                                                   </span>
                                                 </div>
                                                 <div className="column is-8 py-1">
@@ -789,7 +789,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns my-0 px-3">
                                                 <div className="column is-4 py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Parameters Type
+                                                    Parameterart
                                                   </span>
                                                 </div>
                                                 <div className="column is-8 py-1">
@@ -817,24 +817,24 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                             <div className="is-title is-size-6 is-vcentered my-2">
                                               <div className="is-flex is-align-items-center">
                                                 <span className="has-text-weight-bold">
-                                                  Connection
+                                                  Verbindung
                                                 </span>
                                                 {action.connection && (action.connection as any).is_credentials_complete === false && (
-                                                  <span className="icon has-text-danger ml-2" title="Credentials incomplete">
+                                                  <span className="icon has-text-danger ml-2" title="Zugangsdaten unvollständig">
                                                     <i className="fas fa-exclamation-triangle"></i>
                                                   </span>
                                                 )}
                                                 {action.connection && (action.connection as any).is_credentials_complete === true && (
-                                                  <span className="icon has-text-success ml-2" title="Credentials complete">
+                                                  <span className="icon has-text-success ml-2" title="Zugangsdaten vollständig">
                                                     <i className="fas fa-check-circle"></i>
                                                   </span>
                                                 )}
                                               </div>
                                               <p className="is-size-7 has-text-weight-semibold has-text-grey my-1">
                                                 {action.connection?.name ||
-                                                  "A connection for the action"}
+                                                  "Eine Verbindung für die Aktion"}
                                                 {action.connection && (action.connection as any).is_credentials_complete === false && (
-                                                  <span className="has-text-danger ml-1">(Missing credentials)</span>
+                                                  <span className="has-text-danger ml-1">(Zugangsdaten fehlen)</span>
                                                 )}
                                               </p>
                                             </div>
@@ -892,7 +892,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                             <div className="p-3 is-size-7">
                                               <div className="message p-2 is-size-7 has-text-weight-bold">
                                                 <span>
-                                                  No connection defined!
+                                                  Keine Verbindung festgelegt!
                                                 </span>
                                               </div>
                                             </div>
@@ -904,7 +904,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns my-0 px-3">
                                                 <div className="column is-4 py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Auth type
+                                                    Authentifizierungstyp
                                                   </span>
                                                 </div>
                                                 <div className="column is-8 py-1">
@@ -938,19 +938,19 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns my-0 px-3">
                                                 <div className="column is-4 py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Credentials Status
+                                                    Status der Zugangsdaten
                                                   </span>
                                                 </div>
                                                 <div className="column is-8 py-1">
                                                   {(action.connection as any).is_credentials_complete ? (
                                                     <span className="tag is-success is-small">
                                                       <i className="fas fa-check mr-1"></i>
-                                                      Complete
+                                                      Vollständig
                                                     </span>
                                                   ) : (
                                                     <span className="tag is-danger is-small">
                                                       <i className="fas fa-exclamation-triangle mr-1"></i>
-                                                      Incomplete
+                                                      Unvollständig
                                                     </span>
                                                   )}
                                                 </div>
@@ -961,7 +961,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                 <div className="columns my-0 px-3">
                                                   <div className="column is-4 py-1">
                                                     <span className="has-text-weight-bold has-text-grey">
-                                                      Required
+                                                      Erforderlich
                                                     </span>
                                                   </div>
                                                   <div className="column is-8 py-1">
@@ -1024,7 +1024,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                         <div className="columns my-0 px-3">
                                                           <div className="column is-4 py-1">
                                                             <span className="has-text-weight-bold has-text-grey">
-                                                              Endpoint
+                                                              Endpunkt
                                                             </span>
                                                           </div>
                                                           <div className="column is-8 py-1">
@@ -1044,7 +1044,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                               <div className="columns is-multiline my-0 px-3">
                                                 <div className="column py-1">
                                                   <span className="has-text-weight-bold has-text-grey">
-                                                    Auth template
+                                                    Authentifizierungsvorlage
                                                   </span>
                                                 </div>
                                                 <div className="column is-12 py-1">
@@ -1081,7 +1081,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                     <div className="columns is-multiline my-0 px-3">
                                                       <div className="column py-1">
                                                         <span className="has-text-weight-bold has-text-grey">
-                                                          Template
+                                                          Vorlage
                                                         </span>
                                                       </div>
                                                       <div className="column is-12 py-1">
@@ -1135,7 +1135,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                 type="button"
                                 className="button is-small is-default"
                               >
-                                Add action
+                                Aktion hinzufügen
                               </button>
                             </div>
                           }
@@ -1151,7 +1151,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                           <span className="icon">
                             <i className="fas fa-play"></i>
                           </span>
-                          <span>Exexute workflow</span>
+                          <span>Workflow ausführen</span>
                         </button>
                       </div>
                     </div>

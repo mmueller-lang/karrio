@@ -89,12 +89,12 @@ export function ZonesTab({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors">
           <PlusIcon className="h-4 w-4" />
-          Add Zone
+          Zone hinzufügen
         </button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-56 p-2" sideOffset={8}>
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Add zone</p>
+          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Zone hinzufügen</p>
 
           {zonePresets && zonePresets.length > 0 && (
             <>
@@ -104,7 +104,7 @@ export function ZonesTab({
                     key={preset.id}
                     onClick={() => onAddZoneFromPreset?.(preset.id)}
                     className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors truncate"
-                    title={`${preset.label} (${preset.countries} countries)`}
+                    title={`${preset.label} (${preset.countries} Länder)`}
                   >
                     {preset.label}
                   </button>
@@ -116,14 +116,14 @@ export function ZonesTab({
 
           {zones.length > 0 && onCloneZone && (
             <>
-              <p className="text-xs text-muted-foreground px-2 py-0.5">Clone existing</p>
+              <p className="text-xs text-muted-foreground px-2 py-0.5">Bestehende duplizieren</p>
               <div className="max-h-32 overflow-y-auto space-y-0.5">
                 {zones.map((zone) => (
                   <button
                     key={zone.id}
                     onClick={() => onCloneZone(zone)}
                     className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors truncate text-muted-foreground"
-                    title={`Clone ${zone.label}`}
+                    title={`${zone.label} duplizieren`}
                   >
                     {zone.label}
                   </button>
@@ -138,7 +138,7 @@ export function ZonesTab({
             className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
           >
             <PlusIcon className="h-3.5 w-3.5" />
-            Create new zone
+            Neue Zone erstellen
           </button>
         </div>
       </PopoverContent>
@@ -148,7 +148,7 @@ export function ZonesTab({
   if (zones.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-muted-foreground p-8">
-        <p className="mb-4">No zones configured yet.</p>
+        <p className="mb-4">Noch keine Zonen eingerichtet.</p>
         <AddZonePopover align="center" />
       </div>
     );
@@ -157,7 +157,7 @@ export function ZonesTab({
   return (
     <div className="space-y-4 h-full overflow-y-auto pr-2">
       <div className="flex items-center justify-between sticky top-0 bg-background z-10 py-2">
-        <h3 className="text-lg font-medium">Zone Configuration</h3>
+        <h3 className="text-lg font-medium">Zonen einrichten</h3>
         <AddZonePopover />
       </div>
 
@@ -183,14 +183,14 @@ export function ZonesTab({
                   <button
                     onClick={() => onEditZone(zone)}
                     className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
-                    title="Edit Zone"
+                    title="Zone bearbeiten"
                   >
                     <Pencil1Icon className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => onRemoveZone(zoneKey)}
                     className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                    title="Delete Zone"
+                    title="Zone löschen"
                   >
                     <TrashIcon className="h-4 w-4" />
                   </button>
@@ -201,7 +201,7 @@ export function ZonesTab({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Countries:
+                    Länder:
                   </div>
                   <div className="text-sm font-semibold text-foreground truncate">
                     {countriesDisplay}
@@ -210,7 +210,7 @@ export function ZonesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Transit Days:
+                    Laufzeit (Tage):
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {zone.transit_days ?? "\u2014"}
@@ -219,7 +219,7 @@ export function ZonesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Cities:
+                    Orte:
                   </div>
                   <div className="text-sm font-semibold text-foreground truncate">
                     {hasCities ? zone.cities!.join(", ") : "\u2014"}
@@ -228,7 +228,7 @@ export function ZonesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Postal Codes:
+                    PLZ:
                   </div>
                   <div className="text-sm font-semibold text-foreground truncate">
                     {hasPostalCodes ? zone.postal_codes!.join(", ") : "\u2014"}
@@ -237,7 +237,7 @@ export function ZonesTab({
 
                 <div className="flex items-center gap-2">
                   <div className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-                    Linked Services:
+                    Verknüpfte Versandarten:
                   </div>
                   <div className="text-sm font-semibold text-foreground">
                     {linkedCount} of {services.length}

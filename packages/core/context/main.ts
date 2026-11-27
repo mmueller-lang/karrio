@@ -45,7 +45,7 @@ export async function requireAuthentication(session: Session | null) {
       ? `?${search}`
       : `?next=${pathname}${search}`;
 
-    logger.info("redirecting to signin", { pathname, reason: !session ? "no session" : "token error" });
+    logger.info("Weiterleitung zu signin", { pathname, reason: !session ? "no session" : "token error" });
     redirect(`/signin${location}`);
   }
 }
@@ -82,7 +82,7 @@ export async function requireOrganization(
   // If user has an orgId in session but no organizations loaded, there might be a query error
   // Don't redirect in this case to avoid infinite loops
   if (!organizations.length && !hasOrgId) {
-    logger.info("redirecting to create-organization", { pathname });
+    logger.info("Weiterleitung zu create-organization", { pathname });
     redirect("/create-organization");
   }
 }
@@ -96,7 +96,7 @@ function createMetadataLoader(domain?: string) {
 
       // Return mock data during build to avoid actual API calls
       if (IS_BUILD) {
-        logger.debug({ action: "> loadMetadata", message: "Using mock data during build" });
+        logger.debug({ action: "> loadMetadata", message: "Beim Build werden Testdaten verwendet" });
         return {
           metadata: {
             HOST: "http://mock-api-for-build",
@@ -144,8 +144,8 @@ function createMetadataLoader(domain?: string) {
             error: {
               code,
               message: `
-              Server (${API_URL}) unreachable.
-              Please make sure that the API is running and reachable.
+              Server (${API_URL}) nicht erreichbar.
+              Bitte prüfen, ob die API läuft und erreichbar ist.
             `,
             },
           };
@@ -191,8 +191,8 @@ export async function loadUserData(session: any, metadata?: Metadata, domain?: s
         error: {
           code,
           message: `
-          Server (${API_URL}) unreachable.
-          Please make sure that the API is running and reachable.
+          Server (${API_URL}) nicht erreichbar.
+          Bitte prüfen, ob die API läuft und erreichbar ist.
         `,
         },
       };
@@ -230,8 +230,8 @@ export async function loadOrgData(session: any, metadata?: Metadata, domain?: st
         error: {
           code,
           message: `
-          Server (${API_URL}) unreachable.
-          Please make sure that the API is running and reachable.
+          Server (${API_URL}) nicht erreichbar.
+          Bitte prüfen, ob die API läuft und erreichbar ist.
         `,
         },
       };

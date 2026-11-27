@@ -40,20 +40,20 @@ export function AddWeightRangePopover({
       <PopoverTrigger asChild>
         <button className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-primary hover:bg-accent rounded-md transition-colors">
           <PlusIcon className="h-3 w-3" />
-          Add Weight Range
+          Gewichtsbereich hinzufügen
         </button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-60 p-2" sideOffset={8}>
         <div className="space-y-1">
           <p className="text-xs font-medium text-muted-foreground px-2 py-1">
-            Add weight range
+            Gewichtsbereich hinzufügen
           </p>
 
           {/* Missing ranges for this service */}
           {missingRanges && missingRanges.length > 0 && onAddMissingRange && (
             <>
               <p className="text-xs text-muted-foreground px-2 py-0.5">
-                Missing from this service
+                Fehlt bei dieser Versandart
               </p>
               <div className="max-h-32 overflow-y-auto space-y-0.5">
                 {missingRanges.map((range) => (
@@ -87,7 +87,7 @@ export function AddWeightRangePopover({
             onAddFromPreset && (
               <>
                 <p className="text-xs text-muted-foreground px-2 py-0.5">
-                  Carrier presets
+                  Paketdienst-Vorgaben
                 </p>
                 <div className="max-h-48 overflow-y-auto space-y-0.5">
                   {weightRangePresets.map((preset) => (
@@ -121,7 +121,7 @@ export function AddWeightRangePopover({
             className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
           >
             <PlusIcon className="h-3.5 w-3.5" />
-            Custom range
+            Eigener Bereich
           </button>
         </div>
       </PopoverContent>

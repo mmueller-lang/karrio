@@ -39,17 +39,17 @@ interface MarkupEditorDialogProps {
 }
 
 const MARKUP_TYPES = [
-  { value: "AMOUNT", label: "Fixed Amount" },
-  { value: "PERCENTAGE", label: "Percentage" },
+  { value: "AMOUNT", label: "Fester Betrag" },
+  { value: "PERCENTAGE", label: "Prozentsatz" },
 ];
 
 const META_TYPES = [
-  { value: "", label: "None" },
-  { value: "brokerage-fee", label: "Brokerage Fee" },
-  { value: "insurance", label: "Insurance" },
-  { value: "surcharge", label: "Surcharge" },
-  { value: "notification", label: "Notification" },
-  { value: "address-validation", label: "Address Validation" },
+  { value: "", label: "Keine" },
+  { value: "brokerage-fee", label: "Vermittlungsgebühr" },
+  { value: "insurance", label: "Versicherung" },
+  { value: "surcharge", label: "Zuschlag" },
+  { value: "notification", label: "Benachrichtigung" },
+  { value: "address-validation", label: "Adressprüfung" },
 ];
 
 export function MarkupEditorDialog({
@@ -120,9 +120,9 @@ export function MarkupEditorDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>{isNew ? "Create Markup" : "Edit Markup"}</DialogTitle>
+          <DialogTitle>{isNew ? "Aufschlag anlegen" : "Aufschlag bearbeiten"}</DialogTitle>
           <DialogDescription>
-            Configure markup details and categorization
+            Details und Kategorisierung des Aufschlags konfigurieren
           </DialogDescription>
         </DialogHeader>
 
@@ -133,17 +133,17 @@ export function MarkupEditorDialog({
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Brokerage Fee"
+                placeholder="Vermittlungsgebühr"
                 className="h-9"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Markup Type</Label>
+              <Label className="text-xs">Aufschlagsart</Label>
               <Select value={markupType} onValueChange={setMarkupType}>
                 <SelectTrigger className="w-full h-9">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Art auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {MARKUP_TYPES.map((type) => (
@@ -157,7 +157,7 @@ export function MarkupEditorDialog({
 
             <div className="space-y-1.5">
               <Label className="text-xs">
-                Amount {markupType === "PERCENTAGE" ? "(%)" : ""}
+                Betrag {markupType === "PERCENTAGE" ? "(%)" : ""}
               </Label>
               <Input
                 type="number"
@@ -178,7 +178,7 @@ export function MarkupEditorDialog({
                   onCheckedChange={(checked) => setActive(checked === true)}
                 />
                 <Label htmlFor="markup-active" className="text-xs cursor-pointer">
-                  Active
+                  Aktiv
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
@@ -188,20 +188,20 @@ export function MarkupEditorDialog({
                   onCheckedChange={(checked) => setIsVisible(checked === true)}
                 />
                 <Label htmlFor="markup-visible" className="text-xs cursor-pointer">
-                  Visible
+                  Sichtbar
                 </Label>
               </div>
             </div>
 
             {/* Meta Configuration */}
             <div className="pt-3 border-t border-border space-y-4">
-              <p className="text-xs font-medium text-muted-foreground">Categorization</p>
+              <p className="text-xs font-medium text-muted-foreground">Kategorisierung</p>
 
               <div className="space-y-1.5">
-                <Label className="text-xs">Category</Label>
+                <Label className="text-xs">Kategorie</Label>
                 <Select value={metaType} onValueChange={setMetaType}>
                   <SelectTrigger className="w-full h-9">
-                    <SelectValue placeholder="Select category" />
+                    <SelectValue placeholder="Kategorie auswählen" />
                   </SelectTrigger>
                   <SelectContent>
                     {META_TYPES.map((type) => (
@@ -218,21 +218,21 @@ export function MarkupEditorDialog({
                 <Input
                   value={metaPlan}
                   onChange={(e) => setMetaPlan(e.target.value)}
-                  placeholder="e.g. scale, pro, enterprise"
+                  placeholder="z. B. scale, pro, enterprise"
                   className="h-9"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs">Feature Gate</Label>
+                <Label className="text-xs">Funktionsfreigabe</Label>
                 <Input
                   value={featureGate}
                   onChange={(e) => setFeatureGate(e.target.value)}
-                  placeholder="e.g. insurance, notification"
+                  placeholder="z. B. insurance, notification"
                   className="h-9"
                 />
                 <p className="text-xs text-muted-foreground">
-                  Service feature key required for this markup to apply
+                  Merkmal-Schlüssel der Versandart erforderlich, damit dieser Aufschlag gilt
                 </p>
               </div>
 
@@ -243,7 +243,7 @@ export function MarkupEditorDialog({
                   onCheckedChange={(checked) => setShowInPreview(checked === true)}
                 />
                 <Label htmlFor="markup-preview" className="text-xs cursor-pointer">
-                  Show in rate sheet preview
+                  In der Preislisten-Vorschau anzeigen
                 </Label>
               </div>
             </div>
@@ -252,10 +252,10 @@ export function MarkupEditorDialog({
 
         <DialogFooter>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" size="sm" form="markup-form">
-            {isNew ? "Create" : "Save"}
+            {isNew ? "Anlegen" : "Speichern"}
           </Button>
         </DialogFooter>
       </DialogContent>

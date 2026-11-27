@@ -54,7 +54,7 @@ export default function Page(pageProps: any) {
         try {
           await mutation.deleteWorkflow.mutateAsync({ id: workflowToDelete.id });
         } catch (error) {
-          console.error("Failed to delete workflow:", error);
+          console.error("Workflow konnte nicht gelöscht werden:", error);
         } finally {
           setDeletingId(null);
           setWorkflowToDelete(null);
@@ -127,7 +127,7 @@ export default function Page(pageProps: any) {
         await mutation.triggerScheduledWorkflow.mutateAsync(triggerId);
         query.refetch();
       } catch (error) {
-        console.error("Failed to trigger workflow:", error);
+        console.error("Workflow konnte nicht ausgelöst werden:", error);
       }
     };
 
@@ -144,7 +144,7 @@ export default function Page(pageProps: any) {
           >
             <Button size="sm">
               <Plus className="h-4 w-4 mr-2" />
-              New Workflow
+              Neuer Workflow
             </Button>
           </WorkflowTemplatePicker>
         </header>
@@ -157,31 +157,30 @@ export default function Page(pageProps: any) {
                 <Info className="h-4 w-4 text-blue-600" />
               </div>
               <div className="space-y-2 flex-1">
-                <h3 className="text-sm font-semibold text-blue-900">Getting Started with Workflows</h3>
+                <h3 className="text-sm font-semibold text-blue-900">Erste Schritte mit Workflows</h3>
                 <p className="text-sm text-blue-700">
-                  Workflows automate business processes by combining triggers (when to run) with actions (what to do).
-                  Start with a template or create from scratch.
+                  Workflows automatisieren Geschäftsprozesse, indem sie Auslöser (wann ausführen) mit Aktionen (was tun) verbinden. Mit einer Vorlage beginnen oder neu anlegen.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
                   <div className="flex items-start gap-2">
                     <Clock className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs font-medium text-blue-800">Scheduled</p>
-                      <p className="text-xs text-blue-600">Run automatically on a schedule</p>
+                      <p className="text-xs font-medium text-blue-800">Geplant</p>
+                      <p className="text-xs text-blue-600">Automatisch nach Zeitplan ausführen</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <Link className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="text-xs font-medium text-green-800">Webhook</p>
-                      <p className="text-xs text-green-600">Triggered by external systems</p>
+                      <p className="text-xs text-green-600">Von externen Systemen ausgelöst</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <Zap className="h-4 w-4 text-purple-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs font-medium text-purple-800">Manual</p>
-                      <p className="text-xs text-purple-600">Run on-demand with a button</p>
+                      <p className="text-xs font-medium text-purple-800">Manuell</p>
+                      <p className="text-xs text-purple-600">Bei Bedarf per Schaltfläche ausführen</p>
                     </div>
                   </div>
                 </div>
@@ -213,7 +212,7 @@ export default function Page(pageProps: any) {
                             <div className="flex items-center gap-2">
                               {workflow.trigger?.is_due && (
                                 <Badge variant="default" className="text-xs bg-green-100 text-green-800 border-green-200">
-                                  Due
+                                  Fällig
                                 </Badge>
                               )}
                             </div>
@@ -224,7 +223,7 @@ export default function Page(pageProps: any) {
                           <div>
                             <h4 className="text-sm font-medium text-slate-700 mb-3 flex items-center">
                               <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                              Trigger
+                              Auslöser
                             </h4>
                             <div className="space-y-2 pl-4">
                               {getTriggerSummary(workflow).map((trigger, index) => (
@@ -238,7 +237,7 @@ export default function Page(pageProps: any) {
                           <div>
                             <h4 className="text-sm font-medium text-slate-700 mb-3 flex items-center">
                               <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-                              Actions
+                              Aktionen
                               <Badge variant="outline" className="text-xs ml-2">
                                 {workflow.actions?.length || 0}
                               </Badge>
@@ -251,7 +250,7 @@ export default function Page(pageProps: any) {
                               ))}
                               {(workflow.actions?.length || 0) > 3 && (
                                 <div className="text-xs text-slate-500 italic">
-                                  +{(workflow.actions?.length || 0) - 3} more actions...
+                                  +{(workflow.actions?.length || 0) - 3} weitere Aktionen …
                                 </div>
                               )}
                             </div>
@@ -269,12 +268,12 @@ export default function Page(pageProps: any) {
                           <DropdownMenuContent align="end" className="w-40">
                             <DropdownMenuItem onClick={() => setEditingId(workflow.id)}>
                               <Edit className="h-4 w-4 mr-2" />
-                              Edit
+                              Bearbeiten
                             </DropdownMenuItem>
                             {workflow.trigger?.id && (
                               <DropdownMenuItem onClick={() => handleTriggerWorkflow(workflow.trigger!.id)}>
                                 <Play className="h-4 w-4 mr-2" />
-                                Trigger Now
+                                Jetzt auslösen
                               </DropdownMenuItem>
                             )}
                             <DropdownMenuSeparator />
@@ -284,7 +283,7 @@ export default function Page(pageProps: any) {
                               className="text-destructive"
                             >
                               <Trash2 className="h-4 w-4 mr-2" />
-                              {deletingId === workflow.id ? "Deleting..." : "Delete"}
+                              {deletingId === workflow.id ? "Wird gelöscht …" : "Löschen"}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -302,9 +301,9 @@ export default function Page(pageProps: any) {
                 <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-6">
                   <Settings className="h-8 w-8 text-slate-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2 text-center">No workflows found</h3>
+                <h3 className="text-xl font-semibold text-slate-900 mb-2 text-center">Keine Workflows gefunden</h3>
                 <p className="text-slate-600 text-center mb-6 max-w-md">
-                  Automate your business processes by creating workflows that execute actions based on triggers.
+                  Geschäftsprozesse automatisieren: Workflows anlegen, die anhand von Auslösern Aktionen ausführen.
                 </p>
                 <WorkflowTemplatePicker
                   onSelectTemplate={(template) => {
@@ -314,7 +313,7 @@ export default function Page(pageProps: any) {
                 >
                   <Button size="lg" className="bg-blue-600 hover:bg-blue-700 w-full sm:w-auto">
                     <Plus className="h-4 w-4 mr-2" />
-                    Create Your First Workflow
+                    Ersten Workflow anlegen
                   </Button>
                 </WorkflowTemplatePicker>
               </CardContent>
@@ -326,18 +325,18 @@ export default function Page(pageProps: any) {
         <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete Workflow</AlertDialogTitle>
+              <AlertDialogTitle>Workflow löschen</AlertDialogTitle>
               <AlertDialogDescription>
-                Are you sure you want to delete "{workflowToDelete?.name}"? This action cannot be undone.
+                Soll &quot;{workflowToDelete?.name}&quot; wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="flex justify-end gap-3">
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Abbrechen</AlertDialogCancel>
               <AlertDialogAction
                 onClick={handleDeleteConfirm}
                 className="bg-red-600 hover:bg-red-700"
               >
-                Delete
+                Löschen
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -370,7 +369,7 @@ export default function Page(pageProps: any) {
             }}
           >
             <DialogTitle className="sr-only">
-              {isCreating ? "Create Workflow" : "Edit Workflow"}
+              {isCreating ? "Workflow anlegen" : "Workflow bearbeiten"}
             </DialogTitle>
             <WorkflowEditor
               workflowId={editingId || "new"}

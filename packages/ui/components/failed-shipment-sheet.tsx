@@ -112,11 +112,11 @@ export const FailedShipmentSheet = ({
             <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
               <div className="flex items-center justify-between">
                 <SheetTitle className="text-lg font-semibold">
-                  Failed Shipment
+                  Fehlgeschlagene Sendung
                 </SheetTitle>
                 <SheetClose className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
                   <X className="h-4 w-4" />
-                  <span className="sr-only">Close</span>
+                  <span className="sr-only">Schließen</span>
                 </SheetClose>
               </div>
             </SheetHeader>
@@ -137,7 +137,7 @@ export const FailedShipmentSheet = ({
                             navigator.clipboard.writeText(log.request_id || "")
                           }
                           className="text-gray-400 hover:text-gray-600"
-                          title="Copy request ID"
+                          title="Anfrage-ID kopieren"
                         >
                           <Copy className="h-3 w-3" />
                         </button>
@@ -149,14 +149,14 @@ export const FailedShipmentSheet = ({
                     <span className="text-xs text-gray-500">
                       {log.requested_at
                         ? formatDateTime(log.requested_at)
-                        : "Unknown"}
+                        : "Unbekannt"}
                     </span>
                   </div>
 
                   {/* Failure Reasons */}
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900 mb-3">
-                      Failure Reasons
+                      Fehlerursachen
                     </h3>
                     <FailureReasons
                       response={response}
@@ -169,15 +169,15 @@ export const FailedShipmentSheet = ({
                   {data && (
                     <div>
                       <h3 className="text-sm font-semibold text-gray-900 mb-3">
-                        Request Details
+                        Anfragedetails
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg border">
                         <AddressSection
-                          label="Shipper"
+                          label="Absender"
                           address={data.shipper}
                         />
                         <AddressSection
-                          label="Recipient"
+                          label="Empfänger"
                           address={data.recipient}
                         />
                       </div>
@@ -186,7 +186,7 @@ export const FailedShipmentSheet = ({
                       {data.parcels && data.parcels.length > 0 && (
                         <div className="mt-3 p-3 bg-gray-50 rounded-lg border">
                           <h4 className="text-xs font-semibold text-gray-500 uppercase mb-1">
-                            Parcels ({data.parcels.length})
+                            Pakete ({data.parcels.length})
                           </h4>
                           {data.parcels.map((parcel: any, i: number) => (
                             <p key={i} className="text-sm text-gray-600">
@@ -194,7 +194,7 @@ export const FailedShipmentSheet = ({
                                 parcel.weight && `${parcel.weight} ${parcel.weight_unit || ""}`,
                                 parcel.length && `${parcel.length}x${parcel.width}x${parcel.height} ${parcel.dimension_unit || ""}`,
                                 parcel.packaging_type,
-                              ].filter(Boolean).join(" - ") || "No dimensions"}
+                              ].filter(Boolean).join(" - ") || "Keine Maße"}
                             </p>
                           ))}
                         </div>
@@ -205,7 +205,7 @@ export const FailedShipmentSheet = ({
                   {!data && (
                     <div className="p-4 bg-gray-50 rounded-lg border">
                       <p className="text-sm text-gray-500">
-                        Request data unavailable
+                        Anfragedaten nicht verfügbar
                       </p>
                     </div>
                   )}
@@ -216,7 +216,7 @@ export const FailedShipmentSheet = ({
                       onClick={() => setRawExpanded(!rawExpanded)}
                       className="flex items-center gap-2 text-sm font-semibold text-gray-900 hover:text-gray-700"
                     >
-                      Raw Response
+                      Rohantwort
                       {rawExpanded ? (
                         <ChevronUp className="h-4 w-4" />
                       ) : (
@@ -238,7 +238,7 @@ export const FailedShipmentSheet = ({
                           }}
                         >
                           <Copy className="h-3 w-3 mr-1" />
-                          Copy
+                          Kopieren
                         </Button>
                         <pre className="p-4 bg-gray-900 text-gray-100 rounded-lg text-xs overflow-x-auto max-h-96">
                           {failsafe(

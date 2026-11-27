@@ -165,7 +165,7 @@ export async function validateAppApiKey(apiKey: string): Promise<boolean> {
 
     return response.ok;
   } catch (error) {
-    console.error('API key validation error:', error);
+    console.error('Fehler bei der Prüfung des API-Schlüssels:', error);
     return false;
   }
 }
@@ -266,7 +266,7 @@ export async function authenticateAppRequest(
   try {
     return await createAppContext(appId, request);
   } catch (error) {
-    console.error(`App authentication error [${appId}]:`, error);
+    console.error(`App-Authentifizierungsfehler [${appId}]:`, error);
     throw new Error('Authentication failed');
   }
 }

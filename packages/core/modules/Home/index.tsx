@@ -28,7 +28,7 @@ export default function Page() {
   return (
     <>
       <header className="pb-0 pt-4 is-flex is-justify-content-space-between">
-        <span className="title is-4">{`Welcome${!!user?.full_name ? ", " + user.full_name : ""}`}</span>
+        <span className="title is-4">{`Willkommen${!!user?.full_name ? ", " + user.full_name : ""}`}</span>
         <div></div>
       </header>
 
@@ -56,11 +56,11 @@ export default function Page() {
                     <span className="tag is-light icon has-text-grey-light is-medium">
                       <i className="fas fa-truck"></i>
                     </span>
-                    <span className="has-text-weight-bold m-1">Shipment</span>
+                    <span className="has-text-weight-bold m-1">Sendung</span>
                   </div>
 
                   <p className="has-text-grey-light my-2 has-text-weight-semibold">
-                    Total shipments
+                    Sendungen gesamt
                   </p>
                   <p className="has-text-grey-dark my-1 has-text-weight-bold is-size-5">
                     {!!usage ? usage?.total_shipments : 0}
@@ -110,11 +110,11 @@ export default function Page() {
                     <span className="tag is-light icon has-text-grey-light is-medium">
                       <i className="fas fa-location-arrow"></i>
                     </span>
-                    <span className="has-text-weight-bold m-1">Tracker</span>
+                    <span className="has-text-weight-bold m-1">Sendungsverfolgung</span>
                   </div>
 
                   <p className="has-text-grey-light my-2 has-text-weight-semibold">
-                    Total trackers
+                    Sendungsverfolgungen gesamt
                   </p>
                   <p className="has-text-grey-dark my-1 has-text-weight-bold is-size-5">
                     {!!usage ? usage?.total_trackers : 0}
@@ -169,11 +169,11 @@ export default function Page() {
                     <span className="tag is-light icon has-text-grey-light is-medium">
                       <i className="fas fa-inbox"></i>
                     </span>
-                    <span className="has-text-weight-bold m-1">Order</span>
+                    <span className="has-text-weight-bold m-1">Bestellung</span>
                   </div>
 
                   <p className="has-text-grey-light my-2 has-text-weight-semibold">
-                    Fullfilled orders volume
+                    Volumen erledigter Bestellungen
                   </p>
                   <p className="has-text-grey-dark my-1 has-text-weight-bold is-size-5">
                     <span className="icon-text">
@@ -228,11 +228,11 @@ export default function Page() {
                     <span className="tag is-light icon has-text-grey-light is-medium">
                       <i className="fas fa-dollar-sign"></i>
                     </span>
-                    <span className="has-text-weight-bold m-1">Spend</span>
+                    <span className="has-text-weight-bold m-1">Kosten</span>
                   </div>
 
                   <p className="has-text-grey-light my-2 has-text-weight-semibold">
-                    Estimated shipping spend
+                    Geschätzte Versandkosten
                   </p>
                   <p className="has-text-grey-dark my-1 has-text-weight-bold is-size-5">
                     <span className="icon-text">
@@ -287,7 +287,7 @@ export default function Page() {
       </div>
 
       {/* Next actions */}
-      <div className="has-text-weight-bold mt-6 mb-4">Things to do next</div>
+      <div className="has-text-weight-bold mt-6 mb-4">Nächste Schritte</div>
 
       {!!usage?.unfulfilled_orders && usage.unfulfilled_orders > 0 && (
         <div className="my-3">
@@ -300,7 +300,7 @@ export default function Page() {
               <i className="fas fa-inbox"></i>
             </span>
             <span className="has-text-weight-bold has-text-grey">
-              {`${usage.unfulfilled_orders} order${usage.unfulfilled_orders > 1 ? "s" : ""} to fulfill`}
+              {`${usage.unfulfilled_orders} offene Order${usage.unfulfilled_orders > 1 ? "s" : ""}`}
             </span>
           </AppLink>
         </div>
@@ -318,10 +318,10 @@ export default function Page() {
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
                 <p className="has-text-weight-bold mb-1">
-                  Add shipping location address
+                  Adresse des Versandstandorts hinzufügen
                 </p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Add one or multiple warehouse locations.
+                  Einen oder mehrere Lagerstandorte hinzufügen.
                 </p>
               </div>
               <span className="p-0 icon has-text-right">
@@ -342,10 +342,10 @@ export default function Page() {
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
                 <p className="has-text-weight-bold mb-1">
-                  Set up carrier accounts
+                  Paketdienst-Konten einrichten
                 </p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Connect your carrier accounts to start
+                  Paketdienst-Konten verbinden, um zu starten
                 </p>
               </div>
               <span className="p-0 icon has-text-right">
@@ -365,9 +365,9 @@ export default function Page() {
                 <i className="fas fa-file-lines"></i>
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
-                <p className="has-text-weight-bold mb-1">Print a test label</p>
+                <p className="has-text-weight-bold mb-1">Testetikett drucken</p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Generate a test label for a sample shipment.
+                  Testetikett für eine Beispielsendung erstellen.
                 </p>
               </div>
               <span className="p-0 icon has-text-right">
@@ -388,10 +388,10 @@ export default function Page() {
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
                 <p className="has-text-weight-bold mb-1">
-                  Add a tracking number
+                  Sendungsnummer hinzufügen
                 </p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Add one or multiple shipments to track.
+                  Eine oder mehrere Sendungen zur Verfolgung hinzufügen.
                 </p>
               </div>
               <span className="p-0 icon has-text-right">
@@ -412,10 +412,10 @@ export default function Page() {
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
                 <p className="has-text-weight-bold mb-1">
-                  Set up an API connection
+                  API-Verbindung einrichten
                 </p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Retrieve your API key to connect via API.
+                  API-Schlüssel abrufen, um per API zu verbinden.
                 </p>
               </div>
               <span className="p-0 icon has-text-right">
@@ -436,10 +436,10 @@ export default function Page() {
               </span>
               <div className="column py-0 px-1" style={{ lineHeight: "16px" }}>
                 <p className="has-text-weight-bold mb-1">
-                  Review your API request
+                  API-Anfrage prüfen
                 </p>
                 <p className="has-text-grey m-0 is-size-7">
-                  Audit your API requests logs and system health.
+                  API-Anfrageprotokolle und Systemzustand prüfen.
                 </p>
               </div>
               <span className="p-0 icon has-text-right">

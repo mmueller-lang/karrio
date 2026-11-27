@@ -169,7 +169,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
     return (
       <>
         <header className="px-0 pb-2 pt-4 flex justify-between items-center">
-          <span className="text-2xl font-semibold my-2">{`${id === "new" ? "Draft" : "Edit"} order`}</span>
+          <span className="text-2xl font-semibold my-2">{`Bestellung: ${id === "new" ? "Draft" : "Edit"}`}</span>
           <div>
             <ButtonField
               type="button"
@@ -182,7 +182,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                 validationErrors.length > 0
               }
             >
-              Save
+              Speichern
             </ButtonField>
           </div>
         </header>
@@ -196,7 +196,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                   <AlertTriangle className="h-5 w-5 text-yellow-600 mt-0.5 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <h3 className="text-sm font-medium text-yellow-800 mb-2">
-                      Please address the following errors before saving:
+                      Bitte vor dem Speichern folgende Fehler beheben:
                     </h3>
                     <ul className={`text-sm text-yellow-700 space-y-1 list-disc list-inside ${
                       errorsExpanded || validationErrors.length <= 3 
@@ -217,7 +217,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-yellow-700">
-                      {`${validationErrors.length - 3} more error${validationErrors.length - 3 > 1 ? 's' : ''} - Click to view all`}
+                      {`${validationErrors.length - 3} weitere Fehler-Info${validationErrors.length - 3 > 1 ? 's' : ''} – klicken, um alle anzuzeigen`}
                     </span>
                     <span className="text-yellow-700 text-xs">
                       ▼
@@ -232,7 +232,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                 >
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-yellow-700">
-                      Click to collapse errors
+                      Klicken, um Fehler einzuklappen
                     </span>
                     <span className="text-yellow-700 text-xs">
                       ▲
@@ -253,7 +253,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
               <div className="rounded-xl border bg-card text-card-foreground shadow px-0 py-3">
                 <header className="px-3 flex justify-between">
                   <span className="text-xs font-bold uppercase tracking-wide text-gray-700 flex items-center my-2">
-                    LINE ITEMS
+                    POSITIONEN
                   </span>
                   <div className="flex items-center">
                     <CommodityEditDialog
@@ -266,7 +266,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                           leftIcon={<Plus className="h-4 w-4" />}
                           className="text-blue-600 hover:text-blue-800 p-2 h-auto"
                         >
-                          add item
+                          Artikel hinzufügen
                         </ButtonField>
                       }
                       onSubmit={(_) => mutation.addItem(_ as any)}
@@ -324,7 +324,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                   {(order.line_items || []).length === 0 && (
                     <div className="m-2 bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-2 rounded text-xs">
-                      Add one or more product to create a order.
+                      Ein oder mehrere Produkte hinzufügen, um eine Bestellung anzulegen.
                     </div>
                   )}
                 </div>
@@ -334,7 +334,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
               <div className="rounded-xl border bg-card text-card-foreground shadow px-0 py-3 mt-5">
                 <header className="px-3 flex justify-between">
                   <span className="text-xs font-bold uppercase tracking-wide text-gray-700 flex items-center my-2">
-                    OPTIONS
+                    OPTIONEN
                   </span>
                 </header>
 
@@ -344,7 +344,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                   {/* order date */}
                   <DateInput
                     name="order_date"
-                    label="order date"
+                    label="Bestelldatum"
                     wrapperClass="w-full sm:w-1/3 mb-2"
                     labelBold={true}
                     defaultValue={order.options?.order_date || ""}
@@ -360,9 +360,9 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                   {/* invoice */}
                   <InputField
-                    label="invoice number"
+                    label="Rechnungsnummer"
                     name="invoice_number"
-                    placeholder="invoice number"
+                    placeholder="Rechnungsnummer"
                     autoComplete="off"
                     wrapperClass="w-full sm:w-1/3 mb-2"
                     labelBold={true}
@@ -380,7 +380,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                   {/* invoice date */}
                   <DateInput
                     name="invoice_date"
-                    label="invoice date"
+                    label="Rechnungsdatum"
                     wrapperClass="w-full sm:w-1/3 mb-2"
                     labelBold={true}
                     defaultValue={order.options?.invoice_date || ""}
@@ -399,7 +399,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                 <div className="p-3">
                   <RadioGroupField
-                    label="Shipment Paid By"
+                    label="Versandkosten bezahlt von"
                     name="paid_by"
                     value={order.options?.paid_by}
                     onValueChange={(value) =>
@@ -434,7 +434,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                         className="ml-1 px-2 py-0 border-l-2 border-gray-300"
                       >
                         <InputField
-                          label="account number"
+                          label="Kontonummer"
                           labelBold={true}
                           defaultValue={
                             order?.options?.account_number as string
@@ -460,13 +460,13 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                   <div className="rounded-xl border bg-card text-card-foreground shadow px-0 py-3 mb-5">
                     <header className="px-3 flex justify-between">
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-700 flex items-center my-2">
-                        SUMMARY
+                        ZUSAMMENFASSUNG
                       </span>
                     </header>
 
                     <div className="p-0 pb-1">
                       <p className="text-xs font-semibold px-3 uppercase tracking-wide text-gray-700">
-                        {`ITEMS (${(order.line_items || []).reduce((_, { quantity }) => _ + (isNone(quantity) ? 1 : (quantity as any)), 0)})`}
+                        {`ARTIKEL (${(order.line_items || []).reduce((_, { quantity }) => _ + (isNone(quantity) ? 1 : (quantity as any)), 0)})`}
                       </p>
 
                       <div
@@ -484,7 +484,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                     <footer className="px-3 py-1">
                       <p className="font-semibold text-xs">
-                        TOTAL:{" "}
+                        GESAMT:{" "}
                         {
                           (() => {
                             const { hasMixedCurrencies, hasValues, currencies } = analyzeCurrencies();
@@ -496,7 +496,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                             
                             // If mixed currencies, show warning message
                             if (hasMixedCurrencies) {
-                              return <span className="text-yellow-600">Mixed currencies</span>;
+                              return <span className="text-yellow-600">Gemischte Währungen</span>;
                             }
                             
                             // Single currency - calculate normally
@@ -513,7 +513,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                         }
                       </p>
                       <p className="font-semibold text-xs">
-                        TOTAL WEIGHT:{" "}
+                        GESAMTGEWICHT:{" "}
                         {
                           (() => {
                             const items = order.line_items || [];
@@ -563,7 +563,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                   <div className="p-3">
                     <header className="flex justify-between">
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-700 flex items-center my-2">
-                        Customer
+                        Kunde
                       </span>
                       <div className="flex items-center">
                         <AddressEditDialog
@@ -579,7 +579,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                               disabled={loading}
                               className="text-blue-600 hover:text-blue-800 p-1 h-auto"
                             >
-                              Edit address
+                              Adresse bearbeiten
                             </ButtonField>
                           }
                         />
@@ -594,7 +594,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                     {Object.values(order.shipping_to || {}).length === 0 && (
                       <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 mt-2 mb-5 py-2 px-4 text-xs rounded">
-                        Please specify the customer address.
+                        Bitte die Kundenadresse angeben.
                       </div>
                     )}
 
@@ -602,7 +602,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
 
                     <header className="flex justify-between">
                       <span className="text-xs font-bold uppercase tracking-wide text-gray-700 flex items-center my-2">
-                        Billing Address
+                        Rechnungsadresse
                       </span>
                       <div className="flex items-center">
                         <AddressEditDialog
@@ -618,7 +618,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                               disabled={loading}
                               className="text-blue-600 hover:text-blue-800 p-1 h-auto"
                             >
-                              Edit billing address
+                              Rechnungsadresse bearbeiten
                             </ButtonField>
                           }
                         />
@@ -636,10 +636,10 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                       0 && (
                         <>
                           <div className="mt-2 mb-4 bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-2 rounded text-xs">
-                            The shipping address will be used for billing. Click <span className="font-semibold">Edit billing address</span> if the billing address is different.
+                            Die Lieferadresse wird auch als Rechnungsadresse verwendet. Klicken Sie <span className="font-semibold">Rechnungsadresse bearbeiten</span> wenn die Rechnungsadresse abweicht.
                           </div>
                           <div className="bg-gray-50 border border-gray-200 text-gray-700 my-2 py-2 px-4 text-xs rounded">
-                            Same as shipping address.
+                            Wie Lieferadresse.
                           </div>
                         </>
                       )}
@@ -653,7 +653,7 @@ export default function Page(pageProps: { params: Promise<{ id?: string }> }) {
                       value={order.metadata || {}}
                       onChange={(metadata) => handleChange({ metadata })}
                       className="w-full"
-                      placeholder="No metadata configured"
+                      placeholder="Keine Metadaten konfiguriert"
                       emptyStateMessage="Add key-value pairs to configure order metadata"
                       allowEdit={!loading}
                       showTypeInference={true}

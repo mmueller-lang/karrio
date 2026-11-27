@@ -63,14 +63,14 @@ export const CreateOrganizationDialogProvider: React.FC<{ children: React.ReactN
         await operation.onChange(orgId);
       }
       toast({
-        title: "Success",
-        description: "Organization created successfully",
+        title: "Erfolg",
+        description: "Organisation erfolgreich angelegt",
       });
       close();
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error creating organization",
+        title: "Fehler beim Anlegen der Organisation",
         description: error.message,
       });
     }
@@ -82,9 +82,9 @@ export const CreateOrganizationDialogProvider: React.FC<{ children: React.ReactN
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Create New Organization</DialogTitle>
+            <DialogTitle>Neue Organisation anlegen</DialogTitle>
             <DialogDescription>
-              Create a new organization to manage your shipments.
+              Neue Organisation zur Verwaltung Ihrer Sendungen anlegen.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit}>
@@ -104,10 +104,10 @@ export const CreateOrganizationDialogProvider: React.FC<{ children: React.ReactN
             </div>
             <DialogFooter>
               <Button type="button" variant="ghost" onClick={close}>
-                Cancel
+                Abbrechen
               </Button>
               <Button type="submit" disabled={mutation.isLoading}>
-                {mutation.isLoading ? "Creating..." : "Create"}
+                {mutation.isLoading ? "Wird angelegt …" : "Anlegen"}
               </Button>
             </DialogFooter>
           </form>

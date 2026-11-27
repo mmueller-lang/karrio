@@ -60,9 +60,9 @@ export default function ShippersOverview() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Shippers Overview</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Absender-Übersicht</h1>
           <p className="text-sm text-gray-600 mt-1">
-            Overview of shippers usage and spend.
+            Übersicht über Nutzung und Ausgaben der Absender.
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -86,7 +86,7 @@ export default function ShippersOverview() {
         <div className="bg-white p-4 sm:p-6 rounded-lg border shadow-none">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Shipments</p>
+              <p className="text-sm font-medium text-gray-600">Sendungen gesamt</p>
               <p className="text-2xl font-bold text-gray-900">{totalShipments.toLocaleString()}</p>
             </div>
             <div className="p-3 bg-blue-100 rounded-full">
@@ -98,7 +98,7 @@ export default function ShippersOverview() {
         <div className="bg-white p-4 sm:p-6 rounded-lg border shadow-none">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Addons Charges</p>
+              <p className="text-sm font-medium text-gray-600">Zusatzgebühren gesamt</p>
               <p className="text-2xl font-bold text-gray-900">${totalAddonsCharges.toLocaleString()}</p>
             </div>
             <div className="p-3 bg-green-100 rounded-full">
@@ -110,7 +110,7 @@ export default function ShippersOverview() {
         <div className="bg-white p-4 sm:p-6 rounded-lg border shadow-none">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium text-gray-600">Total Spend</p>
+              <p className="text-sm font-medium text-gray-600">Gesamtkosten</p>
               <p className="text-2xl font-bold text-gray-900">${totalSpend.toLocaleString()}</p>
             </div>
             <div className="p-3 bg-purple-100 rounded-full">
@@ -126,7 +126,7 @@ export default function ShippersOverview() {
         <div className="flex items-center gap-4 mb-4">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-            <span className="text-sm font-medium">${totalSpend.toLocaleString()} total spend</span>
+            <span className="text-sm font-medium">${totalSpend.toLocaleString()} Ausgaben gesamt</span>
           </div>
         </div>
 
@@ -168,14 +168,14 @@ export default function ShippersOverview() {
             <div className="flex items-center justify-center h-full bg-gray-50 rounded">
               <div className="text-center">
                 <Package className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-500">No shipping data available</p>
+                <p className="text-sm text-gray-500">Keine Versanddaten vorhanden</p>
               </div>
             </div>
           )}
         </div>
         <div className="text-right mt-2">
           <span className="text-xs text-gray-500">
-            Updated today {new Date().toLocaleTimeString('en-US', {
+            Heute aktualisiert {new Date().toLocaleTimeString('en-US', {
               hour: 'numeric',
               minute: '2-digit',
               hour12: true
@@ -187,9 +187,9 @@ export default function ShippersOverview() {
       {/* Top Organizations Table */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-medium text-gray-900">Top organizations</h2>
+          <h2 className="text-lg font-medium text-gray-900">Top-Organisationen</h2>
           <AppLink href="/shippers/accounts" className="text-sm text-indigo-600 hover:text-indigo-500">
-            All time data →
+            Gesamter Zeitraum →
           </AppLink>
         </div>
 
@@ -197,13 +197,13 @@ export default function ShippersOverview() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Organization</TableHead>
+                <TableHead>Organisation</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Members</TableHead>
-                <TableHead className="text-right">Shipments</TableHead>
-                <TableHead className="text-right">Addon Charges</TableHead>
-                <TableHead className="text-right">API Requests</TableHead>
-                <TableHead className="text-right">Shipping Spend</TableHead>
+                <TableHead className="text-right">Mitglieder</TableHead>
+                <TableHead className="text-right">Sendungen</TableHead>
+                <TableHead className="text-right">Zusatzgebühren</TableHead>
+                <TableHead className="text-right">API-Anfragen</TableHead>
+                <TableHead className="text-right">Versandkosten</TableHead>
                 <TableHead className="w-12"></TableHead>
               </TableRow>
             </TableHeader>
@@ -248,14 +248,14 @@ export default function ShippersOverview() {
                           className="h-8 w-8 p-0 hover:bg-muted"
                         >
                           <MoreHorizontal className="h-4 w-4" />
-                          <span className="sr-only">Open menu</span>
+                          <span className="sr-only">Menü öffnen</span>
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem asChild>
                           <AppLink href={`/shippers/accounts/${org.id}`}>
                             <Eye className="mr-2 h-4 w-4" />
-                            View Details
+                            Details anzeigen
                           </AppLink>
                         </DropdownMenuItem>
                       </DropdownMenuContent>
@@ -270,10 +270,10 @@ export default function ShippersOverview() {
             <div className="text-center py-12">
               <Building2 className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-medium text-gray-500 mb-2">
-                No organizations yet
+                Noch keine Organisationen
               </h3>
               <p className="text-sm text-gray-400">
-                Organizations will appear here once they start shipping.
+                Organisationen erscheinen hier, sobald sie Sendungen verschicken.
               </p>
             </div>
           )}

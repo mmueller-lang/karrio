@@ -152,7 +152,7 @@ export function EnhancedMetadataEditor({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-slate-700">Metadata</span>
+          <span className="text-sm font-medium text-slate-700">Metadaten</span>
           {hasMetadata && (
             <Badge variant="outline" className="text-xs">
               {Object.keys(metadata).length} {Object.keys(metadata).length === 1 ? 'item' : 'items'}
@@ -169,7 +169,7 @@ export function EnhancedMetadataEditor({
               className="h-7 px-2 text-xs text-slate-500"
             >
               <RotateCcw className="h-3 w-3 mr-1" />
-              Reset
+              Zurücksetzen
             </Button>
           )}
           {allowEdit && (
@@ -183,12 +183,12 @@ export function EnhancedMetadataEditor({
               {isEditing ? (
                 <>
                   <EyeOff className="h-3 w-3 mr-1" />
-                  View
+                  Ansehen
                 </>
               ) : (
                 <>
                   <Edit3 className="h-3 w-3 mr-1" />
-                  Edit
+                  Bearbeiten
                 </>
               )}
             </Button>
@@ -252,7 +252,7 @@ export function EnhancedMetadataEditor({
                   <div className="p-3 bg-slate-50 border-l-4 border-l-blue-500">
                     <div className="space-y-3">
                       <div className="text-sm font-medium text-slate-700 mb-2">
-                        Editing: {key}
+                        Bearbeitung: {key}
                       </div>
                       <div className="flex items-center gap-2">
                         <Input
@@ -260,7 +260,7 @@ export function EnhancedMetadataEditor({
                           onChange={(e) => setEditingValue(e.target.value)}
                           onKeyDown={(e) => handleEditKeyPress(e, key)}
                           className="flex-1 text-sm"
-                          placeholder="Enter value"
+                          placeholder="Wert eingeben"
                           autoFocus
                         />
                         {showTypeInference && editingValue && (
@@ -271,7 +271,7 @@ export function EnhancedMetadataEditor({
                       </div>
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-slate-500">
-                          Press Enter to save, Escape to cancel
+                          Enter zum Speichern, Escape zum Abbrechen
                         </div>
                         <div className="flex items-center gap-2">
                           <Button
@@ -281,7 +281,7 @@ export function EnhancedMetadataEditor({
                             onClick={cancelEdit}
                             className="h-7 px-3 text-xs"
                           >
-                            Cancel
+                            Abbrechen
                           </Button>
                           <Button
                             type="button"
@@ -289,7 +289,7 @@ export function EnhancedMetadataEditor({
                             onClick={() => saveEdit(key)}
                             className="h-7 px-3 text-xs"
                           >
-                            Save
+                            Speichern
                           </Button>
                         </div>
                       </div>
@@ -315,7 +315,7 @@ export function EnhancedMetadataEditor({
                   value={newKey}
                   onChange={(e) => setNewKey(e.target.value)}
                   onKeyDown={(e) => handleKeyPress(e, handleAdd)}
-                  placeholder="Enter key"
+                  placeholder="Schlüssel eingeben"
                   className="text-sm"
                 />
               </div>
@@ -324,7 +324,7 @@ export function EnhancedMetadataEditor({
                   value={newValue}
                   onChange={(e) => setNewValue(e.target.value)}
                   onKeyDown={(e) => handleKeyPress(e, handleAdd)}
-                  placeholder="Enter value (auto-typed)"
+                  placeholder="Wert eingeben (Typ wird automatisch erkannt)"
                   className="text-sm"
                 />
               </div>
@@ -341,7 +341,7 @@ export function EnhancedMetadataEditor({
             </div>
             {showTypeInference && (
               <div className="text-xs text-slate-500 mt-2">
-                Values are automatically typed: "true"/"false" → boolean, numbers → number, "null" → null
+                Werte werden automatisch typisiert: &quot;true&quot;/&quot;false&quot; → Boolean, Zahlen → Zahl, &quot;null&quot; → null
               </div>
             )}
           </div>

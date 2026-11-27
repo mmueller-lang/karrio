@@ -37,7 +37,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
       await onSubmit(formData);
       setIsOpen(false);
     } catch (error) {
-      console.error("Failed to save action:", error);
+      console.error("Aktion konnte nicht gespeichert werden:", error);
     } finally {
       setIsLoading(false);
     }
@@ -48,9 +48,9 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
   };
 
   const actionTypes = [
-    { value: AutomationActionType.http_request, label: "HTTP Request" },
-    { value: AutomationActionType.data_mapping, label: "Data Mapping" },
-    { value: AutomationActionType.conditional, label: "Conditional" },
+    { value: AutomationActionType.http_request, label: "HTTP-Anfrage" },
+    { value: AutomationActionType.data_mapping, label: "Datenzuordnung" },
+    { value: AutomationActionType.conditional, label: "Bedingt" },
   ];
 
   const httpMethods = [
@@ -63,7 +63,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
 
   const contentTypes = [
     { value: AutomationHTTPContentType.json, label: "JSON" },
-    { value: AutomationHTTPContentType.form, label: "Form Data" },
+    { value: AutomationHTTPContentType.form, label: "Formulardaten" },
     { value: AutomationHTTPContentType.xml, label: "XML" },
     { value: AutomationHTTPContentType.text, label: "Text" },
   ];
@@ -79,8 +79,8 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
       <SheetContent className="w-full sm:w-[800px] sm:max-w-[800px] p-0 shadow-none">
         <div className="h-full flex flex-col">
           <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
-            <SheetTitle className="text-lg font-semibold">Edit Action</SheetTitle>
-            <p className="text-xs text-slate-600">Configure action settings and parameters for this workflow step.</p>
+            <SheetTitle className="text-lg font-semibold">Aktion bearbeiten</SheetTitle>
+            <p className="text-xs text-slate-600">Aktionseinstellungen und Parameter für diesen Workflow-Schritt konfigurieren.</p>
           </SheetHeader>
 
           <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto">
@@ -88,17 +88,17 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
 
               {/* Basic Configuration */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 mb-4">Basic Configuration</h3>
+                <h3 className="text-sm font-semibold text-slate-900 mb-4">Grundkonfiguration</h3>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Action Type *</Label>
+                      <Label className="text-xs text-slate-700">Aktionstyp *</Label>
                       <Select
                         value={formData.action_type || ""}
                         onValueChange={(value) => handleInputChange("action_type", value)}
                       >
                         <SelectTrigger className="h-8">
-                          <SelectValue placeholder="Select action type" />
+                          <SelectValue placeholder="Aktionstyp wählen" />
                         </SelectTrigger>
                         <SelectContent>
                           {actionTypes.map((type) => (
@@ -115,7 +115,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                       <Input
                         value={formData.name || ""}
                         onChange={(e) => handleInputChange("name", e.target.value)}
-                        placeholder="e.g., Fetch FedEx Rates"
+                        placeholder="z. B. FedEx-Preise abrufen"
                         className="h-8"
                         required
                       />
@@ -123,11 +123,11 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                   </div>
 
                   <div className="space-y-1">
-                    <Label className="text-xs text-slate-700">Description</Label>
+                    <Label className="text-xs text-slate-700">Beschreibung</Label>
                     <Textarea
                       value={formData.description || ""}
                       onChange={(e) => handleInputChange("description", e.target.value)}
-                      placeholder="Describe what this action does..."
+                      placeholder="Beschreiben, was diese Aktion tut …"
                       rows={2}
                       className="text-xs"
                     />
@@ -138,13 +138,13 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
               {/* HTTP Request Configuration */}
               {formData.action_type === AutomationActionType.http_request && (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-4">HTTP Request Configuration</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-4">Konfiguration der HTTP-Anfrage</h3>
 
                   <Tabs defaultValue="general" className="w-full">
                     <TabsList className="grid w-full grid-cols-3 h-9">
-                      <TabsTrigger value="general" className="text-sm">General</TabsTrigger>
-                      <TabsTrigger value="headers" className="text-sm">Headers</TabsTrigger>
-                      <TabsTrigger value="parameters" className="text-sm">Parameters</TabsTrigger>
+                      <TabsTrigger value="general" className="text-sm">Allgemein</TabsTrigger>
+                      <TabsTrigger value="headers" className="text-sm">Header</TabsTrigger>
+                      <TabsTrigger value="parameters" className="text-sm">Parameter</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="general" className="space-y-4 mt-4 p-4 border rounded-lg bg-slate-50">
@@ -161,7 +161,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                         </div>
 
                         <div className="space-y-1">
-                          <Label className="text-xs text-slate-700">Endpoint</Label>
+                          <Label className="text-xs text-slate-700">Endpunkt</Label>
                           <Input
                             value={formData.endpoint || ""}
                             onChange={(e) => handleInputChange("endpoint", e.target.value)}
@@ -184,13 +184,13 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                         </div>
 
                         <div className="space-y-1">
-                          <Label className="text-xs text-slate-700">HTTP Method *</Label>
+                          <Label className="text-xs text-slate-700">HTTP-Methode *</Label>
                           <Select
                             value={formData.method || ""}
                             onValueChange={(value) => handleInputChange("method", value)}
                           >
                             <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Method" />
+                              <SelectValue placeholder="Methode" />
                             </SelectTrigger>
                             <SelectContent>
                               {httpMethods.map((method) => (
@@ -203,13 +203,13 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                         </div>
 
                         <div className="space-y-1">
-                          <Label className="text-xs text-slate-700">Content Type *</Label>
+                          <Label className="text-xs text-slate-700">Inhaltstyp *</Label>
                           <Select
                             value={formData.content_type || ""}
                             onValueChange={(value) => handleInputChange("content_type", value)}
                           >
                             <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Type" />
+                              <SelectValue placeholder="Art" />
                             </SelectTrigger>
                             <SelectContent>
                               {contentTypes.map((type) => (
@@ -225,7 +225,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
 
                     <TabsContent value="headers" className="mt-4 p-4 border rounded-lg bg-slate-50">
                       <div className="space-y-3">
-                        <Label className="text-sm text-slate-700">Header Template</Label>
+                        <Label className="text-sm text-slate-700">Header-Vorlage</Label>
                         <div className="border rounded-md">
                           <CodeMirror
                             value={formData.header_template || "{}"}
@@ -240,13 +240,13 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
 
                     <TabsContent value="parameters" className="space-y-4 mt-4 p-4 border rounded-lg bg-slate-50">
                       <div className="space-y-2">
-                        <Label className="text-sm text-slate-700">Parameters Type *</Label>
+                        <Label className="text-sm text-slate-700">Parametertyp *</Label>
                         <Select
                           value={formData.parameters_type || ""}
                           onValueChange={(value) => handleInputChange("parameters_type", value)}
                         >
                           <SelectTrigger className="h-9">
-                            <SelectValue placeholder="Select type" />
+                            <SelectValue placeholder="Art auswählen" />
                           </SelectTrigger>
                           <SelectContent>
                             {parameterTypes.map((type) => (
@@ -259,7 +259,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="text-sm text-slate-700">Parameters Template</Label>
+                        <Label className="text-sm text-slate-700">Parametervorlage</Label>
                         <div className="border rounded-md">
                           <CodeMirror
                             value={formData.parameters_template || "{}"}
@@ -278,17 +278,17 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
               {/* Data Mapping Configuration */}
               {formData.action_type === AutomationActionType.data_mapping && (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Data Mapping Configuration</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Konfiguration der Datenzuordnung</h3>
 
                   <div className="space-y-3">
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Content Type *</Label>
+                      <Label className="text-xs text-slate-700">Inhaltstyp *</Label>
                       <Select
                         value={formData.content_type || ""}
                         onValueChange={(value) => handleInputChange("content_type", value)}
                       >
                         <SelectTrigger className="h-8">
-                          <SelectValue placeholder="Select format" />
+                          <SelectValue placeholder="Format wählen" />
                         </SelectTrigger>
                         <SelectContent>
                           {contentTypes.map((type) => (
@@ -301,7 +301,7 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Mapping Template</Label>
+                      <Label className="text-xs text-slate-700">Zuordnungsvorlage</Label>
                       <div className="border rounded-md">
                         <CodeMirror
                           value={formData.parameters_template || "{}"}
@@ -319,10 +319,10 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
               {/* Conditional Configuration */}
               {formData.action_type === AutomationActionType.conditional && (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Conditional Configuration</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Bedingungskonfiguration</h3>
 
                   <div className="space-y-1">
-                    <Label className="text-xs text-slate-700">Condition Template</Label>
+                    <Label className="text-xs text-slate-700">Bedingungsvorlage</Label>
                     <div className="border rounded-md">
                       <CodeMirror
                         value={formData.parameters_template || "{}"}
@@ -347,14 +347,14 @@ export function ActionModalEditor({ action, onSubmit, trigger }: ActionEditorPro
                   onClick={() => setIsOpen(false)}
                   disabled={isLoading}
                 >
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button
                   type="submit"
                   size="sm"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Saving..." : "Save"}
+                  {isLoading ? "Wird gespeichert …" : "Speichern"}
                 </Button>
               </div>
             </div>

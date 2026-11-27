@@ -153,7 +153,7 @@ export const LabelTemplateEditModalProvider = ({
                     </span>
                   </button>
                   <span className="title is-6 has-text-weight-semibold p-3">
-                    Edit document template
+                    Dokumentvorlage bearbeiten
                   </span>
                 </div>
                 <div>
@@ -163,14 +163,14 @@ export const LabelTemplateEditModalProvider = ({
                     disabled={isNoneOrEmpty(template.id) || printer.isLoading}
                     onClick={() => printer.openCarrierLabelPreview(operation?.connection.id)}
                   >
-                    Preview Template
+                    Vorlagenvorschau
                   </button>
                   <button
                     type="submit"
                     className="button is-small is-success"
                     disabled={loading || isUnChanged(template)}
                   >
-                    Save Template
+                    Vorlage speichern
                   </button>
                 </div>
               </div>
@@ -216,16 +216,16 @@ export const LabelTemplateEditModalProvider = ({
                   <div className="box mt-5">
                     <div className="content" style={{ fontSize: "90%" }}>
                       <p className="is-size-6">
-                        <strong>Editing your template</strong>
+                        <strong>Vorlage bearbeiten</strong>
                       </p>
                       <p>
-                        To edit your label template, use HTML, CSS, and{" "}
+                        Zum Bearbeiten der Etikettvorlage eignen sich HTML, CSS und{" "}
                         <a
                           href="https://jinja.palletsprojects.com/en/3.0.x/templates/"
                           target="_blank"
                           rel="noreferrer"
                         >
-                          <span>Jinja variables</span>
+                          <span>Jinja-Variablen</span>
                           <i className="fas fa-external-link-alt pl-2 is-size-7"></i>
                         </a>{" "}
                         .

@@ -118,11 +118,11 @@ const DEFAULT_FORM_DATA: PickupFormData = {
 };
 
 const DAYS_OF_WEEK = [
-  { value: "monday", label: "Monday" },
-  { value: "tuesday", label: "Tuesday" },
-  { value: "wednesday", label: "Wednesday" },
-  { value: "thursday", label: "Thursday" },
-  { value: "friday", label: "Friday" },
+  { value: "monday", label: "Montag" },
+  { value: "tuesday", label: "Dienstag" },
+  { value: "wednesday", label: "Mittwoch" },
+  { value: "thursday", label: "Donnerstag" },
+  { value: "friday", label: "Freitag" },
 ];
 
 const MAX_INSTRUCTION_LENGTH = 500;
@@ -256,8 +256,8 @@ export function SchedulePickupDialog({
     if (!formData.address?.address_line1 && !formData.address_id) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please select a pickup address",
+        title: "Validierungsfehler",
+        description: "Bitte eine Abholadresse auswählen",
       });
       return;
     }
@@ -265,8 +265,8 @@ export function SchedulePickupDialog({
     if (!formData.connection_id) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please select a carrier",
+        title: "Validierungsfehler",
+        description: "Bitte einen Paketdienst auswählen",
       });
       return;
     }
@@ -274,8 +274,8 @@ export function SchedulePickupDialog({
     if (!formData.pickup_date) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please select a pickup date",
+        title: "Validierungsfehler",
+        description: "Bitte ein Abholdatum auswählen",
       });
       return;
     }
@@ -283,8 +283,8 @@ export function SchedulePickupDialog({
     if (formData.pickup_type === "one_time" && formData.parcels_count < 1) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please enter at least 1 parcel",
+        title: "Validierungsfehler",
+        description: "Bitte mindestens 1 Paket angeben",
       });
       return;
     }
@@ -292,8 +292,8 @@ export function SchedulePickupDialog({
     if (formData.pickup_type === "recurring" && (!formData.recurrence?.days_of_week?.length)) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please select at least one pickup day",
+        title: "Validierungsfehler",
+        description: "Bitte mindestens einen Abholtag auswählen",
       });
       return;
     }
@@ -301,8 +301,8 @@ export function SchedulePickupDialog({
     if (!formData.agreed_to_terms) {
       toast({
         variant: "destructive",
-        title: "Validation Error",
-        description: "Please agree to the carrier terms and conditions",
+        title: "Validierungsfehler",
+        description: "Bitte den Geschäftsbedingungen des Paketdienstes zustimmen",
       });
       return;
     }
@@ -355,8 +355,8 @@ export function SchedulePickupDialog({
       const result = await mutation.schedulePickup.mutateAsync(payload);
 
       toast({
-        title: "Pickup Scheduled",
-        description: `Pickup confirmation: ${result?.confirmation_number || "Success"}`,
+        title: "Abholung geplant",
+        description: `Abholbestätigung: ${result?.confirmation_number || "Success"}`,
       });
 
       onScheduled?.(result);
@@ -367,7 +367,7 @@ export function SchedulePickupDialog({
       const messages = errorToMessages(error);
       toast({
         variant: "destructive",
-        title: "Failed to schedule pickup",
+        title: "Abholung konnte nicht geplant werden",
         description: messages
           .map((m: any) => (typeof m === "string" ? m : m.message || JSON.stringify(m)))
           .join("; "),
@@ -394,22 +394,22 @@ export function SchedulePickupDialog({
         {children || (
           <Button size="sm">
             <Plus className="mr-2 h-4 w-4" />
-            Schedule Pickup
+            Abholung planen
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Request a Pickup</DialogTitle>
+          <DialogTitle>Abholung anfordern</DialogTitle>
           <DialogDescription>
-            Schedule a carrier pickup at your location.
+            Abholung durch den Paketdienst am eigenen Standort planen.
           </DialogDescription>
         </DialogHeader>
 
         <DialogBody className="grid gap-6">
           {/* Section 1: Pickup Type Toggle */}
           <div className="space-y-3">
-            <Label className="text-sm font-medium">Pickup type</Label>
+            <Label className="text-sm font-medium">Abholart</Label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -428,7 +428,7 @@ export function SchedulePickupDialog({
                 )}
               >
                 <Hand className="h-6 w-6 mb-2" />
-                <span className="font-medium">One time pickup</span>
+                <span className="font-medium">Einmalige Abholung</span>
               </button>
               <button
                 type="button"
@@ -447,7 +447,7 @@ export function SchedulePickupDialog({
                 )}
               >
                 <RefreshCw className="h-6 w-6 mb-2" />
-                <span className="font-medium">Recurring pickup</span>
+                <span className="font-medium">Regelmäßige Abholung</span>
               </button>
             </div>
           </div>
@@ -455,21 +455,21 @@ export function SchedulePickupDialog({
           {/* Section 2: Form Content Card */}
           <div className="border rounded-md p-4 space-y-4 bg-muted/30">
             <h3 className="font-semibold">
-              {formData.pickup_type === "one_time" ? "One time pickup" : "Recurring pickup"}
+              {formData.pickup_type === "one_time" ? "Einmalige Abholung" : "Regelmäßige Abholung"}
             </h3>
 
             {/* Pickup Address */}
             <div className="space-y-2">
-              <Label htmlFor="address">Pickup address</Label>
+              <Label htmlFor="address">Abholadresse</Label>
               <Select
                 value={formData.address_id}
                 onValueChange={handleAddressSelect}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select a pickup address">
+                  <SelectValue placeholder="Abholadresse auswählen">
                     {formData.address?.address_line1
                       ? formatAddressDisplay(formData.address)
-                      : "Select a pickup address"}
+                      : "Abholadresse auswählen"}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -486,16 +486,16 @@ export function SchedulePickupDialog({
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                To add a pickup address, head to{" "}
+                Eine Abholadresse kann hinzugefügt werden unter{" "}
                 <a href="/settings/addresses" className="text-primary hover:underline">
-                  Settings &gt; Addresses
+                  Einstellungen &gt; Adressen
                 </a>
               </p>
             </div>
 
             {/* Carrier */}
             <div className="space-y-2">
-              <Label htmlFor="carrier">Carrier</Label>
+              <Label htmlFor="carrier">Paketdienst</Label>
               <Select
                 value={formData.connection_id}
                 onValueChange={(value) => {
@@ -510,7 +510,7 @@ export function SchedulePickupDialog({
                 }}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select a carrier" />
+                  <SelectValue placeholder="Paketdienst auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {allConnections.map((connection) => (
@@ -534,13 +534,13 @@ export function SchedulePickupDialog({
               </Select>
               {allConnections.length === 0 && (
                 <p className="text-xs text-amber-600">
-                  No carriers with pickup capability found.
+                  Keine Paketdienste mit Abholfunktion gefunden.
                 </p>
               )}
               <p className="text-xs text-muted-foreground">
-                Is your carrier not on the list? You can still request a recurring pickup by{" "}
+                Paketdienst nicht in der Liste? Eine regelmäßige Abholung ist trotzdem möglich, indem Sie{" "}
                 <a href="/support" className="text-primary hover:underline">
-                  contacting support
+                  den Support kontaktieren
                 </a>
               </p>
             </div>
@@ -550,7 +550,7 @@ export function SchedulePickupDialog({
               <>
                 {/* Packages per month */}
                 <div className="space-y-2">
-                  <Label htmlFor="packages_per_month">Approximate number of packages per month</Label>
+                  <Label htmlFor="packages_per_month">Ungefähre Anzahl Pakete pro Monat</Label>
                   <Input
                     id="packages_per_month"
                     type="number"
@@ -568,9 +568,9 @@ export function SchedulePickupDialog({
 
                 {/* Package dimensions */}
                 <div className="space-y-2">
-                  <Label>Approximate volume of a single package</Label>
+                  <Label>Ungefähres Volumen eines einzelnen Pakets</Label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    Please add the size of packages that will be picked up by the carrier.
+                    Bitte die Größe der Pakete angeben, die vom Paketdienst abgeholt werden.
                   </p>
                   <div className="flex items-center gap-2">
                     <div className="relative flex-1">
@@ -640,9 +640,9 @@ export function SchedulePickupDialog({
 
                 {/* Average weight */}
                 <div className="space-y-2">
-                  <Label htmlFor="avg_weight">Average weight of a single package (kg)</Label>
+                  <Label htmlFor="avg_weight">Durchschnittsgewicht eines einzelnen Pakets (kg)</Label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    This number is an estimated average weight of a single package.
+                    Diese Zahl ist ein geschätztes Durchschnittsgewicht eines einzelnen Pakets.
                   </p>
                   <Input
                     id="avg_weight"
@@ -665,9 +665,9 @@ export function SchedulePickupDialog({
 
                 {/* Days for pickup */}
                 <div className="space-y-2">
-                  <Label>Days for the pickups</Label>
+                  <Label>Abholtage</Label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    Select the working days which you want parcels to be picked up.
+                    Werktage auswählen, an denen Pakete abgeholt werden sollen.
                   </p>
                   <div className="space-y-2">
                     {DAYS_OF_WEEK.map((day) => (
@@ -695,7 +695,7 @@ export function SchedulePickupDialog({
               <>
                 {/* Pickup Date */}
                 <div className="space-y-2">
-                  <Label>Pickup date</Label>
+                  <Label>Abholdatum</Label>
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
@@ -709,7 +709,7 @@ export function SchedulePickupDialog({
                         {formData.pickup_date ? (
                           format(formData.pickup_date, "dd/MM/yyyy")
                         ) : (
-                          <span>Select a date</span>
+                          <span>Datum auswählen</span>
                         )}
                       </Button>
                     </PopoverTrigger>
@@ -726,16 +726,15 @@ export function SchedulePickupDialog({
                     </PopoverContent>
                   </Popover>
                   <p className="text-xs text-muted-foreground">
-                    The day that the pickup should take place.
-                    Pickups for the next working day need to be scheduled before 10:00PM.
+                    Tag, an dem die Abholung stattfinden soll. Abholungen für den nächsten Werktag müssen vor 22:00 Uhr geplant werden.
                   </p>
                 </div>
 
                 {/* Time of earliest arrival */}
                 <div className="space-y-2">
-                  <Label htmlFor="ready_time">Time of earliest arrival</Label>
+                  <Label htmlFor="ready_time">Früheste Ankunftszeit</Label>
                   <p className="text-xs text-muted-foreground mb-1">
-                    Time when your items will be ready for pickup.
+                    Uhrzeit, ab der die Pakete zur Abholung bereitstehen.
                   </p>
                   <div className="relative">
                     <Input
@@ -754,9 +753,9 @@ export function SchedulePickupDialog({
 
                 {/* Time of latest arrival */}
                 <div className="space-y-2">
-                  <Label htmlFor="closing_time">Time of latest arrival</Label>
+                  <Label htmlFor="closing_time">Späteste Ankunftszeit</Label>
                   <p className="text-xs text-muted-foreground mb-1">
-                    Time until which someone is available.
+                    Uhrzeit, bis zu der jemand erreichbar ist.
                   </p>
                   <div className="relative">
                     <Input
@@ -775,7 +774,7 @@ export function SchedulePickupDialog({
 
                 {/* Number of parcels */}
                 <div className="space-y-2">
-                  <Label htmlFor="parcels_count">Number of parcels</Label>
+                  <Label htmlFor="parcels_count">Anzahl Pakete</Label>
                   <Input
                     id="parcels_count"
                     type="number"
@@ -789,7 +788,7 @@ export function SchedulePickupDialog({
                     }
                   />
                   <p className="text-xs text-muted-foreground">
-                    The number of parcels to be handed over to the driver.
+                    Anzahl der Pakete, die dem Fahrer übergeben werden.
                   </p>
                 </div>
               </>
@@ -798,7 +797,7 @@ export function SchedulePickupDialog({
             {/* Start date for recurring */}
             {formData.pickup_type === "recurring" && (
               <div className="space-y-2">
-                <Label>Start date for the pick-up</Label>
+                <Label>Startdatum der Abholung</Label>
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
@@ -812,7 +811,7 @@ export function SchedulePickupDialog({
                       {formData.pickup_date ? (
                         format(formData.pickup_date, "dd/MM/yyyy")
                       ) : (
-                        <span>Select a date</span>
+                        <span>Datum auswählen</span>
                       )}
                     </Button>
                   </PopoverTrigger>
@@ -833,7 +832,7 @@ export function SchedulePickupDialog({
                   </PopoverContent>
                 </Popover>
                 <p className="text-xs text-muted-foreground">
-                  There must be at least 2 workdays in low season (Feb-Oct) and 5 workdays during peak season (Nov-Jan) between today and the desired starting date.
+                  Zwischen heute und dem gewünschten Startdatum müssen in der Nebensaison (Feb.–Okt.) mindestens 2 Werktage und in der Hauptsaison (Nov.–Jan.) mindestens 5 Werktage liegen.
                 </p>
               </div>
             )}
@@ -841,7 +840,7 @@ export function SchedulePickupDialog({
             {/* Custom reference */}
             <div className="space-y-2">
               <Label htmlFor="custom_reference">
-                Custom reference <span className="text-muted-foreground font-normal">(optional)</span>
+                Eigene Referenz <span className="text-muted-foreground font-normal">(optional)</span>
               </Label>
               <Input
                 id="custom_reference"
@@ -852,10 +851,10 @@ export function SchedulePickupDialog({
                     custom_reference: e.target.value,
                   }))
                 }
-                placeholder="Identifier for your pickup"
+                placeholder="Kennung der Abholung"
               />
               <p className="text-xs text-muted-foreground">
-                Identifier for your pickup (optional).
+                Kennung der Abholung (optional).
               </p>
             </div>
 
@@ -863,14 +862,14 @@ export function SchedulePickupDialog({
             <div className="space-y-2">
               <Label htmlFor="instruction">
                 {formData.pickup_type === "recurring"
-                  ? "Observations (any special notes for the carrier)"
-                  : "Comment"}{" "}
+                  ? "Anmerkungen (besondere Hinweise für den Paketdienst)"
+                  : "Kommentar"}{" "}
                 <span className="text-muted-foreground font-normal">(optional)</span>
               </Label>
               <p className="text-xs text-muted-foreground mb-1">
                 {formData.pickup_type === "recurring"
-                  ? "In this field you can indicate any special notes for the carrier"
-                  : "Extra information for the carrier (optional)."}
+                  ? "In diesem Feld können besondere Hinweise für den Paketdienst angegeben werden"
+                  : "Zusätzliche Informationen für den Paketdienst (optional)."}
               </p>
               <div className="relative">
                 <Textarea
@@ -886,8 +885,8 @@ export function SchedulePickupDialog({
                   }}
                   placeholder={
                     formData.pickup_type === "recurring"
-                      ? "e.g., Please ring the bell at the back entrance"
-                      : "e.g., Ring doorbell twice"
+                      ? "z. B. Bitte am Hintereingang läuten"
+                      : "z. B. Zweimal läuten"
                   }
                   rows={3}
                 />
@@ -909,12 +908,12 @@ export function SchedulePickupDialog({
                     <div>
                       <div className="flex items-center gap-2 text-sm font-medium">
                         <Package className="h-4 w-4 text-muted-foreground" />
-                        <span>Link to existing shipments</span>
+                        <span>Mit vorhandenen Sendungen verknüpfen</span>
                         <Badge variant="outline" className="ml-2">Optional</Badge>
                       </div>
                       {formData.tracking_numbers.length > 0 && (
                         <p className="text-sm text-muted-foreground mt-1">
-                          {formData.tracking_numbers.length} shipment(s) linked
+                          {formData.tracking_numbers.length} Sendung(en) verknüpft
                         </p>
                       )}
                     </div>
@@ -947,14 +946,14 @@ export function SchedulePickupDialog({
                             className="h-6 border-dashed text-xs"
                           >
                             <Plus className="mr-1 h-3 w-3" />
-                            Add
+                            Hinzufügen
                           </Button>
                         </PopoverTrigger>
                         <PopoverContent className="w-[280px] p-0" align="start">
                           <Command>
-                            <CommandInput placeholder="Search shipments..." />
+                            <CommandInput placeholder="Sendungen suchen …" />
                             <CommandList>
-                              <CommandEmpty>No shipments found.</CommandEmpty>
+                              <CommandEmpty>Keine Sendungen gefunden.</CommandEmpty>
                               <CommandGroup>
                                 {availableShipments.map((shipment) => (
                                   <CommandItem
@@ -990,12 +989,12 @@ export function SchedulePickupDialog({
           <div className="flex gap-3 p-4 bg-blue-50 dark:bg-blue-950/30 rounded-md text-sm">
             <Info className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
             <div className="space-y-2 text-blue-900 dark:text-blue-100">
-              <p className="font-medium">Carrier conditions</p>
+              <p className="font-medium">Bedingungen des Paketdienstes</p>
               <ul className="space-y-1 text-xs list-disc pl-4">
-                <li>Pickups can only be requested Monday through Friday, there are no pickups on weekends or holidays.</li>
-                <li>If you don't have parcels to be picked up, please contact the local office to notify them.</li>
-                <li>Failed pickups due to parcels not being prepared on time or being absent may result in a surcharge.</li>
-                <li>Available times can vary and are subject to the availability of the local office.</li>
+                <li>Abholungen sind nur Montag bis Freitag möglich, an Wochenenden und Feiertagen gibt es keine Abholungen.</li>
+                <li>Wenn keine Pakete abzuholen sind, bitte die lokale Niederlassung benachrichtigen.</li>
+                <li>Fehlgeschlagene Abholungen, weil Pakete nicht rechtzeitig vorbereitet wurden oder fehlen, können einen Zuschlag nach sich ziehen.</li>
+                <li>Verfügbare Zeiten können variieren und hängen von der Verfügbarkeit der lokalen Niederlassung ab.</li>
               </ul>
             </div>
           </div>
@@ -1016,11 +1015,11 @@ export function SchedulePickupDialog({
               htmlFor="terms"
               className="text-sm leading-tight cursor-pointer"
             >
-              By clicking "Request pickup" I am agreeing to the{" "}
+              Mit Klick auf „Abholung anfordern“ stimme ich den{" "}
               <a href="/terms" className="text-primary hover:underline">
-                terms and conditions
+                Geschäftsbedingungen
               </a>{" "}
-              of the carrier.
+              des Paketdienstes zu.
             </label>
           </div>
         </DialogBody>
@@ -1031,11 +1030,11 @@ export function SchedulePickupDialog({
             onClick={() => setOpen(false)}
             disabled={isSubmitting}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button onClick={handleSubmit} disabled={!isValid || isSubmitting}>
             {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Request pickup
+            Abholung anfordern
           </Button>
         </DialogFooter>
       </DialogContent>

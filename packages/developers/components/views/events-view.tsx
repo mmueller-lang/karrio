@@ -115,8 +115,8 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
     return (
       <div className="text-center py-8 text-muted-foreground">
         <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-        <p>No associated entity activity</p>
-        <p className="text-xs mt-1">This event does not reference a specific entity</p>
+        <p>Keine Aktivität zum zugehörigen Objekt</p>
+        <p className="text-xs mt-1">Dieses Ereignis verweist auf kein bestimmtes Objekt</p>
       </div>
     );
   }
@@ -136,7 +136,7 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
     return (
       <div className="text-center py-8 text-muted-foreground">
         <Clock className="h-8 w-8 mx-auto mb-2 opacity-50" />
-        <p>No API logs found for this entity</p>
+        <p>Keine API-Protokolle für dieses Objekt gefunden</p>
       </div>
     );
   }
@@ -146,7 +146,7 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
       {/* API Logs summary */}
       {logs.length > 0 && (
         <div className="mb-2">
-          <span className="text-xs text-muted-foreground">{logs.length} API log(s) found</span>
+          <span className="text-xs text-muted-foreground">{logs.length} API-Protokoll(e) gefunden</span>
         </div>
       )}
 
@@ -179,13 +179,13 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
                   </div>
                   <div className="text-xs text-neutral-400 space-y-1">
                     <div>URL: {(request?.record || response?.record)?.url}</div>
-                    <div>Request ID: {requestId}</div>
-                    <div>API Log: #{log.id} {log.method} {log.path}</div>
+                    <div>Anfrage-ID: {requestId}</div>
+                    <div>API-Protokoll: #{log.id} {log.method} {log.path}</div>
                     {request?.timestamp && (
-                      <div>Request: {moment(request.timestamp * 1000).format("LTS")}</div>
+                      <div>Anfrage: {moment(request.timestamp * 1000).format("LTS")}</div>
                     )}
                     {response?.timestamp && (
-                      <div>Response: {moment(response.timestamp * 1000).format("LTS")}</div>
+                      <div>Antwort: {moment(response.timestamp * 1000).format("LTS")}</div>
                     )}
                     {request && (() => {
                       const curl = generateTracingCurlCommand(request);
@@ -199,7 +199,7 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
                             className="h-7 px-2 border-neutral-800 text-neutral-300 hover:bg-purple-900/20"
                           >
                             <Terminal className="h-3 w-3 mr-1" />
-                            <span className="text-xs">Copy</span>
+                            <span className="text-xs">Kopieren</span>
                           </Button>
                         </div>
                       ) : null;
@@ -211,7 +211,7 @@ const EventTimelineTab = ({ entityId }: { entityId: string | undefined }) => {
                 {request && requestData && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-neutral-300">Request</span>
+                      <span className="text-sm font-medium text-neutral-300">Anfrage</span>
                       <Button
                         variant="outline"
                         size="sm"
@@ -331,7 +331,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
       <div className="flex items-center justify-center h-64 text-neutral-400">
         <div className="text-center">
           <Activity className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p>Select an event to view details</p>
+          <p>Ereignis auswählen, um Details anzuzeigen</p>
         </div>
       </div>
     );
@@ -369,7 +369,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
               onClick={() => retryWebhook.mutate({ event_id: event.id })}
               disabled={retryWebhook.isLoading}
               className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-              title="Re-enqueue webhook notifications for this event"
+              title="Webhook-Benachrichtigungen für dieses Ereignis erneut einreihen"
             >
               {retryWebhook.isLoading ? (
                 <RefreshCw className="h-3 w-3 animate-spin" />
@@ -377,7 +377,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
                 <Webhook className="h-3 w-3" />
               )}
               <span className="ml-1 text-xs">
-                {retryWebhook.isLoading ? "Retrying..." : "Retry Webhooks"}
+                {retryWebhook.isLoading ? "Wird erneut versucht …" : "Webhooks erneut senden"}
               </span>
             </Button>
             <div className="relative">
@@ -387,7 +387,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
                 onClick={() => setShowReplayDropdown(!showReplayDropdown)}
                 disabled={replayStatus === "loading"}
                 className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-                title="Replay event to a webhook"
+                title="Ereignis erneut an einen Webhook senden"
               >
                 {replayStatus === "loading" ? (
                   <RefreshCw className="h-3 w-3 animate-spin" />
@@ -399,7 +399,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
                   <Play className="h-3 w-3" />
                 )}
                 <span className="ml-1 text-xs">
-                  {replayStatus === "loading" ? "Sending..." : replayStatus === "success" ? "Sent" : replayStatus === "error" ? "Failed" : "Replay"}
+                  {replayStatus === "loading" ? "Wird gesendet …" : replayStatus === "success" ? "Gesendet" : replayStatus === "error" ? "Fehlgeschlagen" : "Erneut senden"}
                 </span>
               </Button>
               {showReplayDropdown && (
@@ -407,14 +407,14 @@ const EventDetailViewer = ({ event }: { event: any }) => {
                   <div className="fixed inset-0 z-10" onClick={() => setShowReplayDropdown(false)} />
                   <div className="absolute right-0 top-full mt-1 w-64 bg-popover border border-border rounded-md shadow-lg z-20">
                     <div className="p-2">
-                      <div className="text-xs font-medium text-muted-foreground px-2 py-1 mb-1">Send to webhook</div>
+                      <div className="text-xs font-medium text-muted-foreground px-2 py-1 mb-1">An Webhook senden</div>
                       {webhooksQuery.isFetching && (
                         <div className="flex items-center justify-center py-4">
                           <RefreshCw className="h-4 w-4 animate-spin text-muted-foreground" />
                         </div>
                       )}
                       {!webhooksQuery.isFetching && webhooks.length === 0 && (
-                        <div className="text-xs text-muted-foreground px-2 py-4 text-center">No webhooks configured</div>
+                        <div className="text-xs text-muted-foreground px-2 py-4 text-center">Keine Webhooks eingerichtet</div>
                       )}
                       {!webhooksQuery.isFetching && webhooks.map(({ node: webhook }: any) => (
                         <button
@@ -436,17 +436,17 @@ const EventDetailViewer = ({ event }: { event: any }) => {
               size="sm"
               onClick={copyFullEvent}
               className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-              title="Copy full event as JSON"
+              title="Gesamtes Ereignis als JSON kopieren"
             >
               {copiedFull ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span className="ml-1 text-xs">{copiedFull ? "Copied" : "Copy"}</span>
+              <span className="ml-1 text-xs">{copiedFull ? "Kopiert" : "Kopieren"}</span>
             </Button>
           </div>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">
           <div>ID: {event.id}</div>
-          {entityId && <div>Entity: {entityId}</div>}
-          {(event as any).request_id && <div>Request ID: {(event as any).request_id}</div>}
+          {entityId && <div>Objekt: {entityId}</div>}
+          {(event as any).request_id && <div>Anfrage-ID: {(event as any).request_id}</div>}
           <div>{formatDateTimeLong(event.created_at)}</div>
         </div>
       </div>
@@ -461,7 +461,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
               : "bg-transparent border-neutral-800 text-neutral-300 hover:bg-neutral-800/40 hover:text-white"
               }`}
           >
-            Event Data
+            Ereignisdaten
           </button>
           <button
             onClick={() => setActiveTab("timeline")}
@@ -471,7 +471,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
               }`}
           >
             <Clock className="h-3 w-3 mr-1 inline" />
-            Timeline
+            Zeitverlauf
           </button>
         </div>
       </div>
@@ -487,7 +487,7 @@ const EventDetailViewer = ({ event }: { event: any }) => {
             {event.data && (
               <div className="mb-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-muted-foreground">Event Data</span>
+                  <span className="text-sm font-medium text-muted-foreground">Ereignisdaten</span>
                   <Button
                     variant="outline"
                     size="sm"
@@ -636,7 +636,7 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
         className="h-8 text-foreground border-border hover:bg-primary/10"
       >
         <Filter className="h-4 w-4 mr-2 text-foreground" />
-        Filters
+        Filter
         {hasActiveFilters() && (
           <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-xs">
             {Object.keys(filter).filter(k => k !== 'offset' && k !== 'first' && filter[k]).length}
@@ -650,7 +650,7 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
           <div className="absolute right-0 top-full mt-1 w-80 bg-popover border border-border rounded-md shadow-lg z-20 text-foreground">
             <div className="p-4">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-medium text-sm text-foreground">Filter Events</h3>
+                <h3 className="font-medium text-sm text-foreground">Ereignisse filtern</h3>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -664,10 +664,10 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
               <div className="space-y-4">
                 {/* Search */}
                 <div>
-                  <Label htmlFor="search" className="text-sm font-medium text-muted-foreground">Search</Label>
+                  <Label htmlFor="search" className="text-sm font-medium text-muted-foreground">Suchen</Label>
                   <Input
                     id="search"
-                    placeholder="Search by tracking number, ID, type..."
+                    placeholder="Nach Sendungsnummer, ID, Art suchen …"
                     value={tempFilters.keyword || ""}
                     onChange={(e) => handleTempFilterChange('keyword', e.target.value)}
                     className="mt-1 bg-input border-border text-foreground placeholder:text-muted-foreground"
@@ -676,13 +676,13 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
 
                 {/* Event Type */}
                 <div>
-                  <Label htmlFor="type" className="text-sm font-medium text-muted-foreground">Event Type</Label>
+                  <Label htmlFor="type" className="text-sm font-medium text-muted-foreground">Ereignistyp</Label>
                   <Select
                     value={tempFilters.type?.[0] || "all"}
                     onValueChange={(value) => handleTempFilterChange('type', value === 'all' ? undefined : [value])}
                   >
                     <SelectTrigger className="w-full mt-1 text-foreground">
-                      <SelectValue placeholder="All event types" />
+                      <SelectValue placeholder="Alle Ereignisarten" />
                     </SelectTrigger>
                     <SelectContent className="devtools-theme dark bg-popover text-foreground border-border">
                       <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground"></SelectItem>
@@ -695,10 +695,10 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
 
                 {/* Entity ID */}
                 <div>
-                  <Label htmlFor="entity_id" className="text-sm font-medium text-muted-foreground">Related Object ID</Label>
+                  <Label htmlFor="entity_id" className="text-sm font-medium text-muted-foreground">ID des zugehörigen Objekts</Label>
                   <Input
                     id="entity_id"
-                    placeholder="e.g: shp_123456"
+                    placeholder="z. B.: shp_123456"
                     value={tempFilters.entity_id || ""}
                     onChange={(e) => handleTempFilterChange('entity_id', e.target.value)}
                     className="mt-1 bg-input border-border text-foreground placeholder:text-muted-foreground"
@@ -715,7 +715,7 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
                   disabled={!hasActiveFilters() && Object.keys(tempFilters).length === 0}
                   className="text-foreground border-border hover:bg-primary/10"
                 >
-                  Clear All
+                  Alle entfernen
                 </Button>
                 <div className="flex gap-2">
                   <Button
@@ -724,7 +724,7 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
                     onClick={() => setIsOpen(false)}
                     className="text-foreground hover:bg-primary/10"
                   >
-                    Cancel
+                    Abbrechen
                   </Button>
                   <Button
                     size="sm"
@@ -732,7 +732,7 @@ const EventsFilterDropdown = ({ context }: { context: ReturnType<typeof useEvent
                     disabled={query.isLoading}
                     className="text-foreground border-border hover:bg-primary/10"
                   >
-                    {query.isLoading ? 'Applying...' : 'Apply'}
+                    {query.isLoading ? 'Wird angewendet …' : 'Anwenden'}
                   </Button>
                 </div>
               </div>
@@ -781,7 +781,7 @@ export function EventsView() {
         {/* Header */}
         <div className="border-b border-border px-4 py-3 flex-shrink-0">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-semibold text-foreground">Events</h2>
+            <h2 className="text-lg font-semibold text-foreground">Ereignisse</h2>
             <div className="flex items-center gap-2">
               {/* Use the custom EventsFilterDropdown component */}
               <EventsFilterDropdown context={eventsContext} />
@@ -800,7 +800,7 @@ export function EventsView() {
           {/* Show active filters indicator */}
           {hasActiveFilters() && (
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs text-muted-foreground">Filters active:</span>
+              <span className="text-xs text-muted-foreground">Aktive Filter:</span>
               <Badge variant="secondary" className="text-xs">
                 {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
               </Badge>
@@ -811,7 +811,7 @@ export function EventsView() {
                 className="h-6 px-2 text-xs"
               >
                 <X className="h-3 w-3 mr-1" />
-                Clear all
+                Alle löschen
               </Button>
             </div>
           )}
@@ -828,9 +828,9 @@ export function EventsView() {
           {!query.isFetching && events.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
               <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-              <p>No events found</p>
+              <p>Keine Ereignisse gefunden</p>
               {hasActiveFilters() && (
-                <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
               )}
             </div>
           )}
@@ -853,7 +853,7 @@ export function EventsView() {
         {events.length > 0 && (
           <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm flex-shrink-0">
             <span className="text-muted-foreground">
-              Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + events.length}
+              Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + events.length}
               {query.data?.events?.page_info.count != null && ` of ${query.data.events.page_info.count}`}
             </span>
             <div className="flex gap-2">
@@ -864,7 +864,7 @@ export function EventsView() {
                 disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -873,7 +873,7 @@ export function EventsView() {
                 disabled={!query.data?.events?.page_info.has_next_page}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -896,9 +896,9 @@ export function EventsView() {
                 onClick={() => setSelectedEvent(null)}
                 className="text-primary"
               >
-                ← Back
+                ← Zurück
               </Button>
-              <span className="text-sm font-medium text-foreground">Event Details</span>
+              <span className="text-sm font-medium text-foreground">Ereignisdetails</span>
             </div>
             <div className="flex-1">
               <EventDetailViewer event={selectedEvent} />
@@ -909,7 +909,7 @@ export function EventsView() {
             {/* Mobile Header */}
             <div className="border-b border-border px-4 py-3">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-lg font-semibold text-foreground">Events</h2>
+                <h2 className="text-lg font-semibold text-foreground">Ereignisse</h2>
                 <div className="flex items-center gap-2">
                   {/* Use the custom EventsFilterDropdown component for mobile */}
                   <EventsFilterDropdown context={eventsContext} />
@@ -928,7 +928,7 @@ export function EventsView() {
               {/* Show active filters indicator for mobile */}
               {hasActiveFilters() && (
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs text-muted-foreground">Filters active:</span>
+                  <span className="text-xs text-muted-foreground">Aktive Filter:</span>
                   <Badge variant="secondary" className="text-xs">
                     {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
                   </Badge>
@@ -939,7 +939,7 @@ export function EventsView() {
                     className="h-6 px-2 text-xs"
                   >
                     <X className="h-3 w-3 mr-1" />
-                    Clear all
+                    Alle löschen
                   </Button>
                 </div>
               )}
@@ -956,9 +956,9 @@ export function EventsView() {
               {!query.isFetching && events.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
                   <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                  <p>No events found</p>
+                  <p>Keine Ereignisse gefunden</p>
                   {hasActiveFilters() && (
-                    <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                    <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
                   )}
                 </div>
               )}
@@ -981,7 +981,7 @@ export function EventsView() {
             {events.length > 0 && (
               <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + events.length}
+                  Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + events.length}
                   {query.data?.events?.page_info.count != null && ` of ${query.data.events.page_info.count}`}
                 </span>
                 <div className="flex gap-2">
@@ -992,7 +992,7 @@ export function EventsView() {
                     disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Previous
+                    Zurück
                   </Button>
                   <Button
                     variant="outline"
@@ -1001,7 +1001,7 @@ export function EventsView() {
                     disabled={!query.data?.events?.page_info.has_next_page}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Next
+                    Weiter
                   </Button>
                 </div>
               </div>

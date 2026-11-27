@@ -39,7 +39,7 @@ export default async function Layout({
         <link rel="manifest" href={`/manifest.json`} />
       </head>
       <body suppressHydrationWarning>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <noscript>Zum Ausführen dieser App muss JavaScript aktiviert sein.</noscript>
 
         <div id="root" style={{ minHeight: "100vh" }}>
           <ErrorBoundary>

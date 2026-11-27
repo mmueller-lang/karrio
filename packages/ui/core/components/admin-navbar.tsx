@@ -21,7 +21,7 @@ export const AdminNavbar = ({}): JSX.Element => {
       <nav
         className="navbar is-align-items-center is-justify-content-space-between px-4"
         role="navigation"
-        aria-label="main navigation"
+        aria-label="Hauptnavigation"
       >
         <div className="navbar-brand is-flex-grow-1 is-align-items-center">
           <div className="nav-item mobile-item is-flex px-2">

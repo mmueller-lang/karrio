@@ -67,7 +67,7 @@ export const UserConnectionList = (): JSX.Element => {
           await mutation.updateCarrierConnection.mutateAsync(changes);
           notify({
             type: NotificationType.success,
-            message: `carrier connection updated!`,
+            message: `Paketdienst-Verbindung aktualisiert!`,
           });
         } catch (message: any) {
           notify({ type: NotificationType.error, message });
@@ -78,7 +78,7 @@ export const UserConnectionList = (): JSX.Element => {
       await mutation.deleteCarrierConnection.mutateAsync({ id });
       notify({
         type: NotificationType.success,
-        message: `carrier connection deleted!`,
+        message: `Paketdienst-Verbindung gelöscht!`,
       });
     } catch (message: any) {
       notify({ type: NotificationType.error, message });
@@ -129,7 +129,7 @@ export const UserConnectionList = (): JSX.Element => {
               <tbody className="connections-table">
                 <tr>
                   <td className="is-size-7" colSpan={testMode ? 4 : 3}>
-                    ACCOUNTS
+                    KONTEN
                   </td>
                   <td className="action"></td>
                 </tr>
@@ -203,7 +203,7 @@ export const UserConnectionList = (): JSX.Element => {
                           (connection as any).custom_carrier_name,
                         ) && (
                             <button
-                              title="edit label"
+                              title="Bezeichnung bearbeiten"
                               className="button is-white"
                               onClick={() =>
                                 labelModal.editLabelTemplate({
@@ -225,7 +225,7 @@ export const UserConnectionList = (): JSX.Element => {
                         {(supportsRateSheets(connection) ||
                           !isNoneOrEmpty((connection as any).rate_sheet_id)) && (
                             <button
-                              title="manage rate sheet"
+                              title="Preisliste verwalten"
                               className="button is-white"
                               onClick={() => {
                                 setSelectedConnection(connection);
@@ -238,7 +238,7 @@ export const UserConnectionList = (): JSX.Element => {
                             </button>
                           )}
                         <button
-                          title="edit account"
+                          title="Konto bearbeiten"
                           className="button is-white"
                           onClick={() =>
                             editConnection({
@@ -253,12 +253,12 @@ export const UserConnectionList = (): JSX.Element => {
                           </span>
                         </button>
                         <button
-                          title="discard connection"
+                          title="Verbindung verwerfen"
                           className="button is-white"
                           onClick={() =>
                             confirmDeletion({
                               identifier: connection.id,
-                              label: `Delete Carrier connection`,
+                              label: `Paketdienst-Verbindung löschen`,
                               onConfirm: onDelete(connection.id),
                             })
                           }
@@ -280,10 +280,9 @@ export const UserConnectionList = (): JSX.Element => {
       {query.isFetched && (user_connections || []).length == 0 && (
         <div className="card my-6">
           <div className="card-content has-text-centered">
-            <p>No carriers connected yet.</p>
+            <p>Noch keine Paketdienste verbunden.</p>
             <p>
-              Use the <strong>Register a Carrier</strong> button above to add a
-              new connection
+              Über die Schaltfläche <strong>Paketdienst registrieren</strong> oben eine neue Verbindung hinzufügen
             </p>
           </div>
         </div>

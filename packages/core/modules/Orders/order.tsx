@@ -71,12 +71,12 @@ export const OrderComponent = ({
 
       notifier.notify({
         type: NotificationType.success,
-        message: "Metadata updated successfully",
+        message: "Metadaten erfolgreich aktualisiert",
       });
     } catch (error) {
       notifier.notify({
         type: NotificationType.error,
-        message: "Failed to update metadata",
+        message: "Metadaten konnten nicht aktualisiert werden",
       });
     }
   };
@@ -98,7 +98,7 @@ export const OrderComponent = ({
                 href="/orders"
                 className="text-sm font-semibold text-blue-600 tracking-wide hover:text-blue-800 transition-colors duration-150 flex items-center gap-1"
               >
-                Orders <i className="fas fa-chevron-right text-xs"></i>
+                Bestellungen <i className="fas fa-chevron-right text-xs"></i>
               </AppLink>
               <div className="flex items-center gap-2">
                 <span className="text-3xl font-bold">{order?.order_id}</span>
@@ -141,11 +141,11 @@ export const OrderComponent = ({
               <div className={isSheet ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : 'space-y-3'}>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Order ID</div>
-                    <CopiableLink text={order?.id as string} title="Copy ID" variant="outline" />
+                    <div className="text-xs mb-1 font-bold">Bestell-ID</div>
+                    <CopiableLink text={order?.id as string} title="ID kopieren" variant="outline" />
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Order Number</div>
+                    <div className="text-xs mb-1 font-bold">Bestellnummer</div>
                     <div className="text-sm font-medium">{order?.order_id}</div>
                   </div>
                   <div>
@@ -154,34 +154,34 @@ export const OrderComponent = ({
                   </div>
                   {!isNone(order?.source) && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Source</div>
+                      <div className="text-xs mb-1 font-bold">Quelle</div>
                       <div className="text-sm font-medium text-blue-600">{order?.source}</div>
                     </div>
                   )}
                   {(order as any)?.request_id && (
                     <div>
-                      <div className="text-xs mb-1 font-bold">Request ID</div>
-                      <CopiableLink text={(order as any).request_id} title="Copy Request ID" variant="outline" />
+                      <div className="text-xs mb-1 font-bold">Anfrage-ID</div>
+                      <CopiableLink text={(order as any).request_id} title="Anfrage-ID kopieren" variant="outline" />
                     </div>
                   )}
                 </div>
                 <div className="space-y-3">
                   <div>
-                    <div className="text-xs mb-1 font-bold">Created At</div>
+                    <div className="text-xs mb-1 font-bold">Erstellt am</div>
                     <div className="text-sm font-medium">{formatDateTime(order?.created_at)}</div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Last Update</div>
+                    <div className="text-xs mb-1 font-bold">Letzte Änderung</div>
                     <div className="text-sm font-medium">{formatDateTime(order?.updated_at)}</div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Line Items</div>
+                    <div className="text-xs mb-1 font-bold">Positionen</div>
                     <div className="text-sm font-medium">
                       {order?.line_items.reduce((acc, { quantity }) => acc + (quantity || 1), 0)} items
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs mb-1 font-bold">Shipments</div>
+                    <div className="text-xs mb-1 font-bold">Sendungen</div>
                     <div className="text-sm font-medium">{(order?.shipments || []).length} shipments</div>
                   </div>
                 </div>
@@ -189,11 +189,11 @@ export const OrderComponent = ({
 
               {/* Metadata Section - Part of sidebar on desktop only */}
               <div className={isSheet ? "hidden" : "hidden lg:block mt-6"}>
-                <h4 className="text-xl font-semibold mb-3">Metadata</h4>
+                <h4 className="text-xl font-semibold mb-3">Metadaten</h4>
                 <EnhancedMetadataEditor
                   value={order?.metadata || {}}
                   onChange={handleMetadataChange}
-                  placeholder="No metadata configured"
+                  placeholder="Keine Metadaten konfiguriert"
                   emptyStateMessage="Add key-value pairs to configure metadata"
                   allowEdit={true}
                   showTypeInference={true}
@@ -206,7 +206,7 @@ export const OrderComponent = ({
             <div className={`space-y-6 order-1 ${isSheet ? '' : 'lg:col-span-3 lg:col-start-1 lg:order-1 lg:mr-5'}`}>
               {/* Order Details section */}
               <div>
-                <h2 className="text-xl font-semibold my-4">Order Details</h2>
+                <h2 className="text-xl font-semibold my-4">Bestelldetails</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 <div className="mt-3 mb-6">
@@ -214,7 +214,7 @@ export const OrderComponent = ({
                   <div className={`grid grid-cols-1 ${isSheet ? '' : 'md:grid-cols-2'} gap-6 my-0`}>
                     {/* Shipping Address section */}
                     <div className="text-xs py-1">
-                      <p className="text-base font-semibold tracking-wide my-2">SHIP TO</p>
+                      <p className="text-base font-semibold tracking-wide my-2">VERSAND AN</p>
                       <div className="space-y-1">
                         <p className="text-xs my-1 font-semibold">{order?.shipping_to.person_name}</p>
                         <p className="text-xs my-1 font-semibold">{order?.shipping_to.company_name}</p>
@@ -233,7 +233,7 @@ export const OrderComponent = ({
                     {/* Line Items section */}
                     <div className="text-base py-1">
                       <p className="text-base font-semibold tracking-wide my-2">
-                        LINE ITEMS ({order?.line_items.reduce((_, { quantity }) => _ + (quantity || 1), 0)})
+                        POSITIONEN ({order?.line_items.reduce((_, { quantity }) => _ + (quantity || 1), 0)})
                       </p>
 
                       <div className="py-2 pr-1 max-h-[40rem] overflow-auto">
@@ -252,7 +252,7 @@ export const OrderComponent = ({
               {/* Options section */}
               {Object.values(order?.options as object).length > 0 && (
                 <div>
-                  <h2 className="text-xl font-semibold my-4">Order Options</h2>
+                  <h2 className="text-xl font-semibold my-4">Bestelloptionen</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -275,7 +275,7 @@ export const OrderComponent = ({
               {/* Billing address section */}
               {order?.billing_address && (
                 <div>
-                  <h2 className="text-xl font-semibold my-4">Billing Address</h2>
+                  <h2 className="text-xl font-semibold my-4">Rechnungsadresse</h2>
                   <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                   <div className="mt-3 mb-6">
@@ -286,11 +286,11 @@ export const OrderComponent = ({
 
               {/* Shipments section */}
               <div>
-                <h2 className="text-xl font-semibold my-4">Shipments</h2>
+                <h2 className="text-xl font-semibold my-4">Sendungen</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 {(order?.shipments || []).length == 0 && (
-                  <p className="text-sm text-gray-600 mt-3">No shipments</p>
+                  <p className="text-sm text-gray-600 mt-3">Keine Sendungen</p>
                 )}
 
                 {(order?.shipments || []).length > 0 && (
@@ -314,7 +314,7 @@ export const OrderComponent = ({
                           </div>
                           {shipment.tracking_number && (
                             <div className="text-xs text-gray-500 mt-1">
-                              Tracking: {shipment.tracking_number}
+                              Sendungsverfolgung: {shipment.tracking_number}
                             </div>
                           )}
                         </AppLink>
@@ -369,14 +369,14 @@ export const OrderComponent = ({
 
               {/* Metadata Section - Mobile only, positioned before timeline */}
               <div className={isSheet ? "" : "lg:hidden"}>
-                <h2 className="text-xl font-semibold my-4">Metadata</h2>
+                <h2 className="text-xl font-semibold my-4">Metadaten</h2>
                 <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
                 <div className="my-4">
                   <EnhancedMetadataEditor
                     value={order?.metadata || {}}
                     onChange={handleMetadataChange}
-                    placeholder="No metadata configured"
+                    placeholder="Keine Metadaten konfiguriert"
                     emptyStateMessage="Add key-value pairs to configure metadata"
                     allowEdit={true}
                     showTypeInference={true}
@@ -388,7 +388,7 @@ export const OrderComponent = ({
           </div>
 
           {/* Activity Timeline section - Full Width */}
-          <h2 className="text-xl font-semibold my-4">Activity</h2>
+          <h2 className="text-xl font-semibold my-4">Verlauf</h2>
           <ActivityTimeline
             logs={logs}
             events={events}
@@ -399,8 +399,8 @@ export const OrderComponent = ({
       {query.isFetched && isNone(order) && (
         <div className="bg-white border border-gray-200 rounded-lg shadow-sm my-6">
           <div className="p-6 text-center">
-            <p>Uh Oh!</p>
-            <p>{"We couldn't find any order with that reference"}</p>
+            <p>Hoppla!</p>
+            <p>{"Keine Bestellung mit dieser Referenz gefunden"}</p>
           </div>
         </div>
       )}

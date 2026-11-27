@@ -225,7 +225,7 @@ export function ServiceEditorDialog({
       onSave(serviceData);
       onOpenChange(false);
     } catch (error) {
-      console.error("Failed to save service:", error);
+      console.error("Versandart konnte nicht gespeichert werden:", error);
     } finally {
       setLoading(false);
     }
@@ -236,10 +236,10 @@ export function ServiceEditorDialog({
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {isEditMode ? "Edit Service" : "Add Service"}
+            {isEditMode ? "Versandart bearbeiten" : "Versandart hinzufügen"}
           </DialogTitle>
           <DialogDescription>
-            Configure service details and settings
+            Details und Einstellungen der Versandart konfigurieren
           </DialogDescription>
         </DialogHeader>
 
@@ -249,13 +249,13 @@ export function ServiceEditorDialog({
             {/* Service Name */}
             <div>
               <Label htmlFor="service_name">
-                Service Name <span className="text-destructive">*</span>
+                Name der Versandart <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="service_name"
                 value={formData.service_name}
                 onChange={(e) => handleChange("service_name", e.target.value)}
-                placeholder="e.g., Express Shipping"
+                placeholder="z. B. Expressversand"
               />
               {errors.service_name && (
                 <p className="text-sm text-destructive mt-1">
@@ -267,13 +267,13 @@ export function ServiceEditorDialog({
             {/* Service Code */}
             <div>
               <Label htmlFor="service_code">
-                Service Code <span className="text-destructive">*</span>
+                Versandart-Code <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="service_code"
                 value={formData.service_code}
                 onChange={(e) => handleChange("service_code", e.target.value)}
-                placeholder="e.g., express_shipping"
+                placeholder="z. B. express_shipping"
               />
               {errors.service_code && (
                 <p className="text-sm text-destructive mt-1">
@@ -284,13 +284,13 @@ export function ServiceEditorDialog({
           </div>
 
           <p className="text-xs text-muted-foreground -mt-2">
-            Service code: only lowercase letters, numbers, and underscores
+            Versandart-Code: nur Kleinbuchstaben, Ziffern und Unterstriche
           </p>
 
           <div className="grid grid-cols-2 gap-4">
             {/* Carrier Service Code */}
             <div>
-              <Label htmlFor="carrier_service_code">Carrier Service Code</Label>
+              <Label htmlFor="carrier_service_code">Versandart-Code des Paketdienstes</Label>
               <Input
                 id="carrier_service_code"
                 value={formData.carrier_service_code || ""}
@@ -304,14 +304,14 @@ export function ServiceEditorDialog({
             {/* Currency */}
             <div>
               <Label htmlFor="currency">
-                Currency <span className="text-destructive">*</span>
+                Währung <span className="text-destructive">*</span>
               </Label>
               <Select
                 value={formData.currency}
                 onValueChange={(value) => handleChange("currency", value)}
               >
                 <SelectTrigger id="currency" className="w-full">
-                  <SelectValue placeholder="Select currency" />
+                  <SelectValue placeholder="Währung auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {CURRENCIES.map((code) => (
@@ -331,12 +331,12 @@ export function ServiceEditorDialog({
 
           {/* Description - Full Width */}
           <div>
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">Beschreibung</Label>
             <Textarea
               id="description"
               value={formData.description || ""}
               onChange={(e) => handleChange("description", e.target.value)}
-              placeholder="Optional service description"
+              placeholder="Optionale Beschreibung der Versandart"
             />
           </div>
 
@@ -344,7 +344,7 @@ export function ServiceEditorDialog({
           <div className="grid grid-cols-2 gap-4">
             {/* Transit Days */}
             <div>
-              <Label htmlFor="transit_days">Transit Days</Label>
+              <Label htmlFor="transit_days">Laufzeit (Tage)</Label>
               <Input
                 id="transit_days"
                 type="number"
@@ -361,7 +361,7 @@ export function ServiceEditorDialog({
 
             {/* Transit Time */}
             <div>
-              <Label htmlFor="transit_time">Transit Time (hours)</Label>
+              <Label htmlFor="transit_time">Laufzeit (Stunden)</Label>
               <Input
                 id="transit_time"
                 type="number"
@@ -379,7 +379,7 @@ export function ServiceEditorDialog({
 
           {/* Service Type - Horizontal Checkboxes */}
           <div className="space-y-3">
-            <Label>Service Type</Label>
+            <Label>Versandarttyp</Label>
             <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               {/* Domicile Checkbox */}
               <div className="flex items-center gap-2">
@@ -394,7 +394,7 @@ export function ServiceEditorDialog({
                   htmlFor="domicile"
                   className="text-sm font-medium text-foreground cursor-pointer"
                 >
-                  National/Domestic
+                  National/Inland
                 </label>
               </div>
 
@@ -430,7 +430,7 @@ export function ServiceEditorDialog({
                   htmlFor="active"
                   className="text-sm font-medium text-foreground cursor-pointer"
                 >
-                  Active
+                  Aktiv
                 </label>
               </div>
             </div>
@@ -439,9 +439,9 @@ export function ServiceEditorDialog({
           {/* Surcharges Selection */}
           {availableSurcharges.length > 0 && (
             <div className="space-y-3">
-              <Label>Applied Surcharges</Label>
+              <Label>Angewendete Zuschläge</Label>
               <p className="text-xs text-muted-foreground -mt-2">
-                Select surcharges that apply to this service
+                Zuschläge auswählen, die für diese Versandart gelten
               </p>
               <div className="border border-border rounded-md p-3 space-y-2 max-h-40 overflow-y-auto">
                 {availableSurcharges.map((surcharge) => {
@@ -472,7 +472,7 @@ export function ServiceEditorDialog({
                           htmlFor={`surcharge-${surcharge.id}`}
                           className="text-sm font-medium text-foreground cursor-pointer truncate"
                         >
-                          {surcharge.name || "Unnamed surcharge"}
+                          {surcharge.name || "Unbenannter Zuschlag"}
                         </label>
                       </div>
                       <span className="text-xs text-muted-foreground whitespace-nowrap">
@@ -497,7 +497,7 @@ export function ServiceEditorDialog({
                         key={surchargeId}
                         className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-primary/10 text-primary rounded-full"
                       >
-                        {surcharge.name || "Unnamed"}
+                        {surcharge.name || "Unbenannt"}
                         <button
                           type="button"
                           onClick={() => {
@@ -522,12 +522,12 @@ export function ServiceEditorDialog({
 
           {/* Weight Limits */}
           <div className="space-y-3">
-            <Label>Weight Limits</Label>
+            <Label>Gewichtsbeschränkungen</Label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {/* Max Weight */}
               <div className="col-span-1">
                 <Label htmlFor="max_weight" className="text-xs">
-                  Max Weight
+                  Max. Gewicht
                 </Label>
                 <Input
                   id="max_weight"
@@ -539,21 +539,21 @@ export function ServiceEditorDialog({
                     const val = e.target.value;
                     handleChange("max_weight", val === "" ? null : Number(val));
                   }}
-                  placeholder="Max Weight"
+                  placeholder="Max. Gewicht"
                 />
               </div>
 
               {/* Weight Unit */}
               <div className="col-span-1 sm:col-span-2">
                 <Label htmlFor="weight_unit" className="text-xs">
-                  Unit
+                  Einheit
                 </Label>
                 <Select
                   value={formData.weight_unit ?? "KG"}
                   onValueChange={(value) => handleChange("weight_unit", value)}
                 >
                   <SelectTrigger id="weight_unit" className="w-full">
-                    <SelectValue placeholder="Unit" />
+                    <SelectValue placeholder="Einheit" />
                   </SelectTrigger>
                   <SelectContent>
                     {WEIGHT_UNITS.map((unit) => (
@@ -569,12 +569,12 @@ export function ServiceEditorDialog({
 
           {/* Dimension Limits */}
           <div className="space-y-3">
-            <Label>Dimension Limits</Label>
+            <Label>Maßbeschränkungen</Label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {/* Max Length */}
               <div>
                 <Label htmlFor="max_length" className="text-xs">
-                  Max Length
+                  Max. Länge
                 </Label>
                 <Input
                   id="max_length"
@@ -586,14 +586,14 @@ export function ServiceEditorDialog({
                     const val = e.target.value;
                     handleChange("max_length", val === "" ? null : Number(val));
                   }}
-                  placeholder="Length"
+                  placeholder="Länge"
                 />
               </div>
 
               {/* Max Width */}
               <div>
                 <Label htmlFor="max_width" className="text-xs">
-                  Max Width
+                  Max. Breite
                 </Label>
                 <Input
                   id="max_width"
@@ -605,14 +605,14 @@ export function ServiceEditorDialog({
                     const val = e.target.value;
                     handleChange("max_width", val === "" ? null : Number(val));
                   }}
-                  placeholder="Width"
+                  placeholder="Breite"
                 />
               </div>
 
               {/* Max Height */}
               <div>
                 <Label htmlFor="max_height" className="text-xs">
-                  Max Height
+                  Max. Höhe
                 </Label>
                 <Input
                   id="max_height"
@@ -624,14 +624,14 @@ export function ServiceEditorDialog({
                     const val = e.target.value;
                     handleChange("max_height", val === "" ? null : Number(val));
                   }}
-                  placeholder="Height"
+                  placeholder="Höhe"
                 />
               </div>
 
               {/* Dimension Unit */}
               <div>
                 <Label htmlFor="dimension_unit" className="text-xs">
-                  Unit
+                  Einheit
                 </Label>
                 <Select
                   value={formData.dimension_unit ?? "CM"}
@@ -640,7 +640,7 @@ export function ServiceEditorDialog({
                   }
                 >
                   <SelectTrigger id="dimension_unit" className="w-full">
-                    <SelectValue placeholder="Unit" />
+                    <SelectValue placeholder="Einheit" />
                   </SelectTrigger>
                   <SelectContent>
                     {DIMENSION_UNITS.map((unit) => (
@@ -662,14 +662,14 @@ export function ServiceEditorDialog({
             onClick={() => onOpenChange(false)}
             disabled={loading}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button
             type="submit"
             form="service-form"
             disabled={loading}
           >
-            {loading ? "Saving..." : "Save"}
+            {loading ? "Wird gespeichert …" : "Speichern"}
           </Button>
         </DialogFooter>
       </DialogContent>

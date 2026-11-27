@@ -110,7 +110,7 @@ const TracingRecordDetailViewer = ({ records }: { records: any[] | null }) => {
       <div className="flex items-center justify-center h-64 text-neutral-400">
         <div className="text-center">
           <Activity className="h-12 w-12 mx-auto mb-4 opacity-50" />
-          <p>Select a tracing record to view details</p>
+          <p>Tracing-Eintrag auswählen, um Details anzuzeigen</p>
         </div>
       </div>
     );
@@ -130,7 +130,7 @@ const TracingRecordDetailViewer = ({ records }: { records: any[] | null }) => {
           <div className="flex items-center gap-2">
             <Server className="h-4 w-4 text-primary" />
             <span className="font-medium text-foreground">
-              {(request || response)?.meta?.carrier_name || "Unknown"}
+              {(request || response)?.meta?.carrier_name || "Unbekannt"}
             </span>
             <Badge variant="outline" className="text-xs border-border text-muted-foreground">
               {(request || response)?.meta?.carrier_id || "N/A"}
@@ -145,7 +145,7 @@ const TracingRecordDetailViewer = ({ records }: { records: any[] | null }) => {
                   size="sm"
                   onClick={() => { navigator.clipboard.writeText(curl); setCopiedFull(true); setTimeout(() => setCopiedFull(false), 2000); }}
                   className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-                  title="Copy as cURL command"
+                  title="Als cURL-Befehl kopieren"
                 >
                   <Terminal className="h-3 w-3" />
                   <span className="ml-1 text-xs">cURL</span>
@@ -157,24 +157,24 @@ const TracingRecordDetailViewer = ({ records }: { records: any[] | null }) => {
               size="sm"
               onClick={copyFullRecords}
               className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-              title="Copy full record as JSON"
+              title="Gesamten Eintrag als JSON kopieren"
             >
               {copiedFull ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span className="ml-1 text-xs">{copiedFull ? "Copied" : "Copy"}</span>
+              <span className="ml-1 text-xs">{copiedFull ? "Kopiert" : "Kopieren"}</span>
             </Button>
           </div>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">
           <div>URL: {(request?.record || response?.record)?.url || "N/A"}</div>
-          {requestId && <div>Request ID: {requestId}</div>}
+          {requestId && <div>Anfrage-ID: {requestId}</div>}
           {(request || response)?.meta?.object_id && (
-            <div>Entity: {(request || response)?.meta?.object_id}</div>
+            <div>Objekt: {(request || response)?.meta?.object_id}</div>
           )}
           {request?.timestamp && (
-            <div>Request: {moment(request.timestamp * 1000).format("LTS")}</div>
+            <div>Anfrage: {moment(request.timestamp * 1000).format("LTS")}</div>
           )}
           {response?.timestamp && (
-            <div>Response: {moment(response.timestamp * 1000).format("LTS")}</div>
+            <div>Antwort: {moment(response.timestamp * 1000).format("LTS")}</div>
           )}
         </div>
       </div>
@@ -184,7 +184,7 @@ const TracingRecordDetailViewer = ({ records }: { records: any[] | null }) => {
         {request && requestData && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-muted-foreground">Request</span>
+              <span className="text-sm font-medium text-muted-foreground">Anfrage</span>
               <Button
                 variant="outline"
                 size="sm"
@@ -368,7 +368,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
         className="h-8 text-foreground border-border hover:bg-primary/10"
       >
         <Filter className="h-4 w-4 mr-2 text-foreground" />
-        Filters
+        Filter
         {hasActiveFilters() && (
           <Badge variant="secondary" className="ml-2 h-5 px-1.5 text-xs">
             {Object.keys(filter).filter(k => k !== 'offset' && k !== 'first' && filter[k]).length}
@@ -382,7 +382,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
           <div className="absolute right-0 top-full mt-1 w-80 bg-popover border border-border rounded-md shadow-lg z-20 text-foreground">
             <div className="p-4">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-medium text-sm text-foreground">Filter Tracing</h3>
+                <h3 className="font-medium text-sm text-foreground">Tracing filtern</h3>
                 <Button
                   variant="ghost"
                   size="sm"
@@ -396,11 +396,11 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
               <div className="space-y-4">
                 {/* Keyword Search */}
                 <div>
-                  <Label htmlFor="keyword" className="text-sm font-medium text-muted-foreground">Search</Label>
+                  <Label htmlFor="keyword" className="text-sm font-medium text-muted-foreground">Suchen</Label>
                   <Input
                     id="keyword"
                     type="text"
-                    placeholder="Search record data..."
+                    placeholder="Eintragsdaten suchen …"
                     value={tempFilters.keyword || ""}
                     onChange={(e) => handleTempFilterChange('keyword', e.target.value)}
                     className="mt-1 bg-input border-border text-foreground placeholder:text-muted-foreground"
@@ -409,25 +409,25 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
 
                 {/* Key */}
                 <div>
-                  <Label htmlFor="key" className="text-sm font-medium text-muted-foreground">Record Type</Label>
+                  <Label htmlFor="key" className="text-sm font-medium text-muted-foreground">Eintragsart</Label>
                   <Select
                     value={tempFilters.key || "all"}
                     onValueChange={(value) => handleTempFilterChange('key', value === 'all' ? undefined : value)}
                   >
                     <SelectTrigger className="w-full mt-1 text-foreground">
-                      <SelectValue placeholder="All types" />
+                      <SelectValue placeholder="Alle Arten" />
                     </SelectTrigger>
                     <SelectContent className="devtools-theme dark bg-popover text-foreground border-border">
-                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">All types</SelectItem>
-                      <SelectItem value="request" className="text-foreground focus:bg-primary/20 focus:text-foreground">Request</SelectItem>
-                      <SelectItem value="response" className="text-foreground focus:bg-primary/20 focus:text-foreground">Response</SelectItem>
+                      <SelectItem value="all" className="text-foreground focus:bg-primary/20 focus:text-foreground">Alle Arten</SelectItem>
+                      <SelectItem value="request" className="text-foreground focus:bg-primary/20 focus:text-foreground">Anfrage</SelectItem>
+                      <SelectItem value="response" className="text-foreground focus:bg-primary/20 focus:text-foreground">Antwort</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
 
                 {/* Date After */}
                 <div>
-                  <Label htmlFor="date_after" className="text-sm font-medium text-muted-foreground">Date After</Label>
+                  <Label htmlFor="date_after" className="text-sm font-medium text-muted-foreground">Datum ab</Label>
                   <Input
                     id="date_after"
                     type="datetime-local"
@@ -439,7 +439,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
 
                 {/* Date Before */}
                 <div>
-                  <Label htmlFor="date_before" className="text-sm font-medium text-muted-foreground">Date Before</Label>
+                  <Label htmlFor="date_before" className="text-sm font-medium text-muted-foreground">Datum bis</Label>
                   <Input
                     id="date_before"
                     type="datetime-local"
@@ -459,7 +459,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
                   disabled={!hasActiveFilters() && Object.keys(tempFilters).length === 0}
                   className="text-foreground border-border hover:bg-primary/10"
                 >
-                  Clear All
+                  Alle entfernen
                 </Button>
                 <div className="flex gap-2">
                   <Button
@@ -468,7 +468,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
                     onClick={() => setIsOpen(false)}
                     className="text-foreground hover:bg-primary/10"
                   >
-                    Cancel
+                    Abbrechen
                   </Button>
                   <Button
                     size="sm"
@@ -476,7 +476,7 @@ const TracingRecordsFilterDropdown = ({ context }: { context: ReturnType<typeof 
                     disabled={query.isLoading}
                     className="text-foreground border-border hover:bg-primary/10"
                   >
-                    {query.isLoading ? 'Applying...' : 'Apply'}
+                    {query.isLoading ? 'Wird angewendet …' : 'Anwenden'}
                   </Button>
                 </div>
               </div>
@@ -550,7 +550,7 @@ export function TracingRecordsView() {
           {/* Show active filters indicator */}
           {hasActiveFilters() && (
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs text-muted-foreground">Filters active:</span>
+              <span className="text-xs text-muted-foreground">Aktive Filter:</span>
               <Badge variant="secondary" className="text-xs">
                 {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
               </Badge>
@@ -561,7 +561,7 @@ export function TracingRecordsView() {
                 className="h-6 px-2 text-xs"
               >
                 <X className="h-3 w-3 mr-1" />
-                Clear all
+                Alle löschen
               </Button>
             </div>
           )}
@@ -578,9 +578,9 @@ export function TracingRecordsView() {
           {!query.isFetching && groupedRecords.length === 0 && (
             <div className="text-center py-8 text-muted-foreground">
               <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-              <p>No tracing records found</p>
+              <p>Keine Tracing-Einträge gefunden</p>
               {hasActiveFilters() && (
-                <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
               )}
             </div>
           )}
@@ -603,7 +603,7 @@ export function TracingRecordsView() {
         {records.length > 0 && (
           <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm flex-shrink-0">
             <span className="text-muted-foreground">
-              Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + records.length}
+              Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + records.length}
               {query.data?.tracing_records?.page_info.count != null && ` of ${query.data.tracing_records.page_info.count}`}
             </span>
             <div className="flex gap-2">
@@ -614,7 +614,7 @@ export function TracingRecordsView() {
                 disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -623,7 +623,7 @@ export function TracingRecordsView() {
                 disabled={!query.data?.tracing_records?.page_info.has_next_page}
                 className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -646,9 +646,9 @@ export function TracingRecordsView() {
                 onClick={() => setSelectedRecords(null)}
                 className="text-primary"
               >
-                ← Back
+                ← Zurück
               </Button>
-              <span className="text-sm font-medium text-foreground">Record Details</span>
+              <span className="text-sm font-medium text-foreground">Eintragsdetails</span>
             </div>
             <div className="flex-1">
               <TracingRecordDetailViewer records={selectedRecords} />
@@ -677,7 +677,7 @@ export function TracingRecordsView() {
               {/* Show active filters indicator for mobile */}
               {hasActiveFilters() && (
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs text-muted-foreground">Filters active:</span>
+                  <span className="text-xs text-muted-foreground">Aktive Filter:</span>
                   <Badge variant="secondary" className="text-xs">
                     {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
                   </Badge>
@@ -688,7 +688,7 @@ export function TracingRecordsView() {
                     className="h-6 px-2 text-xs"
                   >
                     <X className="h-3 w-3 mr-1" />
-                    Clear all
+                    Alle löschen
                   </Button>
                 </div>
               )}
@@ -705,9 +705,9 @@ export function TracingRecordsView() {
               {!query.isFetching && groupedRecords.length === 0 && (
                 <div className="text-center py-8 text-muted-foreground">
                   <Activity className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                  <p>No tracing records found</p>
+                  <p>Keine Tracing-Einträge gefunden</p>
                   {hasActiveFilters() && (
-                    <p className="text-xs mt-1 text-muted-foreground">Try adjusting your filters</p>
+                    <p className="text-xs mt-1 text-muted-foreground">Filter anpassen</p>
                   )}
                 </div>
               )}
@@ -730,7 +730,7 @@ export function TracingRecordsView() {
             {records.length > 0 && (
               <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
-                  Showing {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + records.length}
+                  Zeige {((filter.offset as number) || 0) + 1}-{((filter.offset as number) || 0) + records.length}
                   {query.data?.tracing_records?.page_info.count != null && ` of ${query.data.tracing_records.page_info.count}`}
                 </span>
                 <div className="flex gap-2">
@@ -741,7 +741,7 @@ export function TracingRecordsView() {
                     disabled={(filter.offset as number) === 0 || filter.offset === undefined}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Previous
+                    Zurück
                   </Button>
                   <Button
                     variant="outline"
@@ -750,7 +750,7 @@ export function TracingRecordsView() {
                     disabled={!query.data?.tracing_records?.page_info.has_next_page}
                     className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
                   >
-                    Next
+                    Weiter
                   </Button>
                 </div>
               </div>

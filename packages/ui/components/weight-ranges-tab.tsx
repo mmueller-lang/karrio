@@ -66,12 +66,12 @@ export function WeightRangesTab({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-md transition-colors">
           <PlusIcon className="h-4 w-4" />
-          Add Weight Range
+          Gewichtsbereich hinzufügen
         </button>
       </PopoverTrigger>
       <PopoverContent align={align} className="w-56 p-2" sideOffset={8}>
         <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Add weight range</p>
+          <p className="text-xs font-medium text-muted-foreground px-2 py-1">Gewichtsbereich hinzufügen</p>
 
           {weightRangePresets && weightRangePresets.length > 0 && onAddFromPreset && (
             <>
@@ -97,7 +97,7 @@ export function WeightRangesTab({
               className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
             >
               <PlusIcon className="h-3.5 w-3.5" />
-              Custom range
+              Eigener Bereich
             </button>
           )}
         </div>
@@ -108,7 +108,7 @@ export function WeightRangesTab({
   if (weightRanges.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full text-muted-foreground p-8">
-        <p className="mb-4">No weight ranges configured yet.</p>
+        <p className="mb-4">Noch keine Gewichtsbereiche eingerichtet.</p>
         <AddWeightRangePopover align="center" />
       </div>
     );
@@ -117,7 +117,7 @@ export function WeightRangesTab({
   return (
     <div className="space-y-4 h-full overflow-y-auto pr-2">
       <div className="flex items-center justify-between sticky top-0 bg-background z-10 py-2">
-        <h3 className="text-lg font-medium">Weight Range Configuration</h3>
+        <h3 className="text-lg font-medium">Gewichtsbereiche einrichten</h3>
         <AddWeightRangePopover />
       </div>
 
@@ -141,7 +141,7 @@ export function WeightRangesTab({
               <button
                 onClick={() => onRemoveWeightRange(range.min_weight, range.max_weight)}
                 className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded transition-colors"
-                title="Remove Weight Range"
+                title="Gewichtsbereich entfernen"
               >
                 <TrashIcon className="h-4 w-4" />
               </button>
@@ -154,22 +154,22 @@ export function WeightRangesTab({
                   <thead>
                     <tr className="border-b border-border bg-muted/30">
                       <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground">
-                        Service
+                        Versandart
                       </th>
                       <th className="px-4 py-2 text-left text-xs font-medium text-muted-foreground">
                         Zone
                       </th>
                       <th className="px-4 py-2 text-right text-xs font-medium text-muted-foreground">
-                        Rate
+                        Tarif
                       </th>
                       <th className="px-4 py-2 text-right text-xs font-medium text-muted-foreground">
-                        Cost
+                        Kosten
                       </th>
                       <th className="px-4 py-2 text-right text-xs font-medium text-muted-foreground">
-                        Transit Days
+                        Laufzeit (Tage)
                       </th>
                       <th className="px-4 py-2 text-right text-xs font-medium text-muted-foreground">
-                        Transit Time
+                        Laufzeit
                       </th>
                       {onEditRate && (
                         <th className="px-4 py-2 w-10" />
@@ -209,7 +209,7 @@ export function WeightRangesTab({
                             <button
                               onClick={() => onEditRate(sr)}
                               className="p-1 text-muted-foreground hover:text-foreground hover:bg-accent rounded transition-colors"
-                              title="Edit Rate"
+                              title="Tarif bearbeiten"
                             >
                               <Pencil1Icon className="h-3.5 w-3.5" />
                             </button>
@@ -222,7 +222,7 @@ export function WeightRangesTab({
               </div>
             ) : (
               <div className="px-4 py-6 text-center text-xs text-muted-foreground">
-                No rate entries for this weight range
+                Keine Tarife für diesen Gewichtsbereich
               </div>
             )}
           </div>

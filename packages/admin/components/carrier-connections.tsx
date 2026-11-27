@@ -27,20 +27,20 @@ export default function CarrierConnections() {
   const { updateSystemConnection, deleteSystemConnection } = useSystemConnectionMutation();
 
   const handleUpdateSuccess = () => {
-    toast({ title: "Carrier connection updated successfully" });
+    toast({ title: "Paketdienst-Verbindung erfolgreich aktualisiert" });
     setIsEditOpen(false);
     setSelectedConnection(null);
   };
 
   const handleDeleteSuccess = () => {
-    toast({ title: "Carrier connection deleted successfully" });
+    toast({ title: "Paketdienst-Verbindung erfolgreich gelöscht" });
     setIsDeleteOpen(false);
     setSelectedConnection(null);
   };
 
   const handleError = (error: any, action: string) => {
     toast({
-      title: `Failed to ${action} carrier connection`,
+      title: `Paketdienst-Verbindung: ${action} fehlgeschlagen`,
       description: error.message,
       variant: "destructive",
     });
@@ -57,7 +57,7 @@ export default function CarrierConnections() {
     <div className="p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight">
-          Carrier Management
+          Paketdienst-Verwaltung
         </h1>
       </div>
 
@@ -65,7 +65,7 @@ export default function CarrierConnections() {
         <Card>
           <CardContent className="p-6">
             <CarrierConnectionsTable
-              title="Carrier Connections"
+              title="Paketdienst-Verbindungen"
               onCreateNew={() => setIsEditOpen(true)}
               connections={connections?.edges?.map(edge => ({
                 ...edge.node,
@@ -96,7 +96,7 @@ export default function CarrierConnections() {
               onCopy={(text, description) => {
                 navigator.clipboard.writeText(text);
                 toast({
-                  title: "Copied to clipboard",
+                  title: "In die Zwischenablage kopiert",
                   description,
                 });
               }}
@@ -115,8 +115,8 @@ export default function CarrierConnections() {
       <DeleteConfirmationDialog
         open={isDeleteOpen}
         onOpenChange={setIsDeleteOpen}
-        title="Delete Connection"
-        description="Are you sure you want to delete this carrier connection? This action cannot be undone."
+        title="Verbindung löschen"
+        description="Diese Paketdienst-Verbindung wirklich löschen? Dies kann nicht rückgängig gemacht werden."
         onConfirm={() => {
           if (selectedConnection) {
             deleteSystemConnection.mutate({ id: selectedConnection.id }, {

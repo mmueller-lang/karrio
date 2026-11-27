@@ -132,7 +132,7 @@ export const ConnectionModalEditor = ({
       >
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Edit connection`}
+            {header || `Verbindung bearbeiten`}
           </span>
 
           {/* Connection Status Indicator */}
@@ -141,12 +141,12 @@ export const ConnectionModalEditor = ({
               {defaultValue.is_credentials_complete ? (
                 <span className="tag is-success is-small">
                   <i className="fas fa-check mr-1"></i>
-                  Credentials Complete
+                  Zugangsdaten vollständig
                 </span>
               ) : (
                 <span className="tag is-danger is-small">
                   <i className="fas fa-exclamation-triangle mr-1"></i>
-                  Credentials Incomplete
+                  Zugangsdaten unvollständig
                 </span>
               )}
             </div>
@@ -159,7 +159,7 @@ export const ConnectionModalEditor = ({
             {/* connection type */}
             <SelectField
               name="auth_type"
-              label="Auth type"
+              label="Authentifizierungstyp"
               className="is-small is-fullwidth"
               fieldClass="column is-3 mb-0 px-1 py-2"
               value={connection?.auth_type || ""}
@@ -203,7 +203,7 @@ export const ConnectionModalEditor = ({
                 name="description"
                 value={connection.description || ""}
                 onChange={handleChange}
-                placeholder="Connection description"
+                placeholder="Beschreibung der Verbindung"
                 className="is-small"
               />
             </div>
@@ -229,7 +229,7 @@ export const ConnectionModalEditor = ({
 
                   <InputField
                     name="endpoint"
-                    label="Endpoint"
+                    label="Endpunkt"
                     className="is-fullwidth is-small"
                     wrapperClass="px-1 py-2"
                     fieldClass="column mb-0 p-0"
@@ -265,12 +265,12 @@ export const ConnectionModalEditor = ({
                   <div className="notification is-danger is-light p-3 mb-3">
                     <div className="is-flex is-align-items-center mb-2">
                       <i className="fas fa-exclamation-triangle mr-2"></i>
-                      <strong>Credentials Required</strong>
+                      <strong>Zugangsdaten erforderlich</strong>
                     </div>
 
                     {defaultValue.required_credentials && defaultValue.required_credentials.length > 0 && (
                       <div className="mb-2">
-                        <p className="is-size-7 mb-1">Required credentials:</p>
+                        <p className="is-size-7 mb-1">Erforderliche Zugangsdaten:</p>
                         <div className="tags">
                           {defaultValue.required_credentials.map((cred) => (
                             <span key={cred} className="tag is-danger is-light is-small">
@@ -283,7 +283,7 @@ export const ConnectionModalEditor = ({
 
                     {getCredentialErrors().length > 0 && (
                       <div>
-                        <p className="is-size-7 mb-1">Issues:</p>
+                        <p className="is-size-7 mb-1">Probleme:</p>
                         <ul className="is-size-7">
                           {getCredentialErrors().map((error, index) => (
                             <li key={index} className="has-text-danger">• {error}</li>
@@ -305,10 +305,10 @@ export const ConnectionModalEditor = ({
                         <header className="is-flex is-justify-content-space-between py-1">
                           <div className="is-flex is-align-items-center">
                             <span className="is-title is-size-7 has-text-weight-bold is-vcentered">
-                              Credentials
+                              Zugangsdaten
                             </span>
                             {isCredentialsIncomplete() && (
-                              <span className="icon has-text-danger ml-2" title="Credentials incomplete">
+                              <span className="icon has-text-danger ml-2" title="Zugangsdaten unvollständig">
                                 <i className="fas fa-exclamation-circle"></i>
                               </span>
                             )}
@@ -321,7 +321,7 @@ export const ConnectionModalEditor = ({
                               onClick={() => editMetadata()}
                             >
                               <span className="is-size-7">
-                                {isCredentialsIncomplete() ? 'Fix Credentials' : 'Edit'}
+                                {isCredentialsIncomplete() ? 'Zugangsdaten korrigieren' : 'Bearbeiten'}
                               </span>
                             </button>
                           </div>
@@ -334,7 +334,7 @@ export const ConnectionModalEditor = ({
                 {/* Show current credentials from metafields for reference */}
                 {defaultValue.credentials_from_metafields && Object.keys(defaultValue.credentials_from_metafields).length > 0 && (
                   <div className="mt-3">
-                    <p className="is-size-7 has-text-grey mb-1">Current credentials from metafields:</p>
+                    <p className="is-size-7 has-text-grey mb-1">Aktuelle Zugangsdaten aus Metafeldern:</p>
                     <div className="tags">
                       {Object.keys(defaultValue.credentials_from_metafields).map((key) => (
                         <span key={key} className="tag is-light is-small">
@@ -349,7 +349,7 @@ export const ConnectionModalEditor = ({
 
             {/* auth_template */}
             <div className="column mb-0 p-0 control">
-              <label className="label is-size-7">Auth template</label>
+              <label className="label is-size-7">Authentifizierungsvorlage</label>
               <div className="card is-radiusless">
                 {/* @ts-ignore */}
                 <CodeMirror
@@ -369,7 +369,7 @@ export const ConnectionModalEditor = ({
                 <div className="column mb-0 p-0">
                   {/* parameters_template */}
                   <div className="column mb-0 p-0 control">
-                    <label className="label is-size-7">Parameters template</label>
+                    <label className="label is-size-7">Parametervorlage</label>
                     <div className="card is-radiusless">
                       {/* @ts-ignore */}
                       <CodeMirror
@@ -393,14 +393,14 @@ export const ConnectionModalEditor = ({
                 type="button"
                 onClick={close}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className="button is-primary m-1 is-small"
                 disabled={isEqual(connection, defaultValue)}
                 type="submit"
               >
-                <span>Save</span>
+                <span>Speichern</span>
               </button>
             </div>
           </>

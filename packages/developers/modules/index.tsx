@@ -30,7 +30,7 @@ export default function ApiPage() {
     return (
       <>
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-          <span className="title is-4">Developers</span>
+          <span className="title is-4">Entwickler</span>
           <div></div>
         </header>
 
@@ -38,7 +38,7 @@ export default function ApiPage() {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold is-active`}>
               <AppLink href="/developers" shallow={false} prefetch={false}>
-                <span>Overview</span>
+                <span>Übersicht</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
@@ -47,7 +47,7 @@ export default function ApiPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>API Keys</span>
+                <span>API-Schlüssel</span>
               </AppLink>
             </li>
             {metadata?.APPS_MANAGEMENT && (
@@ -76,12 +76,12 @@ export default function ApiPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>Events</span>
+                <span>Ereignisse</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers/logs" shallow={false} prefetch={false}>
-                <span>Logs</span>
+                <span>Protokolle</span>
               </AppLink>
             </li>
           </ul>
@@ -91,7 +91,7 @@ export default function ApiPage() {
           {/* API usage stats */}
           <div className="column p-0">
             <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-              <span className="title is-5 mb-3">Your Integration</span>
+              <span className="title is-5 mb-3">Ihre Integration</span>
               <div className="p-0 m-0">
                 <SelectField
                   className="is-small"
@@ -113,7 +113,7 @@ export default function ApiPage() {
                 <div className="p-0 is-size-6">
                   <div className="icon-text has-text-grey">
                     <span className="has-text-weight-bold m-1">
-                      API requests
+                      API-Anfragen
                     </span>
                   </div>
 
@@ -169,7 +169,7 @@ export default function ApiPage() {
               <div className="column is-full" style={{ minWidth: "300px" }}>
                 <div className="p-0 is-size-6">
                   <div className="icon-text has-text-grey">
-                    <span className="has-text-weight-bold m-1">API errors</span>
+                    <span className="has-text-weight-bold m-1">API-Fehler</span>
                   </div>
 
                   <p className="has-text-grey-dark my-1 has-text-weight-bold is-size-5">
@@ -228,7 +228,7 @@ export default function ApiPage() {
           {/* APIs Overview */}
           <div className="column p-0">
             <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-              <span className="title is-5 mb-3">API Details</span>
+              <span className="title is-5 mb-3">API-Details</span>
               <div></div>
             </header>
             <hr className="mt-1 mb-2" style={{ height: "1px" }} />
@@ -242,7 +242,7 @@ export default function ApiPage() {
                       style={{ minWidth: "120px" }}
                     >
                       <span className="is-size-6 has-text-weight-bold has-text-grey">
-                        API Version
+                        API-Version
                       </span>
                     </div>
                     <div className="column is-6 py-1">

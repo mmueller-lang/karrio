@@ -48,7 +48,7 @@ export const EventComponent = ({
 
             <div className="column is-6 pb-0">
               <p className="has-text-right">
-                <CopiableLink text={event?.id as string} title="Copy ID" />
+                <CopiableLink text={event?.id as string} title="ID kopieren" />
               </p>
               {isPreview && (
                 <p className="has-text-right">
@@ -70,7 +70,7 @@ export const EventComponent = ({
 
           <div className="columns mb-4">
             <div className="p-4 mr-4">
-              <span className="subtitle is-size-7 my-4">Date</span>
+              <span className="subtitle is-size-7 my-4">Datum</span>
               <br />
               <span className="subtitle is-size-7 has-text-weight-semibold">
                 {formatDateTimeLong(event?.created_at)}
@@ -83,15 +83,15 @@ export const EventComponent = ({
             ></div>
 
             <div className="p-4 mr-4">
-              <span className="subtitle is-size-7 my-4">Source</span>
+              <span className="subtitle is-size-7 my-4">Quelle</span>
               <br />
               <span className="subtitle is-size-7 has-text-weight-semibold">
-                Automatic
+                Automatisch
               </span>
             </div>
           </div>
 
-          <h2 className="title is-5 my-4">Event data</h2>
+          <h2 className="title is-5 my-4">Ereignisdaten</h2>
           <hr className="mt-1 mb-2" style={{ height: "1px" }} />
 
           {notEmptyJSON(data) && (

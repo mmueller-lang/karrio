@@ -159,7 +159,7 @@ export function TeamSwitcher() {
                     onClick={() => setOpen(false)}
                   >
                     <Settings className="size-4 text-muted-foreground" />
-                    <span>Settings</span>
+                    <span>Einstellungen</span>
                   </AppLink>
                 </div>
 
@@ -171,7 +171,7 @@ export function TeamSwitcher() {
                     onClick={() => setOpen(false)}
                   >
                     <User className="size-4 text-muted-foreground" />
-                    <span>{user?.full_name || user?.email || "Profile"}</span>
+                    <span>{user?.full_name || user?.email || "Profil"}</span>
                   </AppLink>
                   <button
                     onClick={() => {
@@ -181,7 +181,7 @@ export function TeamSwitcher() {
                     className="w-full flex items-center gap-3 px-3 py-2 text-sm text-left rounded-md hover:bg-muted transition-colors text-red-600 hover:text-red-700"
                   >
                     <LogOut className="size-4" />
-                    <span>Sign out</span>
+                    <span>Abmelden</span>
                   </button>
                 </div>
               </div>
@@ -233,7 +233,7 @@ export function TeamSwitcher() {
                       {testMode && (
                         <div className="mt-1">
                           <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-orange-100 text-orange-800">
-                            Test mode
+                            Testmodus
                           </span>
                         </div>
                       )}
@@ -249,14 +249,14 @@ export function TeamSwitcher() {
                     onClick={() => setOpen(false)}
                   >
                     <Settings className="size-4 text-muted-foreground" />
-                    <span>Settings</span>
+                    <span>Einstellungen</span>
                   </AppLink>
                 </div>
 
                 {/* Organizations */}
                 {organizations!.length > 1 && (
                   <div className="p-3 border-b">
-                    <div className="text-xs font-medium text-muted-foreground mb-2 px-3">Switch to</div>
+                    <div className="text-xs font-medium text-muted-foreground mb-2 px-3">Wechseln zu</div>
 
                     {organizations!.filter(org => org.id !== currentOrg.id).map((org, index) => (
                       <button
@@ -278,7 +278,7 @@ export function TeamSwitcher() {
                         className="w-full flex items-center gap-3 px-3 py-2 text-sm text-left rounded-md hover:bg-muted transition-colors mt-2"
                       >
                         <Plus className="size-4 text-muted-foreground" />
-                        <span>Create account</span>
+                        <span>Konto erstellen</span>
                       </button>
                     )}
                   </div>
@@ -292,7 +292,7 @@ export function TeamSwitcher() {
                     onClick={() => setOpen(false)}
                   >
                     <User className="size-4 text-muted-foreground" />
-                    <span>{user?.full_name || user?.email || "Profile"}</span>
+                    <span>{user?.full_name || user?.email || "Profil"}</span>
                   </AppLink>
                   <button
                     onClick={() => {
@@ -302,7 +302,7 @@ export function TeamSwitcher() {
                     className="w-full flex items-center gap-3 px-3 py-2 text-sm text-left rounded-md hover:bg-muted transition-colors text-red-600 hover:text-red-700"
                   >
                     <LogOut className="size-4" />
-                    <span>Sign out</span>
+                    <span>Abmelden</span>
                   </button>
                 </div>
               </div>

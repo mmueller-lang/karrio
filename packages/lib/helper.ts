@@ -18,6 +18,8 @@ import { signOut } from "next-auth/react";
 import { BASE_PATH } from "./constants";
 import gql from "graphql-tag";
 import moment from "moment";
+import "moment/locale/de"; // STC: deutsche Datumsangaben
+moment.locale("de");
 import React from "react";
 
 export const isEqual = require("lodash.isequal");
@@ -40,7 +42,7 @@ export function formatDate(date_string: string): string {
 }
 
 export function formatDateTime(date_string: string): string {
-  return moment(date_string).format("MMM D, hh:mm A");
+  return moment(date_string).format("D. MMM, HH:mm");
 }
 
 export function formatDateTimeLong(date_string: string): string {

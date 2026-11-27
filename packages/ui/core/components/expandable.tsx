@@ -37,7 +37,7 @@ export const Expandable = ({
           className="button is-small is-default"
           onClick={() => setIsExpanded(!isExpanded)}
         >
-          <span>{isExpanded ? "minimize lines" : "expand lines"}</span>
+          <span>{isExpanded ? "Zeilen zuklappen" : "Zeilen aufklappen"}</span>
           <span className="icon is-small">
             <i
               className={`fas ${isExpanded ? "fa-chevron-up" : "fa-chevron-down"}`}

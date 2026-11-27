@@ -88,8 +88,8 @@ const AcceptInvitationDialog: React.FC<{ close: () => void }> = ({ close }) => {
       }
 
       toast({
-        title: "Invitation accepted!",
-        description: "You have successfully joined the organization.",
+        title: "Einladung angenommen!",
+        description: "Sie sind der Organisation erfolgreich beigetreten.",
       });
 
       // Sign in the user
@@ -105,7 +105,7 @@ const AcceptInvitationDialog: React.FC<{ close: () => void }> = ({ close }) => {
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error accepting invitation",
+        title: "Fehler beim Annehmen der Einladung",
         description: error.message,
       });
     }
@@ -115,31 +115,31 @@ const AcceptInvitationDialog: React.FC<{ close: () => void }> = ({ close }) => {
     <Dialog open={true} onOpenChange={(isOpen) => !isOpen && close()}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Accept Invitation</DialogTitle>
+          <DialogTitle>Einladung annehmen</DialogTitle>
           <DialogDescription>
-            {isError ? "Invalid or expired invitation token." : "You have been invited to join an organization."}
+            {isError ? "Ungültiges oder abgelaufenes Einladungstoken." : "Sie wurden eingeladen, einer Organisation beizutreten."}
           </DialogDescription>
         </DialogHeader>
 
-        {isLoading && <p>Loading invitation details...</p>}
+        {isLoading && <p>Einladungsdetails werden geladen …</p>}
 
         {!isLoading && !isError && invitation && (
           status === "authenticated" ? (
             <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">You're signed in. This invitation can be accepted on the accept page.</p>
+              <p className="text-sm text-muted-foreground">Sie sind angemeldet. Diese Einladung kann auf der Annahmeseite angenommen werden.</p>
               <DialogFooter>
-                <Button type="button" onClick={close}>Close</Button>
+                <Button type="button" onClick={close}>Schließen</Button>
               </DialogFooter>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p>You have been invited by <strong>{invitation.inviter_name}</strong> to join <strong>{invitation.organization_name}</strong>.</p>
-              <p>Accept the invitation for <strong>{invitation.invitee_identifier}</strong> by setting up your account below.</p>
+              <p>Sie wurden eingeladen von <strong>{invitation.inviter_name}</strong> zum Beitritt zu <strong>{invitation.organization_name}</strong>.</p>
+              <p>Einladung annehmen für <strong>{invitation.invitee_identifier}</strong> indem Sie unten Ihr Konto einrichten.</p>
 
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="full_name" className="text-right">
-                    Full Name
+                    Vollständiger Name
                   </Label>
                   <Input
                     id="full_name"
@@ -151,7 +151,7 @@ const AcceptInvitationDialog: React.FC<{ close: () => void }> = ({ close }) => {
                 </div>
                 <div className="grid grid-cols-4 items-center gap-4">
                   <Label htmlFor="password" className="text-right">
-                    Password
+                    Passwort
                   </Label>
                   <Input
                     id="password"
@@ -166,10 +166,10 @@ const AcceptInvitationDialog: React.FC<{ close: () => void }> = ({ close }) => {
 
               <DialogFooter>
                 <Button type="button" variant="ghost" onClick={close}>
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button type="submit" disabled={(useOrganizationMutation() as any).acceptInvitation.isLoading}>
-                  {(useOrganizationMutation() as any).acceptInvitation.isLoading ? "Accepting..." : "Accept & Join"}
+                  {(useOrganizationMutation() as any).acceptInvitation.isLoading ? "Wird angenommen …" : "Annehmen & beitreten"}
                 </Button>
               </DialogFooter>
             </form>

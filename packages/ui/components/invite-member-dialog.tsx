@@ -35,17 +35,17 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
     const trimmedEmail = emailInput.trim().toLowerCase();
 
     if (!trimmedEmail) {
-      setError("Please enter an email address");
+      setError("Bitte eine E-Mail-Adresse eingeben");
       return;
     }
 
     if (!isValidEmail(trimmedEmail)) {
-      setError("Please enter a valid email address");
+      setError("Bitte eine gültige E-Mail-Adresse eingeben");
       return;
     }
 
     if (emails.includes(trimmedEmail)) {
-      setError("This email has already been added");
+      setError("Diese E-Mail-Adresse wurde bereits hinzugefügt");
       return;
     }
 
@@ -67,7 +67,7 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
 
   const handleInvite = async () => {
     if (emails.length === 0) {
-      setError("Please add at least one email address");
+      setError("Bitte mindestens eine E-Mail-Adresse hinzufügen");
       return;
     }
 
@@ -78,7 +78,7 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
       setError("");
       setOpen(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send invitations");
+      setError(err instanceof Error ? err.message : "Einladungen konnten nicht gesendet werden");
     }
   };
 
@@ -97,26 +97,26 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
         {children || (
           <Button size="sm">
             <UserPlus className="mr-2 h-4 w-4" />
-            New member
+            Neues Mitglied
           </Button>
         )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Invite team members</DialogTitle>
+          <DialogTitle>Teammitglieder einladen</DialogTitle>
           <DialogDescription>
-            Invite new members to join your organization. They'll receive an email invitation.
+            Neue Mitglieder in Ihre Organisation einladen. Sie erhalten eine Einladung per E-Mail.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 p-4 pb-8">
           <div className="space-y-2">
-            <Label htmlFor="email">Email addresses</Label>
+            <Label htmlFor="email">E-Mail-Adressen</Label>
             <div className="flex space-x-2">
               <Input
                 id="email"
                 type="email"
-                placeholder="Enter email address"
+                placeholder="E-Mail-Adresse eingeben"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 onKeyPress={handleKeyPress}
@@ -128,7 +128,7 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
                 onClick={addEmail}
                 disabled={!emailInput.trim()}
               >
-                Add
+                Hinzufügen
               </Button>
             </div>
             {error && (
@@ -138,7 +138,7 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
 
           {emails.length > 0 && (
             <div className="space-y-2">
-              <Label>Invitations to send ({emails.length})</Label>
+              <Label>Zu sendende Einladungen ({emails.length})</Label>
               <div className="flex flex-wrap gap-2 p-3 bg-muted rounded-md min-h-[3rem]">
                 {emails.map((email) => (
                   <Badge key={email} variant="secondary" className="flex items-center gap-1">
@@ -162,13 +162,13 @@ export function InviteMemberDialog({ onInvite, isLoading, children }: InviteMemb
               onClick={() => setOpen(false)}
               disabled={isLoading}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button
               onClick={handleInvite}
               disabled={emails.length === 0 || isLoading}
             >
-              {isLoading ? "Sending..." : `Send invitation${emails.length > 1 ? 's' : ''}`}
+              {isLoading ? "Wird gesendet …" : `Einladungs-E-Mail${emails.length > 1 ? 's' : ''} senden`}
             </Button>
           </div>
         </div>

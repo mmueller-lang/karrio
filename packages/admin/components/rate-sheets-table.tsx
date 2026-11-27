@@ -41,14 +41,14 @@ export function RateSheetsTable({
           </svg>
         </div>
         <h3 className="text-lg font-medium text-gray-500 mb-2">
-          No rate sheets found
+          Keine Preislisten gefunden
         </h3>
         <p className="text-sm text-gray-400 mb-4">
-          Get started by creating your first rate sheet to manage custom carrier pricing.
+          Zum Start die erste Preisliste anlegen, um eigene Paketdienst-Preise zu verwalten.
         </p>
         <Button onClick={onCreateNew}>
           <Plus className="h-4 w-4 mr-2" />
-          Create Your First Rate Sheet
+          Erste Preisliste anlegen
         </Button>
       </div>
     );
@@ -59,7 +59,7 @@ export function RateSheetsTable({
       <div className="mb-4 flex justify-end">
         <Button onClick={onCreateNew}>
           <Plus className="h-4 w-4 mr-2" />
-          Add Rate Sheet
+          Preisliste hinzufügen
         </Button>
       </div>
 
@@ -95,10 +95,10 @@ export function RateSheetsTable({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => onEdit(sheet)}>
-                      Edit
+                      Bearbeiten
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => onDelete(sheet)}>
-                      Delete
+                      Löschen
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() =>
@@ -106,7 +106,7 @@ export function RateSheetsTable({
                       }
                     >
                       <Copy className="h-4 w-4 mr-2" />
-                      Copy ID
+                      ID kopieren
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

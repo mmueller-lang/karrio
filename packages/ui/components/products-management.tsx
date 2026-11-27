@@ -259,14 +259,14 @@ function ProductEditDialog({
           id: productTemplate.id,
         } as any);
         toast({
-          title: "Success",
-          description: "Product updated successfully!",
+          title: "Erfolg",
+          description: "Produkt erfolgreich aktualisiert!",
         });
       } else {
         await createProduct.mutateAsync(payload as any);
         toast({
-          title: "Success",
-          description: "Product created successfully!",
+          title: "Erfolg",
+          description: "Produkt erfolgreich angelegt!",
         });
       }
 
@@ -276,13 +276,13 @@ function ProductEditDialog({
       const detailed = error?.data || error?.response?.data || error;
       toast({
         variant: "destructive",
-        title: "Error",
+        title: "Fehler",
         description:
           typeof detailed === "string"
             ? detailed
             : detailed?.message ||
               error?.message ||
-              "Failed to save product",
+              "Produkt konnte nicht gespeichert werden",
       });
     }
   };
@@ -294,12 +294,12 @@ function ProductEditDialog({
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>
-            {productTemplate ? "Edit Product" : "Create Product"}
+            {productTemplate ? "Produkt bearbeiten" : "Produkt anlegen"}
           </DialogTitle>
           <DialogDescription>
             {productTemplate
-              ? "Update the product details."
-              : "Create a new product for reuse in shipments and customs."}
+              ? "Produktdetails aktualisieren."
+              : "Neues Produkt zur Wiederverwendung in Sendungen und Zollangaben anlegen."}
           </DialogDescription>
         </DialogHeader>
 
@@ -314,12 +314,12 @@ function ProductEditDialog({
                   render={({ field }) => (
                     <FormItem className="space-y-1">
                       <FormLabel className="text-xs text-slate-700">
-                        Label <span className="text-red-500">*</span>
+                        Bezeichnung <span className="text-red-500">*</span>
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
-                          placeholder="e.g., Widget Pro, T-Shirt M"
+                          placeholder="z. B. Widget Pro, T-Shirt M"
                           className={`h-8 ${
                             labelError
                               ? "border-red-500 focus:border-red-500 focus:ring-red-500"
@@ -342,12 +342,12 @@ function ProductEditDialog({
                   render={({ field }) => (
                     <FormItem className="space-y-1">
                       <FormLabel className="text-xs text-slate-700">
-                        Product Title
+                        Produkttitel
                       </FormLabel>
                       <FormControl>
                         <Input
                           {...field}
-                          placeholder="e.g., Widget Pro 2024"
+                          placeholder="z. B. Widget Pro 2024"
                           className="h-8"
                         />
                       </FormControl>
@@ -369,7 +369,7 @@ function ProductEditDialog({
                         <FormControl>
                           <Input
                             {...field}
-                            placeholder="e.g., WDG-PRO-001"
+                            placeholder="z. B. WDG-PRO-001"
                             className="h-8"
                           />
                         </FormControl>
@@ -384,7 +384,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          HS Code
+                          Zolltarifnummer
                         </FormLabel>
                         <FormControl>
                           <Input
@@ -407,7 +407,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Weight <span className="text-red-500">*</span>
+                          Gewicht <span className="text-red-500">*</span>
                         </FormLabel>
                         <FormControl>
                           <Input
@@ -431,7 +431,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Weight Unit <span className="text-red-500">*</span>
+                          Gewichtseinheit <span className="text-red-500">*</span>
                         </FormLabel>
                         <Select
                           value={field.value}
@@ -464,7 +464,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Value
+                          Wert
                         </FormLabel>
                         <FormControl>
                           <Input
@@ -488,7 +488,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Currency
+                          Währung
                         </FormLabel>
                         <Select
                           value={field.value || ""}
@@ -496,7 +496,7 @@ function ProductEditDialog({
                         >
                           <FormControl>
                             <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Select currency" />
+                              <SelectValue placeholder="Währung auswählen" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -521,7 +521,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Default Quantity
+                          Standardmenge
                         </FormLabel>
                         <FormControl>
                           <Input
@@ -544,7 +544,7 @@ function ProductEditDialog({
                     render={({ field }) => (
                       <FormItem className="space-y-1">
                         <FormLabel className="text-xs text-slate-700">
-                          Origin Country
+                          Ursprungsland
                         </FormLabel>
                         <Select
                           value={field.value || ""}
@@ -552,7 +552,7 @@ function ProductEditDialog({
                         >
                           <FormControl>
                             <SelectTrigger className="h-8">
-                              <SelectValue placeholder="Select country" />
+                              <SelectValue placeholder="Land auswählen" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -576,12 +576,12 @@ function ProductEditDialog({
                   render={({ field }) => (
                     <FormItem className="space-y-1">
                       <FormLabel className="text-xs text-slate-700">
-                        Description
+                        Beschreibung
                       </FormLabel>
                       <FormControl>
                         <Textarea
                           {...field}
-                          placeholder="Product description for customs declarations"
+                          placeholder="Produktbeschreibung für Zollanmeldungen"
                           className="min-h-[80px] resize-none"
                         />
                       </FormControl>
@@ -603,7 +603,7 @@ function ProductEditDialog({
                         />
                       </FormControl>
                       <Label htmlFor="is_default" className="text-xs text-slate-700">
-                        Set as default product
+                        Als Standardprodukt festlegen
                       </Label>
                     </FormItem>
                   )}
@@ -618,14 +618,14 @@ function ProductEditDialog({
                 size="sm"
                 onClick={() => onOpenChange(false)}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 type="submit"
                 size="sm"
                 disabled={!formValues.label?.trim() || !formValues.weight || !!labelError}
               >
-                {productTemplate ? "Update Product" : "Create Product"}
+                {productTemplate ? "Produkt aktualisieren" : "Produkt anlegen"}
               </Button>
             </DialogFooter>
           </form>
@@ -675,14 +675,14 @@ export function ProductsManagement() {
       try {
         await deleteProduct.mutateAsync({ id: productToDelete.id });
         toast({
-          title: "Success",
-          description: "Product deleted successfully!",
+          title: "Erfolg",
+          description: "Produkt erfolgreich gelöscht!",
         });
       } catch (error: any) {
         toast({
           variant: "destructive",
-          title: "Error",
-          description: error?.message || "Failed to delete product",
+          title: "Fehler",
+          description: error?.message || "Produkt konnte nicht gelöscht werden",
         });
       }
       setDeleteConfirmOpen(false);
@@ -701,11 +701,11 @@ export function ProductsManagement() {
       {productList.length > 0 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Manage your product templates for customs declarations and shipments.
+            Produktvorlagen für Zollanmeldungen und Sendungen verwalten.
           </p>
           <Button onClick={handleCreate} className="flex items-center gap-2">
             <Plus className="h-4 w-4" />
-            Create Product
+            Produkt anlegen
           </Button>
         </div>
       )}
@@ -715,14 +715,14 @@ export function ProductsManagement() {
           <div className="text-center py-12">
             <Package className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-medium text-muted-foreground mb-2">
-              No products yet
+              Noch keine Produkte
             </h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Create your first product template to get started.
+              Erste Produktvorlage anlegen, um zu beginnen.
             </p>
             <Button onClick={handleCreate}>
               <Plus className="h-4 w-4 mr-2" />
-              Create Product
+              Produkt anlegen
             </Button>
           </div>
         ) : (
@@ -730,11 +730,11 @@ export function ProductsManagement() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Label</TableHead>
+                  <TableHead>Bezeichnung</TableHead>
                   <TableHead>SKU</TableHead>
-                  <TableHead>Weight</TableHead>
-                  <TableHead>Value</TableHead>
-                  <TableHead>Origin</TableHead>
+                  <TableHead>Gewicht</TableHead>
+                  <TableHead>Wert</TableHead>
+                  <TableHead>Ursprung</TableHead>
                   <TableHead className="w-12"></TableHead>
                   <TableHead className="w-12"></TableHead>
                 </TableRow>
@@ -748,7 +748,7 @@ export function ProductsManagement() {
                         {template.meta?.is_default && (
                           <Badge variant="secondary" className="text-xs">
                             <CheckCircle className="h-3 w-3 mr-1" />
-                            Default
+                            Standard
                           </Badge>
                         )}
                       </div>
@@ -762,7 +762,7 @@ export function ProductsManagement() {
                       <div className="text-sm">{template.sku || "-"}</div>
                       {template.hs_code && (
                         <div className="text-xs text-muted-foreground">
-                          HS: {template.hs_code}
+                          Zolltarifnr.: {template.hs_code}
                         </div>
                       )}
                     </TableCell>
@@ -794,14 +794,14 @@ export function ProductsManagement() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => handleEdit(template)}>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit
+                            Bearbeiten
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => handleDelete(template)}
                             className="text-destructive"
                           >
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
+                            Löschen
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -831,7 +831,7 @@ export function ProductsManagement() {
                   })
                 }
               >
-                Previous
+                Zurück
               </Button>
               <Button
                 variant="outline"
@@ -844,7 +844,7 @@ export function ProductsManagement() {
                   })
                 }
               >
-                Next
+                Weiter
               </Button>
             </div>
           </div>
@@ -862,8 +862,8 @@ export function ProductsManagement() {
       <ConfirmationDialog
         open={deleteConfirmOpen}
         onOpenChange={setDeleteConfirmOpen}
-        title="Delete Product"
-        description={`Are you sure you want to delete "${productToDelete?.meta?.label}"? This action cannot be undone.`}
+        title="Produkt löschen"
+        description={`"${productToDelete?.meta?.label}" wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.`}
         onConfirm={confirmDelete}
       />
     </div>

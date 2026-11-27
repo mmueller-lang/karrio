@@ -55,7 +55,7 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
   if (!isNone(tracker?.estimated_delivery)) {
     activities.push({
       id: 'estimated-delivery',
-      description: tracker?.delivered ? 'Package delivered' : 'Estimated delivery',
+      description: tracker?.delivered ? 'Paket zugestellt' : 'Voraussichtliche Zustellung',
       date: tracker?.estimated_delivery || null,
       isDelivered: tracker?.delivered
     });
@@ -81,7 +81,7 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
     <div className={cn("space-y-4", className)}>
       {recentActivities.length === 0 ? (
         <div className="text-sm text-gray-500">
-          No recent activity to display
+          Keine aktuellen Aktivitäten vorhanden
         </div>
       ) : (
         <>
@@ -99,7 +99,7 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
                     {activity.description}
                   </div>
                   <div className="text-xs text-gray-500 mt-1">
-                    {activity.date ? formatDayDate(activity.date) : 'Date not available'}
+                    {activity.date ? formatDayDate(activity.date) : 'Datum nicht verfügbar'}
                     {activity.time && `, ${activity.time}`}
                   </div>
                   {activity.location && (

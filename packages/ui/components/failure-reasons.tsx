@@ -137,7 +137,7 @@ export const FailureReasons: React.FC<FailureReasonsProps> = ({
     <div className={cn("space-y-4", className)}>
       {reasons.length === 0 ? (
         <div className="text-sm text-gray-500">
-          No failure details available
+          Keine Fehlerdetails verfügbar
         </div>
       ) : (
         <>
@@ -169,7 +169,7 @@ export const FailureReasons: React.FC<FailureReasonsProps> = ({
                   <div className="text-xs text-gray-500 mt-1">
                     {reason.timestamp
                       ? formatDateTime(reason.timestamp)
-                      : "Timestamp not available"}
+                      : "Zeitstempel nicht verfügbar"}
                   </div>
                 </div>
               </div>

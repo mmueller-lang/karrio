@@ -96,7 +96,7 @@ export const ActionModalEditor = ({
       >
         <div className="form-floating-header p-4">
           <span className="has-text-weight-bold is-size-6">
-            {header || `Edit action`}
+            {header || `Aktion bearbeiten`}
           </span>
         </div>
         <div className="p-3 my-4"></div>
@@ -106,7 +106,7 @@ export const ActionModalEditor = ({
             {/* action type */}
             <SelectField
               name="action_type"
-              label="Trigger type"
+              label="Auslösertyp"
               className="is-small is-fullwidth"
               fieldClass="column is-3 mb-0 px-1 py-2"
               value={action?.action_type || ""}
@@ -146,7 +146,7 @@ export const ActionModalEditor = ({
               name="description"
               value={action.description || ""}
               onChange={handleChange}
-              placeholder="Action description"
+              placeholder="Beschreibung der Aktion"
               className="is-small"
             />
 
@@ -168,7 +168,7 @@ export const ActionModalEditor = ({
 
                 <InputField
                   name="endpoint"
-                  label="Endpoint"
+                  label="Endpunkt"
                   className="is-fullwidth is-small"
                   wrapperClass="px-1 py-2"
                   fieldClass="column mb-0 p-0"
@@ -190,7 +190,7 @@ export const ActionModalEditor = ({
                 {/* method */}
                 <SelectField
                   name="method"
-                  label="HTTP method"
+                  label="HTTP-Methode"
                   className="is-small is-fullwidth"
                   wrapperClass="px-0 py-2"
                   fieldClass="column is-3 mb-0 p-0"
@@ -210,7 +210,7 @@ export const ActionModalEditor = ({
                 {/* content_type */}
                 <SelectField
                   name="content_type"
-                  label="Content type"
+                  label="Inhaltsart"
                   className="is-small is-fullwidth"
                   fieldClass="column is-3 mb-0 px-0 py-2"
                   value={action?.content_type || ""}
@@ -228,7 +228,7 @@ export const ActionModalEditor = ({
 
                 {/* header_template */}
                 <div className="column mb-0 p-0 control">
-                  <label className="label is-size-7">Header template</label>
+                  <label className="label is-size-7">Header-Vorlage</label>
                   <div className="card is-radiusless">
                     {/* @ts-ignore */}
                     <CodeMirror
@@ -245,7 +245,7 @@ export const ActionModalEditor = ({
                 {/* parameters_type */}
                 <SelectField
                   name="parameters_type"
-                  label="Parameters type"
+                  label="Parametertyp"
                   className="is-small is-fullwidth"
                   fieldClass="column is-3 mb-0 px-0 py-2"
                   value={action?.parameters_type || ""}
@@ -263,7 +263,7 @@ export const ActionModalEditor = ({
 
                 {/* parameters_template */}
                 <div className="column mb-0 p-0 control">
-                  <label className="label is-size-7">Parameters template</label>
+                  <label className="label is-size-7">Parametervorlage</label>
                   <div className="card is-radiusless">
                     {/* @ts-ignore */}
                     <CodeMirror
@@ -285,7 +285,7 @@ export const ActionModalEditor = ({
                 {/* content_type */}
                 <SelectField
                   name="content_type"
-                  label="Content type"
+                  label="Inhaltsart"
                   className="is-small is-fullwidth"
                   fieldClass="column is-3 mb-0 px-0 py-2"
                   value={action?.content_type || ""}
@@ -303,7 +303,7 @@ export const ActionModalEditor = ({
 
                 {/* parameters_template */}
                 <div className="column mb-0 p-0 control">
-                  <label className="label is-size-7">Parameters template</label>
+                  <label className="label is-size-7">Parametervorlage</label>
                   <div className="card is-radiusless">
                     {/* @ts-ignore */}
                     <CodeMirror
@@ -324,7 +324,7 @@ export const ActionModalEditor = ({
               <div className="column mb-0 p-0">
                 {/* parameters_template */}
                 <div className="column mb-0 p-0 control">
-                  <label className="label is-size-7">Data template</label>
+                  <label className="label is-size-7">Datenvorlage</label>
                   <div className="card is-radiusless">
                     {/* @ts-ignore */}
                     <CodeMirror
@@ -348,14 +348,14 @@ export const ActionModalEditor = ({
                 type="button"
                 onClick={close}
               >
-                <span>Cancel</span>
+                <span>Abbrechen</span>
               </button>
               <button
                 className="button is-primary m-1 is-small"
                 disabled={isEqual(defaultValue, action)}
                 type="submit"
               >
-                <span>Save</span>
+                <span>Speichern</span>
               </button>
             </div>
           </>

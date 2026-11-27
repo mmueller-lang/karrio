@@ -80,12 +80,12 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
         <div className="py-5"></div>
         <p className="panel-heading is-flex is-justify-content-space-between p-2 has-background-light"
           style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 2 }}>
-          <button className="button is-small is-default" onClick={handleClear}>Clear</button>
-          <span className="is-size-6 has-text-weight-semibold p-1">Filters</span>
+          <button className="button is-small is-default" onClick={handleClear}>Leeren</button>
+          <span className="is-size-6 has-text-weight-semibold p-1">Filter</span>
           <button
             className={"button is-small is-info" + (query.isFetching ? " is-loading" : "")}
             disabled={query.isFetching}
-            onClick={handleApply}>Done</button>
+            onClick={handleApply}>Fertig</button>
         </p>
 
         {!isReady && <Spinner className="my-0 p-4 has-text-centered" />}
@@ -96,7 +96,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.date_before) || !isNone(filters?.date_after)} onChange={handleChange} name="hasDate" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Date</span>
+              <span>Datum</span>
             </CheckBoxField>
 
             {(!isNone(filters?.date_before) || !isNone(filters?.date_after)) && <div className="column is-12 px-2 has-background-light">
@@ -138,7 +138,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.entity_id)} onChange={handleChange} name="hasEntityId" value="entity_id" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Related Object ID</span>
+              <span>ID des zugehörigen Objekts</span>
             </CheckBoxField>
 
             {!isNone(filters?.entity_id) && <div className="column is-12 px-2 has-background-light">
@@ -149,7 +149,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: shp_123456"
+                placeholder="z. B.: shp_123456"
               />
             </div>}
 
@@ -159,7 +159,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.type)} onChange={handleChange} name="hasType" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Event Type</span>
+              <span>Ereignistyp</span>
             </CheckBoxField>
 
             {!isNone(filters?.type) && <div className="column is-12 px-2 has-background-light">

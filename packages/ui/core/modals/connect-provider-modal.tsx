@@ -206,7 +206,7 @@ export const ConnectProviderModal = ({
       }
       notify({
         type: NotificationType.success,
-        message: `carrier connection ${isNew ? "registered" : "updated"} successfully`,
+        message: `Paketdienst-Verbindung erfolgreich ${isNew ? "registered" : "updated"}`,
       });
       setTimeout(() => close(), 500);
       operation.onConfirm && operation.onConfirm();
@@ -236,7 +236,7 @@ export const ConnectProviderModal = ({
           >
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                Edit carrier account
+                Paketdienst-Konto bearbeiten
               </span>
             </div>
             <div className="p-3 my-4"></div>
@@ -249,7 +249,7 @@ export const ConnectProviderModal = ({
               className="is-fullwidth"
               required
             >
-              <option value="none">Select Carrier</option>
+              <option value="none">Paketdienst auswählen</option>
 
               {carriers &&
                 Object.keys(carriers)
@@ -261,7 +261,7 @@ export const ConnectProviderModal = ({
                     </option>
                   ))}
 
-              <optgroup label="Shipping carriers">
+              <optgroup label="Paketdienste">
                 {carriers &&
                   Object.keys(carriers)
                     .sort()
@@ -279,7 +279,7 @@ export const ConnectProviderModal = ({
                 {/* Integration status */}
                 <div className="mt-2 mb-0">
                   <p className="flex items-center gap-2 is-size-7 has-text-weight-bold has-text-grey">
-                    Integration status: <IntegrationStatusBadge status={integration_status?.[carrier_name as any] || 'in-development'} showPrefix={false} />
+                    Integrationsstatus: <IntegrationStatusBadge status={integration_status?.[carrier_name as any] || 'in-development'} showPrefix={false} />
                   </p>
                 </div>
 
@@ -287,7 +287,7 @@ export const ConnectProviderModal = ({
 
                 {field("display_name") && (
                   <InputField
-                    label="Display Name"
+                    label="Anzeigename"
                     name="display_name"
                     value={payload.credentials?.display_name}
                     onChange={handleNestedChange("credentials")}
@@ -314,7 +314,7 @@ export const ConnectProviderModal = ({
                 )}
 
                 <InputField
-                  label="Carrier Id"
+                  label="Paketdienst-ID"
                   name="carrier_id"
                   value={payload.carrier_id}
                   wrapperClass="pt-2"
@@ -323,7 +323,7 @@ export const ConnectProviderModal = ({
                   required={true}
                 >
                   <p className="help">
-                    friendly-tag. e.g:{" "}
+                    Kurzname, z. B.:{" "}
                     <strong>dhl-express-us, ups-ca-test...</strong>
                   </p>
                 </InputField>
@@ -392,7 +392,7 @@ export const ConnectProviderModal = ({
 
                 {field("account_country_code") && (
                   <CountryInput
-                    label="Account Country Code"
+                    label="Ländercode des Kontos"
                     onValueChange={(_) =>
                       directChange("credentials")({
                         ...payload.credentials,
@@ -415,7 +415,7 @@ export const ConnectProviderModal = ({
                       >
                         <div className="is-flex is-justify-content-space-between is-clickable px-0 mb-2">
                           <h2 className="title is-6 my-3">
-                            Connection Config
+                            Verbindungskonfiguration
                           </h2>
                           <span className="icon is-small m-2 mt-3">
                             <i className="fas fa-chevron-down"></i>
@@ -497,7 +497,7 @@ export const ConnectProviderModal = ({
                               value={payload.config?.brand_color || ""}
                               type="color"
                               name="brand_color"
-                              label="Brand color"
+                              label="Markenfarbe"
                               onChange={handleNestedChange("config")}
                               wrapperClass="column is-6 pt-1"
                               fieldClass="mb-0"
@@ -511,7 +511,7 @@ export const ConnectProviderModal = ({
                               value={payload.config?.text_color || ""}
                               type="color"
                               name="text_color"
-                              label="Text color"
+                              label="Textfarbe"
                               onChange={handleNestedChange("config")}
                               wrapperClass="column is-6 pt-1"
                               fieldClass="mb-0"
@@ -524,7 +524,7 @@ export const ConnectProviderModal = ({
                             <SelectField
                               defaultValue={payload.config?.shipping_services}
                               name="shipping_services"
-                              label="Preferred shipping services"
+                              label="Bevorzugte Versandarten"
                               className="is-small is-multiple is-fullwidth"
                               wrapperClass="column is-12 pt-1"
                               fieldClass="mb-0"
@@ -547,7 +547,7 @@ export const ConnectProviderModal = ({
                             <SelectField
                               defaultValue={payload.config?.shipping_options}
                               name="shipping_options"
-                              label={`Enable carrier specific shipping options`}
+                              label={`Paketdienst-spezifische Versandoptionen aktivieren`}
                               className="is-small is-multiple is-fullwidth"
                               wrapperClass="column is-12 pt-1"
                               fieldClass="mb-0"
@@ -583,7 +583,7 @@ export const ConnectProviderModal = ({
                     {({ isEditing, editMetadata }) => (
                       <>
                         <div className="is-flex is-justify-content-space-between">
-                          <h2 className="title is-6 my-3">Metadata</h2>
+                          <h2 className="title is-6 my-3">Metadaten</h2>
 
                           <button
                             type="button"
@@ -594,7 +594,7 @@ export const ConnectProviderModal = ({
                             <span className="icon is-small">
                               <i className="fas fa-pen"></i>
                             </span>
-                            <span>Edit metadata</span>
+                            <span>Metadaten bearbeiten</span>
                           </button>
                         </div>
 
@@ -611,7 +611,7 @@ export const ConnectProviderModal = ({
                     onClick={close}
                     disabled={loading}
                   >
-                    <span>Cancel</span>
+                    <span>Abbrechen</span>
                   </button>
                   <button
                     className={`button is-primary ${loading ? "is-loading" : ""} m-1 is-small`}
@@ -621,7 +621,7 @@ export const ConnectProviderModal = ({
                     }
                     type="submit"
                   >
-                    <span>Submit</span>
+                    <span>Absenden</span>
                   </button>
                 </div>
               </>

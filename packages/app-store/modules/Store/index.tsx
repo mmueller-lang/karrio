@@ -166,16 +166,16 @@ export default function AppStorePage(pageProps: any) {
                 });
               }
             } catch (error) {
-              console.error(`Failed to load manifest for app ${appId}:`, error);
+              console.error(`Manifest für App ${appId} konnte nicht geladen werden:`, error);
             }
           }
 
           setPhysicalApps(apps);
         } catch (error) {
-          console.error('Failed to load physical apps:', error);
+          console.error('Physische Apps konnten nicht geladen werden:', error);
           toast({
-            title: "Error loading apps",
-            description: "Failed to load app store data",
+            title: "Fehler beim Laden der Apps",
+            description: "App-Store-Daten konnten nicht geladen werden",
             variant: "destructive",
           });
         } finally {
@@ -193,8 +193,8 @@ export default function AppStorePage(pageProps: any) {
       // Check if already installed
       if (app.isInstalled) {
         toast({
-          title: "App already installed",
-          description: `${app.manifest.name} is already installed in your workspace`,
+          title: "App bereits installiert",
+          description: `${app.manifest.name} ist in Ihrem Arbeitsbereich bereits installiert`,
           variant: "default",
         });
         return;
@@ -223,22 +223,22 @@ export default function AppStorePage(pageProps: any) {
         if (result.install_app?.errors?.length) {
           const error = result.install_app.errors[0];
           toast({
-            title: "Error installing app",
+            title: "Fehler beim Installieren der App",
             description: error.messages?.join(", "),
             variant: "destructive",
           });
         } else {
           toast({
-            title: "App installed successfully",
-            description: `${appToInstall.manifest.name} has been installed to your workspace`,
+            title: "App erfolgreich installiert",
+            description: `${appToInstall.manifest.name} wurde in Ihrem Arbeitsbereich installiert`,
           });
           // Force refetch of installed apps to get updated data
           await installed.query.refetch();
         }
       } catch (error: any) {
         toast({
-          title: "Error installing app",
-          description: error.message || "An unexpected error occurred",
+          title: "Fehler beim Installieren der App",
+          description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
           variant: "destructive",
         });
       } finally {
@@ -273,22 +273,22 @@ export default function AppStorePage(pageProps: any) {
         if (result.uninstall_app?.errors?.length) {
           const error = result.uninstall_app.errors[0];
           toast({
-            title: "Error uninstalling app",
+            title: "Fehler beim Deinstallieren der App",
             description: error.messages?.join(", "),
             variant: "destructive",
           });
         } else {
           toast({
-            title: "App uninstalled successfully",
-            description: `${appToUninstall.manifest.name} has been uninstalled from your workspace`,
+            title: "App erfolgreich deinstalliert",
+            description: `${appToUninstall.manifest.name} wurde aus Ihrem Arbeitsbereich deinstalliert`,
           });
           // Force refetch of installed apps to get updated data
           await installed.query.refetch();
         }
       } catch (error: any) {
         toast({
-          title: "Error uninstalling app",
-          description: error.message || "An unexpected error occurred",
+          title: "Fehler beim Deinstallieren der App",
+          description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
           variant: "destructive",
         });
       } finally {
@@ -310,8 +310,8 @@ export default function AppStorePage(pageProps: any) {
     const handleLaunchApp = (app: PhysicalApp) => {
       if (!app.manifest.ui?.viewports?.includes('dashboard')) {
         toast({
-          title: "App not available",
-          description: "This app doesn't support dashboard view",
+          title: "App nicht verfügbar",
+          description: "Diese App unterstützt keine Übersichtsansicht",
           variant: "destructive",
         });
         return;
@@ -324,8 +324,8 @@ export default function AppStorePage(pageProps: any) {
         setShowAppSheet(true);
       } else {
         toast({
-          title: "App not installed",
-          description: "Please install the app first to launch it",
+          title: "App nicht installiert",
+          description: "Bitte die App zuerst installieren, um sie zu starten",
           variant: "destructive",
         });
       }
@@ -351,7 +351,7 @@ export default function AppStorePage(pageProps: any) {
                 {app.manifest.name}
               </CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                {app.manifest.developer?.name || 'Unknown Developer'}
+                {app.manifest.developer?.name || 'Unbekannter Entwickler'}
               </CardDescription>
             </div>
           </div>
@@ -378,7 +378,7 @@ export default function AppStorePage(pageProps: any) {
                   onClick={() => handleInstallApp(app.id)}
                 >
                   <Plus className="w-4 h-4 mr-2" />
-                  Install
+                  Installieren
                 </Button>
               </>
             )}
@@ -391,7 +391,7 @@ export default function AppStorePage(pageProps: any) {
                   onClick={() => handleConfigureApp(app)}
                 >
                   <Settings className="w-4 h-4 mr-2" />
-                  Configure
+                  Konfigurieren
                 </Button>
                 <Button
                   size="sm"
@@ -400,7 +400,7 @@ export default function AppStorePage(pageProps: any) {
                   onClick={() => handleUninstallApp(app)}
                 >
                   <Trash2 className="w-4 h-4 mr-2" />
-                  Uninstall
+                  Deinstallieren
                 </Button>
               </>
             )}
@@ -414,12 +414,12 @@ export default function AppStorePage(pageProps: any) {
         {/* Header */}
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
           <div className="title is-4">
-            <span>App store</span>
+            <span>App Store</span>
             <span className="tag is-warning is-size-7 has-text-weight-bold mx-2">
-              PREVIEW
+              VORSCHAU
             </span>
             <p className="text-sm text-muted-foreground pt-4">
-              Discover and install apps to extend your Karrio experience
+              Apps entdecken und installieren, um Karrio zu erweitern
             </p>
           </div>
         </header>
@@ -428,8 +428,8 @@ export default function AppStorePage(pageProps: any) {
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-6">
-              <TabsTrigger value="all">All Apps</TabsTrigger>
-              <TabsTrigger value="installed">Installed ({installedApps.length})</TabsTrigger>
+              <TabsTrigger value="all">Alle Apps</TabsTrigger>
+              <TabsTrigger value="installed">Installiert ({installedApps.length})</TabsTrigger>
             </TabsList>
 
             <TabsContent value="all" className="mt-0">
@@ -439,7 +439,7 @@ export default function AppStorePage(pageProps: any) {
                     {physicalApps.map((app) => renderAppCard(app, 'all'))}
                     {physicalApps.length === 0 && (
                       <div className="col-span-full text-center py-12 text-muted-foreground">
-                        No apps available in the store
+                        Keine Apps im Store verfügbar
                       </div>
                     )}
                   </div>
@@ -457,15 +457,15 @@ export default function AppStorePage(pageProps: any) {
                         <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
                           <Plus className="w-8 h-8 text-slate-400" />
                         </div>
-                        <h3 className="text-lg font-medium text-slate-900 mb-2">No apps installed</h3>
+                        <h3 className="text-lg font-medium text-slate-900 mb-2">Keine Apps installiert</h3>
                         <p className="text-sm text-slate-500 mb-4">
-                          Install apps from the "All Apps" tab to get started
+                          Zum Start Apps im Tab „Alle Apps“ installieren
                         </p>
                         <Button
                           variant="outline"
                           onClick={() => setActiveTab("all")}
                         >
-                          Browse Apps
+                          Apps durchsuchen
                         </Button>
                       </div>
                     )}
@@ -534,10 +534,10 @@ export default function AppStorePage(pageProps: any) {
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
                   <Shield className="h-5 w-5 text-blue-600" />
-                  Install {appToInstall?.manifest.name}
+                  Installieren {appToInstall?.manifest.name}
                 </DialogTitle>
                 <DialogDescription id="install-dialog-description">
-                  Review the permissions this app requires to function properly in your workspace.
+                  Berechtigungen prüfen, die diese App für den Betrieb in Ihrem Arbeitsbereich benötigt.
                 </DialogDescription>
               </DialogHeader>
 
@@ -551,7 +551,7 @@ export default function AppStorePage(pageProps: any) {
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-sm">{appToInstall.manifest.name}</h4>
                       <p className="text-xs text-muted-foreground">
-                        by {appToInstall.manifest.developer?.name || 'Unknown Developer'}
+                        by {appToInstall.manifest.developer?.name || 'Unbekannter Entwickler'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                         {appToInstall.manifest.description}
@@ -563,14 +563,14 @@ export default function AppStorePage(pageProps: any) {
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="h-4 w-4 text-amber-500" />
-                      <h4 className="font-medium text-sm">Required Permissions</h4>
+                      <h4 className="font-medium text-sm">Erforderliche Berechtigungen</h4>
                     </div>
 
                     {/* Access Scopes */}
                     {appToInstall.manifest.oauth?.scopes && appToInstall.manifest.oauth.scopes.length > 0 && (
                       <div className="space-y-2">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                          API Access Scopes
+                          API-Zugriffsbereiche
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {appToInstall.manifest.oauth.scopes.map((scope: string) => (
@@ -586,7 +586,7 @@ export default function AppStorePage(pageProps: any) {
                     {appToInstall.manifest.features && appToInstall.manifest.features.length > 0 && (
                       <div className="space-y-2">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                          Features Access
+                          Funktionszugriff
                         </p>
                         <div className="space-y-1">
                           {appToInstall.manifest.features.map((feature: string) => (
@@ -603,7 +603,7 @@ export default function AppStorePage(pageProps: any) {
                     {appToInstall.manifest.webhooks?.events && appToInstall.manifest.webhooks.events.length > 0 && (
                       <div className="space-y-2">
                         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                          Event Subscriptions
+                          Ereignis-Abonnements
                         </p>
                         <div className="space-y-1">
                           {appToInstall.manifest.webhooks.events.map((event: string) => (
@@ -621,8 +621,7 @@ export default function AppStorePage(pageProps: any) {
                   <Alert>
                     <Info className="h-4 w-4" />
                     <AlertDescription className="text-xs">
-                      This app will have access to the specified data and features in your workspace.
-                      You can review and modify these permissions in your app settings after installation.
+                      Diese App erhält Zugriff auf die angegebenen Daten und Funktionen in Ihrem Arbeitsbereich. Die Berechtigungen können nach der Installation in den App-Einstellungen geprüft und geändert werden.
                     </AlertDescription>
                   </Alert>
                 </div>
@@ -630,11 +629,11 @@ export default function AppStorePage(pageProps: any) {
 
               <DialogFooter className="gap-2">
                 <Button variant="outline" onClick={cancelInstallApp}>
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button onClick={confirmInstallApp} disabled={!appToInstall}>
                   <Shield className="w-4 h-4 mr-2" />
-                  Install App
+                  App installieren
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -646,10 +645,10 @@ export default function AppStorePage(pageProps: any) {
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
                   <AlertTriangle className="h-5 w-5 text-red-600" />
-                  Uninstall {appToUninstall?.manifest.name}
+                  Deinstallieren {appToUninstall?.manifest.name}
                 </DialogTitle>
                 <DialogDescription id="uninstall-dialog-description">
-                  Are you sure you want to uninstall this app? This action cannot be undone.
+                  Diese App wirklich deinstallieren? Dies kann nicht rückgängig gemacht werden.
                 </DialogDescription>
               </DialogHeader>
 
@@ -663,7 +662,7 @@ export default function AppStorePage(pageProps: any) {
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-sm">{appToUninstall.manifest.name}</h4>
                       <p className="text-xs text-muted-foreground">
-                        by {appToUninstall.manifest.developer?.name || 'Unknown Developer'}
+                        by {appToUninstall.manifest.developer?.name || 'Unbekannter Entwickler'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                         {appToUninstall.manifest.description}
@@ -674,14 +673,14 @@ export default function AppStorePage(pageProps: any) {
                   {/* Warning */}
                   <Alert variant="destructive">
                     <AlertTriangle className="h-4 w-4" />
-                    <AlertTitle>Warning</AlertTitle>
+                    <AlertTitle>Warnung</AlertTitle>
                     <AlertDescription className="text-sm">
-                      Uninstalling this app will:
+                      Das Deinstallieren dieser App wird:
                       <ul className="list-disc list-inside mt-2 space-y-1">
-                        <li>Remove all app configuration and settings</li>
-                        <li>Revoke API access permissions</li>
-                        <li>Stop all active integrations and webhooks</li>
-                        <li>Remove the app from your workspace permanently</li>
+                        <li>Gesamte App-Konfiguration und alle Einstellungen entfernen</li>
+                        <li>API-Zugriffsberechtigungen widerrufen</li>
+                        <li>Alle aktiven Integrationen und Webhooks beenden</li>
+                        <li>App dauerhaft aus dem Arbeitsbereich entfernen</li>
                       </ul>
                     </AlertDescription>
                   </Alert>
@@ -691,9 +690,9 @@ export default function AppStorePage(pageProps: any) {
                     <div className="flex items-start gap-2">
                       <Info className="h-4 w-4 text-amber-600 mt-0.5" />
                       <div>
-                        <p className="text-sm font-medium text-amber-800">Data Retention</p>
+                        <p className="text-sm font-medium text-amber-800">Datenaufbewahrung</p>
                         <p className="text-xs text-amber-700 mt-1">
-                          Your Karrio data will remain intact. Only app-specific configurations and integrations will be removed.
+                          Ihre Karrio-Daten bleiben erhalten. Nur App-spezifische Konfigurationen und Integrationen werden entfernt.
                         </p>
                       </div>
                     </div>
@@ -703,11 +702,11 @@ export default function AppStorePage(pageProps: any) {
 
               <DialogFooter className="gap-2">
                 <Button variant="outline" onClick={cancelUninstallApp}>
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button variant="destructive" onClick={confirmUninstallApp} disabled={!appToUninstall}>
                   <Trash2 className="w-4 h-4 mr-2" />
-                  Uninstall App
+                  App deinstallieren
                 </Button>
               </DialogFooter>
             </DialogContent>

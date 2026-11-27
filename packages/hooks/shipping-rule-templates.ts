@@ -12,7 +12,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "cheapest-option",
     name: "Always Choose Cheapest",
-    description: "Automatically select the lowest cost shipping option for all orders",
+    description: "Für alle Bestellungen automatisch die günstigste Versandoption wählen",
     icon: "💰",
     conditions: {},
     actions: {
@@ -25,7 +25,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "fastest-option",
     name: "Always Choose Fastest",
-    description: "Automatically select the fastest shipping option for all orders",
+    description: "Für alle Bestellungen automatisch die schnellste Versandoption wählen",
     icon: "⚡",
     conditions: {},
     actions: {
@@ -38,7 +38,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "domestic-free-shipping",
     name: "Free Domestic Shipping",
-    description: "Free shipping for domestic orders over a certain weight/value threshold",
+    description: "Kostenloser Versand für Inlandsbestellungen ab einem bestimmten Gewicht/Wert",
     icon: "🏠",
     conditions: {
       destination: {
@@ -61,7 +61,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "international-express",
     name: "International Express Only",
-    description: "Use express shipping for all international orders",
+    description: "Expressversand für alle internationalen Bestellungen verwenden",
     icon: "🌍",
     conditions: {
       destination: {
@@ -79,7 +79,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "heavy-freight",
     name: "Heavy Item Freight",
-    description: "Use freight shipping for heavy items over 100 lbs",
+    description: "Frachtversand für schwere Artikel über 100 lbs verwenden",
     icon: "📦",
     conditions: {
       weight: {
@@ -98,7 +98,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "local-delivery",
     name: "Local Same-Day Delivery",
-    description: "Prefer local delivery services for nearby areas",
+    description: "Lokale Zustelldienste für nahe Gebiete bevorzugen",
     icon: "🚚",
     conditions: {
       destination: {
@@ -119,7 +119,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "block-po-box",
     name: "Block PO Box Shipping",
-    description: "Prevent shipping to PO Box addresses for certain carriers",
+    description: "Versand an Postfachadressen bei bestimmten Paketdiensten verhindern",
     icon: "🚫",
     conditions: {
       address_type: {
@@ -134,7 +134,7 @@ export const PREDEFINED_SHIPPING_RULE_TEMPLATES: ShippingRuleTemplate[] = [
   {
     slug: "carrier-preference",
     name: "Preferred Carrier",
-    description: "Always prefer a specific carrier when available",
+    description: "Bestimmten Paketdienst immer bevorzugen, wenn verfügbar",
     icon: "⭐",
     conditions: {},
     actions: {

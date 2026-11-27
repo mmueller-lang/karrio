@@ -42,12 +42,12 @@ export const SubscriptionManagement= (): JSX.Element =>  {
     <div className="columns py-6">
 
       <div className="column is-4">
-        <p className="subtitle is-6 py-1">Subscription</p>
+        <p className="subtitle is-6 py-1">Abonnement</p>
       </div>
 
       <div className="column is-6">
         <div className="field">
-          <label className="label">Level</label>
+          <label className="label">Stufe</label>
           <p className="is-size-6 has-text-weight-semibold" style={{ maxWidth: "60%" }}>{subscription?.subscription_type}</p>
         </div>
 
@@ -57,13 +57,13 @@ export const SubscriptionManagement= (): JSX.Element =>  {
         </div>
 
         <div className="field">
-          <label className="label">Period End</label>
+          <label className="label">Laufzeitende</label>
           <p className="is-size-6 has-text-weight-semibold" style={{ maxWidth: "60%" }}>{subscription?.period_end}</p>
         </div>
 
         {subscription?.is_owner &&
           <button className="button is-primary mt-4" disabled={loading} onClick={openPortal}>
-            <span>Open Customer Portal</span>
+            <span>Kundenportal öffnen</span>
           </button>}
       </div>
 

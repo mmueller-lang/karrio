@@ -628,7 +628,7 @@ export function useLabelDataMutation(id: string, initialData?: ShipmentType) {
         } as any);
         notifier.notify({
           type: NotificationType.success,
-          message: "Label successfully purchased!",
+          message: "Etikett erfolgreich gekauft!",
         });
 
         !!action.redirect && router.push(p`${basePath}/shipments/${id}`);
@@ -658,7 +658,7 @@ export function useLabelDataMutation(id: string, initialData?: ShipmentType) {
         if (action.notify) {
           notifier.notify({
             type: NotificationType.success,
-            message: "Draft successfully saved!",
+            message: "Entwurf erfolgreich gespeichert!",
           });
         }
         if (!!action.redirect) {

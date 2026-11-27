@@ -157,7 +157,7 @@ export const ParcelForm = ({
           defaultChecked={parcel.is_document}
           fieldClass="column mb-0 is-12 px-1 py-2"
         >
-          <span>Document Only</span>
+          <span>Nur Dokumente</span>
         </CheckBoxField>
       </div>
 
@@ -168,13 +168,13 @@ export const ParcelForm = ({
         className="is-small is-fullwidth"
         required
       >
-        <optgroup label="New">
-          <option value="custom">Custom Measurements</option>
-          <option value="preset">Carrier Parcel Presets</option>
+        <optgroup label="Neu">
+          <option value="custom">Eigene Maße</option>
+          <option value="preset">Paketvorlagen des Paketdienstes</option>
         </optgroup>
         {!isNone(shipment) &&
           (query.data?.parcels.edges || []).length > 0 && (
-            <optgroup label="Load your custom parcel template">
+            <optgroup label="Eigene Paketvorlage laden">
               {(query.data?.parcels.edges || []).map(
                 ({ node: template }) => (
                   <option key={template.id} value={template.id}>
@@ -196,7 +196,7 @@ export const ParcelForm = ({
             className="is-small is-fullwidth is-capitalized"
             required
           >
-            <option value="">Select a Carrier Provided Parcel</option>
+            <option value="">Paket des Paketdienstes auswählen</option>
 
             {Object.entries(package_presets || {}).map(([key, value]) => (
               <optgroup key={key} label={formatRef(key)}>
@@ -220,7 +220,7 @@ export const ParcelForm = ({
       {/* Use conditional rendering instead of display: none to prevent form validation issues */}
       {parcel_type === "custom" && (
         <div>
-          <h6 className="is-size-7 my-2 has-text-weight-semibold">Dimensions</h6>
+          <h6 className="is-size-7 my-2 has-text-weight-semibold">Maße</h6>
 
           <div className="columns mb-0 px-2">
             <SelectField
@@ -314,7 +314,7 @@ export const ParcelForm = ({
         </div>
       )}
 
-      <h6 className="is-size-7 my-2 has-text-weight-semibold">Weight</h6>
+      <h6 className="is-size-7 my-2 has-text-weight-semibold">Gewicht</h6>
 
       <div className="columns mb-0 px-2">
         <InputField
@@ -356,7 +356,7 @@ export const ParcelForm = ({
         value={parcel.description || ""}
         className="is-small"
         fieldClass="mb-4 py-2"
-        placeholder="Content type description"
+        placeholder="Beschreibung der Inhaltsart"
         rows={2}
       />
 

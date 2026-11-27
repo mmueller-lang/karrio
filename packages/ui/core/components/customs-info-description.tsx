@@ -37,7 +37,7 @@ export const CustomsInfoDescription = ({
           ""
         ) : (
           <span>
-            Invoice Number: <strong>{customs.invoice}</strong>
+            Rechnungsnummer: <strong>{customs.invoice}</strong>
           </span>
         )}
       </p>
@@ -46,7 +46,7 @@ export const CustomsInfoDescription = ({
           ""
         ) : (
           <span>
-            Invoice Date: <strong>{customs.invoice_date}</strong>
+            Rechnungsdatum: <strong>{customs.invoice_date}</strong>
           </span>
         )}
       </p>
@@ -55,7 +55,7 @@ export const CustomsInfoDescription = ({
           ""
         ) : (
           <span>
-            {customs?.certify && `Certified and `}Signed By{" "}
+            {customs?.certify && `Bestätigt und `}Unterzeichnet von{" "}
             <strong>{customs.signer}</strong>
           </span>
         )}
@@ -65,7 +65,7 @@ export const CustomsInfoDescription = ({
           ""
         ) : (
           <span>
-            <strong>Content:</strong> {customs.content_description}
+            <strong>Inhalt:</strong> {customs.content_description}
           </span>
         )}
       </p>
@@ -74,7 +74,7 @@ export const CustomsInfoDescription = ({
       {Object.values((customs.duty as object) || {}).length > 0 && (
         <div className="is-6 is-size-6 py-1">
           <p className="is-title is-size-7 my-2 has-text-weight-semibold">
-            DUTIES
+            ZOLLABGABEN
           </p>
 
           {Object.entries(customs.duty || {}).map(

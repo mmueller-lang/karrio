@@ -176,9 +176,9 @@ export function ServiceRateEditorDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Service Rate</DialogTitle>
+          <DialogTitle>Versandart-Tarif bearbeiten</DialogTitle>
           <DialogDescription>
-            Update rate details for this service-zone-weight combination
+            Tarifdetails für diese Kombination aus Versandart, Zone und Gewicht aktualisieren
           </DialogDescription>
         </DialogHeader>
 
@@ -187,7 +187,7 @@ export function ServiceRateEditorDialog({
             {/* Read-only context fields */}
             <div className="grid grid-cols-1 gap-3 p-3 bg-muted/50 rounded-lg">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground w-20">Service:</span>
+                <span className="text-xs font-medium text-muted-foreground w-20">Versandart:</span>
                 <span className="text-sm font-medium text-foreground">{serviceName}</span>
               </div>
               <div className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export function ServiceRateEditorDialog({
                 <span className="text-sm font-medium text-foreground">{zoneName}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground w-20">Weight:</span>
+                <span className="text-xs font-medium text-muted-foreground w-20">Gewicht:</span>
                 <span className="text-sm font-medium text-foreground">{weightLabel}</span>
               </div>
             </div>
@@ -203,7 +203,7 @@ export function ServiceRateEditorDialog({
             {/* Rate + Transit */}
             <div className="grid grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <Label className="text-xs">Base Rate</Label>
+                <Label className="text-xs">Grundtarif</Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -215,7 +215,7 @@ export function ServiceRateEditorDialog({
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Transit Days</Label>
+                <Label className="text-xs">Laufzeit (Tage)</Label>
                 <Input
                   type="number"
                   min={0}
@@ -227,7 +227,7 @@ export function ServiceRateEditorDialog({
                 />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs">Transit Time (hours)</Label>
+                <Label className="text-xs">Laufzeit (Stunden)</Label>
                 <Input
                   type="number"
                   min={0}
@@ -243,17 +243,17 @@ export function ServiceRateEditorDialog({
             {/* Per-Plan Custom Margin + Exclusion table */}
             {planMarkups.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-xs font-medium">Plans</Label>
+                <Label className="text-xs font-medium">Pläne</Label>
                 <p className="text-[11px] text-muted-foreground">
-                  Set a custom margin per plan that overrides the standard tier margin for this weight bucket.
+                  Individuelle Marge pro Plan festlegen, die die Standardmarge der Stufe für diesen Gewichtsbereich überschreibt.
                 </p>
                 <div className="border border-border rounded-md overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-muted/50 text-xs text-muted-foreground">
                         <th className="text-left px-3 py-1.5 font-medium">Plan</th>
-                        <th className="text-left px-3 py-1.5 font-medium w-36">Custom Margin</th>
-                        <th className="text-center px-3 py-1.5 font-medium w-16">Exclude</th>
+                        <th className="text-left px-3 py-1.5 font-medium w-36">Individuelle Marge</th>
+                        <th className="text-center px-3 py-1.5 font-medium w-16">Ausschließen</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -296,7 +296,7 @@ export function ServiceRateEditorDialog({
                                     [markup.id]: prev[markup.id] === "PERCENTAGE" ? "AMOUNT" : "PERCENTAGE",
                                   }))
                                 }
-                                title={planCostTypes[markup.id] === "PERCENTAGE" ? "Percentage" : "Fixed amount"}
+                                title={planCostTypes[markup.id] === "PERCENTAGE" ? "Prozentsatz" : "Fester Betrag"}
                               >
                                 {planCostTypes[markup.id] === "PERCENTAGE" ? "%" : "$"}
                               </button>
@@ -321,9 +321,9 @@ export function ServiceRateEditorDialog({
             {/* Excluded Markups (non-plan markups only) */}
             {nonPlanMarkups.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-xs font-medium">Excluded Markups</Label>
+                <Label className="text-xs font-medium">Ausgeschlossene Aufschläge</Label>
                 <p className="text-[11px] text-muted-foreground">
-                  Checked markups will NOT apply to this specific rate
+                  Markierte Aufschläge gelten NICHT für diesen Tarif
                 </p>
                 <div className="space-y-1.5 max-h-32 overflow-y-auto">
                   {nonPlanMarkups.map((markup) => (
@@ -352,9 +352,9 @@ export function ServiceRateEditorDialog({
             {/* Excluded Surcharges */}
             {activeSurcharges.length > 0 && (
               <div className="space-y-2">
-                <Label className="text-xs font-medium">Excluded Surcharges</Label>
+                <Label className="text-xs font-medium">Ausgeschlossene Zuschläge</Label>
                 <p className="text-[11px] text-muted-foreground">
-                  Checked surcharges will NOT apply to this specific rate
+                  Markierte Zuschläge gelten NICHT für diesen Tarif
                 </p>
                 <div className="space-y-1.5 max-h-32 overflow-y-auto">
                   {activeSurcharges.map((surcharge) => (
@@ -387,10 +387,10 @@ export function ServiceRateEditorDialog({
             size="sm"
             onClick={() => onOpenChange(false)}
           >
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" size="sm" form="service-rate-form">
-            Save
+            Speichern
           </Button>
         </DialogFooter>
       </DialogContent>

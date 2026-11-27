@@ -89,7 +89,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
     if (!workflow.name?.trim()) {
       notifier.notify({
         type: "error" as NotificationType,
-        message: "Workflow name is required"
+        message: "Workflow-Name ist erforderlich"
       });
       return;
     }
@@ -98,7 +98,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
       await mutation.save();
       onSave();
     } catch (error) {
-      console.error("Save error:", error);
+      console.error("Fehler beim Speichern:", error);
     }
   };
 
@@ -230,7 +230,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
           <Separator orientation="vertical" className="h-4 lg:h-6" />
           <div>
             <h1 className="text-base lg:text-lg font-semibold text-slate-900">
-              {isNew ? "Create workflow" : "Edit workflow"}
+              {isNew ? "Workflow anlegen" : "Workflow bearbeiten"}
             </h1>
           </div>
         </div>
@@ -245,8 +245,8 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
             className="flex items-center gap-1 lg:gap-2 h-8 lg:h-10 px-2 lg:px-4 text-xs lg:text-sm"
           >
             <Play className="h-3 w-3 lg:h-4 lg:w-4" />
-            <span className="hidden sm:inline">Execute workflow</span>
-            <span className="sm:hidden">Execute</span>
+            <span className="hidden sm:inline">Workflow ausführen</span>
+            <span className="sm:hidden">Ausführen</span>
           </Button>
           <Button
             onClick={handleSave}
@@ -255,8 +255,8 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
             size="sm"
           >
             <Save className="h-3 w-3 lg:h-4 lg:w-4" />
-            <span className="hidden sm:inline">Save</span>
-            <span className="sm:hidden">Save</span>
+            <span className="hidden sm:inline">Speichern</span>
+            <span className="sm:hidden">Speichern</span>
           </Button>
         </div>
       </header>
@@ -275,7 +275,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
               value="executions"
               className="px-3 lg:px-4 py-3 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-blue-500 rounded-none text-sm"
             >
-              Executions
+              Ausführungen
             </TabsTrigger>
           </TabsList>
         </div>
@@ -290,10 +290,9 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                   <div className="flex items-start gap-2">
                     <Info className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-blue-900">How Workflows Work</p>
+                      <p className="text-xs font-medium text-blue-900">So funktionieren Workflows</p>
                       <p className="text-xs text-blue-700">
-                        Workflows automate tasks by combining triggers (when to run) with actions (what to do).
-                        Configure the trigger below, then add actions.
+                        Workflows automatisieren Aufgaben, indem sie Auslöser (wann ausgeführt wird) mit Aktionen (was getan wird) kombinieren. Unten den Auslöser konfigurieren, dann Aktionen hinzufügen.
                       </p>
                     </div>
                   </div>
@@ -301,7 +300,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
 
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-900 mb-4">Basic Information</h3>
+                    <h3 className="text-sm font-semibold text-slate-900 mb-4">Grunddaten</h3>
                     <div className="space-y-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-1">
@@ -311,7 +310,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                           <div className="group relative">
                             <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                             <div className="absolute left-0 bottom-full mb-1 w-48 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                              Give your workflow a clear, descriptive name like "Order Fulfillment" or "Inventory Sync"
+                              Dem Workflow einen klaren, aussagekräftigen Namen geben, z. B. „Auftragsabwicklung“ oder „Lagerabgleich“
                             </div>
                           </div>
                         </div>
@@ -319,7 +318,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                           id="name"
                           value={workflow.name || ""}
                           onChange={(e) => handleChange({ name: e.target.value })}
-                          placeholder="ERP orders sync"
+                          placeholder="ERP-Bestellsynchronisation"
                           className="h-9"
                           required
                         />
@@ -327,12 +326,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                       <div className="space-y-1">
                         <div className="flex items-center gap-1">
                           <Label htmlFor="description" className="text-sm text-slate-700">
-                            Description
+                            Beschreibung
                           </Label>
                           <div className="group relative">
                             <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                             <div className="absolute left-0 bottom-full mb-1 w-48 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                              Explain what this workflow accomplishes and when it should be used
+                              Beschreiben, was dieser Workflow leistet und wann er verwendet werden soll
                             </div>
                           </div>
                         </div>
@@ -340,7 +339,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                           id="description"
                           value={workflow.description || ""}
                           onChange={(e) => handleChange({ description: e.target.value })}
-                          placeholder="Automate ERP orders syncing for fulfillment"
+                          placeholder="ERP-Bestellungen automatisch für die Abwicklung synchronisieren"
                           className="min-h-[100px] text-sm"
                           rows={4}
                         />
@@ -364,9 +363,9 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                               <div className="flex items-center gap-3">
                                 <TriggerIcon type={workflow.trigger?.trigger_type || ""} />
                                 <div>
-                                  <CardTitle className="text-base font-semibold">Trigger</CardTitle>
+                                  <CardTitle className="text-base font-semibold">Auslöser</CardTitle>
                                   <p className="text-sm text-slate-600 mt-1">
-                                    How the workflow is triggered
+                                    Wie der Workflow ausgelöst wird
                                   </p>
                                 </div>
                               </div>
@@ -382,15 +381,15 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                             <div className="space-y-2">
                               <div className="flex items-center gap-1">
                                 <Label className="text-sm text-slate-700">
-                                  Trigger Type *
+                                  Auslösertyp *
                                 </Label>
                                 <div className="group relative">
                                   <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                                   <div className="absolute left-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
                                     <div className="space-y-1">
-                                      <p><strong>Manual:</strong> Run by clicking a button</p>
-                                      <p><strong>Scheduled:</strong> Run automatically on a schedule</p>
-                                      <p><strong>Webhook:</strong> Run when called by external systems</p>
+                                      <p><strong>Manuell:</strong> Per Klick auf eine Schaltfläche ausführen</p>
+                                      <p><strong>Geplant:</strong> Automatisch nach Zeitplan ausführen</p>
+                                      <p><strong>Webhook:</strong> Bei Aufruf durch externe Systeme ausführen</p>
                                     </div>
                                   </div>
                                 </div>
@@ -407,8 +406,8 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                 }
                                 className="w-full mt-1 px-3 py-2 border border-slate-300 rounded-md bg-white h-10 text-sm"
                               >
-                                <option value={AutomationTriggerType.manual}>Manual</option>
-                                <option value={AutomationTriggerType.scheduled}>Scheduled</option>
+                                <option value={AutomationTriggerType.manual}>Manuell</option>
+                                <option value={AutomationTriggerType.scheduled}>Geplant</option>
                                 <option value={AutomationTriggerType.webhook}>Webhook</option>
                               </select>
                             </div>
@@ -420,27 +419,27 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                   <div className="flex items-start gap-2">
                                     <Clock className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" />
                                     <div className="space-y-1">
-                                      <p className="text-xs font-medium text-amber-900">Cron Expression Format</p>
+                                      <p className="text-xs font-medium text-amber-900">Format des Cron-Ausdrucks</p>
                                       <p className="text-xs text-amber-700">
-                                        Format: minute hour day month weekday
+                                        Format: Minute Stunde Tag Monat Wochentag
                                       </p>
                                       <p className="text-xs text-amber-700">
-                                        Common examples:
-                                        <br />• "0 9 * * 1-5" = 9 AM weekdays
-                                        <br />• "0 */2 * * *" = Every 2 hours
-                                        <br />• "0 0 1 * *" = 1st of each month
+                                        Häufige Beispiele:
+                                        <br />• &quot;0 9 * * 1-5&quot; = Mo–Fr um 9:00 Uhr
+                                        <br />• &quot;0 */2 * * *&quot; = Alle 2 Stunden
+                                        <br />• &quot;0 0 1 * *&quot; = Am 1. jedes Monats
                                       </p>
                                     </div>
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-1">
                                   <Label className="text-sm text-slate-700">
-                                    Schedule (Cron Expression) *
+                                    Zeitplan (Cron-Ausdruck) *
                                   </Label>
                                   <div className="group relative">
                                     <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                                     <div className="absolute left-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                      Use cron syntax to specify when the workflow runs. The format is: minute hour day month weekday
+                                      Mit Cron-Syntax festlegen, wann der Workflow läuft. Format: Minute Stunde Tag Monat Wochentag
                                     </div>
                                   </div>
                                 </div>
@@ -466,9 +465,9 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                   <div className="flex items-start gap-2">
                                     <Link className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
                                     <div className="space-y-1">
-                                      <p className="text-xs font-medium text-green-900">Webhook Security</p>
+                                      <p className="text-xs font-medium text-green-900">Webhook-Sicherheit</p>
                                       <p className="text-xs text-green-700">
-                                        Add a secret to verify webhook authenticity. The secret will be compared against the specified header from incoming requests.
+                                        Secret hinzufügen, um die Echtheit von Webhooks zu prüfen. Das Secret wird mit dem angegebenen Header eingehender Anfragen verglichen.
                                       </p>
                                     </div>
                                   </div>
@@ -476,12 +475,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-1">
                                     <Label className="text-sm text-slate-700">
-                                      Webhook Secret (Optional)
+                                      Webhook-Secret (optional)
                                     </Label>
                                     <div className="group relative">
                                       <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                                       <div className="absolute left-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                        A secret value that must match the header value in incoming webhook requests for security
+                                        Ein geheimer Wert, der aus Sicherheitsgründen mit dem Header-Wert eingehender Webhook-Anfragen übereinstimmen muss
                                       </div>
                                     </div>
                                   </div>
@@ -502,12 +501,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-1">
                                     <Label className="text-sm text-slate-700">
-                                      Secret Key Header (Optional)
+                                      Secret-Key-Header (optional)
                                     </Label>
                                     <div className="group relative">
                                       <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                                       <div className="absolute left-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                        The HTTP header name where the secret will be sent (e.g., "X-Webhook-Secret", "Authorization")
+                                        Name des HTTP-Headers, in dem das Secret gesendet wird (z. B. „X-Webhook-Secret“, „Authorization“)
                                       </div>
                                     </div>
                                   </div>
@@ -532,12 +531,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                             <div className="space-y-2">
                               <div className="flex items-center gap-1">
                                 <Label className="text-sm text-slate-700">
-                                  Webhook URL
+                                  Webhook-URL
                                 </Label>
                                 <div className="group relative">
                                   <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                                   <div className="absolute left-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                    Use this URL to trigger the workflow from external systems. Available after saving the workflow.
+                                    Mit dieser URL den Workflow aus externen Systemen auslösen. Verfügbar nach dem Speichern des Workflows.
                                   </div>
                                 </div>
                               </div>
@@ -586,12 +585,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-2">
-                                        <CardTitle className="text-base font-semibold">Action</CardTitle>
+                                        <CardTitle className="text-base font-semibold">Aktion</CardTitle>
                                         {getActionStatusIcon(getActionStatus(action))}
                                         {getActionStatusBadge(getActionStatus(action))}
                                       </div>
                                       <p className="text-sm text-slate-600 mt-1 truncate">
-                                        {action.name || "An action to perform"}
+                                        {action.name || "Eine auszuführende Aktion"}
                                       </p>
                                     </div>
                                   </div>
@@ -619,18 +618,18 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                       </AlertDialogTrigger>
                                       <AlertDialogContent>
                                         <AlertDialogHeader>
-                                          <AlertDialogTitle>Delete Action</AlertDialogTitle>
+                                          <AlertDialogTitle>Aktion löschen</AlertDialogTitle>
                                           <AlertDialogDescription>
-                                            Are you sure you want to delete this action? This action cannot be undone.
+                                            Diese Aktion wirklich löschen? Dies kann nicht rückgängig gemacht werden.
                                           </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter className="flex justify-end gap-3">
-                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                          <AlertDialogCancel>Abbrechen</AlertDialogCancel>
                                           <AlertDialogAction
                                             onClick={handleDeleteActionConfirm}
                                             className="bg-red-600 hover:bg-red-700"
                                           >
-                                            Delete
+                                            Löschen
                                           </AlertDialogAction>
                                         </AlertDialogFooter>
                                       </AlertDialogContent>
@@ -647,9 +646,9 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                 {/* Action Detail Tabs */}
                                 <Tabs defaultValue="template" className="w-full">
                                   <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-9">
-                                    <TabsTrigger value="template" className="text-xs lg:text-sm">Template</TabsTrigger>
-                                    <TabsTrigger value="inputs" className="text-xs lg:text-sm">Inputs</TabsTrigger>
-                                    <TabsTrigger value="outputs" className="text-xs lg:text-sm">Outputs</TabsTrigger>
+                                    <TabsTrigger value="template" className="text-xs lg:text-sm">Vorlage</TabsTrigger>
+                                    <TabsTrigger value="inputs" className="text-xs lg:text-sm">Eingaben</TabsTrigger>
+                                    <TabsTrigger value="outputs" className="text-xs lg:text-sm">Ausgaben</TabsTrigger>
                                     <TabsTrigger value="details" className="text-xs lg:text-sm">Details</TabsTrigger>
                                   </TabsList>
 
@@ -675,7 +674,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                         _.key === "action-input",
                                     ).length === 0 ? (
                                       <div className="bg-slate-50 border rounded-lg p-6 text-center">
-                                        <p className="text-slate-600 text-sm">No input data sample...</p>
+                                        <p className="text-slate-600 text-sm">Keine Beispiel-Eingabedaten …</p>
                                       </div>
                                     ) : (
                                       <div className="space-y-3">
@@ -710,7 +709,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                         _.key === "action-output",
                                     ).length === 0 ? (
                                       <div className="bg-slate-50 border rounded-lg p-6 text-center">
-                                        <p className="text-slate-600 text-sm">No output data sample...</p>
+                                        <p className="text-slate-600 text-sm">Keine Beispiel-Ausgabedaten …</p>
                                       </div>
                                     ) : (
                                       <div className="space-y-3">
@@ -743,14 +742,14 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
                                         <div className="space-y-4">
                                           <div>
-                                            <Label className="text-sm text-slate-700 font-medium">Action Type</Label>
+                                            <Label className="text-sm text-slate-700 font-medium">Aktionstyp</Label>
                                             <div className="text-sm mt-1">
                                               <Badge variant="outline">{action.action_type}</Badge>
                                             </div>
                                           </div>
                                           {action.description && (
                                             <div>
-                                              <Label className="text-sm text-slate-700 font-medium">Description</Label>
+                                              <Label className="text-sm text-slate-700 font-medium">Beschreibung</Label>
                                               <p className="text-sm text-slate-600 mt-1">{action.description}</p>
                                             </div>
                                           )}
@@ -759,7 +758,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                         {action.action_type === AutomationActionType.http_request && (
                                           <div className="space-y-4">
                                             <div>
-                                              <Label className="text-sm text-slate-700 font-medium">Method</Label>
+                                              <Label className="text-sm text-slate-700 font-medium">Methode</Label>
                                               <div className="text-sm mt-1">
                                                 <Badge variant="outline">{action.method?.toUpperCase()}</Badge>
                                               </div>
@@ -776,12 +775,12 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                             )}
                                             {!isNoneOrEmpty(action.endpoint) && (
                                               <div>
-                                                <Label className="text-sm text-slate-700 font-medium">Endpoint</Label>
+                                                <Label className="text-sm text-slate-700 font-medium">Endpunkt</Label>
                                                 <p className="text-sm text-slate-600 mt-1 font-mono">{action.endpoint}</p>
                                               </div>
                                             )}
                                             <div>
-                                              <Label className="text-sm text-slate-700 font-medium">Content Type</Label>
+                                              <Label className="text-sm text-slate-700 font-medium">Inhaltstyp</Label>
                                               <div className="text-sm mt-1">
                                                 <Badge variant="outline">{action.content_type}</Badge>
                                               </div>
@@ -808,9 +807,9 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                 <div className="flex items-center justify-between">
                                                   <div className="flex items-center gap-3">
                                                     <div className="flex-1 min-w-0">
-                                                      <CardTitle className="text-base font-semibold">Connection</CardTitle>
+                                                      <CardTitle className="text-base font-semibold">Verbindung</CardTitle>
                                                       <p className="text-sm text-slate-600 mt-1 truncate">
-                                                        {action.connection?.name || "A connection for the action"}
+                                                        {action.connection?.name || "Eine Verbindung für die Aktion"}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -863,18 +862,18 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                       </AlertDialogTrigger>
                                                       <AlertDialogContent>
                                                         <AlertDialogHeader>
-                                                          <AlertDialogTitle>Delete Connection</AlertDialogTitle>
+                                                          <AlertDialogTitle>Verbindung löschen</AlertDialogTitle>
                                                           <AlertDialogDescription>
-                                                            Are you sure you want to delete this connection? This action cannot be undone.
+                                                            Diese Verbindung wirklich löschen? Dies kann nicht rückgängig gemacht werden.
                                                           </AlertDialogDescription>
                                                         </AlertDialogHeader>
                                                         <AlertDialogFooter className="flex justify-end gap-3">
-                                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                          <AlertDialogCancel>Abbrechen</AlertDialogCancel>
                                                           <AlertDialogAction
                                                             onClick={handleDeleteConnectionConfirm}
                                                             className="bg-red-600 hover:bg-red-700"
                                                           >
-                                                            Delete
+                                                            Löschen
                                                           </AlertDialogAction>
                                                         </AlertDialogFooter>
                                                       </AlertDialogContent>
@@ -891,24 +890,24 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                 {!action.connection ? (
                                                   <div className="bg-amber-50 border border-amber-200 rounded-md p-4 text-center">
                                                     <p className="text-sm text-amber-800 font-medium">
-                                                      No connection defined
+                                                      Keine Verbindung definiert
                                                     </p>
                                                     <p className="text-sm text-amber-700 mt-1">
-                                                      Add a connection to authenticate this action
+                                                      Verbindung hinzufügen, um diese Aktion zu authentifizieren
                                                     </p>
                                                   </div>
                                                 ) : (
                                                   <div className="space-y-4">
                                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                                                       <div>
-                                                        <Label className="text-sm text-slate-700 font-medium">Auth Type</Label>
+                                                        <Label className="text-sm text-slate-700 font-medium">Auth-Typ</Label>
                                                         <div className="text-sm mt-1">
                                                           <Badge variant="outline">{action.connection.auth_type}</Badge>
                                                         </div>
                                                       </div>
                                                       {action.connection.description && (
                                                         <div>
-                                                          <Label className="text-sm text-slate-700 font-medium">Description</Label>
+                                                          <Label className="text-sm text-slate-700 font-medium">Beschreibung</Label>
                                                           <p className="text-sm text-slate-600 mt-1">{action.connection.description}</p>
                                                         </div>
                                                       )}
@@ -930,7 +929,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                           )}
                                                           {!isNoneOrEmpty(action.connection.endpoint) && (
                                                             <div className="lg:col-span-2">
-                                                              <Label className="text-sm text-slate-700 font-medium">Endpoint</Label>
+                                                              <Label className="text-sm text-slate-700 font-medium">Endpunkt</Label>
                                                               <p className="text-sm text-slate-600 mt-1 font-mono break-all">{action.connection.endpoint}</p>
                                                             </div>
                                                           )}
@@ -938,7 +937,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                       )}
 
                                                     <div>
-                                                      <Label className="text-sm text-slate-700 font-medium">Auth Template</Label>
+                                                      <Label className="text-sm text-slate-700 font-medium">Auth-Vorlage</Label>
                                                       <div className="bg-slate-50 border rounded mt-2 p-3 max-h-40 overflow-auto">
                                                         <pre className="text-sm">
                                                           <code
@@ -957,7 +956,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                                                       action.connection.auth_type as any,
                                                     ) && (
                                                         <div>
-                                                          <Label className="text-sm text-slate-700 font-medium">Parameters Template</Label>
+                                                          <Label className="text-sm text-slate-700 font-medium">Parametervorlage</Label>
                                                           <div className="bg-slate-50 border rounded mt-2 p-3 max-h-40 overflow-auto">
                                                             <pre className="text-sm">
                                                               <code
@@ -1011,7 +1010,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
                       >
                         <Button variant="outline" className="flex items-center gap-2 h-9 lg:h-10 px-3 lg:px-4 text-sm">
                           <Plus className="h-3 w-3 lg:h-4 lg:w-4" />
-                          Add action
+                          Aktion hinzufügen
                         </Button>
                       </ActionTemplatePicker>
                     </div>
@@ -1031,7 +1030,7 @@ export function WorkflowEditor({ workflowId, templateSlug, onClose, onSave }: Wo
           {(!workflowId || workflowId === "new") && (
             <div className="flex items-center justify-center h-full">
               <div className="text-center">
-                <p className="text-slate-600 text-sm">Save the workflow first to view executions</p>
+                <p className="text-slate-600 text-sm">Workflow zuerst speichern, um Ausführungen anzuzeigen</p>
               </div>
             </div>
           )}

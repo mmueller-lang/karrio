@@ -109,13 +109,13 @@ export const AddressEditModal = ({
         await mutation.createAddress.mutateAsync(payload as any);
         notify({
           type: NotificationType.success,
-          message: "Address successfully added!",
+          message: "Adresse erfolgreich hinzugefügt!",
         });
       } else {
         await mutation.updateAddress.mutateAsync({ ...payload, id: template?.id } as any);
         notify({
           type: NotificationType.success,
-          message: "Address successfully updated!",
+          message: "Adresse erfolgreich aktualisiert!",
         });
       }
       setTimeout(() => close(undefined, true), 2000);
@@ -137,7 +137,7 @@ export const AddressEditModal = ({
           <section className="modal-card-body modal-form">
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                Edit address
+                Adresse bearbeiten
               </span>
             </div>
             <div className="p-3 my-4"></div>
@@ -176,7 +176,7 @@ export const AddressEditModal = ({
                     defaultChecked={template?.meta?.is_default as boolean}
                     fieldClass="column mb-0 px-2 pt-3 pb-2"
                   >
-                    <span>Set as default address</span>
+                    <span>Als Standardadresse festlegen</span>
                   </CheckBoxField>
                 </div>
               </AddressForm>

@@ -21,17 +21,17 @@ import { formatDistanceToNow } from "date-fns";
 
 // Permission descriptions mapping
 const PERMISSION_DESCRIPTIONS: Record<string, { label: string; description: string }> = {
-  manage_apps: { label: "Manage Apps", description: "Create, update, and delete applications" },
-  manage_team: { label: "Manage Team", description: "Invite and manage team members" },
-  manage_data: { label: "Manage Data", description: "Create, read, update, and delete data" },
-  manage_carriers: { label: "Manage Carriers", description: "Configure carrier connections" },
-  manage_orders: { label: "Manage Orders", description: "Create and manage orders" },
-  manage_pickups: { label: "Manage Pickups", description: "Create and manage pickup requests" },
-  manage_trackers: { label: "Manage Trackers", description: "Track and monitor shipments" },
-  manage_shipments: { label: "Manage Shipments", description: "Create and manage shipments" },
-  manage_webhooks: { label: "Manage Webhooks", description: "Configure webhook endpoints" },
-  manage_org_owner: { label: "Manage Organization", description: "Full organization management" },
-  manage_system: { label: "Manage System", description: "System-level configuration" },
+  manage_apps: { label: "Apps verwalten", description: "Anwendungen anlegen, ändern und löschen" },
+  manage_team: { label: "Team verwalten", description: "Teammitglieder einladen und verwalten" },
+  manage_data: { label: "Daten verwalten", description: "Daten anlegen, lesen, ändern und löschen" },
+  manage_carriers: { label: "Paketdienste verwalten", description: "Paketdienst-Verbindungen konfigurieren" },
+  manage_orders: { label: "Bestellungen verwalten", description: "Bestellungen anlegen und verwalten" },
+  manage_pickups: { label: "Abholungen verwalten", description: "Abholaufträge anlegen und verwalten" },
+  manage_trackers: { label: "Sendungsverfolgung verwalten", description: "Sendungen verfolgen und überwachen" },
+  manage_shipments: { label: "Sendungen verwalten", description: "Sendungen anlegen und verwalten" },
+  manage_webhooks: { label: "Webhooks verwalten", description: "Webhook-Endpunkte konfigurieren" },
+  manage_org_owner: { label: "Organisation verwalten", description: "Vollständige Verwaltung der Organisation" },
+  manage_system: { label: "System verwalten", description: "Konfiguration auf Systemebene" },
 };
 
 type CreateFormData = {
@@ -77,14 +77,14 @@ export default function APIKeyPage() {
     try {
       await navigator.clipboard.writeText(text);
       toast({
-        title: "Copied",
-        description: "API key copied to clipboard",
+        title: "Kopiert",
+        description: "API-Schlüssel in die Zwischenablage kopiert",
       });
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to copy to clipboard",
+        title: "Fehler",
+        description: "Kopieren in die Zwischenablage fehlgeschlagen",
       });
     }
   }, [toast]);
@@ -102,8 +102,8 @@ export default function APIKeyPage() {
       });
 
       toast({
-        title: "Success",
-        description: "API key regenerated successfully",
+        title: "Erfolg",
+        description: "API-Schlüssel erfolgreich neu erzeugt",
       });
 
       setShowRegenerateDialog(false);
@@ -112,8 +112,8 @@ export default function APIKeyPage() {
     } catch (error) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to regenerate API key",
+        title: "Fehler",
+        description: "API-Schlüssel konnte nicht neu erzeugt werden",
       });
     } finally {
       setIsRegenerating(false);
@@ -132,13 +132,13 @@ export default function APIKeyPage() {
         const errorMessages = errors.map(e => e.messages.join(", ")).join("; ");
         toast({
           variant: "destructive",
-          title: "Error",
+          title: "Fehler",
           description: errorMessages,
         });
       } else {
         toast({
-          title: "Success",
-          description: "API key created successfully!",
+          title: "Erfolg",
+          description: "API-Schlüssel erfolgreich angelegt!",
         });
         setShowCreateDialog(false);
         setFormData(DEFAULT_FORM_DATA);
@@ -147,8 +147,8 @@ export default function APIKeyPage() {
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: error.message || "Failed to create API key",
+        title: "Fehler",
+        description: error.message || "API-Schlüssel konnte nicht angelegt werden",
       });
     } finally {
       setIsCreating(false);
@@ -185,13 +185,13 @@ export default function APIKeyPage() {
         const errorMessages = errors.map(e => e.messages.join(", ")).join("; ");
         toast({
           variant: "destructive",
-          title: "Error",
+          title: "Fehler",
           description: errorMessages,
         });
       } else {
         toast({
-          title: "Success",
-          description: "API key deleted successfully!",
+          title: "Erfolg",
+          description: "API-Schlüssel erfolgreich gelöscht!",
         });
         setShowDeleteDialog(false);
         setSelectedKeyForDelete(null);
@@ -201,8 +201,8 @@ export default function APIKeyPage() {
     } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: error.message || "Failed to delete API key",
+        title: "Fehler",
+        description: error.message || "API-Schlüssel konnte nicht gelöscht werden",
       });
     }
   }, [selectedKeyForDelete, apiKeyMutation, toast, apiKeysQuery]);
@@ -218,7 +218,7 @@ export default function APIKeyPage() {
     return userPermissions.map(permission => ({
       id: permission,
       label: PERMISSION_DESCRIPTIONS[permission]?.label || permission.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-      description: PERMISSION_DESCRIPTIONS[permission]?.description || `Manage ${permission.replace('manage_', '').replace(/_/g, ' ')}`
+      description: PERMISSION_DESCRIPTIONS[permission]?.description || `${permission.replace('manage_', '').replace(/_/g, ' ')} verwalten`
     }));
   }, [user?.permissions]);
 
@@ -251,14 +251,14 @@ export default function APIKeyPage() {
   return (
     <>
       <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-        <span className="title is-4">Developers</span>
+        <span className="title is-4">Entwickler</span>
         <div>
           <Button
             onClick={handleOpenCreateDialog}
             className="bg-blue-600 hover:bg-blue-700 text-white"
           >
             <Plus className="h-4 w-4 mr-2" />
-            Create API Key
+            API-Schlüssel anlegen
           </Button>
         </div>
       </header>
@@ -267,12 +267,12 @@ export default function APIKeyPage() {
         <ul>
           <li className={`is-capitalized has-text-weight-semibold`}>
             <AppLink href="/developers" shallow={false} prefetch={false}>
-              <span>Overview</span>
+              <span>Übersicht</span>
             </AppLink>
           </li>
           <li className={`is-capitalized has-text-weight-semibold is-active`}>
             <AppLink href="/developers/apikeys" shallow={false} prefetch={false}>
-              <span>API Keys</span>
+              <span>API-Schlüssel</span>
             </AppLink>
           </li>
           {metadata?.APPS_MANAGEMENT && (
@@ -289,12 +289,12 @@ export default function APIKeyPage() {
           </li>
           <li className={`is-capitalized has-text-weight-semibold`}>
             <AppLink href="/developers/events" shallow={false} prefetch={false}>
-              <span>Events</span>
+              <span>Ereignisse</span>
             </AppLink>
           </li>
           <li className={`is-capitalized has-text-weight-semibold`}>
             <AppLink href="/developers/logs" shallow={false} prefetch={false}>
-              <span>Logs</span>
+              <span>Protokolle</span>
             </AppLink>
           </li>
         </ul>
@@ -306,16 +306,16 @@ export default function APIKeyPage() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
             <div>
-              <h3 className="text-sm font-medium text-amber-800">Keep your API keys secure</h3>
+              <h3 className="text-sm font-medium text-amber-800">API-Schlüssel sicher aufbewahren</h3>
               <p className="text-sm text-amber-700 mt-1">
-                API keys provide access to your account data. Keep them secure and regenerate them if compromised.{" "}
+                API-Schlüssel gewähren Zugriff auf Ihre Kontodaten. Sicher aufbewahren und bei Kompromittierung neu erzeugen.{" "}
                 <a
                   href={`${references?.OPENAPI}/#section/Authentication`}
                   target="_blank"
                   rel="noreferrer"
                   className="underline hover:no-underline"
                 >
-                  Learn more
+                  Mehr erfahren
                 </a>
               </p>
             </div>
@@ -327,16 +327,16 @@ export default function APIKeyPage() {
           {apiKeysQuery.isLoading ? (
             <div className="text-center py-12 text-gray-500">
               <Key className="h-8 w-8 mx-auto mb-3 opacity-50" />
-              <p>Loading API keys...</p>
+              <p>API-Schlüssel werden geladen …</p>
             </div>
           ) : apiKeys.length === 0 ? (
             <div className="text-center py-12 text-gray-500">
               <Key className="h-12 w-12 mx-auto mb-4 opacity-30" />
-              <h3 className="text-lg font-medium text-gray-900 mb-2">No API keys yet</h3>
-              <p className="text-gray-600 mb-6">Create your first API key to start using the Karrio API</p>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">Noch keine API-Schlüssel</h3>
+              <p className="text-gray-600 mb-6">Ersten API-Schlüssel erstellen, um die Karrio-API zu nutzen</p>
               <Button onClick={handleOpenCreateDialog} className="bg-blue-600 hover:bg-blue-700 text-white">
                 <Plus className="h-4 w-4 mr-2" />
-                Create your first API key
+                Ersten API-Schlüssel erstellen
               </Button>
             </div>
           ) : (
@@ -352,14 +352,14 @@ export default function APIKeyPage() {
                         <h3 className="text-lg font-semibold text-gray-900">{apiKey.label}</h3>
                         {apiKey.test_mode && (
                           <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 border-yellow-200">
-                            Test Mode
+                            Testmodus
                           </Badge>
                         )}
                       </div>
                       <div className="flex items-center gap-4 text-sm text-gray-600">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
-                          <span>Created {formatDistanceToNow(new Date(apiKey.created), { addSuffix: true })}</span>
+                          <span>Erstellt {formatDistanceToNow(new Date(apiKey.created), { addSuffix: true })}</span>
                         </div>
                         <div className="flex items-center gap-1">
                           <Shield className="h-4 w-4" />
@@ -394,7 +394,7 @@ export default function APIKeyPage() {
                             }}
                           >
                             <Trash2 className="h-4 w-4 mr-2" />
-                            Delete
+                            Löschen
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -404,7 +404,7 @@ export default function APIKeyPage() {
                   <div className="bg-gray-50 rounded-md p-3">
                     <div className="flex items-center justify-between mb-2">
                       <Label className="text-xs font-medium text-gray-700 uppercase tracking-wide">
-                        Secret Key
+                        Geheimer Schlüssel
                       </Label>
                       <Button
                         variant="ghost"
@@ -412,7 +412,7 @@ export default function APIKeyPage() {
                         onClick={() => copyToClipboard(apiKey.key)}
                         className="text-xs text-gray-500 hover:text-gray-700 h-auto p-1"
                       >
-                        Click to copy
+                        Zum Kopieren klicken
                       </Button>
                     </div>
                     <code className="text-sm font-mono text-gray-900 break-all">
@@ -431,9 +431,9 @@ export default function APIKeyPage() {
         <DialogContent className="sm:max-w-md">
           <form onSubmit={handleRegenerate}>
             <DialogHeader>
-              <DialogTitle>Regenerate API Key</DialogTitle>
+              <DialogTitle>API-Schlüssel neu erzeugen</DialogTitle>
               <DialogDescription>
-                This will create a new API key and invalidate the current one. Any applications using the current key will need to be updated.
+                Dadurch wird ein neuer API-Schlüssel erstellt und der aktuelle ungültig. Anwendungen, die den aktuellen Schlüssel verwenden, müssen angepasst werden.
               </DialogDescription>
             </DialogHeader>
 
@@ -442,10 +442,9 @@ export default function APIKeyPage() {
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5" />
                   <div className="text-sm">
-                    <p className="font-medium text-yellow-900">Warning</p>
+                    <p className="font-medium text-yellow-900">Warnung</p>
                     <p className="text-yellow-800">
-                      This action will disable your current API key and generate a new one.
-                      Any webhook endpoints will remain active.
+                      Dadurch wird Ihr aktueller API-Schlüssel deaktiviert und ein neuer erzeugt. Webhook-Endpunkte bleiben aktiv.
                     </p>
                   </div>
                 </div>
@@ -454,7 +453,7 @@ export default function APIKeyPage() {
               <Separator />
 
               <div className="space-y-2">
-                <Label htmlFor="confirm-email">Email</Label>
+                <Label htmlFor="confirm-email">E-Mail</Label>
                 <Input
                   id="confirm-email"
                   value={user?.email || ""}
@@ -464,11 +463,11 @@ export default function APIKeyPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="confirm-password">Password</Label>
+                <Label htmlFor="confirm-password">Passwort</Label>
                 <Input
                   id="confirm-password"
                   type="password"
-                  placeholder="Enter your password to confirm"
+                  placeholder="Zur Bestätigung Passwort eingeben"
                   ref={passwordRef}
                   required
                   disabled={isRegenerating}
@@ -483,14 +482,14 @@ export default function APIKeyPage() {
                 onClick={() => setShowRegenerateDialog(false)}
                 disabled={isRegenerating}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 type="submit"
                 variant="destructive"
                 disabled={isRegenerating}
               >
-                {isRegenerating ? "Regenerating..." : "Regenerate Key"}
+                {isRegenerating ? "Wird neu erzeugt …" : "Schlüssel neu erzeugen"}
               </Button>
             </DialogFooter>
           </form>
@@ -502,9 +501,9 @@ export default function APIKeyPage() {
         <DialogContent className="sm:max-w-2xl">
           <form onSubmit={handleCreateApiKey}>
             <DialogHeader>
-              <DialogTitle>Create API Key</DialogTitle>
+              <DialogTitle>API-Schlüssel anlegen</DialogTitle>
               <DialogDescription>
-                Create a new API key with specific permissions to access your account.
+                Neuen API-Schlüssel mit bestimmten Berechtigungen für den Zugriff auf Ihr Konto erstellen.
               </DialogDescription>
             </DialogHeader>
 
@@ -515,19 +514,19 @@ export default function APIKeyPage() {
                 </Label>
                 <Input
                   id="key-name"
-                  placeholder="e.g., Production API Key"
+                  placeholder="z. B. Produktions-API-Schlüssel"
                   value={formData.label}
                   onChange={handleLabelChange}
                   required
                   className="w-full"
                 />
                 <p className="text-xs text-gray-500">
-                  Choose a descriptive name to help you identify this key later
+                  Einen aussagekräftigen Namen wählen, um diesen Schlüssel später wiederzuerkennen
                 </p>
               </div>
 
               <div className="space-y-4">
-                <Label className="text-sm font-medium">Permissions</Label>
+                <Label className="text-sm font-medium">Berechtigungen</Label>
                 <div className="space-y-3 max-h-64 overflow-y-auto border rounded-lg p-4">
                   {availablePermissions.map((permission) => (
                     <div key={permission.id} className="flex items-start space-x-3">
@@ -552,7 +551,7 @@ export default function APIKeyPage() {
                   ))}
                 </div>
                 <p className="text-xs text-gray-500">
-                  Select the permissions this API key should have. You can always create a new key with different permissions.
+                  Berechtigungen für diesen API-Schlüssel auswählen. Ein neuer Schlüssel mit anderen Berechtigungen kann jederzeit erstellt werden.
                 </p>
               </div>
 
@@ -560,12 +559,12 @@ export default function APIKeyPage() {
 
               <div className="space-y-2">
                 <Label htmlFor="create-password" className="text-sm font-medium">
-                  Confirm with password <span className="text-red-500">*</span>
+                  Mit Passwort bestätigen <span className="text-red-500">*</span>
                 </Label>
                 <Input
                   id="create-password"
                   type="password"
-                  placeholder="Enter your password"
+                  placeholder="Passwort eingeben"
                   value={formData.password}
                   onChange={handlePasswordChange}
                   required
@@ -581,14 +580,14 @@ export default function APIKeyPage() {
                 onClick={handleCloseCreateDialog}
                 disabled={isCreating}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 type="submit"
                 disabled={isCreating || !formData.label || !formData.password}
                 className="bg-blue-600 hover:bg-blue-700"
               >
-                {isCreating ? "Creating..." : "Create API Key"}
+                {isCreating ? "Wird angelegt …" : "API-Schlüssel anlegen"}
               </Button>
             </DialogFooter>
           </form>
@@ -599,9 +598,9 @@ export default function APIKeyPage() {
       <Dialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete API Key</DialogTitle>
+            <DialogTitle>API-Schlüssel löschen</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete "{selectedKeyForDelete?.label}"? This action cannot be undone.
+              Soll &quot;{selectedKeyForDelete?.label}&quot; wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.
             </DialogDescription>
           </DialogHeader>
 
@@ -610,9 +609,9 @@ export default function APIKeyPage() {
               <div className="flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5" />
                 <div className="text-sm">
-                  <p className="font-medium text-red-900">This action is irreversible</p>
+                  <p className="font-medium text-red-900">Dieser Vorgang kann nicht rückgängig gemacht werden</p>
                   <p className="text-red-800">
-                    Any applications using this API key will immediately lose access.
+                    Alle Anwendungen, die diesen API-Schlüssel verwenden, verlieren sofort den Zugriff.
                   </p>
                 </div>
               </div>
@@ -621,11 +620,11 @@ export default function APIKeyPage() {
             <Separator />
 
             <div className="space-y-2">
-              <Label htmlFor="delete-password">Confirm with password</Label>
+              <Label htmlFor="delete-password">Mit Passwort bestätigen</Label>
               <Input
                 id="delete-password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="Passwort eingeben"
                 ref={deletePasswordRef}
                 required
               />
@@ -638,13 +637,13 @@ export default function APIKeyPage() {
               variant="outline"
               onClick={() => setShowDeleteDialog(false)}
             >
-              Cancel
+              Abbrechen
             </Button>
             <Button
               variant="destructive"
               onClick={handleDeleteApiKey}
             >
-              Delete API Key
+              API-Schlüssel löschen
             </Button>
           </DialogFooter>
         </DialogContent>

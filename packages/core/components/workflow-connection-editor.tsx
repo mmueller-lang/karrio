@@ -51,7 +51,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
       await onSubmit(submitData);
       setIsOpen(false);
     } catch (error) {
-      console.error("Failed to save connection:", error);
+      console.error("Verbindung konnte nicht gespeichert werden:", error);
     } finally {
       setIsLoading(false);
     }
@@ -96,15 +96,15 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
 
   const authTypes = [
     { value: AutomationAuthType.basic, label: "Basic Auth" },
-    { value: AutomationAuthType.api_key, label: "API Key" },
+    { value: AutomationAuthType.api_key, label: "API-Schlüssel" },
     { value: AutomationAuthType.oauth2, label: "OAuth2" },
     { value: AutomationAuthType.jwt, label: "JWT" },
   ];
 
   const metafieldTypes = [
     { value: MetafieldTypeEnum.text, label: "Text" },
-    { value: MetafieldTypeEnum.number, label: "Number" },
-    { value: MetafieldTypeEnum.boolean, label: "Boolean" },
+    { value: MetafieldTypeEnum.number, label: "Zahl" },
+    { value: MetafieldTypeEnum.boolean, label: "Boolesch" },
   ];
 
   return (
@@ -113,8 +113,8 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
       <SheetContent className="w-full sm:w-[800px] sm:max-w-[800px] p-0 shadow-none">
         <div className="h-full flex flex-col">
           <SheetHeader className="sticky top-0 z-10 bg-white px-4 py-3 border-b">
-            <SheetTitle className="text-lg font-semibold">Edit Connection</SheetTitle>
-            <p className="text-xs text-slate-600">Configure connection settings and authentication for this action.</p>
+            <SheetTitle className="text-lg font-semibold">Verbindung bearbeiten</SheetTitle>
+            <p className="text-xs text-slate-600">Verbindungseinstellungen und Authentifizierung für diese Aktion konfigurieren.</p>
           </SheetHeader>
 
           <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto">
@@ -122,28 +122,28 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
 
               {/* Basic Configuration */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 mb-4">Basic Configuration</h3>
+                <h3 className="text-sm font-semibold text-slate-900 mb-4">Grundkonfiguration</h3>
                 <div className="space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Connection Name *</Label>
+                      <Label className="text-xs text-slate-700">Verbindungsname *</Label>
                       <Input
                         value={formData.name || ""}
                         onChange={(e) => handleInputChange("name", e.target.value)}
-                        placeholder="e.g., Production API"
+                        placeholder="z. B. Produktions-API"
                         className="h-8"
                         required
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Auth Type *</Label>
+                      <Label className="text-xs text-slate-700">Auth-Typ *</Label>
                       <Select
                         value={formData.auth_type || ""}
                         onValueChange={(value) => handleInputChange("auth_type", value)}
                       >
                         <SelectTrigger className="h-8">
-                          <SelectValue placeholder="Select auth type" />
+                          <SelectValue placeholder="Auth-Typ wählen" />
                         </SelectTrigger>
                         <SelectContent>
                           {authTypes.map((type) => (
@@ -157,11 +157,11 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                   </div>
 
                   <div className="space-y-1">
-                    <Label className="text-xs text-slate-700">Description</Label>
+                    <Label className="text-xs text-slate-700">Beschreibung</Label>
                     <Textarea
                       value={formData.description || ""}
                       onChange={(e) => handleInputChange("description", e.target.value)}
-                      placeholder="Describe this connection..."
+                      placeholder="Diese Verbindung beschreiben …"
                       rows={2}
                       className="text-xs"
                     />
@@ -172,7 +172,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
               {/* Connection Details */}
               {(formData.auth_type === AutomationAuthType.oauth2 || formData.auth_type === AutomationAuthType.jwt) && (
                 <div className="space-y-4">
-                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Connection Details</h3>
+                  <h3 className="text-sm font-semibold text-slate-900 mb-2">Verbindungsdetails</h3>
 
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
@@ -200,7 +200,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Endpoint</Label>
+                      <Label className="text-xs text-slate-700">Endpunkt</Label>
                       <Input
                         value={formData.endpoint || ""}
                         onChange={(e) => handleInputChange("endpoint", e.target.value)}
@@ -214,17 +214,17 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
 
               {/* Authentication Configuration */}
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-slate-900 mb-2">Authentication Configuration</h3>
+                <h3 className="text-sm font-semibold text-slate-900 mb-2">Authentifizierungskonfiguration</h3>
 
                 <Tabs defaultValue="auth" className="w-full">
                   <TabsList className="grid w-full grid-cols-2 h-9">
-                    <TabsTrigger value="auth" className="text-xs">Auth Template</TabsTrigger>
-                    <TabsTrigger value="parameters" className="text-xs">Parameters</TabsTrigger>
+                    <TabsTrigger value="auth" className="text-xs">Auth-Vorlage</TabsTrigger>
+                    <TabsTrigger value="parameters" className="text-xs">Parameter</TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="auth" className="mt-3">
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Authentication Template</Label>
+                      <Label className="text-xs text-slate-700">Authentifizierungsvorlage</Label>
                       <div className="border rounded-md">
                         <CodeMirror
                           value={formData.auth_template || "{}"}
@@ -235,17 +235,17 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                         />
                       </div>
                       <p className="text-xs text-slate-500">
-                        {formData.auth_type === AutomationAuthType.basic && "Format: username:password (base64 encoded)"}
-                        {formData.auth_type === AutomationAuthType.api_key && "Format: API key value or header format"}
-                        {formData.auth_type === AutomationAuthType.oauth2 && "Format: OAuth2 token request template"}
-                        {formData.auth_type === AutomationAuthType.jwt && "Format: JWT token template"}
+                        {formData.auth_type === AutomationAuthType.basic && "Format: username:password (Base64-kodiert)"}
+                        {formData.auth_type === AutomationAuthType.api_key && "Format: API-Schlüsselwert oder Header-Format"}
+                        {formData.auth_type === AutomationAuthType.oauth2 && "Format: Vorlage für OAuth2-Token-Anfrage"}
+                        {formData.auth_type === AutomationAuthType.jwt && "Format: JWT-Token-Vorlage"}
                       </p>
                     </div>
                   </TabsContent>
 
                   <TabsContent value="parameters" className="mt-3">
                     <div className="space-y-1">
-                      <Label className="text-xs text-slate-700">Parameters Template</Label>
+                      <Label className="text-xs text-slate-700">Parametervorlage</Label>
                       <div className="border rounded-md">
                         <CodeMirror
                           value={formData.parameters_template || "{}"}
@@ -256,7 +256,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                         />
                       </div>
                       <p className="text-xs text-slate-500">
-                        Additional parameters for authentication (client_id, scopes, etc.)
+                        Zusätzliche Parameter für die Authentifizierung (client_id, scopes usw.)
                       </p>
                     </div>
                   </TabsContent>
@@ -266,28 +266,28 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
               {/* Credentials Management */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900">Credentials Management</h3>
+                  <h3 className="text-sm font-semibold text-slate-900">Zugangsdatenverwaltung</h3>
                   <div className="flex items-center space-x-2">
                     <Checkbox
                       id="use-legacy"
                       checked={useLegacyCredentials}
                       onCheckedChange={(checked) => setUseLegacyCredentials(checked === true)}
                     />
-                    <Label htmlFor="use-legacy" className="text-xs text-slate-600">Use legacy JSON credentials</Label>
+                    <Label htmlFor="use-legacy" className="text-xs text-slate-600">Alte JSON-Zugangsdaten verwenden</Label>
                   </div>
                 </div>
 
                 {!useLegacyCredentials ? (
                   <Tabs defaultValue="setup" className="w-full">
                     <TabsList className="grid w-full grid-cols-2 h-7">
-                      <TabsTrigger value="setup" className="text-xs h-7">Metafields Setup</TabsTrigger>
-                      <TabsTrigger value="values" className="text-xs h-7">Credential Values</TabsTrigger>
+                      <TabsTrigger value="setup" className="text-xs h-7">Metafelder einrichten</TabsTrigger>
+                      <TabsTrigger value="values" className="text-xs h-7">Zugangsdatenwerte</TabsTrigger>
                     </TabsList>
 
                     <TabsContent value="setup" className="mt-3 space-y-4">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <Label className="text-xs text-slate-700">Metafield Definitions</Label>
+                          <Label className="text-xs text-slate-700">Metafeld-Definitionen</Label>
                           <Button
                             type="button"
                             variant="outline"
@@ -296,14 +296,14 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                             className="h-7 text-xs"
                           >
                             <Plus className="h-3 w-3 mr-1" />
-                            Add Field
+                            Feld hinzufügen
                           </Button>
                         </div>
 
                         {metafields.length === 0 ? (
                           <div className="text-center py-8 text-slate-500 border rounded-md border-dashed">
-                            <p className="text-sm">No metafields defined</p>
-                            <p className="text-xs">Click "Add Field" to create credential fields</p>
+                            <p className="text-sm">Keine Metafelder definiert</p>
+                            <p className="text-xs">Auf „Feld hinzufügen“ klicken, um Zugangsdatenfelder anzulegen</p>
                           </div>
                         ) : (
                           <div className="space-y-3">
@@ -311,18 +311,18 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                               <div key={metafield.tempId || metafield.id || index} className="border rounded-md p-3 space-y-3">
                                 <div className="grid grid-cols-12 gap-2 items-end">
                                   <div className="col-span-4 space-y-1">
-                                    <Label className="text-xs text-slate-700">Key *</Label>
+                                    <Label className="text-xs text-slate-700">Schlüssel *</Label>
                                     <Input
                                       value={metafield.key || ""}
                                       onChange={(e) => updateMetafield(index, { key: e.target.value })}
-                                      placeholder="e.g., api_key"
+                                      placeholder="z. B. api_key"
                                       className="h-7 text-xs"
                                       required
                                     />
                                   </div>
 
                                   <div className="col-span-3 space-y-1">
-                                    <Label className="text-xs text-slate-700">Type</Label>
+                                    <Label className="text-xs text-slate-700">Art</Label>
                                     <Select
                                       value={metafield.type || MetafieldTypeEnum.text}
                                       onValueChange={(value) => updateMetafield(index, { type: value as MetafieldTypeEnum })}
@@ -346,7 +346,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                                       checked={metafield.is_required || false}
                                       onCheckedChange={(checked) => updateMetafield(index, { is_required: checked === true })}
                                     />
-                                    <Label htmlFor={`required-${index}`} className="text-xs text-slate-600">Required</Label>
+                                    <Label htmlFor={`required-${index}`} className="text-xs text-slate-600">Erforderlich</Label>
                                   </div>
 
                                   <div className="col-span-2 flex justify-end">
@@ -370,12 +370,12 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
 
                     <TabsContent value="values" className="mt-3 space-y-4">
                       <div className="space-y-3">
-                        <Label className="text-xs text-slate-700">Set Credential Values</Label>
+                        <Label className="text-xs text-slate-700">Zugangsdatenwerte festlegen</Label>
 
                         {metafields.length === 0 ? (
                           <div className="text-center py-8 text-slate-500 border rounded-md border-dashed">
-                            <p className="text-sm">No metafields to configure</p>
-                            <p className="text-xs">Add metafields in the Setup tab first</p>
+                            <p className="text-sm">Keine Metafelder zu konfigurieren</p>
+                            <p className="text-xs">Zuerst im Setup-Tab Metafelder hinzufügen</p>
                           </div>
                         ) : (
                           <div className="space-y-3">
@@ -385,7 +385,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                                   <Label className="text-xs text-slate-700">
                                     {metafield.key}
                                     {metafield.is_required && (
-                                      <Badge variant="destructive" className="ml-1 text-xs">Required</Badge>
+                                      <Badge variant="destructive" className="ml-1 text-xs">Erforderlich</Badge>
                                     )}
                                   </Label>
                                   {metafield.key && (metafield.key.toLowerCase().includes('password') ||
@@ -414,7 +414,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                                       checked={metafield.value === 'true'}
                                       onCheckedChange={(checked) => updateMetafield(index, { value: checked === true ? 'true' : 'false' })}
                                     />
-                                    <Label htmlFor={`value-${index}`} className="text-xs text-slate-600">Enabled</Label>
+                                    <Label htmlFor={`value-${index}`} className="text-xs text-slate-600">Aktiviert</Label>
                                   </div>
                                 ) : (
                                   <Input
@@ -425,7 +425,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                                         !showSensitiveValues[metafield.key]) ? "password" : "text"}
                                     value={metafield.value || ""}
                                     onChange={(e) => updateMetafield(index, { value: e.target.value })}
-                                    placeholder={`Enter ${metafield.key}`}
+                                    placeholder={`${metafield.key} eingeben`}
                                     className={`h-8 text-xs ${metafield.is_required && !metafield.value ? 'border-red-300 focus:border-red-500' : ''}`}
                                     required={metafield.is_required || false}
                                   />
@@ -434,7 +434,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                                 {metafield.is_required && !metafield.value && (
                                   <div className="flex items-center gap-1 text-red-600">
                                     <AlertCircle className="h-3 w-3" />
-                                    <span className="text-xs">This field is required</span>
+                                    <span className="text-xs">Dieses Feld ist erforderlich</span>
                                   </div>
                                 )}
                               </div>
@@ -442,7 +442,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
 
                             {/* Preview of credentials from metafields */}
                             <div className="mt-4 p-3 bg-slate-50 rounded-md">
-                              <Label className="text-xs text-slate-700 font-medium">Credentials Preview</Label>
+                              <Label className="text-xs text-slate-700 font-medium">Zugangsdaten-Vorschau</Label>
                               <pre className="text-xs text-slate-600 mt-1 whitespace-pre-wrap">
                                 {JSON.stringify(getCredentialsFromMetafields(), null, 2)}
                               </pre>
@@ -455,7 +455,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                 ) : (
                   // Legacy Credentials JSON
                   <div className="space-y-1">
-                    <Label className="text-xs text-slate-700">Credentials (JSON)</Label>
+                    <Label className="text-xs text-slate-700">Zugangsdaten (JSON)</Label>
                     <div className="border rounded-md">
                       <CodeMirror
                         value={formData.credentials ? JSON.stringify(formData.credentials, null, 2) : "{}"}
@@ -474,7 +474,7 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                       />
                     </div>
                     <p className="text-xs text-slate-500">
-                      Store sensitive authentication data (passwords, client secrets, etc.)
+                      Sensible Authentifizierungsdaten speichern (Passwörter, Client-Secrets usw.)
                     </p>
                   </div>
                 )}
@@ -491,14 +491,14 @@ export function ConnectionModalEditor({ connection, onSubmit, trigger }: Connect
                   onClick={() => setIsOpen(false)}
                   disabled={isLoading}
                 >
-                  Cancel
+                  Abbrechen
                 </Button>
                 <Button
                   type="submit"
                   size="sm"
                   disabled={isLoading}
                 >
-                  {isLoading ? "Saving..." : "Save"}
+                  {isLoading ? "Wird gespeichert …" : "Speichern"}
                 </Button>
               </div>
             </div>

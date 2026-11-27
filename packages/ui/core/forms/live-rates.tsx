@@ -43,56 +43,56 @@ export const LiveRates = ({ shipment }: LiveRatesComponent): JSX.Element => {
       <div className="columns is-multiline">
 
         <div className="column is-12 pb-2">
-          <span className="title is-5">Shipment Details</span>
+          <span className="title is-5">Sendungsdetails</span>
 
           <button className={`button is-small is-outlined is-info is-pulled-right ${loading ? 'is-loading' : ''}`}
             onClick={() => mutation.fetchRates.mutate()} disabled={computeDisabled(shipment)}>
-            <span>Fetch Rates</span>
+            <span>Preise abrufen</span>
           </button>
         </div>
 
         <div className="column is-12 py-1" style={shipment.shipper.address_line1 === undefined ? { display: 'none' } : {}}>
 
-          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Shipper Address</p>
+          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Absenderadresse</p>
           <AddressDescription address={shipment.shipper} />
 
         </div>
 
         <div className="column is-12 py-1" style={{ display: `${shipment.recipient.address_line1 === undefined ? 'none' : 'block'}` }}>
 
-          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Recipient Address</p>
+          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Empfängeradresse</p>
           <AddressDescription address={shipment.recipient} />
 
         </div>
 
         <div className="column is-12 py-1" style={{ display: `${shipment.parcels.length == 0 ? 'none' : 'block'}` }}>
 
-          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Parcels</p>
+          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Pakete</p>
           <ParcelDescription parcel={shipment.parcels[0]} />
 
         </div>
 
         <div className="column is-12 py-1" style={{ display: `${Object.values(shipment.options as object).length === 0 ? 'none' : 'block'}` }}>
 
-          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Options</p>
+          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Optionen</p>
           <OptionsDescription options={shipment.options} />
 
         </div>
 
         {!isNone(shipment.customs) && <div className="column is-12 py-1">
 
-          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Customs Declaration</p>
+          <p className="is-title is-size-6 my-2 has-text-weight-semibold">Zollanmeldung</p>
           <CustomsInfoDescription customs={shipment.customs as CustomsType} />
 
         </div>}
 
         <div className="column is-12 py-4 px-0" style={{ display: `${(shipment.rates || []).length === 0 ? 'none' : 'block'}` }} key={key}>
 
-          <h6 className="is-title is-size-6 px-3 my-1 has-text-weight-semibold">Live Rates</h6>
+          <h6 className="is-title is-size-6 px-3 my-1 has-text-weight-semibold">Live-Tarife</h6>
 
           <div className="menu-list py-2 rates-list-box">
             {(shipment.rates || []).map(rate => (
-              <a key={rate.id} {...(rate.test_mode ? { title: "Test Mode" } : {})}
+              <a key={rate.id} {...(rate.test_mode ? { title: "Testmodus" } : {})}
                 className={`columns m-0 p-1 ${rate.id === selected_rate?.id ? 'has-text-grey-dark has-background-grey-lighter' : 'has-text-grey'}`}
                 onClick={() => setSelectedRate(rate)}>
 
@@ -114,7 +114,7 @@ export const LiveRates = ({ shipment }: LiveRatesComponent): JSX.Element => {
 
         <div className="column is-12 py-2" style={{ display: `${(shipment.rates || []).length === 0 ? 'none' : 'block'}` }}>
 
-          <h6 className="is-title is-size-6 mt-1 mb-2 has-text-weight-semibold">Shipment Paid By</h6>
+          <h6 className="is-title is-size-6 mt-1 mb-2 has-text-weight-semibold">Versandkosten bezahlt von</h6>
 
           <div className="control">
             <label className="radio">
@@ -152,7 +152,7 @@ export const LiveRates = ({ shipment }: LiveRatesComponent): JSX.Element => {
           {(payment.paid_by !== PaidByEnum.sender) &&
             <div className="columns ml-3 my-1 px-2 py-0" style={{ borderLeft: "solid 2px #ddd" }}>
               <InputField
-                label="account number"
+                label="Kontonummer"
                 className="is-small"
                 fieldClass="column"
                 defaultValue={payment?.account_number as string}
@@ -171,7 +171,7 @@ export const LiveRates = ({ shipment }: LiveRatesComponent): JSX.Element => {
         onClick={() => mutation.buyLabel.mutate(selected_rate as any)}
         disabled={((shipment.rates || []).filter(r => r.id === selected_rate?.id).length === 0) || loading}
       >
-        <span className="px-6">Buy shipping label</span>
+        <span className="px-6">Versandetikett kaufen</span>
       </ButtonField>
 
     </div>

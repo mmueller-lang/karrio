@@ -36,8 +36,8 @@ interface SurchargeEditorDialogProps {
 }
 
 const SURCHARGE_TYPES = [
-  { value: "fixed", label: "Fixed Amount" },
-  { value: "percentage", label: "Percentage" },
+  { value: "fixed", label: "Fester Betrag" },
+  { value: "percentage", label: "Prozentsatz" },
 ];
 
 export function SurchargeEditorDialog({
@@ -93,9 +93,9 @@ export function SurchargeEditorDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Edit Surcharge</DialogTitle>
+          <DialogTitle>Zuschlag bearbeiten</DialogTitle>
           <DialogDescription>
-            Configure surcharge details and linked services
+            Zuschlagsdetails und verknüpfte Versandarten konfigurieren
           </DialogDescription>
         </DialogHeader>
 
@@ -106,16 +106,16 @@ export function SurchargeEditorDialog({
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Fuel Surcharge"
+                placeholder="Treibstoffzuschlag"
                 className="h-9"
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Type</Label>
+              <Label className="text-xs">Art</Label>
               <Select value={surchargeType} onValueChange={setSurchargeType}>
                 <SelectTrigger className="w-full h-9">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Art auswählen" />
                 </SelectTrigger>
                 <SelectContent>
                   {SURCHARGE_TYPES.map((type) => (
@@ -129,7 +129,7 @@ export function SurchargeEditorDialog({
 
             <div className="space-y-1.5">
               <Label className="text-xs">
-                Amount {surchargeType === "percentage" ? "(%)" : ""}
+                Betrag {surchargeType === "percentage" ? "(%)" : ""}
               </Label>
               <Input
                 type="number"
@@ -142,7 +142,7 @@ export function SurchargeEditorDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-xs">Cost (COGS)</Label>
+              <Label className="text-xs">Kosten (COGS)</Label>
               <Input
                 type="number"
                 step="0.01"
@@ -160,7 +160,7 @@ export function SurchargeEditorDialog({
                 onCheckedChange={(checked) => setActive(checked === true)}
               />
               <Label htmlFor="surcharge-active" className="text-xs cursor-pointer">
-                Active
+                Aktiv
               </Label>
             </div>
 
@@ -169,7 +169,7 @@ export function SurchargeEditorDialog({
               <div className="pt-3 border-t border-border">
                 <div className="flex items-center justify-between mb-2">
                   <Label className="text-xs text-muted-foreground">
-                    Linked Services ({getLinkedServicesCount()} of {services.length})
+                    Verknüpfte Versandarten ({getLinkedServicesCount()} of {services.length})
                   </Label>
                   <button
                     type="button"
@@ -186,7 +186,7 @@ export function SurchargeEditorDialog({
                     }}
                     className="text-xs text-primary hover:text-primary/80 font-medium"
                   >
-                    {getLinkedServicesCount() === services.length ? "Deselect All" : "Select All"}
+                    {getLinkedServicesCount() === services.length ? "Alle abwählen" : "Alle auswählen"}
                   </button>
                 </div>
                 <div className="space-y-2 max-h-40 overflow-y-auto">
@@ -220,10 +220,10 @@ export function SurchargeEditorDialog({
 
         <DialogFooter>
           <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
-            Cancel
+            Abbrechen
           </Button>
           <Button type="submit" size="sm" form="surcharge-form">
-            Save
+            Speichern
           </Button>
         </DialogFooter>
       </DialogContent>

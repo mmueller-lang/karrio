@@ -62,7 +62,7 @@ export function ActivityView() {
           {/* API Requests Chart */}
           <div className="lg:col-span-3">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-foreground">API requests</h3>
+              <h3 className="text-sm font-semibold text-foreground">API-Anfragen</h3>
               <Select
                 value={JSON.stringify(filter)}
                 onValueChange={(value) => setFilter(JSON.parse(value))}
@@ -142,10 +142,10 @@ export function ActivityView() {
                 className="text-xs sm:text-sm text-primary hover:text-primary/80 p-0 h-auto"
                 onClick={handleViewAllRequests}
               >
-                View all requests
+                Alle Anfragen anzeigen
               </Button>
               <span className="text-xs text-muted-foreground ml-2 sm:ml-3">
-                Updated today {new Date().toLocaleTimeString('en-US', {
+                Heute aktualisiert {new Date().toLocaleTimeString('en-US', {
                   hour: 'numeric',
                   minute: '2-digit',
                   hour12: true
@@ -158,7 +158,7 @@ export function ActivityView() {
           <div className="lg:col-span-2 space-y-4">
             {/* Recent Errors */}
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3">Recent errors</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3">Aktuelle Fehler</h3>
               {recentErrors.length > 0 ? (
                 <div className="space-y-2">
                   {recentErrors.map(({ node: log }) => (
@@ -183,7 +183,7 @@ export function ActivityView() {
                     className="text-xs text-[#8B5CF6] hover:text-purple-200 p-0 h-auto"
                     onClick={handleViewAllRequests}
                   >
-                    View all logs →
+                    Alle Protokolle anzeigen →
                   </Button>
                 </div>
               ) : (
@@ -193,9 +193,9 @@ export function ActivityView() {
                       <span className="text-neutral-50 text-xs">✓</span>
                     </div>
                   </div>
-                  <p className="text-xs font-medium text-foreground">Your integration is running smoothly</p>
+                  <p className="text-xs font-medium text-foreground">Die Integration läuft einwandfrei</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Come back here to see recent errors
+                    Hier werden aktuelle Fehler angezeigt
                   </p>
                 </div>
               )}
@@ -203,9 +203,9 @@ export function ActivityView() {
 
             {/* API Details */}
             <div className="pt-4 border-t border-border space-y-3">
-              <h3 className="text-sm font-semibold text-foreground">API Details</h3>
+              <h3 className="text-sm font-semibold text-foreground">API-Details</h3>
               <div>
-                <div className="text-xs text-muted-foreground mb-1">API Version</div>
+                <div className="text-xs text-muted-foreground mb-1">API-Version</div>
                 <code className="text-xs bg-muted border border-border text-foreground px-2 py-1 rounded">{references?.VERSION}</code>
               </div>
               <div>
@@ -213,7 +213,7 @@ export function ActivityView() {
                 <CopiableLink
                   className="text-xs font-mono bg-muted border border-border text-foreground px-2 py-1 rounded block truncate"
                   text={references?.HOST}
-                  title="Copy REST API URL"
+                  title="REST-API-URL kopieren"
                   variant="outline"
                   size="sm"
                 />
@@ -223,7 +223,7 @@ export function ActivityView() {
                 <CopiableLink
                   className="text-xs font-mono bg-muted border border-border text-foreground px-2 py-1 rounded block truncate"
                   text={references?.GRAPHQL}
-                  title="Copy GraphQL API URL"
+                  title="GraphQL-API-URL kopieren"
                   variant="outline"
                   size="sm"
                 />

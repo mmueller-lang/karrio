@@ -102,9 +102,9 @@ export const LineItemInput = React.forwardRef<HTMLButtonElement, LineItemInputCo
               </PopoverTrigger>
               <PopoverContent className="p-2" align="start" style={{ width: 'var(--radix-popover-trigger-width)', minWidth: '400px' }}>
                 <Command>
-                  <CommandInput placeholder="Search order line items..." className="h-8" />
+                  <CommandInput placeholder="Bestellpositionen suchen …" className="h-8" />
                   <CommandList>
-                    <CommandEmpty>No order line items found.</CommandEmpty>
+                    <CommandEmpty>Keine Bestellpositionen gefunden.</CommandEmpty>
                     <CommandGroup>
                       <CommandItem
                         value=""
@@ -145,7 +145,7 @@ export const LineItemInput = React.forwardRef<HTMLButtonElement, LineItemInputCo
               type="button"
               variant="outline"
               disabled={isNone(value) || value?.startsWith('unlinked_')}
-              title="unlink order line item"
+              title="Verknüpfung mit Bestellposition lösen"
               onClick={handleUnlink}
               className="h-8 w-10 px-0 py-0 flex-shrink-0"
             >

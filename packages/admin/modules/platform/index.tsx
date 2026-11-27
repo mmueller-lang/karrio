@@ -150,13 +150,13 @@ export default function PlatformDetails() {
   const handleUpdate = (data: Partial<ConfigData>) => {
     updateConfigs.mutate(data, {
       onSuccess: () => {
-        toast({ title: "Settings saved successfully" });
+        toast({ title: "Einstellungen erfolgreich gespeichert" });
         setEditSection(null);
       },
       onError: (error: any) => {
         toast({
-          title: "Failed to save settings",
-          description: error.message || "An error occurred",
+          title: "Einstellungen konnten nicht gespeichert werden",
+          description: error.message || "Ein Fehler ist aufgetreten",
           variant: "destructive",
         });
       },
@@ -165,7 +165,7 @@ export default function PlatformDetails() {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text || "");
-    toast({ title: "Copied to clipboard" });
+    toast({ title: "In die Zwischenablage kopiert" });
   };
 
   const currentConfig = configs ? {
@@ -177,33 +177,33 @@ export default function PlatformDetails() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Platform Overview</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Plattformübersicht</h1>
 
       {/* Stats Grid */}
       <div className={`grid grid-cols-2 ${hasMultiOrg ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Users</p>
+            <p className="text-sm text-muted-foreground">Benutzer gesamt</p>
             <p className="text-2xl font-semibold">{usage?.user_count?.toLocaleString() || 0}</p>
           </CardContent>
         </Card>
         {hasMultiOrg && (
           <Card className="border shadow-none">
             <CardContent className="p-4">
-              <p className="text-sm text-muted-foreground">Organizations</p>
+              <p className="text-sm text-muted-foreground">Organisationen</p>
               <p className="text-2xl font-semibold">{usage?.organization_count?.toLocaleString() || 0}</p>
             </CardContent>
           </Card>
         )}
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">Total Shipments</p>
+            <p className="text-sm text-muted-foreground">Sendungen gesamt</p>
             <p className="text-2xl font-semibold">{usage?.total_shipments?.toLocaleString() || 0}</p>
           </CardContent>
         </Card>
         <Card className="border shadow-none">
           <CardContent className="p-4">
-            <p className="text-sm text-muted-foreground">API Requests</p>
+            <p className="text-sm text-muted-foreground">API-Anfragen</p>
             <p className="text-2xl font-semibold">{usage?.total_requests?.toLocaleString() || 0}</p>
           </CardContent>
         </Card>
@@ -214,8 +214,8 @@ export default function PlatformDetails() {
         <Card className="border shadow-none">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
             <div>
-              <CardTitle className="text-base">Platform Details</CardTitle>
-              <CardDescription>Branding and identity</CardDescription>
+              <CardTitle className="text-base">Plattformdetails</CardTitle>
+              <CardDescription>Branding und Identität</CardDescription>
             </div>
             {hasPlatformConfig && hasMultiOrg && (
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('platform')}>
@@ -225,13 +225,13 @@ export default function PlatformDetails() {
           </CardHeader>
           <CardContent className="space-y-1">
             <div className="py-2">
-              <p className="text-xs text-muted-foreground mb-1">Platform Name</p>
-              <p className="text-sm font-medium">{currentConfig.APP_NAME || metadata?.APP_NAME || 'Not configured'}</p>
+              <p className="text-xs text-muted-foreground mb-1">Plattformname</p>
+              <p className="text-sm font-medium">{currentConfig.APP_NAME || metadata?.APP_NAME || 'Nicht konfiguriert'}</p>
             </div>
             <div className="py-2">
-              <p className="text-xs text-muted-foreground mb-1">Platform Website</p>
+              <p className="text-xs text-muted-foreground mb-1">Plattform-Website</p>
               <div className="flex items-center gap-2 group">
-                <p className="text-sm font-medium truncate flex-1">{currentConfig.APP_WEBSITE || metadata?.APP_WEBSITE || 'Not configured'}</p>
+                <p className="text-sm font-medium truncate flex-1">{currentConfig.APP_WEBSITE || metadata?.APP_WEBSITE || 'Nicht konfiguriert'}</p>
                 {(currentConfig.APP_WEBSITE || metadata?.APP_WEBSITE) && (
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
                     <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => copyToClipboard(currentConfig.APP_WEBSITE || metadata?.APP_WEBSITE || "")}>
@@ -249,12 +249,12 @@ export default function PlatformDetails() {
 
         <Card className="border shadow-none">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">API Endpoints</CardTitle>
-            <CardDescription>Integration URLs</CardDescription>
+            <CardTitle className="text-base">API-Endpunkte</CardTitle>
+            <CardDescription>Integrations-URLs</CardDescription>
           </CardHeader>
           <CardContent className="space-y-1">
             <EndpointRow
-              label="API Host"
+              label="API-Host"
               value={metadata?.HOST || ''}
               onCopy={() => copyToClipboard(metadata?.HOST || "")}
               onOpen={() => window.open(metadata?.HOST, '_blank')}
@@ -281,8 +281,8 @@ export default function PlatformDetails() {
           <Card className="border shadow-none">
             <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
               <div>
-                <CardTitle className="text-base">Administration</CardTitle>
-                <CardDescription>User access and signup settings</CardDescription>
+                <CardTitle className="text-base">Verwaltung</CardTitle>
+                <CardDescription>Benutzerzugang und Registrierung</CardDescription>
               </div>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('administration')}>
                 <Pencil className="h-4 w-4" />
@@ -307,8 +307,8 @@ export default function PlatformDetails() {
           <Card className="border shadow-none">
             <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
               <div>
-                <CardTitle className="text-base">Features</CardTitle>
-                <CardDescription>Platform capabilities</CardDescription>
+                <CardTitle className="text-base">Merkmale</CardTitle>
+                <CardDescription>Plattformfunktionen</CardDescription>
               </div>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('features')}>
                 <Pencil className="h-4 w-4" />
@@ -335,8 +335,8 @@ export default function PlatformDetails() {
         <Card className="border shadow-none">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
             <div>
-              <CardTitle className="text-base">Email Configuration</CardTitle>
-              <CardDescription>SMTP settings for notifications</CardDescription>
+              <CardTitle className="text-base">E-Mail-Konfiguration</CardTitle>
+              <CardDescription>SMTP-Einstellungen für Benachrichtigungen</CardDescription>
             </div>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('email')}>
               <Pencil className="h-4 w-4" />
@@ -346,19 +346,19 @@ export default function PlatformDetails() {
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               <div className="py-2">
                 <p className="text-xs text-muted-foreground mb-1">Host</p>
-                <p className="text-sm font-medium">{currentConfig.EMAIL_HOST || 'Not configured'}</p>
+                <p className="text-sm font-medium">{currentConfig.EMAIL_HOST || 'Nicht konfiguriert'}</p>
               </div>
               <div className="py-2">
                 <p className="text-xs text-muted-foreground mb-1">Port</p>
-                <p className="text-sm font-medium">{currentConfig.EMAIL_PORT || 'Not configured'}</p>
+                <p className="text-sm font-medium">{currentConfig.EMAIL_PORT || 'Nicht konfiguriert'}</p>
               </div>
               <div className="py-2">
-                <p className="text-xs text-muted-foreground mb-1">User</p>
-                <p className="text-sm font-medium truncate">{currentConfig.EMAIL_HOST_USER || 'Not configured'}</p>
+                <p className="text-xs text-muted-foreground mb-1">Benutzer</p>
+                <p className="text-sm font-medium truncate">{currentConfig.EMAIL_HOST_USER || 'Nicht konfiguriert'}</p>
               </div>
               <div className="py-2">
-                <p className="text-xs text-muted-foreground mb-1">From Address</p>
-                <p className="text-sm font-medium truncate">{currentConfig.EMAIL_FROM_ADDRESS || 'Not configured'}</p>
+                <p className="text-xs text-muted-foreground mb-1">Absenderadresse</p>
+                <p className="text-sm font-medium truncate">{currentConfig.EMAIL_FROM_ADDRESS || 'Nicht konfiguriert'}</p>
               </div>
             </div>
           </CardContent>
@@ -367,8 +367,8 @@ export default function PlatformDetails() {
         <Card className="border shadow-none">
           <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
             <div>
-              <CardTitle className="text-base">Data Retention</CardTitle>
-              <CardDescription>Automatic cleanup periods</CardDescription>
+              <CardTitle className="text-base">Datenaufbewahrung</CardTitle>
+              <CardDescription>Automatische Bereinigungszeiträume</CardDescription>
             </div>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('data_retention')}>
               <Pencil className="h-4 w-4" />
@@ -377,15 +377,15 @@ export default function PlatformDetails() {
           <CardContent>
             <div className="grid grid-cols-3 gap-4">
               <div className="py-2">
-                <p className="text-xs text-muted-foreground mb-1">Orders</p>
+                <p className="text-xs text-muted-foreground mb-1">Bestellungen</p>
                 <p className="text-sm font-medium">{currentConfig.ORDER_DATA_RETENTION || 90} days</p>
               </div>
               <div className="py-2">
-                <p className="text-xs text-muted-foreground mb-1">Shipments</p>
+                <p className="text-xs text-muted-foreground mb-1">Sendungen</p>
                 <p className="text-sm font-medium">{currentConfig.SHIPMENT_DATA_RETENTION || 90} days</p>
               </div>
               <div className="py-2">
-                <p className="text-xs text-muted-foreground mb-1">API Logs</p>
+                <p className="text-xs text-muted-foreground mb-1">API-Protokolle</p>
                 <p className="text-sm font-medium">{currentConfig.API_LOGS_DATA_RETENTION || 30} days</p>
               </div>
             </div>
@@ -397,8 +397,8 @@ export default function PlatformDetails() {
       <Card className="border shadow-none">
         <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
           <div>
-            <CardTitle className="text-base">Address Validation</CardTitle>
-            <CardDescription>Third-party API keys for address services</CardDescription>
+            <CardTitle className="text-base">Adressprüfung</CardTitle>
+            <CardDescription>API-Schlüssel von Drittanbietern für Adressdienste</CardDescription>
           </div>
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('api_keys')}>
             <Pencil className="h-4 w-4" />
@@ -407,12 +407,12 @@ export default function PlatformDetails() {
         <CardContent>
           <div className="grid lg:grid-cols-2 gap-4">
             <div className="py-2">
-              <p className="text-xs text-muted-foreground mb-1">Google Cloud API Key</p>
-              <p className="text-sm font-medium">{currentConfig.GOOGLE_CLOUD_API_KEY ? '••••••••••••' : 'Not configured'}</p>
+              <p className="text-xs text-muted-foreground mb-1">Google-Cloud-API-Schlüssel</p>
+              <p className="text-sm font-medium">{currentConfig.GOOGLE_CLOUD_API_KEY ? '••••••••••••' : 'Nicht konfiguriert'}</p>
             </div>
             <div className="py-2">
               <p className="text-xs text-muted-foreground mb-1">Canada Post Address Complete</p>
-              <p className="text-sm font-medium">{currentConfig.CANADAPOST_ADDRESS_COMPLETE_API_KEY ? '••••••••••••' : 'Not configured'}</p>
+              <p className="text-sm font-medium">{currentConfig.CANADAPOST_ADDRESS_COMPLETE_API_KEY ? '••••••••••••' : 'Nicht konfiguriert'}</p>
             </div>
           </div>
         </CardContent>
@@ -436,7 +436,7 @@ export default function PlatformDetails() {
               <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
                 <div>
                   <CardTitle className="text-base">{fs.name}</CardTitle>
-                  <CardDescription>Carrier configuration settings</CardDescription>
+                  <CardDescription>Paketdienst-Konfiguration</CardDescription>
                 </div>
                 <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection(sectionKey)}>
                   <Pencil className="h-4 w-4" />
@@ -461,7 +461,7 @@ export default function PlatformDetails() {
                           )
                         ) : (
                           <p className="text-sm font-medium">
-                            {value !== null && value !== undefined && value !== '' ? String(value) : 'Not configured'}
+                            {value !== null && value !== undefined && value !== '' ? String(value) : 'Nicht konfiguriert'}
                           </p>
                         )}
                       </div>
@@ -480,8 +480,8 @@ export default function PlatformDetails() {
           <Card key={fs.name} className="border shadow-none">
             <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
               <div>
-                <CardTitle className="text-base">Plugin Registry</CardTitle>
-                <CardDescription>Enable or disable registered plugins</CardDescription>
+                <CardTitle className="text-base">Plugin-Verzeichnis</CardTitle>
+                <CardDescription>Registrierte Plugins aktivieren oder deaktivieren</CardDescription>
               </div>
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setEditSection('plugins')}>
                 <Pencil className="h-4 w-4" />
@@ -642,7 +642,7 @@ function EditDialog({
               </div>
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="EMAIL_HOST_USER">Username</Label>
+              <Label htmlFor="EMAIL_HOST_USER">Benutzername</Label>
               <Input
                 id="EMAIL_HOST_USER"
                 type="email"
@@ -652,7 +652,7 @@ function EditDialog({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="EMAIL_HOST_PASSWORD">Password</Label>
+              <Label htmlFor="EMAIL_HOST_PASSWORD">Passwort</Label>
               <Input
                 id="EMAIL_HOST_PASSWORD"
                 type="password"
@@ -661,7 +661,7 @@ function EditDialog({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="EMAIL_FROM_ADDRESS">From Address</Label>
+              <Label htmlFor="EMAIL_FROM_ADDRESS">Absenderadresse</Label>
               <Input
                 id="EMAIL_FROM_ADDRESS"
                 type="email"
@@ -671,7 +671,7 @@ function EditDialog({
               />
             </div>
             <div className="flex items-center justify-between pt-2 border-t">
-              <Label htmlFor="EMAIL_USE_TLS">Use TLS Encryption</Label>
+              <Label htmlFor="EMAIL_USE_TLS">TLS-Verschlüsselung verwenden</Label>
               <Switch
                 id="EMAIL_USE_TLS"
                 checked={formData.EMAIL_USE_TLS}
@@ -685,7 +685,7 @@ function EditDialog({
         return (
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="ORDER_DATA_RETENTION">Orders (days)</Label>
+              <Label htmlFor="ORDER_DATA_RETENTION">Bestellungen (Tage)</Label>
               <Input
                 id="ORDER_DATA_RETENTION"
                 type="number"
@@ -695,7 +695,7 @@ function EditDialog({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="SHIPMENT_DATA_RETENTION">Shipments (days)</Label>
+              <Label htmlFor="SHIPMENT_DATA_RETENTION">Sendungen (Tage)</Label>
               <Input
                 id="SHIPMENT_DATA_RETENTION"
                 type="number"
@@ -705,7 +705,7 @@ function EditDialog({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="TRACKER_DATA_RETENTION">Trackers (days)</Label>
+              <Label htmlFor="TRACKER_DATA_RETENTION">Sendungsverfolgungen (Tage)</Label>
               <Input
                 id="TRACKER_DATA_RETENTION"
                 type="number"
@@ -715,7 +715,7 @@ function EditDialog({
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="API_LOGS_DATA_RETENTION">API Logs (days)</Label>
+              <Label htmlFor="API_LOGS_DATA_RETENTION">API-Protokolle (Tage)</Label>
               <Input
                 id="API_LOGS_DATA_RETENTION"
                 type="number"
@@ -731,26 +731,26 @@ function EditDialog({
         return (
           <div className="space-y-4">
             <div className="grid gap-2">
-              <Label htmlFor="GOOGLE_CLOUD_API_KEY">Google Cloud API Key</Label>
+              <Label htmlFor="GOOGLE_CLOUD_API_KEY">Google-Cloud-API-Schlüssel</Label>
               <Input
                 id="GOOGLE_CLOUD_API_KEY"
                 type="text"
-                placeholder="Enter API key"
+                placeholder="API-Schlüssel eingeben"
                 value={formData.GOOGLE_CLOUD_API_KEY || ""}
                 onChange={(e) => handleChange("GOOGLE_CLOUD_API_KEY", e.target.value)}
               />
-              <p className="text-xs text-muted-foreground">Used for address validation services</p>
+              <p className="text-xs text-muted-foreground">Für Adressprüfungsdienste</p>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="CANADAPOST_ADDRESS_COMPLETE_API_KEY">Canada Post Address Complete</Label>
               <Input
                 id="CANADAPOST_ADDRESS_COMPLETE_API_KEY"
                 type="text"
-                placeholder="Enter API key"
+                placeholder="API-Schlüssel eingeben"
                 value={formData.CANADAPOST_ADDRESS_COMPLETE_API_KEY || ""}
                 onChange={(e) => handleChange("CANADAPOST_ADDRESS_COMPLETE_API_KEY", e.target.value)}
               />
-              <p className="text-xs text-muted-foreground">Used for Canadian address autocomplete</p>
+              <p className="text-xs text-muted-foreground">Für die Autovervollständigung kanadischer Adressen</p>
             </div>
           </div>
         );
@@ -779,16 +779,16 @@ function EditDialog({
         return (
           <div className="space-y-4">
             <div className="grid gap-2">
-              <Label htmlFor="APP_NAME">Platform Name</Label>
+              <Label htmlFor="APP_NAME">Plattformname</Label>
               <Input
                 id="APP_NAME"
-                placeholder="My Platform"
+                placeholder="Meine Plattform"
                 value={formData.APP_NAME || ""}
                 onChange={(e) => handleChange("APP_NAME", e.target.value)}
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="APP_WEBSITE">Platform Website</Label>
+              <Label htmlFor="APP_WEBSITE">Plattform-Website</Label>
               <Input
                 id="APP_WEBSITE"
                 placeholder="https://example.com"
@@ -896,14 +896,14 @@ function EditDialog({
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
           <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-10">
             <DialogTitle>{getTitle(section)}</DialogTitle>
-            <DialogDescription>Update your platform settings.</DialogDescription>
+            <DialogDescription>Plattformeinstellungen aktualisieren.</DialogDescription>
           </DialogHeader>
           <div className="flex-1 overflow-y-auto px-4 py-4">
             {renderContent()}
           </div>
           <DialogFooter className="px-4 py-3 border-t sticky bottom-0 bg-background gap-2 sm:gap-0">
-            <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-            <Button type="submit">Save Changes</Button>
+            <Button type="button" variant="outline" onClick={onClose}>Abbrechen</Button>
+            <Button type="submit">Änderungen speichern</Button>
           </DialogFooter>
         </form>
       </DialogContent>

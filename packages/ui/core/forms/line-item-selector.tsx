@@ -112,7 +112,7 @@ export const LineItemSelector = ({
         <span className="icon is-small">
           <i className="fas fa-tasks"></i>
         </span>
-        <span>{title || "Add line items"}</span>
+        <span>{title || "Positionen hinzufügen"}</span>
       </button>
 
       <div className={`modal ${isActive ? "is-active" : ""}`}>
@@ -121,7 +121,7 @@ export const LineItemSelector = ({
           <section className="modal-card-body modal-form p-2">
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                {title || "Select line items"}
+                {title || "Positionen auswählen"}
               </span>
             </div>
             <div className="p-3 my-4"></div>
@@ -142,7 +142,7 @@ export const LineItemSelector = ({
 
             {[...lineItems, extraItems].length === 0 && (
               <div className="notification is-warning is-light px-3 py-2 my-2">
-                All items are packed.
+                Alle Artikel sind verpackt.
               </div>
             )}
 
@@ -157,14 +157,14 @@ export const LineItemSelector = ({
               {extraItems.length > 0 && (
                 <>
                   <p className="is-size-7 my-2 has-text-info">
-                    Manually added items
+                    Manuell hinzugefügte Artikel
                   </p>
 
                   <div className="columns m-0 pl-6 is-size-7">
                     <p className="column p-0 is-5 has-text-info"></p>
                     <p className="column p-0 is-3">| SKU</p>
-                    <p className="column p-0 is-2">| Ship qty</p>
-                    <p className="column p-0">| Unfulfilled</p>
+                    <p className="column p-0 is-2">| Versandmenge</p>
+                    <p className="column p-0">| Offen</p>
                   </div>
 
                   <label
@@ -183,9 +183,9 @@ export const LineItemSelector = ({
                       )}
                     />
                     <span>
-                      Extra items -{" "}
+                      Zusätzliche Artikel -{" "}
                       <span className="has-text-grey is-size-7">
-                        MANUALLY DEFINED
+                        MANUELL ERFASST
                       </span>
                     </span>
                   </label>
@@ -257,7 +257,7 @@ export const LineItemSelector = ({
                 onClick={close}
                 type="button"
               >
-                Cancel
+                Abbrechen
               </button>
               <button
                 className="button is-primary"
@@ -265,7 +265,7 @@ export const LineItemSelector = ({
                 type="submit"
                 disabled={selection.length === 0}
               >
-                Add items
+                Artikel hinzufügen
               </button>
             </div>
           </section>

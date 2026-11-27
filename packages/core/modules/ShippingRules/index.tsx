@@ -79,7 +79,7 @@ export default function Page(pageProps: any) {
         try {
           await mutation.deleteShippingRule.mutateAsync({ id: ruleToDelete.id });
         } catch (error) {
-          console.error("Failed to delete shipping rule:", error);
+          console.error("Versandregel konnte nicht gelöscht werden:", error);
         } finally {
           setDeletingId(null);
           setRuleToDelete(null);
@@ -110,7 +110,7 @@ export default function Page(pageProps: any) {
         });
         query.refetch();
       } catch (error) {
-        console.error("Failed to toggle shipping rule:", error);
+        console.error("Versandregel konnte nicht umgeschaltet werden:", error);
       }
     };
 
@@ -165,7 +165,7 @@ export default function Page(pageProps: any) {
       <>
         {/* Header */}
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-0 pb-0 pt-4">
-          <span className="text-2xl font-semibold">Shipping Rules</span>
+          <span className="text-2xl font-semibold">Versandregeln</span>
           <ShippingRuleTemplatePicker
             onSelectTemplate={(template) => {
               setSelectedTemplate(template);
@@ -174,7 +174,7 @@ export default function Page(pageProps: any) {
           >
             <Button size="sm">
               <Plus className="h-4 w-4 mr-2" />
-              New Rule
+              Neue Regel
             </Button>
           </ShippingRuleTemplatePicker>
         </header>
@@ -187,31 +187,30 @@ export default function Page(pageProps: any) {
                 <Info className="h-4 w-4 text-green-600" />
               </div>
               <div className="space-y-2 flex-1">
-                <h3 className="text-sm font-semibold text-green-900">How Shipping Rules Work</h3>
+                <h3 className="text-sm font-semibold text-green-900">So funktionieren Versandregeln</h3>
                 <p className="text-sm text-green-700">
-                  Shipping rules automatically select the best carrier and service based on your criteria.
-                  Rules are evaluated by priority order, with higher numbers taking precedence.
+                  Versandregeln wählen anhand Ihrer Kriterien automatisch den besten Paketdienst und die beste Versandart. Regeln werden nach Priorität geprüft, höhere Zahlen haben Vorrang.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
                   <div className="flex items-start gap-2">
                     <Target className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs font-medium text-green-800">Conditions</p>
-                      <p className="text-xs text-green-600">Define when the rule applies (weight, destination, etc.)</p>
+                      <p className="text-xs font-medium text-green-800">Bedingungen</p>
+                      <p className="text-xs text-green-600">Festlegen, wann die Regel gilt (Gewicht, Zielort usw.)</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <Shield className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs font-medium text-blue-800">Actions</p>
-                      <p className="text-xs text-blue-600">What to do when conditions match (select carrier, block service)</p>
+                      <p className="text-xs font-medium text-blue-800">Aktionen</p>
+                      <p className="text-xs text-blue-600">Was passieren soll, wenn die Bedingungen zutreffen (Paketdienst wählen, Versandart sperren)</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-2">
                     <Truck className="h-4 w-4 text-purple-500 mt-0.5 flex-shrink-0" />
                     <div>
-                      <p className="text-xs font-medium text-purple-800">Priority</p>
-                      <p className="text-xs text-purple-600">Higher priority rules override lower ones</p>
+                      <p className="text-xs font-medium text-purple-800">Priorität</p>
+                      <p className="text-xs text-purple-600">Regeln mit höherer Priorität übersteuern niedrigere</p>
                     </div>
                   </div>
                 </div>
@@ -242,10 +241,10 @@ export default function Page(pageProps: any) {
                         <div className="flex flex-wrap items-center gap-2">
                           <div className="group relative">
                             <Badge variant="outline" className="text-xs cursor-help">
-                              Priority {rule.priority}
+                              Priorität {rule.priority}
                             </Badge>
                             <div className="absolute right-0 bottom-full mb-1 w-56 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                              Higher priority rules (larger numbers) are evaluated first and can override lower priority rules.
+                              Regeln mit höherer Priorität (größere Zahl) werden zuerst geprüft und können Regeln mit niedrigerer Priorität übersteuern.
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
@@ -255,7 +254,7 @@ export default function Page(pageProps: any) {
                               className="h-4 w-7"
                             />
                             <span className="text-xs text-slate-600">
-                              {rule.is_active ? "Active" : "Inactive"}
+                              {rule.is_active ? "Aktiv" : "Inaktiv"}
                             </span>
                           </div>
                         </div>
@@ -266,11 +265,11 @@ export default function Page(pageProps: any) {
                         <div>
                           <div className="flex items-center gap-1 mb-3">
                             <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                            <h4 className="text-sm font-medium text-slate-700">Conditions</h4>
+                            <h4 className="text-sm font-medium text-slate-700">Bedingungen</h4>
                             <div className="group relative">
                               <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                               <div className="absolute left-0 bottom-full mb-1 w-48 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                Conditions determine when this rule applies. If all conditions match, the actions will be executed.
+                                Bedingungen legen fest, wann diese Regel gilt. Treffen alle Bedingungen zu, werden die Aktionen ausgeführt.
                               </div>
                             </div>
                           </div>
@@ -286,11 +285,11 @@ export default function Page(pageProps: any) {
                         <div>
                           <div className="flex items-center gap-1 mb-3">
                             <span className="w-2 h-2 bg-orange-500 rounded-full mr-2"></span>
-                            <h4 className="text-sm font-medium text-slate-700">Actions</h4>
+                            <h4 className="text-sm font-medium text-slate-700">Aktionen</h4>
                             <div className="group relative">
                               <HelpCircle className="h-3 w-3 text-slate-400 cursor-help" />
                               <div className="absolute left-0 bottom-full mb-1 w-48 bg-slate-900 text-white text-xs rounded p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity z-50">
-                                Actions define what happens when the rule conditions are met (e.g., select cheapest carrier, block certain services).
+                                Aktionen legen fest, was passiert, wenn die Bedingungen der Regel erfüllt sind (z. B. günstigsten Paketdienst wählen, bestimmte Versandarten sperren).
                               </div>
                             </div>
                           </div>
@@ -310,7 +309,7 @@ export default function Page(pageProps: any) {
                         {rule.id && (
                           <button
                             className="text-xs px-2 py-1 border rounded hover:bg-slate-50"
-                            title="Copy rule ID"
+                            title="Regel-ID kopieren"
                             onClick={() => navigator.clipboard?.writeText(rule.id)}
                           >
                             ID
@@ -330,7 +329,7 @@ export default function Page(pageProps: any) {
                                   onSelect={(e) => e.preventDefault()}
                                 >
                                   <Edit className="h-4 w-4 mr-2" />
-                                  Edit
+                                  Bearbeiten
                                 </DropdownMenuItem>
                               </SheetTrigger>
                               <SheetContent className="w-full sm:w-[800px] sm:max-w-[800px] p-0 shadow-none">
@@ -348,7 +347,7 @@ export default function Page(pageProps: any) {
                               className="text-destructive"
                             >
                               <Trash2 className="h-4 w-4 mr-2" />
-                              {deletingId === rule.id ? "Deleting..." : "Delete"}
+                              {deletingId === rule.id ? "Wird gelöscht …" : "Löschen"}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -366,9 +365,9 @@ export default function Page(pageProps: any) {
                 <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-6">
                   <Settings className="h-8 w-8 text-slate-500" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-900 mb-2">No shipping rules found</h3>
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">Keine Versandregeln gefunden</h3>
                 <p className="text-slate-600 text-center mb-6 max-w-md">
-                  Automate your shipping process by creating rules that automatically select the best carrier and service based on your criteria.
+                  Versandablauf automatisieren: Regeln anlegen, die anhand Ihrer Kriterien automatisch den besten Paketdienst und die beste Versandart wählen.
                 </p>
                 <ShippingRuleTemplatePicker
                   onSelectTemplate={(template) => {
@@ -378,7 +377,7 @@ export default function Page(pageProps: any) {
                 >
                   <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
                     <Plus className="h-4 w-4 mr-2" />
-                    Create Your First Rule
+                    Erste Regel anlegen
                   </Button>
                 </ShippingRuleTemplatePicker>
               </CardContent>
@@ -389,18 +388,18 @@ export default function Page(pageProps: any) {
           <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete Shipping Rule</AlertDialogTitle>
+                <AlertDialogTitle>Versandregel löschen</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Are you sure you want to delete "{ruleToDelete?.name}"? This action cannot be undone.
+                  Soll &quot;{ruleToDelete?.name}&quot; wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter className="flex justify-end gap-3">
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Abbrechen</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={handleDeleteConfirm}
                   className="bg-red-600 hover:bg-red-700"
                 >
-                  Delete
+                  Löschen
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

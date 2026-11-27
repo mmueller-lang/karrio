@@ -150,7 +150,7 @@ export const DropdownInput = ({
                 </div>
 
                 {items?.length === 0 && (
-                  <div className="panel-block px-1 py-1">No items found...</div>
+                  <div className="panel-block px-1 py-1">Keine Einträge gefunden …</div>
                 )}
 
                 <ul className="panel dropped-panel">

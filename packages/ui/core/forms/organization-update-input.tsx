@@ -46,7 +46,7 @@ export const OrganizationUpdateInput = ({
       setHasChanged(false);
       notify({
         type: NotificationType.success,
-        message: `${propertyValue} updated successfully!`,
+        message: `${propertyValue} erfolgreich aktualisiert!`,
       });
     } catch (message: any) {
       notify({ type: NotificationType.error, message });
@@ -83,7 +83,7 @@ export const OrganizationUpdateInput = ({
           disabled={!organization?.current_user?.is_admin}
           style={{ visibility: hasChanged ? "visible" : "hidden" }}
         >
-          <span>Cancel</span>
+          <span>Abbrechen</span>
         </button>
       </div>
     </form>

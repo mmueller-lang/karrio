@@ -59,8 +59,8 @@ export const ShipmentMenu = ({
 
   const createLabel = (_: React.MouseEvent) => {
     toast({
-      title: "Opening create label page...",
-      description: "Taking you to create a label for this shipment.",
+      title: "Seite zum Erstellen des Etiketts wird geöffnet …",
+      description: "Weiter zum Erstellen eines Etiketts für diese Sendung.",
     });
 
     if (!!shipment.meta?.orders) {
@@ -81,14 +81,14 @@ export const ShipmentMenu = ({
       await mutation.voidLabel.mutateAsync(shipment);
 
       toast({
-        title: "Shipment cancelled successfully",
-        description: `Shipment ${shipment.tracking_number || shipment.id} has been cancelled.`,
+        title: "Sendung erfolgreich storniert",
+        description: `Sendung ${shipment.tracking_number || shipment.id} wurde storniert.`,
       });
     } catch (error: any) {
       const messages = errorToMessages(error);
       toast({
         variant: "destructive",
-        title: "Failed to cancel shipment",
+        title: "Sendung konnte nicht storniert werden",
         description: messages
           .map((m: any) => (typeof m === "string" ? m : m.message || JSON.stringify(m)))
           .join("; "),
@@ -106,14 +106,14 @@ export const ShipmentMenu = ({
           await mutation.changeStatus.mutateAsync({ id, status });
 
           toast({
-            title: "Status updated successfully",
-            description: `Shipment has been marked as ${formatRef(status.toString())}.`,
+            title: "Status erfolgreich aktualisiert",
+            description: `Sendung wurde als ${formatRef(status.toString())} markiert.`,
           });
         } catch (error: any) {
           const messages = errorToMessages(error);
           toast({
             variant: "destructive",
-            title: "Failed to update status",
+            title: "Status konnte nicht aktualisiert werden",
             description: messages
               .map((m: any) => (typeof m === "string" ? m : m.message || JSON.stringify(m)))
               .join("; "),
@@ -126,8 +126,8 @@ export const ShipmentMenu = ({
 
   const duplicateShipment = async (_: React.MouseEvent) => {
     toast({
-      title: "Creating duplicate shipment...",
-      description: "Please wait while we duplicate your shipment.",
+      title: "Sendung wird dupliziert …",
+      description: "Bitte warten, die Sendung wird dupliziert.",
     });
 
     try {
@@ -137,19 +137,19 @@ export const ShipmentMenu = ({
       console.log("> shipment duplicate created successfully!");
 
       toast({
-        title: "Shipment duplicated successfully!",
-        description: "Opening create label page for the new shipment.",
+        title: "Sendung erfolgreich dupliziert!",
+        description: "Seite „Etikett erstellen“ für die neue Sendung wird geöffnet.",
       });
 
       router.push(
         p`${basePath}/create_label?shipment_id=${duplicatedShipment.id}`,
       );
     } catch (error) {
-      console.error("Failed to duplicate shipment:", error);
+      console.error("Sendung konnte nicht dupliziert werden:", error);
       toast({
         variant: "destructive",
-        title: "Failed to duplicate shipment",
-        description: "Please try again or contact support if the issue persists.",
+        title: "Sendung konnte nicht dupliziert werden",
+        description: "Bitte erneut versuchen oder den Support kontaktieren, falls das Problem weiterhin besteht.",
       });
     }
   };
@@ -162,7 +162,7 @@ export const ShipmentMenu = ({
       setConfirmDialogOpen(false);
       setConfirmAction(null);
     } catch (error) {
-      console.error('Confirmation action failed:', error);
+      console.error('Bestätigungsaktion fehlgeschlagen:', error);
       // Dialog stays open for retry
     }
   };
@@ -177,7 +177,7 @@ export const ShipmentMenu = ({
             className="h-8 w-8 p-0 hover:bg-muted"
           >
             <MoreHorizontal className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">Menü öffnen</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -189,14 +189,14 @@ export const ShipmentMenu = ({
 
           {!isViewing && (
             <DropdownMenuItem onClick={displayDetails}>
-              <span>View Shipment</span>
+              <span>Sendung anzeigen</span>
             </DropdownMenuItem>
           )}
 
           {isNone(shipment.label_url) &&
             shipment.status === ShipmentStatusEnum.draft && (
               <DropdownMenuItem onClick={createLabel}>
-                <span>Buy Label</span>
+                <span>Etikett kaufen</span>
               </DropdownMenuItem>
             )}
 
@@ -208,7 +208,7 @@ export const ShipmentMenu = ({
               )}
               disabled={documentPrinter.isLoading}
             >
-              <span>Print Label</span>
+              <span>Etikett drucken</span>
             </DropdownMenuItem>
           )}
 
@@ -220,12 +220,12 @@ export const ShipmentMenu = ({
               )}
               disabled={documentPrinter.isLoading}
             >
-              <span>Print Invoice</span>
+              <span>Rechnung drucken</span>
             </DropdownMenuItem>
           )}
 
           <DropdownMenuItem onClick={duplicateShipment}>
-            <span>Duplicate Shipment</span>
+            <span>Sendung duplizieren</span>
           </DropdownMenuItem>
 
           {![
@@ -235,8 +235,8 @@ export const ShipmentMenu = ({
               <DropdownMenuItem
                 onClick={() => {
                   setConfirmAction({
-                    title: "Cancel Shipment",
-                    description: `Are you sure you want to cancel shipment ${shipment.id}? This action cannot be undone.`,
+                    title: "Sendung stornieren",
+                    description: `Sendung ${shipment.id} wirklich stornieren? Diese Aktion kann nicht rückgängig gemacht werden.`,
                     confirmLabel: "Submit",
                     onConfirm: cancelShipment(shipment),
                   });
@@ -244,7 +244,7 @@ export const ShipmentMenu = ({
                 }}
                 className="text-destructive focus:text-destructive"
               >
-                <span>Cancel Shipment</span>
+                <span>Sendung stornieren</span>
               </DropdownMenuItem>
             )}
 
@@ -262,8 +262,8 @@ export const ShipmentMenu = ({
                   <DropdownMenuItem
                     onClick={() => {
                       setConfirmAction({
-                        title: "Update Shipment Status",
-                        description: `Mark shipment ${shipment.id} as ${formatRef(ManualShipmentStatusEnum.in_transit.toString())}?`,
+                        title: "Sendungsstatus aktualisieren",
+                        description: `Sendung ${shipment.id} als ${formatRef(ManualShipmentStatusEnum.in_transit.toString())} markieren?`,
                         confirmLabel: "Apply",
                         onConfirm: changeStatus(
                           shipment,
@@ -273,7 +273,7 @@ export const ShipmentMenu = ({
                       setConfirmDialogOpen(true);
                     }}
                   >
-                    <span>Mark as {formatRef(ManualShipmentStatusEnum.in_transit.toString())}</span>
+                    <span>Markieren als {formatRef(ManualShipmentStatusEnum.in_transit.toString())}</span>
                   </DropdownMenuItem>
                 )}
 
@@ -284,8 +284,8 @@ export const ShipmentMenu = ({
                     <DropdownMenuItem
                       onClick={() => {
                         setConfirmAction({
-                          title: "Update Shipment Status",
-                          description: `Mark shipment ${shipment.id} as ${formatRef(ManualShipmentStatusEnum.needs_attention.toString())}?`,
+                          title: "Sendungsstatus aktualisieren",
+                          description: `Sendung ${shipment.id} als ${formatRef(ManualShipmentStatusEnum.needs_attention.toString())} markieren?`,
                           confirmLabel: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -295,7 +295,7 @@ export const ShipmentMenu = ({
                         setConfirmDialogOpen(true);
                       }}
                     >
-                      <span>Mark as {formatRef(ManualShipmentStatusEnum.needs_attention.toString())}</span>
+                      <span>Markieren als {formatRef(ManualShipmentStatusEnum.needs_attention.toString())}</span>
                     </DropdownMenuItem>
                   )}
 
@@ -307,8 +307,8 @@ export const ShipmentMenu = ({
                     <DropdownMenuItem
                       onClick={() => {
                         setConfirmAction({
-                          title: "Update Shipment Status",
-                          description: `Mark shipment ${shipment.id} as ${formatRef(ManualShipmentStatusEnum.delivery_failed.toString())}?`,
+                          title: "Sendungsstatus aktualisieren",
+                          description: `Sendung ${shipment.id} als ${formatRef(ManualShipmentStatusEnum.delivery_failed.toString())} markieren?`,
                           confirmLabel: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -318,7 +318,7 @@ export const ShipmentMenu = ({
                         setConfirmDialogOpen(true);
                       }}
                     >
-                      <span>Mark as {formatRef(ManualShipmentStatusEnum.delivery_failed.toString())}</span>
+                      <span>Markieren als {formatRef(ManualShipmentStatusEnum.delivery_failed.toString())}</span>
                     </DropdownMenuItem>
                   )}
 
@@ -330,8 +330,8 @@ export const ShipmentMenu = ({
                     <DropdownMenuItem
                       onClick={() => {
                         setConfirmAction({
-                          title: "Update Shipment Status",
-                          description: `Mark shipment ${shipment.id} as ${formatRef(ManualShipmentStatusEnum.delivered.toString())}?`,
+                          title: "Sendungsstatus aktualisieren",
+                          description: `Sendung ${shipment.id} als ${formatRef(ManualShipmentStatusEnum.delivered.toString())} markieren?`,
                           confirmLabel: "Save",
                           onConfirm: changeStatus(
                             shipment,
@@ -341,7 +341,7 @@ export const ShipmentMenu = ({
                         setConfirmDialogOpen(true);
                       }}
                     >
-                      <span>Mark as {formatRef(ManualShipmentStatusEnum.delivered.toString())}</span>
+                      <span>Markieren als {formatRef(ManualShipmentStatusEnum.delivered.toString())}</span>
                     </DropdownMenuItem>
                   )}
               </>
@@ -360,7 +360,7 @@ export const ShipmentMenu = ({
               )}
               disabled={documentPrinter.isLoading}
             >
-              <span>Download {template.name}</span>
+              <span>Herunterladen {template.name}</span>
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

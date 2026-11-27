@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(authUrl.toString());
 
     } catch (error) {
-        console.error('OAuth authorization error:', error);
+        console.error('OAuth-Autorisierungsfehler:', error);
         return NextResponse.json(
             { error: 'Failed to initiate OAuth flow' },
             { status: 500 }

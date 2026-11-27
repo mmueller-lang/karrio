@@ -96,7 +96,7 @@ const EditableCell = React.memo(
       <div
         className="w-full h-full px-2 py-2 text-center text-sm text-muted-foreground cursor-pointer hover:bg-accent flex items-center justify-center"
         onClick={() => setIsEditing(true)}
-        title="Click to edit"
+        title="Zum Bearbeiten klicken"
       >
         <span>
           {localValue !== "" && !isNaN(Number(localValue))
@@ -255,7 +255,7 @@ export function ServiceRateDetailView({
     return (
       <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/50 rounded border-2 border-dashed">
         <div className="text-center p-8">
-          <p className="text-sm">No zones assigned to this service</p>
+          <p className="text-sm">Dieser Versandart sind keine Zonen zugeordnet</p>
           {hasAddZone && (
             <button
               onClick={() =>
@@ -265,7 +265,7 @@ export function ServiceRateDetailView({
               }
               className="mt-2 text-xs text-primary hover:underline"
             >
-              + Add zone
+              + Zone hinzufügen
             </button>
           )}
         </div>
@@ -291,7 +291,7 @@ export function ServiceRateDetailView({
                   className="p-3 border-r border-border flex-shrink-0 bg-muted sticky left-0 z-40 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]"
                   style={{ width: `${weightColWidth}px` }}
                 >
-                  Weight ({weightUnit})
+                  Gewicht ({weightUnit})
                 </div>
                 {assignedZones.map((zone, index) => (
                   <div
@@ -317,7 +317,7 @@ export function ServiceRateDetailView({
                           <button
                             onClick={() => onEditZone(zone)}
                             className="p-0.5 rounded-sm text-muted-foreground hover:text-primary hover:bg-accent/50"
-                            title={`Edit ${zone.label || "zone"}`}
+                            title={`${zone.label || "zone"} bearbeiten`}
                           >
                             <Pencil1Icon className="h-3 w-3" />
                           </button>
@@ -326,7 +326,7 @@ export function ServiceRateDetailView({
                           <button
                             onClick={() => onDeleteZone(zone.label)}
                             className="p-0.5 rounded-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                            title={`Delete ${zone.label || "zone"}`}
+                            title={`${zone.label || "zone"} löschen`}
                           >
                             <TrashIcon className="h-3 w-3" />
                           </button>
@@ -337,7 +337,7 @@ export function ServiceRateDetailView({
                               onRemoveZoneFromService(service.id, zone.id)
                             }
                             className="p-0.5 rounded-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-                            title={`Remove ${zone.label || "zone"} from this service`}
+                            title={`${zone.label || "zone"} aus dieser Versandart entfernen`}
                           >
                             <Cross2Icon className="h-3 w-3" />
                           </button>
@@ -358,7 +358,7 @@ export function ServiceRateDetailView({
                       <PopoverTrigger asChild>
                         <button
                           className="p-1 text-muted-foreground hover:text-primary transition-colors"
-                          title="Add zone to this service"
+                          title="Zone zu dieser Versandart hinzufügen"
                         >
                           <PlusIcon className="h-3.5 w-3.5" />
                         </button>
@@ -370,7 +370,7 @@ export function ServiceRateDetailView({
                       >
                         <div className="space-y-1">
                           <p className="text-xs font-medium text-muted-foreground px-2 py-1">
-                            Add zone
+                            Zone hinzufügen
                           </p>
 
                           {unassignedZones.length > 0 && (
@@ -406,7 +406,7 @@ export function ServiceRateDetailView({
                               className="w-full text-left px-2 py-1.5 text-sm rounded-md hover:bg-accent transition-colors flex items-center gap-1.5 text-primary font-medium"
                             >
                               <PlusIcon className="h-3.5 w-3.5" />
-                              Create new zone
+                              Neue Zone erstellen
                             </button>
                           )}
                         </div>
@@ -457,7 +457,7 @@ export function ServiceRateDetailView({
                             <button
                               onClick={() => onEditWeightRange(wr)}
                               className="p-0.5 text-muted-foreground hover:text-primary"
-                              title="Edit weight range"
+                              title="Gewichtsbereich bearbeiten"
                             >
                               <Pencil1Icon className="h-3 w-3" />
                             </button>
@@ -468,7 +468,7 @@ export function ServiceRateDetailView({
                                 onRemoveWeightRange(wr.min_weight, wr.max_weight)
                               }
                               className="p-0.5 text-muted-foreground hover:text-destructive"
-                              title="Remove weight range"
+                              title="Gewichtsbereich entfernen"
                             >
                               <TrashIcon className="h-3 w-3" />
                             </button>
@@ -515,7 +515,7 @@ export function ServiceRateDetailView({
                             {hasCustomMargin && (
                               <div
                                 className="absolute top-1 right-1 h-2 w-2 rounded-full bg-amber-500 z-10"
-                                title="Custom margin override"
+                                title="Individuelle Marge statt Standard"
                                 data-testid="custom-margin-indicator"
                               />
                             )}
@@ -535,7 +535,7 @@ export function ServiceRateDetailView({
                                       if (sr) onEditRate(sr);
                                     }}
                                     className="h-4 w-4 flex items-center justify-center text-muted-foreground hover:text-primary"
-                                    title="Edit rate details"
+                                    title="Tarifdetails bearbeiten"
                                   >
                                     <Pencil1Icon className="h-2.5 w-2.5" />
                                   </button>
@@ -552,7 +552,7 @@ export function ServiceRateDetailView({
                                       );
                                     }}
                                     className="h-4 w-4 flex items-center justify-center text-muted-foreground hover:text-destructive"
-                                    title="Delete rate"
+                                    title="Tarif löschen"
                                   >
                                     <Cross2Icon className="h-2.5 w-2.5" />
                                   </button>

@@ -100,15 +100,15 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
         length: maxLength,
         weight_unit: 'KG' as const,
         dimension_unit: 'CM' as const,
-        description: `Package with ${items.length} item(s)`,
+        description: `Paket mit ${items.length} Artikel(n)`,
         value_amount: totalValue,
         value_currency: currency,
         // Map Shopify items to commodities within the single parcel
         items: items.map((item: any) => ({
           weight: convertWeight((item.grams || 0) * (item.quantity || 1)),
           weight_unit: 'KG' as const,
-          title: item.title || item.name || 'Item',
-          description: item.title || item.name || 'Shopify item',
+          title: item.title || item.name || 'Artikel',
+          description: item.title || item.name || 'Shopify-Artikel',
           quantity: item.quantity || 1,
           sku: item.sku || null,
           value_amount: item.price ? parseFloat(item.price) : 0,
@@ -133,7 +133,7 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
     });
 
     if (!ratesResponse.ok) {
-      console.error('Karrio API error:', ratesResponse.status);
+      console.error('Karrio-API-Fehler:', ratesResponse.status);
       return NextResponse.json({ rates: [] });
     }
 
@@ -157,15 +157,15 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
         min_delivery_date: minDeliveryDate?.toISOString() || null,
         max_delivery_date: maxDeliveryDate?.toISOString() || null,
         description: rate.transit_days
-          ? `${rate.service} delivery in ${rate.transit_days} business days`
-          : `${rate.service} delivery`,
+          ? `Zustellung per ${rate.service} in ${rate.transit_days} Werktagen`
+          : `Zustellung per ${rate.service}`,
       };
     });
 
     return NextResponse.json({ rates: shopifyRates });
 
   } catch (error) {
-    console.error('Rate calculation error:', error);
+    console.error('Fehler bei der Preisberechnung:', error);
     return NextResponse.json({ rates: [] });
   }
 }

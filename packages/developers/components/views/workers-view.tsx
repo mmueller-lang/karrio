@@ -116,7 +116,7 @@ const TaskExecutionDetailViewer = ({ execution, onRevoke, isRevoking }: { execut
   if (!execution) {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground text-sm">
-        Select a task execution to view details
+        Aufgabenausführung auswählen, um Details anzuzeigen
       </div>
     );
   }
@@ -145,31 +145,31 @@ const TaskExecutionDetailViewer = ({ execution, onRevoke, isRevoking }: { execut
                 onClick={() => onRevoke(execution.task_id)}
                 disabled={isRevoking}
                 className="h-7 px-2 border-border text-red-400 hover:bg-red-500/10"
-                title="Revoke this task"
+                title="Diese Aufgabe widerrufen"
               >
                 {isRevoking ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
                 ) : (
                   <AlertCircle className="h-3 w-3" />
                 )}
-                <span className="ml-1 text-xs">{isRevoking ? "Revoking..." : "Revoke"}</span>
+                <span className="ml-1 text-xs">{isRevoking ? "Wird widerrufen …" : "Widerrufen"}</span>
               </Button>
             )}
             <Button variant="outline" size="sm" onClick={copyFullExecution}
               className="h-7 px-2 border-border text-muted-foreground hover:bg-primary/20"
-              title="Copy full execution as JSON">
+              title="Gesamte Ausführung als JSON kopieren">
               {copiedFull ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-              <span className="ml-1 text-xs">{copiedFull ? "Copied" : "Copy"}</span>
+              <span className="ml-1 text-xs">{copiedFull ? "Kopiert" : "Kopieren"}</span>
             </Button>
           </div>
         </div>
         <div className="text-xs text-muted-foreground space-y-1">
           <div className="text-sm font-medium text-foreground">{execution.task_name}</div>
-          <div>Task ID: {execution.task_id}</div>
-          {execution.queued_at && <div>Queued: {formatDateTimeLong(execution.queued_at)}</div>}
-          {execution.started_at && <div>Started: {formatDateTimeLong(execution.started_at)}</div>}
-          {execution.completed_at && <div>Completed: {formatDateTimeLong(execution.completed_at)}</div>}
-          {execution.retries > 0 && <div>Retries: {execution.retries}</div>}
+          <div>Aufgaben-ID: {execution.task_id}</div>
+          {execution.queued_at && <div>Eingereiht: {formatDateTimeLong(execution.queued_at)}</div>}
+          {execution.started_at && <div>Gestartet: {formatDateTimeLong(execution.started_at)}</div>}
+          {execution.completed_at && <div>Abgeschlossen: {formatDateTimeLong(execution.completed_at)}</div>}
+          {execution.retries > 0 && <div>Wiederholungen: {execution.retries}</div>}
         </div>
       </div>
 
@@ -177,7 +177,7 @@ const TaskExecutionDetailViewer = ({ execution, onRevoke, isRevoking }: { execut
       <div className="flex-1 overflow-auto p-4 space-y-4">
         {execution.error && (
           <div>
-            <div className="text-xs font-medium text-red-400 mb-2">Error</div>
+            <div className="text-xs font-medium text-red-400 mb-2">Fehler</div>
             <CodeMirror
               value={execution.error}
               theme="dark"
@@ -190,7 +190,7 @@ const TaskExecutionDetailViewer = ({ execution, onRevoke, isRevoking }: { execut
         )}
         {execution.args_summary && (
           <div>
-            <div className="text-xs font-medium text-muted-foreground mb-2">Arguments</div>
+            <div className="text-xs font-medium text-muted-foreground mb-2">Argumente</div>
             <CodeMirror
               value={pythonToJson(execution.args_summary)}
               theme="dark"
@@ -245,19 +245,19 @@ export function WorkersView() {
           <SelectValue placeholder="Status" />
         </SelectTrigger>
         <SelectContent className="dark">
-          <SelectItem value="all">All Status</SelectItem>
-          <SelectItem value="complete">Complete</SelectItem>
-          <SelectItem value="error">Error</SelectItem>
-          <SelectItem value="executing">Executing</SelectItem>
-          <SelectItem value="retrying">Retrying</SelectItem>
+          <SelectItem value="all">Alle Status</SelectItem>
+          <SelectItem value="complete">Vollständig</SelectItem>
+          <SelectItem value="error">Fehler</SelectItem>
+          <SelectItem value="executing">Wird ausgeführt</SelectItem>
+          <SelectItem value="retrying">Wird wiederholt</SelectItem>
         </SelectContent>
       </Select>
       <Select value={taskNameFilter} onValueChange={(v) => { setTaskNameFilter(v); setOffset(0); }}>
         <SelectTrigger className="h-7 w-[160px] text-xs bg-card border-border">
-          <SelectValue placeholder="Task" />
+          <SelectValue placeholder="Aufgabe" />
         </SelectTrigger>
         <SelectContent className="dark">
-          <SelectItem value="all">All Tasks</SelectItem>
+          <SelectItem value="all">Alle Aufgaben</SelectItem>
           {taskNames.map(name => (
             <SelectItem key={name} value={name}>{name}</SelectItem>
           ))}
@@ -274,11 +274,11 @@ export function WorkersView() {
     <>
       {executionsQuery.isLoading ? (
         <div className="flex items-center justify-center h-32 text-muted-foreground text-sm">
-          <Loader2 className="h-4 w-4 animate-spin mr-2" /> Loading...
+          <Loader2 className="h-4 w-4 animate-spin mr-2" /> Wird geladen …
         </div>
       ) : edges.length === 0 ? (
         <div className="flex items-center justify-center h-32 text-muted-foreground text-sm">
-          No task executions found
+          Keine Aufgabenausführungen gefunden
         </div>
       ) : (
         edges.map(({ node }: any) => (
@@ -297,7 +297,7 @@ export function WorkersView() {
     edges.length > 0 ? (
       <div className="border-t border-border px-4 py-2 flex items-center justify-between text-sm flex-shrink-0">
         <span className="text-muted-foreground">
-          Showing {offset + 1}-{offset + edges.length}
+          Zeige {offset + 1}-{offset + edges.length}
           {pageInfo?.count != null && ` of ${pageInfo.count}`}
         </span>
         <div className="flex gap-2">
@@ -308,7 +308,7 @@ export function WorkersView() {
             disabled={offset === 0}
             className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
           >
-            Previous
+            Zurück
           </Button>
           <Button
             variant="outline"
@@ -317,7 +317,7 @@ export function WorkersView() {
             disabled={!pageInfo?.has_next_page}
             className="h-7 px-2 text-xs text-foreground border-border hover:bg-primary/10"
           >
-            Next
+            Weiter
           </Button>
         </div>
       </div>
@@ -329,7 +329,7 @@ export function WorkersView() {
       {/* Queue Overview */}
       {health && (
         <div className="border-b border-border px-4 py-2 flex items-center gap-4 text-xs flex-shrink-0">
-          <span className="text-muted-foreground">Queue:</span>
+          <span className="text-muted-foreground">Warteschlange:</span>
           <span className="text-foreground">{health.queue?.pending_count ?? 0} pending</span>
           <span className="text-foreground">{health.queue?.scheduled_count ?? 0} scheduled</span>
           <span className="text-foreground">{health.queue?.result_count ?? 0} results</span>
@@ -367,9 +367,9 @@ export function WorkersView() {
                   onClick={() => setSelectedExecution(null)}
                   className="text-primary"
                 >
-                  ← Back
+                  ← Zurück
                 </Button>
-                <span className="text-sm font-medium text-foreground">Execution Details</span>
+                <span className="text-sm font-medium text-foreground">Ausführungsdetails</span>
               </div>
               <div className="flex-1 min-h-0">
                 <TaskExecutionDetailViewer execution={selectedExecution} onRevoke={(taskId) => revokeTask.mutate({ task_id: taskId })} isRevoking={revokeTask.isLoading} />

@@ -61,14 +61,14 @@ export default function AppsPage() {
           if (result.create_oauth_app?.errors?.length) {
             const error = result.create_oauth_app.errors[0];
             toast({
-              title: "Error creating OAuth app",
+              title: "Fehler beim Anlegen der OAuth-App",
               description: error.messages?.join(", "),
               variant: "destructive",
             });
           } else {
             toast({
-              title: "OAuth app created successfully",
-              description: `${value.display_name} has been created`,
+              title: "OAuth-App erfolgreich angelegt",
+              description: `${value.display_name} wurde angelegt`,
             });
             setShowCreateDialog(false);
             createAppForm.reset();
@@ -77,8 +77,8 @@ export default function AppsPage() {
           }
         } catch (error: any) {
           toast({
-            title: "Error creating OAuth app",
-            description: error.message || "An unexpected error occurred",
+            title: "Fehler beim Anlegen der OAuth-App",
+            description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
             variant: "destructive",
           });
         } finally {
@@ -89,7 +89,7 @@ export default function AppsPage() {
 
     const copyToClipboard = (text: string, label: string) => {
       navigator.clipboard.writeText(text);
-      toast({ title: `${label} copied to clipboard` });
+      toast({ title: `${label} in die Zwischenablage kopiert` });
     };
 
     const handleDeleteApp = async (appId: string, appName: string) => {
@@ -109,20 +109,20 @@ export default function AppsPage() {
         if (result.delete_oauth_app?.errors?.length) {
           const error = result.delete_oauth_app.errors[0];
           toast({
-            title: "Error deleting OAuth app",
+            title: "Fehler beim Löschen der OAuth-App",
             description: error.messages?.join(", "),
             variant: "destructive",
           });
         } else {
           toast({
-            title: "OAuth app deleted successfully",
-            description: "The OAuth app has been permanently deleted",
+            title: "OAuth-App erfolgreich gelöscht",
+            description: "Die OAuth-App wurde endgültig gelöscht",
           });
         }
       } catch (error: any) {
         toast({
-          title: "Error deleting OAuth app",
-          description: error.message || "An unexpected error occurred",
+          title: "Fehler beim Löschen der OAuth-App",
+          description: error.message || "Ein unerwarteter Fehler ist aufgetreten",
           variant: "destructive",
         });
       } finally {
@@ -147,20 +147,20 @@ export default function AppsPage() {
       <div className="tailwind-only">
         {/* Header */}
         <header className="px-0 pb-0 pt-4 is-flex is-justify-content-space-between">
-          <span className="title is-4">Developers</span>
+          <span className="title is-4">Entwickler</span>
           <div>
             <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
               <DialogTrigger asChild>
                 <Button>
                   <Plus className="w-4 h-4 mr-2" />
-                  Create OAuth App
+                  OAuth-App anlegen
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-[525px]">
                 <DialogHeader>
-                  <DialogTitle>Create New OAuth App</DialogTitle>
+                  <DialogTitle>Neue OAuth-App erstellen</DialogTitle>
                   <DialogDescription>
-                    Create a new OAuth application to access Karrio APIs.
+                    Neue OAuth-Anwendung für den Zugriff auf die Karrio-APIs erstellen.
                   </DialogDescription>
                 </DialogHeader>
                 <form
@@ -180,14 +180,14 @@ export default function AppsPage() {
                       }}
                       children={(field) => (
                         <div className="grid gap-2">
-                          <Label htmlFor={field.name}>App Name</Label>
+                          <Label htmlFor={field.name}>App-Name</Label>
                           <Input
                             id={field.name}
                             name={field.name}
                             value={field.state.value}
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
-                            placeholder="My Integration App"
+                            placeholder="Meine Integrations-App"
                           />
                           {field.state.meta.errors && (
                             <span className="text-sm text-red-500">
@@ -202,14 +202,14 @@ export default function AppsPage() {
                       name="description"
                       children={(field) => (
                         <div className="grid gap-2">
-                          <Label htmlFor={field.name}>Description</Label>
+                          <Label htmlFor={field.name}>Beschreibung</Label>
                           <Textarea
                             id={field.name}
                             name={field.name}
                             value={field.state.value}
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
-                            placeholder="Brief description of your app..."
+                            placeholder="Kurze Beschreibung der App …"
                           />
                         </div>
                       )}
@@ -222,7 +222,7 @@ export default function AppsPage() {
                       }}
                       children={(field) => (
                         <div className="grid gap-2">
-                          <Label htmlFor={field.name}>Launch URL</Label>
+                          <Label htmlFor={field.name}>Start-URL</Label>
                           <Input
                             id={field.name}
                             name={field.name}
@@ -247,7 +247,7 @@ export default function AppsPage() {
                       }}
                       children={(field) => (
                         <div className="grid gap-2">
-                          <Label htmlFor={field.name}>Redirect URI</Label>
+                          <Label htmlFor={field.name}>Weiterleitungs-URI</Label>
                           <Input
                             id={field.name}
                             name={field.name}
@@ -271,7 +271,7 @@ export default function AppsPage() {
                       variant="outline"
                       onClick={() => setShowCreateDialog(false)}
                     >
-                      Cancel
+                      Abbrechen
                     </Button>
                     <Button
                       type="submit"
@@ -280,7 +280,7 @@ export default function AppsPage() {
                       {createOAuthApp.isLoading && (
                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                       )}
-                      Create OAuth App
+                      OAuth-App anlegen
                     </Button>
                   </div>
                 </form>
@@ -294,7 +294,7 @@ export default function AppsPage() {
           <ul>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers" shallow={false} prefetch={false}>
-                <span>Overview</span>
+                <span>Übersicht</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
@@ -303,7 +303,7 @@ export default function AppsPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>API Keys</span>
+                <span>API-Schlüssel</span>
               </AppLink>
             </li>
             {metadata?.APPS_MANAGEMENT && (
@@ -332,12 +332,12 @@ export default function AppsPage() {
                 shallow={false}
                 prefetch={false}
               >
-                <span>Events</span>
+                <span>Ereignisse</span>
               </AppLink>
             </li>
             <li className={`is-capitalized has-text-weight-semibold`}>
               <AppLink href="/developers/logs" shallow={false} prefetch={false}>
-                <span>Logs</span>
+                <span>Protokolle</span>
               </AppLink>
             </li>
           </ul>
@@ -364,14 +364,14 @@ export default function AppsPage() {
                             {app.display_name}
                           </CardTitle>
                           <CardDescription className="text-sm text-muted-foreground">
-                            OAuth Application
+                            OAuth-Anwendung
                           </CardDescription>
                         </div>
                       </div>
                     </CardHeader>
                     <CardContent className="pt-0 pb-6 px-6">
                       <p className="text-sm text-muted-foreground mb-6 line-clamp-3 leading-relaxed">
-                        {app.description || 'No description available'}
+                        {app.description || 'Keine Beschreibung vorhanden'}
                       </p>
 
                       <div className="flex gap-3">
@@ -382,7 +382,7 @@ export default function AppsPage() {
                           onClick={() => handleConfigureApp(app.id)}
                         >
                           <Edit3 className="w-4 h-4 mr-2" />
-                          Configure
+                          Konfigurieren
                         </Button>
                         <Button
                           size="sm"
@@ -391,7 +391,7 @@ export default function AppsPage() {
                           onClick={() => handleDeleteApp(app.id, app.display_name)}
                         >
                           <Trash2 className="w-4 h-4 mr-2" />
-                          Delete
+                          Löschen
                         </Button>
                       </div>
                     </CardContent>
@@ -401,10 +401,10 @@ export default function AppsPage() {
                   <div className="col-span-full flex items-center justify-center min-h-[400px]">
                     <div className="text-center">
                       <p className="text-muted-foreground text-lg mb-2">
-                        No OAuth apps created yet
+                        Noch keine OAuth-Apps erstellt
                       </p>
                       <p className="text-muted-foreground text-sm">
-                        Create your first OAuth app to get started
+                        Erste OAuth-App erstellen, um loszulegen
                       </p>
                     </div>
                   </div>
@@ -435,9 +435,9 @@ export default function AppsPage() {
         <Dialog open={showClientSecret} onOpenChange={setShowClientSecret}>
           <DialogContent className="sm:max-w-[525px]">
             <DialogHeader>
-              <DialogTitle>OAuth App Created Successfully</DialogTitle>
+              <DialogTitle>OAuth-App erfolgreich angelegt</DialogTitle>
               <DialogDescription>
-                Your OAuth app has been created. Please copy and securely store your client secret now - it will not be shown again.
+                Die OAuth-App wurde angelegt. Bitte das Client-Secret jetzt kopieren und sicher aufbewahren – es wird nicht erneut angezeigt.
               </DialogDescription>
             </DialogHeader>
 
@@ -449,9 +449,9 @@ export default function AppsPage() {
                       <span className="text-red-600 text-sm font-bold">!</span>
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-red-900 mb-1">Important Security Notice</h4>
+                      <h4 className="text-sm font-semibold text-red-900 mb-1">Wichtiger Sicherheitshinweis</h4>
                       <p className="text-sm text-red-800">
-                        This is the only time your client secret will be displayed. Copy it now and store it securely.
+                        Das Client-Secret wird nur dieses eine Mal angezeigt. Jetzt kopieren und sicher aufbewahren.
                       </p>
                     </div>
                   </div>
@@ -459,7 +459,7 @@ export default function AppsPage() {
 
                 <div className="space-y-3">
                   <div>
-                    <Label className="text-sm font-medium text-slate-700">Client ID</Label>
+                    <Label className="text-sm font-medium text-slate-700">Client-ID</Label>
                     <div className="flex gap-2 mt-1">
                       <Input
                         value={newlyCreatedApp.client_id}
@@ -477,7 +477,7 @@ export default function AppsPage() {
                   </div>
 
                   <div>
-                    <Label className="text-sm font-medium text-slate-700">Client Secret</Label>
+                    <Label className="text-sm font-medium text-slate-700">Client-Secret</Label>
                     <div className="flex gap-2 mt-1">
                       <Input
                         value={newlyCreatedApp.client_secret}
@@ -504,7 +504,7 @@ export default function AppsPage() {
                   setNewlyCreatedApp(null);
                 }}
               >
-                I've Saved My Credentials
+                Zugangsdaten gespeichert
               </Button>
             </div>
           </DialogContent>
@@ -519,9 +519,9 @@ export default function AppsPage() {
         }}>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
-              <DialogTitle>Delete OAuth App</DialogTitle>
+              <DialogTitle>OAuth-App löschen</DialogTitle>
               <DialogDescription>
-                Are you sure you want to delete "{deleteAppName}"? This action cannot be undone.
+                Soll &quot;{deleteAppName}&quot; wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.
               </DialogDescription>
             </DialogHeader>
 
@@ -532,10 +532,9 @@ export default function AppsPage() {
                     <span className="text-red-600 text-sm font-bold">!</span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-red-900 mb-1">Warning</h4>
+                    <h4 className="text-sm font-semibold text-red-900 mb-1">Warnung</h4>
                     <p className="text-sm text-red-800">
-                      This will permanently delete the OAuth app and revoke all associated access tokens.
-                      Any applications using this OAuth app will stop working immediately.
+                      Dadurch wird die OAuth-App endgültig gelöscht und alle zugehörigen Zugriffstoken werden widerrufen. Anwendungen, die diese OAuth-App verwenden, funktionieren sofort nicht mehr.
                     </p>
                   </div>
                 </div>
@@ -550,7 +549,7 @@ export default function AppsPage() {
                   setDeleteAppName("");
                 }}
               >
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 variant="destructive"
@@ -560,7 +559,7 @@ export default function AppsPage() {
                 {deleteOAuthApp.isLoading && (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                 )}
-                Delete OAuth App
+                OAuth-App löschen
               </Button>
             </div>
           </DialogContent>

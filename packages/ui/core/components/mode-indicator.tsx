@@ -9,7 +9,7 @@ export const ModeIndicator = (): JSX.Element => {
       {testMode && (
         <div className="mode-indicator">
           <span className="mode-indicator-label has-text-weight-bold">
-            TEST DATA
+            TESTDATEN
           </span>
         </div>
       )}

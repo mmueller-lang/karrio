@@ -24,12 +24,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: 'Organization name updated successfully!'
+        message: 'Name der Organisation erfolgreich aktualisiert!'
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to update organization name'
+        message: error.message || 'Name der Organisation konnte nicht aktualisiert werden'
       });
       throw error;
     }
@@ -45,12 +45,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: `Invitation${emails.length > 1 ? 's' : ''} sent successfully!`
+        message: `Einladungs-E-Mail${emails.length > 1 ? 's' : ''} erfolgreich gesendet!`
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to send invitations'
+        message: error.message || 'Einladungen konnten nicht gesendet werden'
       });
       throw error;
     }
@@ -61,12 +61,12 @@ export function OrganizationManagement() {
       await mutation.deleteOrganizationInvitation.mutateAsync({ id });
       notify({
         type: NotificationType.success,
-        message: 'Invitation removed successfully!'
+        message: 'Einladung erfolgreich entfernt!'
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to remove invitation'
+        message: error.message || 'Einladung konnte nicht entfernt werden'
       });
     }
   };
@@ -79,12 +79,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: 'Member removed successfully!'
+        message: 'Mitglied erfolgreich entfernt!'
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to remove member'
+        message: error.message || 'Mitglied konnte nicht entfernt werden'
       });
     }
   };
@@ -98,12 +98,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: `Member ${isActive ? 'activated' : 'suspended'} successfully!`
+        message: `Mitglied erfolgreich ${isActive ? 'aktiviert' : 'gesperrt'}!`
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || `Failed to ${isActive ? 'activate' : 'suspend'} member`
+        message: error.message || `Mitglied konnte nicht ${isActive ? 'aktiviert' : 'gesperrt'} werden`
       });
     }
   };
@@ -116,12 +116,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: 'Invitation resent successfully!'
+        message: 'Einladung erfolgreich erneut gesendet!'
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to resend invitation'
+        message: error.message || 'Einladung konnte nicht erneut gesendet werden'
       });
     }
   };
@@ -135,12 +135,12 @@ export function OrganizationManagement() {
       });
       notify({
         type: NotificationType.success,
-        message: 'User role updated successfully!'
+        message: 'Benutzerrolle erfolgreich aktualisiert!'
       });
     } catch (error: any) {
       notify({
         type: NotificationType.error,
-        message: error.message || 'Failed to update user role'
+        message: error.message || 'Benutzerrolle konnte nicht aktualisiert werden'
       });
     }
   };
@@ -170,7 +170,7 @@ export function OrganizationManagement() {
                 Team
               </CardTitle>
               <CardDescription>
-                Manage your organization's team members and their permissions.
+                Teammitglieder Ihrer Organisation und deren Berechtigungen verwalten.
               </CardDescription>
             </div>
             {isCurrentUserAdmin && (

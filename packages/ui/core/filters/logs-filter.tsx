@@ -88,12 +88,12 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
         <div className="py-5"></div>
         <p className="panel-heading is-flex is-justify-content-space-between p-2 has-background-light"
           style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 2 }}>
-          <button className="button is-small is-default" onClick={handleClear}>Clear</button>
-          <span className="is-size-6 has-text-weight-semibold p-1">Filters</span>
+          <button className="button is-small is-default" onClick={handleClear}>Leeren</button>
+          <span className="is-size-6 has-text-weight-semibold p-1">Filter</span>
           <button
             className={"button is-small is-info" + (query.isFetching ? " is-loading" : "")}
             disabled={query.isFetching}
-            onClick={handleApply}>Done</button>
+            onClick={handleApply}>Fertig</button>
         </p>
 
         {!isReady && <Spinner className="my-0 p-4 has-text-centered" />}
@@ -104,7 +104,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.date_before) || !isNone(filters?.date_after)} onChange={handleChange} name="hasDate" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Date</span>
+              <span>Datum</span>
             </CheckBoxField>
 
             {(!isNone(filters?.date_before) || !isNone(filters?.date_after)) && <div className="column is-12 px-2 has-background-light">
@@ -146,7 +146,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.api_endpoint)} onChange={handleChange} name="hasEndpoint" value="api_endpoint" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>API Endpoint</span>
+              <span>API-Endpunkt</span>
             </CheckBoxField>
 
             {!isNone(filters?.api_endpoint) && <div className="column is-12 px-2 has-background-light">
@@ -157,7 +157,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: /v1/trackers"
+                placeholder="z. B.: /v1/trackers"
               />
             </div>}
 
@@ -167,7 +167,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.remote_addr)} onChange={handleChange} name="hasEndpoint" value="remote_addr" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Remote Address</span>
+              <span>Remote-Adresse</span>
             </CheckBoxField>
 
             {!isNone(filters?.remote_addr) && <div className="column is-12 px-2 has-background-light">
@@ -188,7 +188,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.entity_id)} onChange={handleChange} name="hasEntityId" value="entity_id" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Related Object ID</span>
+              <span>ID des zugehörigen Objekts</span>
             </CheckBoxField>
 
             {!isNone(filters?.entity_id) && <div className="column is-12 px-2 has-background-light">
@@ -199,7 +199,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
                 wrapperClass="py-1"
                 fieldClass="mb-0 p-0"
                 className="is-fullwidth is-small"
-                placeholder="e.g: shp_123456"
+                placeholder="z. B.: shp_123456"
               />
             </div>}
 
@@ -209,7 +209,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.method)} onChange={handleChange} name="hasMethod" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Method</span>
+              <span>Methode</span>
             </CheckBoxField>
 
             {!isNone(filters?.method) && <div className="column is-12 px-2 has-background-light">
@@ -231,7 +231,7 @@ export const LogsFilter= ({ context }): JSX.Element =>  {
           <div className="panel-block columns is-multiline m-0 p-0">
 
             <CheckBoxField defaultChecked={!isNone(filters?.status_code)} onChange={handleChange} name="hasStatus" fieldClass="column mb-0 is-12 px-2 py-2">
-              <span>Status Code</span>
+              <span>Statuscode</span>
             </CheckBoxField>
 
             {!isNone(filters?.status_code) && <div className="column is-12 px-2 has-background-light">

@@ -159,7 +159,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
         const { create_document_template } = await mutation.createDocumentTemplate.mutateAsync(data);
         notifier.notify({
           type: NotificationType.success,
-          message: `Document template created successfully`,
+          message: `Dokumentvorlage erfolgreich erstellt`,
         });
         loader.setLoading(false);
 
@@ -173,7 +173,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
         await mutation.updateDocumentTemplate.mutateAsync(data);
         notifier.notify({
           type: NotificationType.success,
-          message: `Document template updated successfully`,
+          message: `Dokumentvorlage erfolgreich aktualisiert`,
         });
         loader.setLoading(false);
         setSubmitAttempted(false);
@@ -203,7 +203,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
       if (validation) {
         notifier.notify({
           type: NotificationType.error,
-          message: ({ message: "Failed to save template", validation } as any),
+          message: ({ message: "Vorlage konnte nicht gespeichert werden", validation } as any),
         });
       } else {
         const message = error.message || "Failed to save template";
@@ -351,7 +351,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
 
       setActiveTab("preview");
     } catch (error: any) {
-      console.error('Preview generation error:', error);
+      console.error('Fehler bei der Vorschau:', error);
 
       // Extract error message from different possible error formats
       let errorMessage = "Failed to generate preview";
@@ -446,7 +446,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                     weight: 0.75,
                     weight_unit: 'KG',
                     description: null,
-                    title: 'Violet Suede Shoes',
+                    title: 'Violette Wildlederschuhe',
                     quantity: 1,
                     sku: null,
                     value_amount: 85.95,
@@ -537,7 +537,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                 weight: 0.75,
                 weight_unit: 'KG',
                 description: null,
-                title: 'Violet Suede Shoes',
+                title: 'Violette Wildlederschuhe',
                 quantity: 1,
                 unfulfilled_quantity: 1,
                 sku: null,
@@ -553,7 +553,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                 weight: 1.7,
                 weight_unit: 'KG',
                 description: null,
-                title: 'Purple Leather Coat',
+                title: 'Violetter Ledermantel',
                 quantity: 1,
                 unfulfilled_quantity: 1,
                 sku: null,
@@ -647,7 +647,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
           <Separator orientation="vertical" className="h-4 lg:h-6 flex-shrink-0" />
           <div className="min-w-0 flex-1">
             <h1 className="text-sm lg:text-lg font-semibold text-slate-900 truncate">
-              {isNew ? "Create template" : "Edit template"}
+              {isNew ? "Vorlage erstellen" : "Vorlage bearbeiten"}
             </h1>
             {template.name && (
               <p className="text-xs lg:text-sm text-slate-500 truncate">{template.name}</p>
@@ -663,8 +663,8 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             className="flex items-center gap-1 lg:gap-2 h-8 lg:h-10 px-2 lg:px-4 text-xs lg:text-sm"
           >
             <Eye className="h-3 w-3 lg:h-4 lg:w-4" />
-            <span className="hidden md:inline">Preview Template</span>
-            <span className="md:hidden">Preview</span>
+            <span className="hidden md:inline">Vorlagenvorschau</span>
+            <span className="md:hidden">Vorschau</span>
             <ExternalLink className="h-3 w-3" />
           </Button>
           <Button
@@ -674,8 +674,8 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             size="sm"
           >
             <Save className="h-3 w-3 lg:h-4 lg:w-4" />
-            <span className="hidden md:inline">Save Template</span>
-            <span className="md:hidden">Save</span>
+            <span className="hidden md:inline">Vorlage speichern</span>
+            <span className="md:hidden">Speichern</span>
           </Button>
         </div>
       </header>
@@ -688,9 +688,9 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             <div className="space-y-3 lg:space-y-4">
               <div className="space-y-1 lg:space-y-2">
                 <Label htmlFor="name" className="text-xs lg:text-sm font-medium">
-                  Template Name
+                  Vorlagenname
                   {nameInvalid && (
-                    <span className="text-red-600 ml-2 italic">* required field *</span>
+                    <span className="text-red-600 ml-2 italic">* Pflichtfeld *</span>
                   )}
                 </Label>
                 <Input
@@ -698,7 +698,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   name="name"
                   value={template.name as string}
                   onChange={handleChange}
-                  placeholder="e.g., Packing Slip"
+                  placeholder="z. B. Lieferschein"
                   className={`text-xs lg:text-sm h-8 lg:h-10 ${nameInvalid ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                   required
                 />
@@ -708,10 +708,10 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                 <Label htmlFor="slug" className="text-xs lg:text-sm font-medium">
                   Slug
                   {slugEmpty && (
-                    <span className="text-red-600 ml-2 italic">* required field *</span>
+                    <span className="text-red-600 ml-2 italic">* Pflichtfeld *</span>
                   )}
                   {!slugEmpty && slugPatternInvalid && (
-                    <span className="text-red-600 ml-2 italic">* invalid input *</span>
+                    <span className="text-red-600 ml-2 italic">* ungültige Eingabe *</span>
                   )}
                 </Label>
                 <Input
@@ -722,19 +722,19 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   onInvalid={validityCheck(
                     validationMessage("Please enter a valid slug"),
                   )}
-                  placeholder="e.g., packing_slip"
+                  placeholder="z. B. packing_slip"
                   className={`text-xs lg:text-sm font-mono h-8 lg:h-10 ${slugInvalid ? 'border-red-500 focus-visible:ring-red-500' : ''}`}
                   pattern="^[a-z0-9_]+$"
                   required
                 />
                 <p className={`text-xs ${slugPatternInvalid ? 'text-red-600' : 'text-muted-foreground'}`}>
-                  Only lowercase letters, numbers, and underscores
+                  Nur Kleinbuchstaben, Ziffern und Unterstriche
                 </p>
               </div>
 
               <div className="space-y-1 lg:space-y-2">
                 <Label htmlFor="related_object" className="text-xs lg:text-sm font-medium">
-                  Related Object
+                  Verknüpftes Objekt
                 </Label>
                 <Select
                   value={template.related_object as string}
@@ -746,7 +746,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   }}
                 >
                   <SelectTrigger className="text-xs lg:text-sm h-8 lg:h-10">
-                    <SelectValue placeholder="Select related object" />
+                    <SelectValue placeholder="Zugehöriges Objekt auswählen" />
                   </SelectTrigger>
                   <SelectContent>
                     {DOCUMENT_RELATED_OBJECTS.map((obj) => (
@@ -757,20 +757,20 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   </SelectContent>
                 </Select>
                 <p className="text-xs text-muted-foreground">
-                  The type of object this template is for
+                  Objekttyp, für den diese Vorlage gilt
                 </p>
               </div>
 
               <div className="space-y-1 lg:space-y-2">
                 <Label htmlFor="description" className="text-xs lg:text-sm font-medium">
-                  Description (Optional)
+                  Beschreibung (optional)
                 </Label>
                 <Textarea
                   id="description"
                   name="description"
                   value={template.description as string || ""}
                   onChange={handleChange}
-                  placeholder="Brief description of this template..."
+                  placeholder="Kurze Beschreibung dieser Vorlage …"
                   className="text-xs lg:text-sm resize-none"
                   rows={2}
                 />
@@ -795,17 +795,17 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   className="rounded border-gray-300"
                 />
                 <Label htmlFor="active" className="text-xs lg:text-sm">
-                  Active template
+                  Aktive Vorlage
                 </Label>
               </div>
             </div>
 
             {/* Template Variables Help */}
             <div className="space-y-2 lg:space-y-3">
-              <h3 className="text-xs lg:text-sm font-medium">Available Variables</h3>
+              <h3 className="text-xs lg:text-sm font-medium">Verfügbare Variablen</h3>
               <div className="space-y-2 text-xs">
                 <div className="p-2 lg:p-3 bg-slate-50 rounded-lg">
-                  <p className="font-medium mb-1 lg:mb-2 text-xs">Common Variables:</p>
+                  <p className="font-medium mb-1 lg:mb-2 text-xs">Allgemeine Variablen:</p>
                   <div className="grid grid-cols-1 gap-0.5 lg:gap-1 font-mono text-xs">
                     <code>{"{{ object.id }}"}</code>
                     <code>{"{{ object.created }}"}</code>
@@ -815,7 +815,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
 
                 {template.related_object === "order" && (
                   <div className="p-2 lg:p-3 bg-blue-50 rounded-lg">
-                    <p className="font-medium mb-1 lg:mb-2 text-xs">Order Variables:</p>
+                    <p className="font-medium mb-1 lg:mb-2 text-xs">Bestellvariablen:</p>
                     <div className="grid grid-cols-1 gap-0.5 lg:gap-1 font-mono text-xs">
                       <code>{"{{ order.order_id }}"}</code>
                       <code>{"{{ order.shipping_to }}"}</code>
@@ -827,7 +827,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
 
                 {template.related_object === "shipment" && (
                   <div className="p-2 lg:p-3 bg-green-50 rounded-lg">
-                    <p className="font-medium mb-1 lg:mb-2 text-xs">Shipment Variables:</p>
+                    <p className="font-medium mb-1 lg:mb-2 text-xs">Sendungsvariablen:</p>
                     <div className="grid grid-cols-1 gap-0.5 lg:gap-1 font-mono text-xs">
                       <code>{"{{ shipment.tracking_number }}"}</code>
                       <code>{"{{ shipment.recipient }}"}</code>
@@ -854,7 +854,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             >
               <div className="flex items-center gap-1 lg:gap-2">
                 <Code className="h-3 w-3 lg:h-4 lg:w-4" />
-                <span className="hidden sm:inline">Template Code</span>
+                <span className="hidden sm:inline">Vorlagencode</span>
                 <span className="sm:hidden">Code</span>
               </div>
             </button>
@@ -867,8 +867,8 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             >
               <div className="flex items-center gap-1 lg:gap-2">
                 <FileText className="h-3 w-3 lg:h-4 lg:w-4" />
-                <span className="hidden sm:inline">Sample Data</span>
-                <span className="sm:hidden">Data</span>
+                <span className="hidden sm:inline">Beispieldaten</span>
+                <span className="sm:hidden">Daten</span>
               </div>
             </button>
             <button
@@ -880,8 +880,8 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             >
               <div className="flex items-center gap-1 lg:gap-2">
                 <FileText className="h-3 w-3 lg:h-4 lg:w-4" />
-                <span className="hidden sm:inline">Options</span>
-                <span className="sm:hidden">Options</span>
+                <span className="hidden sm:inline">Optionen</span>
+                <span className="sm:hidden">Optionen</span>
               </div>
             </button>
             <button
@@ -898,8 +898,8 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
             >
               <div className="flex items-center gap-1 lg:gap-2">
                 <Eye className="h-3 w-3 lg:h-4 lg:w-4" />
-                <span className="hidden sm:inline">Live Preview</span>
-                <span className="sm:hidden">Preview</span>
+                <span className="hidden sm:inline">Live-Vorschau</span>
+                <span className="sm:hidden">Vorschau</span>
                 {previewLoading && (
                   <div className="h-3 w-3 border border-blue-500 border-t-transparent rounded-full animate-spin" />
                 )}
@@ -937,7 +937,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
               <div className="h-full flex flex-col bg-white min-h-0">
                 <div className="flex items-center justify-between p-2 lg:p-3 border-b border-slate-200 flex-shrink-0">
                   <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <h3 className="text-xs lg:text-sm font-medium truncate">Sample Data</h3>
+                    <h3 className="text-xs lg:text-sm font-medium truncate">Beispieldaten</h3>
                     {template.related_object && (
                       <Badge variant="outline" className="text-xs flex-shrink-0">
                         {template.related_object} template
@@ -955,7 +955,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                       className="h-6 lg:h-7 px-1 lg:px-2 text-xs"
                     >
                       <RefreshCw className="h-3 w-3 lg:mr-1" />
-                      <span className="hidden lg:inline">Reset</span>
+                      <span className="hidden lg:inline">Zurücksetzen</span>
                     </Button>
                   </div>
                 </div>
@@ -983,7 +983,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                 </div>
 
                 <div className="border-t border-slate-200 p-2 lg:p-3 text-xs text-slate-500 flex-shrink-0">
-                  <p>Edit the sample data above to customize the preview. Data must be valid JSON.</p>
+                  <p>Beispieldaten oben bearbeiten, um die Vorschau anzupassen. Die Daten müssen gültiges JSON sein.</p>
                 </div>
               </div>
             )}
@@ -992,7 +992,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
               <div className="h-full flex flex-col bg-white min-h-0">
                 <div className="flex items-center justify-between p-2 lg:p-3 border-b border-slate-200 flex-shrink-0">
                   <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <h3 className="text-xs lg:text-sm font-medium truncate">Template Options</h3>
+                    <h3 className="text-xs lg:text-sm font-medium truncate">Vorlagenoptionen</h3>
                   </div>
                   <div className="flex items-center gap-1 lg:gap-2 flex-shrink-0">
                     <Button
@@ -1002,7 +1002,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                       className="h-6 lg:h-7 px-1 lg:px-2 text-xs"
                     >
                       <RefreshCw className="h-3 w-3 lg:mr-1" />
-                      <span className="hidden lg:inline">Clear</span>
+                      <span className="hidden lg:inline">Leeren</span>
                     </Button>
                   </div>
                 </div>
@@ -1028,7 +1028,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                   />
                 </div>
                 <div className="border-t border-slate-200 p-2 lg:p-3 text-xs text-slate-500 flex-shrink-0">
-                  <p>Configure template options as JSON. These will be available in the template as variables.</p>
+                  <p>Vorlagenoptionen als JSON konfigurieren. Diese stehen in der Vorlage als Variablen zur Verfügung.</p>
                 </div>
               </div>
             )}
@@ -1037,7 +1037,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
               <div className="h-full flex flex-col bg-white min-h-0">
                 <div className="flex items-center justify-between p-2 lg:p-3 border-b border-slate-200 flex-shrink-0">
                   <div className="flex items-center gap-2 min-w-0 flex-1">
-                    <h3 className="text-xs lg:text-sm font-medium truncate">Template Preview</h3>
+                    <h3 className="text-xs lg:text-sm font-medium truncate">Vorlagenvorschau</h3>
                     {template.related_object && (
                       <Badge variant="outline" className="text-xs flex-shrink-0">
                         {template.related_object} data
@@ -1053,7 +1053,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                       className="h-6 lg:h-7 px-1 lg:px-2 text-xs"
                     >
                       <RefreshCw className={`h-3 w-3 ${previewLoading ? 'animate-spin' : ''} lg:mr-1`} />
-                      <span className="hidden lg:inline">Refresh</span>
+                      <span className="hidden lg:inline">Aktualisieren</span>
                     </Button>
                     {!isNew && template.id && (
                       <Button
@@ -1063,7 +1063,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                         className="h-6 lg:h-7 px-1 lg:px-2 text-xs"
                       >
                         <ExternalLink className="h-3 w-3 lg:mr-1" />
-                        <span className="hidden lg:inline">Open</span>
+                        <span className="hidden lg:inline">Öffnen</span>
                       </Button>
                     )}
                   </div>
@@ -1074,7 +1074,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                     <div className="flex items-center justify-center h-full min-h-[200px]">
                       <div className="text-center space-y-2 lg:space-y-3">
                         <div className="h-6 w-6 lg:h-8 lg:w-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                        <p className="text-xs lg:text-sm text-slate-600">Generating preview...</p>
+                        <p className="text-xs lg:text-sm text-slate-600">Vorschau wird erzeugt …</p>
                       </div>
                     </div>
                   ) : previewError ? (
@@ -1086,7 +1086,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                           </svg>
                         </div>
                         <div>
-                          <p className="text-xs lg:text-sm font-medium text-red-900">Preview Generation Failed</p>
+                          <p className="text-xs lg:text-sm font-medium text-red-900">Vorschau konnte nicht erzeugt werden</p>
                           <p className="text-xs text-red-700 mt-1 break-words">{previewError}</p>
                         </div>
                         <Button
@@ -1099,7 +1099,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                           className="mt-2"
                         >
                           <RefreshCw className="h-3 w-3 mr-1" />
-                          Try Again
+                          Erneut versuchen
                         </Button>
                       </div>
                     </div>
@@ -1113,13 +1113,13 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                       <div className="text-center space-y-2 lg:space-y-3 max-w-xs lg:max-w-md mx-auto px-4">
                         <FileText className="h-10 w-10 lg:h-12 lg:w-12 text-slate-400 mx-auto" />
                         <div>
-                          <p className="text-xs lg:text-sm font-medium text-slate-900">No preview available</p>
+                          <p className="text-xs lg:text-sm font-medium text-slate-900">Keine Vorschau verfügbar</p>
                           <p className="text-xs text-slate-500 mt-1">
                             {!template.template
-                              ? "Add template content to generate preview"
+                              ? "Vorlageninhalt hinzufügen, um eine Vorschau zu erzeugen"
                               : !template.related_object
-                                ? "Select a related object to generate preview"
-                                : "Click refresh to generate preview"
+                                ? "Zugehöriges Objekt für die Vorschau auswählen"
+                                : "Auf Aktualisieren klicken, um die Vorschau zu erzeugen"
                             }
                           </p>
                         </div>
@@ -1129,7 +1129,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                             size="sm"
                             className="mt-2"
                           >
-                            Generate Preview
+                            Vorschau erzeugen
                           </Button>
                         )}
                       </div>

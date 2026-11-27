@@ -78,19 +78,19 @@ export default function OrdersPage() {
     // Define filter options for the cards
     const getFilterOptions = () => [
       {
-        label: "All",
+        label: "Alle",
         value: []
       },
       {
-        label: "Unfulfilled", 
+        label: "Offen", 
         value: ["unfulfilled", "partial"]
       },
       {
-        label: "Fulfilled",
+        label: "Erledigt",
         value: ["fulfilled", "delivered"]
       },
       {
-        label: "Cancelled", 
+        label: "Storniert", 
         value: ["cancelled"]
       }
     ];
@@ -229,7 +229,7 @@ export default function OrdersPage() {
                   formatRef(
                     (_rate.meta?.service_name || _rate.service) as string,
                   )}
-                {isNone(_rate?.carrier_name) && "UNFULFILLED"}
+                {isNone(_rate?.carrier_name) && "OFFEN"}
               </span>
             </div>
           </>
@@ -265,7 +265,7 @@ export default function OrdersPage() {
             <span className="text-ellipsis">
               {!isNone(rate.carrier_name) &&
                 formatRef((rate.meta?.service_name || rate.service) as string)}
-              {isNone(rate.carrier_name) && "UNFULFILLED"}
+              {isNone(rate.carrier_name) && "OFFEN"}
             </span>
           </div>
         </>
@@ -293,17 +293,17 @@ export default function OrdersPage() {
       <>
         <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-0 pb-0 pt-4 mb-2">
           <div className="mb-4 sm:mb-0">
-            <h1 className="text-2xl font-semibold text-gray-900">Orders</h1>
+            <h1 className="text-2xl font-semibold text-gray-900">Bestellungen</h1>
           </div>
           <div className="flex flex-row items-center gap-1 flex-wrap">
             <Button asChild size="sm" className="mx-1 w-auto">
               <AppLink href="/draft_orders/new">
-                Draft order
+                Bestellentwurf
               </AppLink>
             </Button>
             <Button asChild size="sm" className="mx-1 w-auto">
               <AppLink href="/manifests">
-                Manage manifests
+                Manifeste verwalten
               </AppLink>
             </Button>
             <OrdersFilter context={context} />
@@ -362,7 +362,7 @@ export default function OrdersPage() {
                           className={`px-3 ${!compatibleTypeSelection(selection) ? 'opacity-40 pointer-events-none' : ''}`}
                           onClick={() => documentPrinter.openOrderLabels(selection, { format: (computeDocFormat(selection) || "pdf")?.toLowerCase() as any })}
                         >
-                          Print Labels
+                          Etiketten drucken
                         </Button>
                         <Button
                           variant="outline"
@@ -371,7 +371,7 @@ export default function OrdersPage() {
                           disabled={documentPrinter.isLoading}
                           onClick={() => documentPrinter.openOrderLabels(selection, { doc: "invoice" })}
                         >
-                          Print Invoices
+                          Rechnungen drucken
                         </Button>
                         {(document_templates?.edges || []).map(
                           ({ node: template }) => (
@@ -383,7 +383,7 @@ export default function OrdersPage() {
                               disabled={documentPrinter.isLoading}
                               onClick={() => documentPrinter.openTemplate(template.id, { orders: selection.join(",") })}
                             >
-                              Print {template.name}
+                              Drucken {template.name}
                             </Button>
                           ),
                         )}
@@ -394,19 +394,19 @@ export default function OrdersPage() {
                   {selection.length === 0 && (
                     <>
                       <TableHead className="order text-xs items-center">
-                        ORDER #
+                        BESTELLUNG #
                       </TableHead>
                       <TableHead className="status items-center"></TableHead>
                       <TableHead className="line-items text-xs items-center">
                         ITEMS
                       </TableHead>
                       <TableHead className="customer text-xs items-center">
-                        SHIP TO
+                        VERSAND AN
                       </TableHead>
                       <TableHead className="total text-xs items-center">TOTAL</TableHead>
                       <TableHead className="date text-xs items-center">DATE</TableHead>
                       <TableHead className="service text-xs items-center">
-                        SHIPPING SERVICE
+                        VERSANDART
                       </TableHead>
                       <TableHead className="action sticky-right"></TableHead>
                     </>
@@ -472,7 +472,7 @@ export default function OrdersPage() {
                         </p>
                         <p className="text-xs text-gray-600 text-ellipsis">
                           {order.line_items.length > 1
-                            ? "(Multiple)"
+                            ? "(Mehrere)"
                             : order.line_items[0].title ||
                             order.line_items[0].description ||
                             order.line_items[0].sku}
@@ -560,7 +560,7 @@ export default function OrdersPage() {
         {query.isFetched && (orders?.edges || []).length == 0 && (
           <div className="bg-white rounded-lg shadow-sm border my-6">
             <div className="p-6 text-center">
-              <p>No order found.</p>
+              <p>Keine Bestellung gefunden.</p>
             </div>
           </div>
         )}

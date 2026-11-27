@@ -94,33 +94,33 @@ export const TrackersFilter = ({ context }: TrackersFilterComponent): JSX.Elemen
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b bg-gray-50">
           <Button variant="outline" size="sm" onClick={handleClear}>
-            Clear
+            Leeren
           </Button>
-          <span className="text-sm font-semibold">Filters</span>
+          <span className="text-sm font-semibold">Filter</span>
           <Button
             size="sm"
             disabled={query.isFetching}
             onClick={handleApply}
             className={cn(query.isFetching && "opacity-50")}
           >
-            {query.isFetching ? "Loading..." : "Done"}
+            {query.isFetching ? "Wird geladen …" : "Fertig"}
           </Button>
         </div>
 
         {!isReady ? (
           <div className="p-4 text-center">
-            <div className="animate-pulse">Loading...</div>
+            <div className="animate-pulse">Wird geladen …</div>
           </div>
         ) : (
           <div className="p-0">
             {/* Keyword Search */}
             <div className="px-4 py-2">
               <Label htmlFor="keyword" className="text-sm font-medium">
-                Search
+                Suchen
               </Label>
               <Input
                 id="keyword"
-                placeholder="Tracking number, ID..."
+                placeholder="Sendungsnummer, ID …"
                 value={filters?.keyword || ''}
                 onChange={(e) => handleChange('keyword', e.target.value)}
                 className="mt-1 text-sm h-8"
@@ -138,7 +138,7 @@ export const TrackersFilter = ({ context }: TrackersFilterComponent): JSX.Elemen
                   onCheckedChange={(checked) => handleChange('hasDate', '', checked as boolean)}
                 />
                 <Label htmlFor="hasDate" className="text-sm font-medium">
-                  Date
+                  Datum
                 </Label>
               </div>
               
@@ -146,7 +146,7 @@ export const TrackersFilter = ({ context }: TrackersFilterComponent): JSX.Elemen
                 <div className="ml-5 p-2 bg-gray-50 rounded space-y-2">
                   <div>
                     <Label htmlFor="created_after" className="text-xs text-gray-600 mb-1 block">
-                      After
+                      Nach
                     </Label>
                     <Input
                       id="created_after"
@@ -158,7 +158,7 @@ export const TrackersFilter = ({ context }: TrackersFilterComponent): JSX.Elemen
                   </div>
                   <div>
                     <Label htmlFor="created_before" className="text-xs text-gray-600 mb-1 block">
-                      Before
+                      Vor
                     </Label>
                     <Input
                       id="created_before"
@@ -183,7 +183,7 @@ export const TrackersFilter = ({ context }: TrackersFilterComponent): JSX.Elemen
                   onCheckedChange={(checked) => handleChange('hasCarrierName', '', checked as boolean)}
                 />
                 <Label htmlFor="hasCarrierName" className="text-sm font-medium">
-                  Carrier
+                  Paketdienst
                 </Label>
               </div>
               
