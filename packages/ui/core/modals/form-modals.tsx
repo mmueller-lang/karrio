@@ -38,6 +38,9 @@ export const AddressModalEditor = ({
           <span className="has-text-weight-bold is-size-6">
             {header || `Adresse bearbeiten`}
           </span>
+          <button type="button" className="button is-small is-white is-pulled-right" onClick={() => close()}>
+            Abbrechen
+          </button>
         </div>
         <div className="p-3 my-4"></div>
 
@@ -168,6 +171,9 @@ export const CustomsModalEditor = ({
           <span className="has-text-weight-bold is-size-6">
             {header || `Zollangaben bearbeiten`}
           </span>
+          <button type="button" className="button is-small is-white is-pulled-right" onClick={() => close()}>
+            Abbrechen
+          </button>
         </div>
         <div className="p-3 my-4"></div>
 

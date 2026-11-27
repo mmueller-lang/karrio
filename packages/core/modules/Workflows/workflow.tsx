@@ -148,7 +148,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                   {/* Workflow fields section */}
                   <div className="column px-0 pb-4 is-relative">
                     <InputField
-                      label="name"
+                      label="Name"
                       name="name"
                       value={workflow.name as string}
                       onChange={(e) => handleChange({ name: e.target.value })}
@@ -158,7 +158,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                     />
                     {/* @ts-ignore */}
                     <TextAreaField
-                      label="description"
+                      label="Beschreibung"
                       name="description"
                       value={workflow.description as string}
                       onChange={(e) =>

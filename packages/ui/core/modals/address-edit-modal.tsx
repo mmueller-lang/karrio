@@ -159,7 +159,7 @@ export const AddressEditModal = ({
               >
                 <div className="columns mb-0">
                   <InputField
-                    label="label"
+                    label="Bezeichnung"
                     name="label"
                     onChange={handleChange}
                     defaultValue={template?.meta?.label}

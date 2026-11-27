@@ -194,7 +194,7 @@ export const LabelTemplateEditModalProvider = ({
                   />
 
                   <InputField
-                    label="height"
+                    label="Höhe"
                     name="height"
                     type="number"
                     value={template.height}
@@ -204,7 +204,7 @@ export const LabelTemplateEditModalProvider = ({
                   />
 
                   <InputField
-                    label="width"
+                    label="Breite"
                     name="width"
                     type="number"
                     value={template.width}

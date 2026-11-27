@@ -369,7 +369,7 @@ export const CommodityEditModalProvider = ({
                     {/* @ts-ignore */}
                     <TextAreaField
                       name="description"
-                      label="description"
+                      label="Beschreibung"
                       className="is-small"
                       fieldClass="column mb-0 is-12 px-2 py-1"
                       placeholder="Artikelbeschreibung"

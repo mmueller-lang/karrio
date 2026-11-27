@@ -141,7 +141,7 @@ export const ActionModalEditor = ({
             {/* description */}
             {/* @ts-ignore */}
             <TextAreaField
-              label="description"
+              label="Beschreibung"
               rows={2}
               name="description"
               value={action.description || ""}

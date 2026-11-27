@@ -185,7 +185,7 @@ export const RateSheetEditModalProvider = ({
                 <div className="column px-0 pb-4">
                   <SelectField
                     name="currency"
-                    label="currency"
+                    label="Währung"
                     onChange={updateServices("currency")}
                     value={(services || [])[0]?.currency || "USD"}
                     className="is-small is-fullwidth"
@@ -199,7 +199,7 @@ export const RateSheetEditModalProvider = ({
 
                   <SelectField
                     name="weight_unit"
-                    label="weight_unit"
+                    label="Gewichtseinheit"
                     onChange={updateServices("weight_unit")}
                     value={(services || [])[0]?.weight_unit || "KG"}
                     className="is-small is-fullwidth"
@@ -213,7 +213,7 @@ export const RateSheetEditModalProvider = ({
 
                   <SelectField
                     name="dimension_unit"
-                    label="dimension_unit"
+                    label="Maßeinheit"
                     onChange={updateServices("dimension_unit")}
                     value={(services || [])[0]?.dimension_unit || "CM"}
                     className="is-small is-fullwidth"

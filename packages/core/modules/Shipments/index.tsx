@@ -181,7 +181,7 @@ export default function Page(pageProps: any) {
         value: ["created", "delivered", "in_transit", "cancelled", "needs_attention", "out_for_delivery", "delivery_failed"]
       },
       {
-        label: "Gekauft", 
+        label: "Versendet",
         value: ["created", "in_transit", "out_for_delivery"]
       },
       {

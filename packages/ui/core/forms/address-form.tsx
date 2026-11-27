@@ -130,7 +130,7 @@ export const AddressForm = ({
 
       <div className="columns mb-0">
         <NameInput
-          label="name"
+          label="Name"
           className="is-small"
           value={address.person_name}
           wrapperClass="column px-1 py-3"
@@ -146,7 +146,7 @@ export const AddressForm = ({
 
       <div className="columns mb-0">
         <InputField
-          label="company"
+          label="Firma"
           name="company_name"
           onChange={handleChange}
           value={address.company_name}
@@ -159,7 +159,7 @@ export const AddressForm = ({
 
       <div className="columns mb-0">
         <CountrySelect
-          label="country"
+          label="Land"
           onValueChange={(value) =>
             dispatch({ name: "country_code", value: value as string })
           }
@@ -198,7 +198,7 @@ export const AddressForm = ({
         />
 
         <InputField
-          label="city"
+          label="Ort"
           name="city"
           onChange={handleChange}
           value={address.city}
@@ -239,7 +239,7 @@ export const AddressForm = ({
 
       <div className="columns mb-0">
         <InputField
-          label="email"
+          label="E-Mail"
           name="email"
           onChange={handleChange}
           value={address.email}
@@ -250,7 +250,7 @@ export const AddressForm = ({
         />
 
         <PhoneInput
-          label="phone"
+          label="Telefon"
           onValueChange={(value: string) =>
             dispatch({ name: "phone_number", value })
           }

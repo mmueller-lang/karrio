@@ -96,7 +96,7 @@ export const UserModalEditor = ({
           <>
             <div className="columns mb-2">
               <InputField
-                label="full_name"
+                label="Vollständiger Name"
                 name="full_name"
                 onChange={handleChange}
                 defaultValue={user?.full_name || ""}
@@ -109,7 +109,7 @@ export const UserModalEditor = ({
 
             <div className="columns mb-2">
               <InputField
-                label="email"
+                label="E-Mail"
                 name="email"
                 onChange={handleChange}
                 defaultValue={user?.email || ""}

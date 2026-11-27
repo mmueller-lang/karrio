@@ -198,7 +198,7 @@ export const ConnectionModalEditor = ({
             <div className="column mb-0 px-1 py-2">
               {/* @ts-ignore */}
               <TextAreaField
-                label="description"
+                label="Beschreibung"
                 rows={2}
                 name="description"
                 value={connection.description || ""}

@@ -217,7 +217,7 @@ export const RateSheetModalEditor = ({
                 </SelectField>
 
                 <InputField
-                  label="name"
+                  label="Name"
                   name="name"
                   onChange={handleChange}
                   value={sheet.name || ""}
@@ -228,7 +228,7 @@ export const RateSheetModalEditor = ({
 
                 <SelectField
                   name="currency"
-                  label="currency"
+                  label="Währung"
                   onChange={updateServices("currency")}
                   value={
                     (sheet?.services || [])[0]?.currency ||
@@ -247,7 +247,7 @@ export const RateSheetModalEditor = ({
 
                 <SelectField
                   name="weight_unit"
-                  label="weight_unit"
+                  label="Gewichtseinheit"
                   onChange={updateServices("weight_unit")}
                   value={(sheet?.services || [])[0]?.weight_unit || "KG"}
                   className="is-small is-fullwidth"
@@ -261,7 +261,7 @@ export const RateSheetModalEditor = ({
 
                 <SelectField
                   name="dimension_unit"
-                  label="dimension_unit"
+                  label="Maßeinheit"
                   onChange={updateServices("dimension_unit")}
                   value={(sheet?.services || [])[0]?.dimension_unit || "CM"}
                   className="is-small is-fullwidth"

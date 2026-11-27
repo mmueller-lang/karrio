@@ -10,6 +10,12 @@ import karrio.providers.ups.units as provider_units
 import karrio.providers.ups.utils as provider_utils
 
 
+def _stc_state_code(code):
+    """STC: nur kurze Bundesland-Codes an UPS schicken (sonst Fehler bei z. B. „Vorarlberg“)."""
+    code = (code or "").strip()
+    return code if 0 < len(code) <= 3 else None
+
+
 def parse_rate_response(
     _response: lib.Deserializable[dict],
     settings: provider_utils.Settings,
@@ -177,7 +183,7 @@ def rate_request(
                             lib.text(line, max=35) for line in shipper.address_lines
                         ],
                         City=shipper.city,
-                        StateProvinceCode=shipper.state_code,
+                        StateProvinceCode=_stc_state_code(shipper.state_code),
                         PostalCode=shipper.postal_code,
                         CountryCode=shipper.country_code,
                     ),
@@ -190,7 +196,7 @@ def rate_request(
                             lib.text(line, max=35) for line in recipient.address_lines
                         ],
                         City=recipient.city,
-                        StateProvinceCode=recipient.state_code,
+                        StateProvinceCode=_stc_state_code(recipient.state_code),
                         PostalCode=recipient.postal_code,
                         CountryCode=recipient.country_code,
                         ResidentialAddressIndicator=(
@@ -208,7 +214,7 @@ def rate_request(
                             for line in return_address.address_lines
                         ],
                         City=return_address.city,
-                        StateProvinceCode=return_address.state_code,
+                        StateProvinceCode=_stc_state_code(return_address.state_code),
                         PostalCode=return_address.postal_code,
                         CountryCode=return_address.country_code,
                     ),

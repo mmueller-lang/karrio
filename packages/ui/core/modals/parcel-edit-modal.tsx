@@ -155,7 +155,7 @@ export const ParcelEditModal = ({
                   <>
                     <div className="columns mb-0 px-2">
                       <InputField
-                        label="label"
+                        label="Bezeichnung"
                         name="label"
                         onChange={(e) =>
                           setTemplate({

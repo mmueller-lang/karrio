@@ -125,7 +125,7 @@ export const CustomsInfoEditModal= ({ children }): JSX.Element =>  {
 
                 <div className="columns mb-2">
                   <InputField
-                    label="label"
+                    label="Bezeichnung"
                     name="label"
                     onChange={handleChange}
                     defaultValue={template?.label}

@@ -146,7 +146,7 @@ export const CreateManifestModal = ({
 
             {/* Reference section */}
             <InputField
-              label="reference"
+              label="Referenz"
               name="reference"
               onChange={handleChange}
               defaultValue={manifest?.reference || ""}
