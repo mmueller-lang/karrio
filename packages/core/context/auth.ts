@@ -11,6 +11,28 @@ import Credentials from "next-auth/providers/credentials";
 import NextAuth from "next-auth";
 import moment from "moment";
 
+// STC (SCHLEIF-TEC): Anmeldung mit dem Windows-Konto über Authelia (OIDC).
+// Nur aktiv, wenn STC_OIDC_ISSUER, STC_OIDC_CLIENT_ID und STC_OIDC_CLIENT_SECRET gesetzt sind.
+function stcOidcProviders(): any[] {
+  const issuer = process.env.STC_OIDC_ISSUER;
+  const clientId = process.env.STC_OIDC_CLIENT_ID;
+  const clientSecret = process.env.STC_OIDC_CLIENT_SECRET;
+  if (!issuer || !clientId || !clientSecret) return [];
+  return [
+    {
+      id: "authelia",
+      name: process.env.STC_OIDC_NAME || "Windows-Konto",
+      type: "oidc",
+      issuer,
+      clientId,
+      clientSecret,
+      checks: ["pkce", "state"],
+      client: { token_endpoint_auth_method: "client_secret_post" },
+      authorization: { params: { scope: "openid profile email groups" } },
+    },
+  ];
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   secret: process.env.NEXTAUTH_SECRET,
   pages: { signIn: "/signin" },
@@ -53,6 +75,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         return null;
       },
     }),
+    ...stcOidcProviders(),
   ],
   callbacks: {
     redirect: async ({ url, baseUrl, trigger }: any) => {
@@ -80,12 +103,38 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       else if (new URL(url).origin === baseUrl) return url;
       return baseUrl;
     },
-    jwt: async ({ token, user, trigger, session }: any): Promise<any> => {
+    jwt: async ({ token, user, trigger, session, account }: any): Promise<any> => {
       const headersList = await headers();
       const domain = await getCurrentDomain();
       const host = domain || (KARRIO_API as string);
       const { metadata } = await loadMetadata(host);
       const auth = Auth(metadata?.HOST || host);
+
+      // STC: ID-Token von Authelia bei der Karrio-API gegen ein Karrio-Tokenpaar tauschen
+      if (account?.provider === "authelia") {
+        const apiBase = String(metadata?.HOST || host).replace(/\/$/, "");
+        const res = await fetch(`${apiBase}/api/token/oidc`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id_token: account.id_token }),
+          cache: "no-store",
+        });
+        if (!res.ok) {
+          logger.error(`STC-OIDC: Token-Tausch abgelehnt (${res.status})`);
+          throw new Error("AccessDenied");
+        }
+        const data = await res.json();
+        const org = metadata?.MULTI_ORGANIZATIONS
+          ? await auth.getCurrentOrg({ accessToken: data.access, testMode: false, orgId: undefined })
+          : { id: null };
+        user = {
+          ...user,
+          accessToken: data.access,
+          refreshToken: data.refresh,
+          orgId: org?.id,
+          testMode: false,
+        };
+      }
 
       if (user?.accessToken) {
         token.orgId = user.orgId;

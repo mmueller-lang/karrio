@@ -1,7 +1,7 @@
 "use client";
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { signIn, getSession } from "next-auth/react";
+import { signIn, getSession, getProviders } from "next-auth/react";
 import { useForm } from "@tanstack/react-form";
 import { useSearchParams } from "next/navigation";
 import { useAPIMetadata } from "@karrio/hooks/api-metadata";
@@ -19,6 +19,13 @@ function SignInPage(pageProps: any) {
   const { metadata } = useAPIMetadata();
   const searchParams = useSearchParams();
   const [authError, setAuthError] = useState<string | null>(null);
+  // STC: Knopf "Mit Windows-Konto anmelden", nur wenn der Anbieter "authelia" eingerichtet ist
+  const [stcOidcName, setStcOidcName] = useState<string | null>(null);
+  useEffect(() => {
+    getProviders()
+      .then((providers: any) => setStcOidcName(providers?.authelia?.name || null))
+      .catch(() => { });
+  }, []);
   const form = useForm({
     defaultValues: {
       email: searchParams.get("email") || "",
@@ -79,7 +86,11 @@ function SignInPage(pageProps: any) {
   // Capture NextAuth error from query string in case of reload/redirect
   useEffect(() => {
     const errParam = searchParams.get("error");
-    const message = errParam === "CredentialsSignin" ? "Invalid username or password" : errParam || null;
+    const message = errParam === "CredentialsSignin"
+      ? "Invalid username or password"
+      : ["AccessDenied", "Configuration", "OAuthCallbackError", "CallbackRouteError"].includes(errParam || "")
+        ? "Anmeldung mit dem Windows-Konto fehlgeschlagen oder kein Zugang zu Karrio."
+        : errParam || null;
     if (message) setAuthError(message);
     // Strip error from URL so it doesn't reappear on rerender
     if (errParam) {
@@ -200,6 +211,23 @@ function SignInPage(pageProps: any) {
                   </Button>
                 )}
               </form.Subscribe>
+
+              {stcOidcName && (
+                <>
+                  <div className="py-2 text-center text-xs text-muted-foreground">oder</div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={() => {
+                      const nextUrl = searchParams.get("next");
+                      signIn("authelia", { callbackUrl: nextUrl ? p`${nextUrl}` : "/" });
+                    }}
+                  >
+                    Mit {stcOidcName} anmelden
+                  </Button>
+                </>
+              )}
             </div>
           </CardContent>
         </Card>
