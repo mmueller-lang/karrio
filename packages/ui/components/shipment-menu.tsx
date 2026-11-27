@@ -23,19 +23,22 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, Printer, Copy, XCircle, FileText, Download, Flag, ShoppingCart, Eye } from "lucide-react";
 
 interface ShipmentMenuComponent
   extends React.InputHTMLAttributes<HTMLDivElement> {
   shipment: ShipmentType;
   templates?: DocumentTemplateType[];
   isViewing?: boolean;
+  /** STC: Aktionen als eigene Knöpfe nebeneinander statt im Drei-Punkte-Menü */
+  inline?: boolean;
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
 }
 
 export const ShipmentMenu = ({
   shipment,
   isViewing,
+  inline = false,
   variant = "ghost",
 }: ShipmentMenuComponent): JSX.Element => {
   const router = useRouter();
@@ -167,10 +170,38 @@ export const ShipmentMenu = ({
     }
   };
 
+  // STC: gleiche Einträge, wahlweise als Menü oder als Knopfleiste (inline)
+  const textVon = (k: any): string =>
+    typeof k === "string" || typeof k === "number" ? String(k)
+      : Array.isArray(k) ? k.map(textVon).join("")
+        : k?.props?.children !== undefined ? textVon(k.props.children) : "";
+  const STC_SYMBOLE: [RegExp, any][] = [
+    [/^Etikett drucken/, Printer], [/^Rechnung/, FileText], [/duplizieren/, Copy], [/stornieren/, XCircle],
+    [/^Etikett kaufen/, ShoppingCart], [/^Markieren/, Flag], [/^Herunterladen/, Download], [/anzeigen/, Eye],
+  ];
+  const MenuItem = ({ children, onClick, disabled, ...rest }: any) => {
+    if (!inline) return <DropdownMenuItem onClick={onClick} disabled={disabled} {...rest}>{children}</DropdownMenuItem>;
+    const text = textVon(children);
+    const Symbol = (STC_SYMBOLE.find(([r]) => r.test(text)) || [])[1];
+    const rot = /stornieren/.test(text);
+    return (
+      <Button variant="outline" size="sm" onClick={onClick} disabled={disabled}
+        className={"h-8 gap-1.5 " + (rot ? "text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700" : "")}>
+        {Symbol && <Symbol className="h-4 w-4" />}
+        {children}
+      </Button>
+    );
+  };
+  const MenuRoot = inline ? ({ children }: any) => <>{children}</> : DropdownMenu;
+  const MenuContent = inline
+    ? ({ children }: any) => <div className="flex flex-wrap items-center justify-end gap-2">{children}</div>
+    : DropdownMenuContent;
+  const Trenner = inline ? () => null : DropdownMenuSeparator;
+
   return (
     <div key={`menu-${shipment.id}`}>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
+      <MenuRoot>
+        {!inline && (<DropdownMenuTrigger asChild>
           <Button
             variant={variant}
             size="icon"
@@ -179,8 +210,8 @@ export const ShipmentMenu = ({
             <MoreHorizontal className="h-4 w-4" />
             <span className="sr-only">Menü öffnen</span>
           </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
+        </DropdownMenuTrigger>)}
+        <MenuContent
           align="end"
           className="w-56"
           id={`shipment-menu-${shipment.id}`}
@@ -188,20 +219,20 @@ export const ShipmentMenu = ({
         >
 
           {!isViewing && (
-            <DropdownMenuItem onClick={displayDetails}>
+            <MenuItem onClick={displayDetails}>
               <span>Sendung anzeigen</span>
-            </DropdownMenuItem>
+            </MenuItem>
           )}
 
           {isNone(shipment.label_url) &&
             shipment.status === ShipmentStatusEnum.draft && (
-              <DropdownMenuItem onClick={createLabel}>
+              <MenuItem onClick={createLabel}>
                 <span>Etikett kaufen</span>
-              </DropdownMenuItem>
+              </MenuItem>
             )}
 
           {!isNone(shipment.label_url) && (
-            <DropdownMenuItem
+            <MenuItem
               onClick={() => documentPrinter.openShipmentLabel(
                 shipment.id,
                 { format: (shipment.label_type || "pdf").toLowerCase() as FormatType, doc: "label" }
@@ -209,11 +240,11 @@ export const ShipmentMenu = ({
               disabled={documentPrinter.isLoading}
             >
               <span>Etikett drucken</span>
-            </DropdownMenuItem>
+            </MenuItem>
           )}
 
           {!isNone(shipment.invoice_url) && (
-            <DropdownMenuItem
+            <MenuItem
               onClick={() => documentPrinter.openShipmentLabel(
                 shipment.id,
                 { format: "pdf", doc: "invoice" }
@@ -221,18 +252,18 @@ export const ShipmentMenu = ({
               disabled={documentPrinter.isLoading}
             >
               <span>Rechnung drucken</span>
-            </DropdownMenuItem>
+            </MenuItem>
           )}
 
-          <DropdownMenuItem onClick={duplicateShipment}>
+          <MenuItem onClick={duplicateShipment}>
             <span>Sendung duplizieren</span>
-          </DropdownMenuItem>
+          </MenuItem>
 
           {![
             ShipmentStatusEnum.cancelled,
             ShipmentStatusEnum.delivered,
           ].includes(shipment.status as any) && (
-              <DropdownMenuItem
+              <MenuItem
                 onClick={() => {
                   setConfirmAction({
                     title: "Sendung stornieren",
@@ -245,7 +276,7 @@ export const ShipmentMenu = ({
                 className="text-destructive focus:text-destructive"
               >
                 <span>Sendung stornieren</span>
-              </DropdownMenuItem>
+              </MenuItem>
             )}
 
           {shipment.carrier_name &&
@@ -256,10 +287,10 @@ export const ShipmentMenu = ({
               ManualShipmentStatusEnum.delivery_failed,
             ].includes(shipment.status as any) && (
               <>
-                <DropdownMenuSeparator />
+                <Trenner />
 
                 {shipment.status === ShipmentStatusEnum.created && (
-                  <DropdownMenuItem
+                  <MenuItem
                     onClick={() => {
                       setConfirmAction({
                         title: "Sendungsstatus aktualisieren",
@@ -274,14 +305,14 @@ export const ShipmentMenu = ({
                     }}
                   >
                     <span>Markieren als {formatRef(ManualShipmentStatusEnum.in_transit.toString())}</span>
-                  </DropdownMenuItem>
+                  </MenuItem>
                 )}
 
                 {[
                   ShipmentStatusEnum.created,
                   ShipmentStatusEnum.in_transit,
                 ].includes(shipment.status as any) && (
-                    <DropdownMenuItem
+                    <MenuItem
                       onClick={() => {
                         setConfirmAction({
                           title: "Sendungsstatus aktualisieren",
@@ -296,7 +327,7 @@ export const ShipmentMenu = ({
                       }}
                     >
                       <span>Markieren als {formatRef(ManualShipmentStatusEnum.needs_attention.toString())}</span>
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )}
 
                 {[
@@ -304,7 +335,7 @@ export const ShipmentMenu = ({
                   ShipmentStatusEnum.in_transit,
                   ShipmentStatusEnum.needs_attention,
                 ].includes(shipment.status as any) && (
-                    <DropdownMenuItem
+                    <MenuItem
                       onClick={() => {
                         setConfirmAction({
                           title: "Sendungsstatus aktualisieren",
@@ -319,7 +350,7 @@ export const ShipmentMenu = ({
                       }}
                     >
                       <span>Markieren als {formatRef(ManualShipmentStatusEnum.delivery_failed.toString())}</span>
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )}
 
                 {[
@@ -327,7 +358,7 @@ export const ShipmentMenu = ({
                   ShipmentStatusEnum.in_transit,
                   ShipmentStatusEnum.needs_attention,
                 ].includes(shipment.status as any) && (
-                    <DropdownMenuItem
+                    <MenuItem
                       onClick={() => {
                         setConfirmAction({
                           title: "Sendungsstatus aktualisieren",
@@ -342,17 +373,17 @@ export const ShipmentMenu = ({
                       }}
                     >
                       <span>Markieren als {formatRef(ManualShipmentStatusEnum.delivered.toString())}</span>
-                    </DropdownMenuItem>
+                    </MenuItem>
                   )}
               </>
             )}
 
           {(document_templates?.edges || []).length > 0 && (
-            <DropdownMenuSeparator />
+            <Trenner />
           )}
 
           {(document_templates?.edges || []).map(({ node: template }) => (
-            <DropdownMenuItem
+            <MenuItem
               key={template.id}
               onClick={() => documentPrinter.openTemplate(
                 template.id,
@@ -361,10 +392,10 @@ export const ShipmentMenu = ({
               disabled={documentPrinter.isLoading}
             >
               <span>Herunterladen {template.name}</span>
-            </DropdownMenuItem>
+            </MenuItem>
           ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+        </MenuContent>
+      </MenuRoot>
 
       {confirmAction && (
         <DeleteConfirmationDialog
@@ -372,8 +403,8 @@ export const ShipmentMenu = ({
           onOpenChange={setConfirmDialogOpen}
           title={confirmAction.title}
           description={confirmAction.description}
-          confirmLabel={confirmAction.title === "Cancel Shipment" ? "Cancel" : confirmAction.confirmLabel}
-          cancelLabel={confirmAction.title === "Cancel Shipment" ? "Go Back" : "Cancel"}
+          confirmLabel={confirmAction.title === "Sendung stornieren" ? "Stornieren" : confirmAction.confirmLabel}
+          cancelLabel={confirmAction.title === "Sendung stornieren" ? "Zurück" : "Abbrechen"}
           onConfirm={handleConfirm}
         />
       )}

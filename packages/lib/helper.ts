@@ -264,7 +264,12 @@ export function formatParcelLabel(parcel?: ParcelType | null): string {
   if (!isNone(parcel?.package_preset)) {
     return formatRef(parcel?.package_preset as string);
   } else if (!isNone(parcel?.packaging_type)) {
-    return formatRef(parcel?.packaging_type as string);
+    // STC: deutsche Namen der Verpackungsarten
+    const STC_VERPACKUNG: Record<string, string> = {
+      your_packaging: "Eigene Verpackung", envelope: "Umschlag", pak: "Versandtasche", tube: "Rolle",
+      pallet: "Palette", small_box: "Kleiner Karton", medium_box: "Mittlerer Karton", large_box: "Großer Karton",
+    };
+    return STC_VERPACKUNG[parcel?.packaging_type as string] || formatRef(parcel?.packaging_type as string);
   }
   return "";
 }

@@ -952,9 +952,7 @@ export default function Page() {
                                             }
                                           />
                                           <span className="is-size-7 has-text-weight-bold">
-                                            {formatRef(
-                                              PaidByEnum.sender.toString(),
-                                            )}
+                                            {"Versender"}
                                           </span>
                                         </label>
                                         <label className="radio">
@@ -982,9 +980,7 @@ export default function Page() {
                                             }
                                           />
                                           <span className="is-size-7 has-text-weight-bold">
-                                            {formatRef(
-                                              PaidByEnum.recipient.toString(),
-                                            )}
+                                            {"Empfänger"}
                                           </span>
                                         </label>
                                         <label className="radio">
@@ -1011,9 +1007,7 @@ export default function Page() {
                                             }
                                           />
                                           <span className="is-size-7 has-text-weight-bold">
-                                            {formatRef(
-                                              PaidByEnum.third_party.toString(),
-                                            )}
+                                            {"Sonstiges"}
                                           </span>
                                         </label>
                                       </div>

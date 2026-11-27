@@ -11,6 +11,34 @@ import karrio.providers.ups.units as provider_units
 import karrio.providers.ups.utils as provider_utils
 
 
+def _stc_label_pdf(image_b64):
+    """STC: UPS-Etikett (PNG/GIF, reines Schwarz-Weiß, ~200 dpi) verlustfrei als scharfes 4x6-Zoll-PDF.
+
+    Statt Karrios image_to_pdf (LANCZOS-Skalierung auf 1200x1800 mit verzerrtem Seitenverhältnis, Graustufen,
+    dpi-Angabe, die das PDF-Modul ignoriert): verlustfrei drehen, leeren Streifen unten abschneiden,
+    1-Bit Schwarz-Weiß, ganzzahlig (x3, NEAREST) vergrößern, PDF mit echter Auflösung -> 4 Zoll breit.
+    """
+    import base64
+    import io
+    from PIL import Image, ImageOps
+
+    bild = Image.open(io.BytesIO(base64.b64decode(image_b64))).convert("L")
+    bild = bild.transpose(Image.Transpose.ROTATE_270)  # wie rotate(-90): im Uhrzeigersinn
+    breite, hoehe = bild.size
+    soll_hoehe = round(breite * 1.5)  # 4x6 Zoll
+    # UPS liefert 800x1400: Etikett oben (bis ~Zeile 1201), darunter ein leerer Streifen.
+    # Unter dem letzten schwarzen Pixel abschneiden, wenn das Etikett damit (fast) genau 4x6 Zoll ist.
+    inhalt = ImageOps.invert(bild).point(lambda p: 255 if p > 127 else 0).getbbox()
+    if inhalt and hoehe > soll_hoehe and inhalt[3] <= soll_hoehe * 1.02:
+        bild = bild.crop((0, 0, breite, max(soll_hoehe, inhalt[3])))
+    bild = bild.point(lambda p: 255 if p > 127 else 0).convert("1")
+    faktor = 3
+    bild = bild.resize((bild.size[0] * faktor, bild.size[1] * faktor), Image.Resampling.NEAREST)
+    puffer = io.BytesIO()
+    bild.save(puffer, format="PDF", resolution=bild.size[0] / 4.0)  # Seite genau 4 Zoll breit
+    return base64.b64encode(puffer.getvalue()).decode("utf-8")
+
+
 def _stc_state_code(code):
     """STC: nur kurze Bundesland-Codes an UPS schicken (sonst Fehler bei z. B. „Vorarlberg“)."""
     code = (code or "").strip()
@@ -152,11 +180,7 @@ def _process_label(shipment: ups_response.ShipmentResultsType):
     )
     labels = [
         (
-            lib.image_to_pdf(
-                pkg.ShippingLabel.GraphicImage,
-                rotate=-90,
-                resize=dict(height=1800, width=1200),
-            )
+            _stc_label_pdf(pkg.ShippingLabel.GraphicImage)
             if label_type == "PDF"
             else pkg.ShippingLabel.GraphicImage
         )

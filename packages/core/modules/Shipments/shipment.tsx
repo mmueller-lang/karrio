@@ -248,7 +248,7 @@ export const ShipmentComponent = ({
                   </AppLink>
                 </Button>
               )}
-              <ShipmentMenu shipment={shipment as any} isViewing variant="outline" />
+              <ShipmentMenu shipment={shipment as any} isViewing inline variant="outline" />
             </div>
           </div>
 
