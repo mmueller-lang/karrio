@@ -78,7 +78,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   // Resources items (moved from submenu to main nav)
   const productItems = [
     {
-      title: "Verbindungen",
+      title: "Paketdienste",
       url: "/connections",
       icon: List,
     },

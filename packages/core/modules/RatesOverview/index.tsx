@@ -114,7 +114,9 @@ export default function RatesOverviewPage() {
     const min: Record<string, { titel: string; carrier: string; preis: number }> = {};
     for (const e of Object.values(ergebnisse)) for (const r of e.rates) {
       const k = `${r.carrier_id}|${r.service}`;
-      if (!min[k] || r.total_charge < min[k].preis) min[k] = { titel: dienstName(r), carrier: r.carrier_name.toUpperCase(), preis: r.total_charge };
+      // Paketdienst steht schon in der Zeile darüber → im Dienstnamen nicht wiederholen („UPS UPS Standard“)
+      const titel = dienstName(r).replace(new RegExp(`^${r.carrier_name}\\s+`, "i"), "");
+      if (!min[k] || r.total_charge < min[k].preis) min[k] = { titel, carrier: r.carrier_name.toUpperCase(), preis: r.total_charge };
     }
     return Object.entries(min).sort((a, b) => a[1].preis - b[1].preis).map(([k, v]) => ({ key: k, ...v }));
   }, [ergebnisse]);
@@ -185,9 +187,17 @@ export default function RatesOverviewPage() {
                         ? <TableCell colSpan={Math.max(spalten.length, 1)} className="text-sm text-red-600">{e.fehler}</TableCell>
                         : spalten.map((s) => {
                           const r = e.rates.find((x) => `${x.carrier_id}|${x.service}` === s.key);
+                          const guenstigst = !!r && r.total_charge === billigst;
                           return (
-                            <TableCell key={s.key} className={"text-right whitespace-nowrap " + (r && r.total_charge === billigst ? "font-semibold text-green-700" : "")}>
-                              {r ? <>{euro(r.total_charge, r.currency)}<div className="text-xs text-muted-foreground">{r.transit_days ? `${r.transit_days} ${r.transit_days === 1 ? "Tag" : "Tage"}` : "–"}</div></> : <span className="text-muted-foreground">–</span>}
+                            <TableCell key={s.key} className="text-right whitespace-nowrap">
+                              {r ? <>
+                                {/* günstigster Preis der Zeile als grünes Label */}
+                                <span className={guenstigst ? "inline-block rounded-md bg-green-600 px-2 py-0.5 font-semibold text-white" : ""}
+                                  title={guenstigst ? "Günstigste Versandart für dieses Land" : undefined}>
+                                  {euro(r.total_charge, r.currency)}
+                                </span>
+                                <div className="text-xs text-muted-foreground mt-0.5">{r.transit_days ? `${r.transit_days} ${r.transit_days === 1 ? "Tag" : "Tage"}` : "–"}</div>
+                              </> : <span className="text-muted-foreground">–</span>}
                             </TableCell>
                           );
                         })}
