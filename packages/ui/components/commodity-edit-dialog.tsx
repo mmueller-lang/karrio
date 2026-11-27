@@ -175,7 +175,7 @@ export const CommodityEditDialog = ({
           {/* Sticky Header */}
           <DialogHeader className="px-4 py-3 border-b sticky top-0 bg-background z-5">
             <DialogTitle>
-              {isNew ? "Hinzufügen" : "Aktualisieren"} commodity
+              {isNew ? "Hinzufügen" : "Aktualisieren"} Ware
             </DialogTitle>
           </DialogHeader>
 

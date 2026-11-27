@@ -139,7 +139,7 @@ export default function WebhooksPage() {
                 <tbody>
                   <tr>
                     <td className="url is-size-7 is-vcentered">URL</td>
-                    <td className="mode is-size-7 is-vcentered">MODE</td>
+                    <td className="mode is-size-7 is-vcentered">MODUS</td>
                     <td className="last_event is-size-7 is-vcentered">
                       LETZTES EREIGNIS
                     </td>

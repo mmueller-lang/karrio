@@ -83,11 +83,11 @@ export function ActivityView() {
             <div className="flex items-center gap-2 sm:gap-4 mb-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-blue-400"></div>
-                <span className="text-xs sm:text-sm font-semibold text-blue-400">{totalRequests} total</span>
+                <span className="text-xs sm:text-sm font-semibold text-blue-400">{totalRequests} gesamt</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-red-400"></div>
-                <span className="text-xs sm:text-sm font-semibold text-red-300">{totalErrors} failed</span>
+                <span className="text-xs sm:text-sm font-semibold text-red-300">{totalErrors} fehlgeschlagen</span>
               </div>
             </div>
 

@@ -77,7 +77,7 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
                     <CardContent className="space-y-4">
                         <div className="text-sm text-slate-600">
                             {this.props.context ? (
-                                <p>Ein Fehler ist aufgetreten in {this.props.context}. Please try refreshing or contact support if the problem persists.</p>
+                                <p>Ein Fehler ist aufgetreten in {this.props.context}. Bitte die Seite neu laden oder den Support kontaktieren, falls das Problem bleibt.</p>
                             ) : (
                                 <p>Ein unerwarteter Fehler ist aufgetreten. Bitte die Seite neu laden oder den Support kontaktieren, falls das Problem weiterhin besteht.</p>
                             )}

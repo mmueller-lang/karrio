@@ -244,7 +244,7 @@ export default function Page() {
                         <td className="reference is-size-7 is-vcentered">
                           REFERENZ
                         </td>
-                        <td className="date is-size-7 is-vcentered">DATE</td>
+                        <td className="date is-size-7 is-vcentered">DATUM</td>
                         <td className="action"></td>
                       </>
                     )}
@@ -366,7 +366,7 @@ export default function Page() {
 
             <div className="px-2 py-2 is-vcentered">
               <span className="is-size-7 has-text-weight-semibold">
-                {(shipments?.edges || []).length} results
+                {(shipments?.edges || []).length} Ergebnissen
               </span>
 
               <div className="buttons has-addons is-centered is-pulled-right">

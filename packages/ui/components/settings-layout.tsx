@@ -17,7 +17,7 @@ interface SettingsLayoutProps {
 export function SettingsLayout({
   children,
   showOrganization = false,
-  title = "Settings",
+  title = "Einstellungen",
   createButton
 }: SettingsLayoutProps) {
   return (

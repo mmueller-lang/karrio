@@ -40,7 +40,7 @@ export const EventComponent = ({
           <div className="columns my-1">
             <div className="column is-6">
               <span className="subtitle is-size-7 has-text-weight-semibold">
-                EVENT
+                EREIGNIS
               </span>
               <br />
               <span className="title is-4 mr-2">{event?.type}</span>

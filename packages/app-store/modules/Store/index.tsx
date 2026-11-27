@@ -551,7 +551,7 @@ export default function AppStorePage(pageProps: any) {
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-sm">{appToInstall.manifest.name}</h4>
                       <p className="text-xs text-muted-foreground">
-                        by {appToInstall.manifest.developer?.name || 'Unbekannter Entwickler'}
+                        von {appToInstall.manifest.developer?.name || 'Unbekannter Entwickler'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                         {appToInstall.manifest.description}
@@ -662,7 +662,7 @@ export default function AppStorePage(pageProps: any) {
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-sm">{appToUninstall.manifest.name}</h4>
                       <p className="text-xs text-muted-foreground">
-                        by {appToUninstall.manifest.developer?.name || 'Unbekannter Entwickler'}
+                        von {appToUninstall.manifest.developer?.name || 'Unbekannter Entwickler'}
                       </p>
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                         {appToUninstall.manifest.description}

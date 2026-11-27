@@ -286,7 +286,7 @@ export function AccountSettings() {
             Allgemeine Standards
           </CardTitle>
           <CardDescription>
-            Einstellungen festlegen für {references?.APP_NAME || "Karrio"} account.
+            Einstellungen festlegen für {references?.APP_NAME || "Karrio"} Konto.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">

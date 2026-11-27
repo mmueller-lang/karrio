@@ -5,6 +5,16 @@ import { ShipmentStatusEnum } from "@karrio/types";
 import { formatRef } from "@karrio/lib";
 import { cn } from "@karrio/ui/lib/utils";
 
+// STC: deutsche Bezeichnungen der Sendungs-, Bestell- und Auftragsstatus
+const STATUS_DE: Record<string, string> = {
+  draft: "Entwurf", unfulfilled: "offen", pending: "ausstehend", cancelled: "storniert", unknown: "unbekannt",
+  partial: "teilweise", created: "angelegt", purchased: "gekauft", in_transit: "unterwegs", transit: "unterwegs",
+  running: "läuft", fulfilled: "erfüllt", delivered: "zugestellt", shipped: "versendet", success: "erfolgreich",
+  out_for_delivery: "in Zustellung", ready_for_pickup: "abholbereit", on_hold: "angehalten", delivery_delayed: "verspätet",
+  needs_attention: "prüfen", delivery_failed: "Zustellung fehlgeschlagen", failed: "fehlgeschlagen", picked_up: "abgeholt",
+  scheduled: "geplant", closed: "abgeschlossen", open: "offen", completed: "abgeschlossen", active: "aktiv", inactive: "inaktiv",
+};
+
 interface ShipmentsStatusBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   status?: string | ShipmentStatusEnum;
 }
@@ -51,7 +61,7 @@ export const ShipmentsStatusBadge = ({
       )}
       {...props}
     >
-      {formatRef(status || "").toLocaleLowerCase()}
+      {STATUS_DE[(status || "") as string] || formatRef(status || "").toLocaleLowerCase()}
     </span>
   );
 };

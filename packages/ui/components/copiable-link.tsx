@@ -15,7 +15,7 @@ interface CopiableLinkProps {
 
 export const CopiableLink: React.FC<CopiableLinkProps> = ({
   text,
-  title = "Copy to clipboard",
+  title = "In die Zwischenablage kopieren",
   className,
   variant = "ghost",
   size = "sm",

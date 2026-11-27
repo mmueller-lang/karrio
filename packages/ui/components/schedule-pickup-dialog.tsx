@@ -891,7 +891,7 @@ export function SchedulePickupDialog({
                   rows={3}
                 />
                 <span className="absolute bottom-2 right-2 text-xs text-muted-foreground">
-                  {formData.instruction.length}/{MAX_INSTRUCTION_LENGTH} characters
+                  {formData.instruction.length}/{MAX_INSTRUCTION_LENGTH} Zeichen
                 </span>
               </div>
             </div>

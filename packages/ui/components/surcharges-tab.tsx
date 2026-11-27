@@ -214,7 +214,7 @@ export function SurchargesTab({
                     Verknüpfte Versandarten:
                   </div>
                   <div className="text-sm font-semibold text-foreground">
-                    {linkedCount} of {services.length}
+                    {linkedCount} von {services.length}
                   </div>
                 </div>
               </div>

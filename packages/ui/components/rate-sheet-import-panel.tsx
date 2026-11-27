@@ -252,10 +252,10 @@ const FilePicker: React.FC<FilePickerProps> = ({
             className="text-primary underline underline-offset-2 hover:no-underline"
             onClick={() => fileInputRef.current?.click()}
           >
-            browse
+            durchsuchen
           </button>
         </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">.xlsx or .csv — max 10 MB</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">.xlsx oder .csv – max. 10 MB</p>
       </div>
       <input
         ref={fileInputRef}

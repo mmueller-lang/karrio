@@ -187,7 +187,7 @@ export function CarrierConnectionsTable({
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <p className="text-sm text-muted-foreground">
-              Zeige {startIndex + 1} to {Math.min(endIndex, connections.length)} of {connections.length} connections
+              Zeige {startIndex + 1} bis {Math.min(endIndex, connections.length)} von {connections.length} Verbindungen
             </p>
             <div className="flex items-center space-x-2">
               <span className="text-sm text-muted-foreground">Einträge pro Seite:</span>

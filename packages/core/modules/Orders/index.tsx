@@ -398,13 +398,13 @@ export default function OrdersPage() {
                       </TableHead>
                       <TableHead className="status items-center"></TableHead>
                       <TableHead className="line-items text-xs items-center">
-                        ITEMS
+                        POSITIONEN
                       </TableHead>
                       <TableHead className="customer text-xs items-center">
                         VERSAND AN
                       </TableHead>
-                      <TableHead className="total text-xs items-center">TOTAL</TableHead>
-                      <TableHead className="date text-xs items-center">DATE</TableHead>
+                      <TableHead className="total text-xs items-center">GESAMT</TableHead>
+                      <TableHead className="date text-xs items-center">DATUM</TableHead>
                       <TableHead className="service text-xs items-center">
                         VERSANDART
                       </TableHead>

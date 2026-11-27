@@ -319,7 +319,7 @@ export const RateSheetModalEditor = ({
                                         zIndex: 1,
                                       }}
                                     >
-                                      zones
+                                      Zonen
                                     </td>
                                     {services.map((service) => (
                                       <td

@@ -79,7 +79,7 @@ export function AppDetailsForm({ app, onClose }: AppDetailsFormProps) {
                   {app.manifest.name}
                 </h2>
                 <p className="text-sm text-slate-600 mb-2">
-                  by {app.manifest.developer?.name || 'Unbekannter Entwickler'}
+                  von {app.manifest.developer?.name || 'Unbekannter Entwickler'}
                 </p>
                 {app.isInstalled && (
                   <Badge variant="default" className="text-xs">

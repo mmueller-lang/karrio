@@ -38,7 +38,7 @@ export const MultiSelect: React.FC<MultiSelectProps> = ({
     value,
     onValueChange,
     options,
-    placeholder = "Select options",
+    placeholder = "Optionen wählen",
     disabled = false,
     className,
     maxBadges = 3,

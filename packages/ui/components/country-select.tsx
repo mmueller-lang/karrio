@@ -45,7 +45,7 @@ export const CountrySelect = React.forwardRef<
   name = "country_code",
   value,
   onValueChange,
-  placeholder = "Select country",
+  placeholder = "Land wählen",
   label,
   required = false,
   disabled = false,

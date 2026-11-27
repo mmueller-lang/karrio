@@ -177,12 +177,12 @@ export const OrderComponent = ({
                   <div>
                     <div className="text-xs mb-1 font-bold">Positionen</div>
                     <div className="text-sm font-medium">
-                      {order?.line_items.reduce((acc, { quantity }) => acc + (quantity || 1), 0)} items
+                      {order?.line_items.reduce((acc, { quantity }) => acc + (quantity || 1), 0)} Positionen
                     </div>
                   </div>
                   <div>
                     <div className="text-xs mb-1 font-bold">Sendungen</div>
-                    <div className="text-sm font-medium">{(order?.shipments || []).length} shipments</div>
+                    <div className="text-sm font-medium">{(order?.shipments || []).length} Sendungen</div>
                   </div>
                 </div>
               </div>

@@ -47,7 +47,7 @@ export const AddressCombobox = React.forwardRef<
   name = "name",
   value,
   onValueChange,
-  placeholder = "Enter name or search templates",
+  placeholder = "Name eingeben oder Vorlagen suchen",
   label,
   required = false,
   disabled = false,

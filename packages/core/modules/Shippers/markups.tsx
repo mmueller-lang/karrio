@@ -838,8 +838,7 @@ function DeleteConfirmationDialog({ open, onOpenChange, markup, onConfirm }: Del
             <Alert>
               <AlertCircle className="h-4 w-4" />
               <AlertDescription>
-                Sie sind dabei, Folgendes zu löschen: <strong>{markup.name}</strong>.
-                This will remove the markup from all organizations and cannot be reversed.
+                Sie sind dabei, Folgendes zu löschen: <strong>{markup.name}</strong>. Damit wird der Aufschlag bei allen Organisationen entfernt; das lässt sich nicht rückgängig machen.
               </AlertDescription>
             </Alert>
 

@@ -614,7 +614,7 @@ export const ShipmentComponent = ({
                       {(parcel.items || []).length > 0 && (
                         <div className="text-base py-1">
                           <p className="text-base font-semibold uppercase tracking-wide my-2">
-                            ITEMS{" "}
+                            POSITIONEN{" "}
                             <span className="text-xs">
                               (
                               {(parcel.items || []).reduce(

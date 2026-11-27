@@ -330,9 +330,9 @@ export function WorkersView() {
       {health && (
         <div className="border-b border-border px-4 py-2 flex items-center gap-4 text-xs flex-shrink-0">
           <span className="text-muted-foreground">Warteschlange:</span>
-          <span className="text-foreground">{health.queue?.pending_count ?? 0} pending</span>
-          <span className="text-foreground">{health.queue?.scheduled_count ?? 0} scheduled</span>
-          <span className="text-foreground">{health.queue?.result_count ?? 0} results</span>
+          <span className="text-foreground">{health.queue?.pending_count ?? 0} ausstehend</span>
+          <span className="text-foreground">{health.queue?.scheduled_count ?? 0} geplant</span>
+          <span className="text-foreground">{health.queue?.result_count ?? 0} Ergebnissen</span>
         </div>
       )}
 

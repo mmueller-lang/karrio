@@ -497,8 +497,8 @@ export default function ShippersAccounts() {
         {currentAccounts.length > 0 && (
           <div className="flex items-center justify-between pt-4">
             <p className="text-sm text-gray-600">
-              Zeige {startIndex + 1} to {Math.min(endIndex, accounts.length)} of{" "}
-              {accounts.length} organizations
+              Zeige {startIndex + 1} bis {Math.min(endIndex, accounts.length)} von{" "}
+              {accounts.length} Organisationen
             </p>
             <div className="flex items-center space-x-2">
               <Button

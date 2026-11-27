@@ -188,7 +188,7 @@ export default async function Page({ params }: { params: Promise<Collection> }) 
                           <Calendar className="h-3 w-3 text-blue-600" />
                           <div>
                             <h3 className="font-medium text-gray-900 text-sm capitalize">{day}</h3>
-                            <p className="text-xs text-gray-500">{events.length} events</p>
+                            <p className="text-xs text-gray-500">{events.length} Ereignisse</p>
                           </div>
                         </div>
                       </div>

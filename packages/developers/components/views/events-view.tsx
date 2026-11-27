@@ -565,7 +565,7 @@ const EventListItem = ({
               </Badge>
               {event.pending_webhooks > 0 && (
                 <span className="text-xs text-orange-300">
-                  {event.pending_webhooks} pending
+                  {event.pending_webhooks} ausstehend
                 </span>
               )}
             </div>
@@ -802,7 +802,7 @@ export function EventsView() {
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs text-muted-foreground">Aktive Filter:</span>
               <Badge variant="secondary" className="text-xs">
-                {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
+                {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} aktiv
               </Badge>
               <Button
                 variant="ghost"
@@ -930,7 +930,7 @@ export function EventsView() {
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-xs text-muted-foreground">Aktive Filter:</span>
                   <Badge variant="secondary" className="text-xs">
-                    {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
+                    {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} aktiv
                   </Badge>
                   <Button
                     variant="ghost"

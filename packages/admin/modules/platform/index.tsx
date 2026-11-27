@@ -378,15 +378,15 @@ export default function PlatformDetails() {
             <div className="grid grid-cols-3 gap-4">
               <div className="py-2">
                 <p className="text-xs text-muted-foreground mb-1">Bestellungen</p>
-                <p className="text-sm font-medium">{currentConfig.ORDER_DATA_RETENTION || 90} days</p>
+                <p className="text-sm font-medium">{currentConfig.ORDER_DATA_RETENTION || 90} Tage</p>
               </div>
               <div className="py-2">
                 <p className="text-xs text-muted-foreground mb-1">Sendungen</p>
-                <p className="text-sm font-medium">{currentConfig.SHIPMENT_DATA_RETENTION || 90} days</p>
+                <p className="text-sm font-medium">{currentConfig.SHIPMENT_DATA_RETENTION || 90} Tage</p>
               </div>
               <div className="py-2">
                 <p className="text-xs text-muted-foreground mb-1">API-Protokolle</p>
-                <p className="text-sm font-medium">{currentConfig.API_LOGS_DATA_RETENTION || 30} days</p>
+                <p className="text-sm font-medium">{currentConfig.API_LOGS_DATA_RETENTION || 30} Tage</p>
               </div>
             </div>
           </CardContent>

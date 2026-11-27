@@ -167,7 +167,7 @@ export function ZoneEditorDialog({
             {services.length > 0 && onToggleServiceZone && zone && (
               <div className="pt-3 border-t border-border">
                 <Label className="text-xs text-muted-foreground block mb-2">
-                  Verknüpfte Versandarten ({getLinkedServicesCount()} of {services.length})
+                  Verknüpfte Versandarten ({getLinkedServicesCount()} von {services.length})
                 </Label>
                 <div className="space-y-2 max-h-40 overflow-y-auto">
                   {services.map((service) => {

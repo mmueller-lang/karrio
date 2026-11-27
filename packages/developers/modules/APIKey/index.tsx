@@ -363,7 +363,7 @@ export default function APIKeyPage() {
                         </div>
                         <div className="flex items-center gap-1">
                           <Shield className="h-4 w-4" />
-                          <span>{apiKey.permissions.length} permissions</span>
+                          <span>{apiKey.permissions.length} Berechtigungen</span>
                         </div>
                       </div>
                       <p className="text-sm text-gray-500 max-w-2xl">

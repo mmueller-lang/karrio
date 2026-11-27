@@ -145,7 +145,7 @@ export const CommodityEditModalProvider = ({
           <section className="modal-card-body modal-form">
             <div className="form-floating-header p-4">
               <span className="has-text-weight-bold is-size-6">
-                {isNew ? "Hinzufügen" : "Aktualisieren"} commodity
+                {isNew ? "Hinzufügen" : "Aktualisieren"} Ware
               </span>
             </div>
             <div className="p-3 my-4"></div>

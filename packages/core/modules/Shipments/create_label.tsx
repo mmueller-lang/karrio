@@ -702,7 +702,7 @@ export default function CreateLabelPage(pageProps: any) {
 
                         {/* Items section */}
                         <span className="is-size-7 has-text-weight-semibold">
-                          ITEMS
+                          POSITIONEN
                         </span>
 
                         {(pkg.items || []).map((item, item_index) => (
@@ -773,7 +773,7 @@ export default function CreateLabelPage(pageProps: any) {
                                     {getParent(item.parent_id) && (
                                       <p className="control">
                                         <a className="button is-static is-small">
-                                          of{" "}
+                                          von{" "}
                                           {getParent(item.parent_id)
                                             ?.unfulfilled_quantity ||
                                             item.quantity}

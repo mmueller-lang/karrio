@@ -792,9 +792,9 @@ export function RateSheetCsvPreview({
               {name || "Preisliste"} — Vorschau
             </SheetTitle>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span>{rows.length} rows</span>
+              <span>{rows.length} Zeilen</span>
               <span className="text-border">|</span>
-              <span>{allColumns.length} columns</span>
+              <span>{allColumns.length} Spalten</span>
             </div>
             <button
               onClick={handleClose}

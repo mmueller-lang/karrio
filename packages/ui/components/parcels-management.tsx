@@ -382,7 +382,7 @@ export function ParcelsManagement() {
         {parcelList.length > 0 && (
           <div className="flex items-center justify-between pt-4">
             <div className="text-sm text-muted-foreground">
-              {parcelList.length} parcel{parcelList.length !== 1 ? 's' : ''}
+              {parcelList.length} Paket{parcelList.length !== 1 ? 's' : ''}
             </div>
 
             <div className="flex items-center gap-2">

@@ -688,7 +688,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                           <div className="columns my-0 px-3">
                                             <div className="column is-4 py-1">
                                               <span className="has-text-weight-bold has-text-grey">
-                                                description
+                                                Beschreibung
                                               </span>
                                             </div>
                                             <div className="column is-8 py-1">
@@ -920,7 +920,7 @@ function WorkflowComponent({ workflowId }: { workflowId: string }) {
                                                   <div className="columns my-0 px-3">
                                                     <div className="column is-4 py-1">
                                                       <span className="has-text-weight-bold has-text-grey">
-                                                        description
+                                                        Beschreibung
                                                       </span>
                                                     </div>
                                                     <div className="column is-8 py-1">

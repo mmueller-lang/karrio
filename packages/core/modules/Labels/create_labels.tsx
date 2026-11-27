@@ -1200,7 +1200,7 @@ export default function Page() {
 
                                           {/* Items section */}
                                           <span className="is-size-7 has-text-weight-semibold">
-                                            ITEMS
+                                            POSITIONEN
                                           </span>
 
                                           {(pkg.items || []).map(
@@ -1299,7 +1299,7 @@ export default function Page() {
                                                         ) && (
                                                             <p className="control">
                                                               <a className="button is-static is-small">
-                                                                of{" "}
+                                                                von{" "}
                                                                 {getParent(
                                                                   orders,
                                                                   item.parent_id,

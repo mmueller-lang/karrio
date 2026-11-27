@@ -51,7 +51,7 @@ export const ProductCombobox = React.forwardRef<
 >(({
   value,
   onValueChange,
-  placeholder = "Search product templates...",
+  placeholder = "Produktvorlagen suchen …",
   label,
   required = false,
   disabled = false,

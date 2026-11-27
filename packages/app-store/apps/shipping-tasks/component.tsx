@@ -325,7 +325,7 @@ export default function ShippingTasksComponent({ app, context }: AppComponentPro
         {filteredTasks.length > dailyTaskLimit && (
           <Card>
             <CardContent className="p-4 text-center text-gray-500">
-              Zeige {dailyTaskLimit} of {filteredTasks.length} tasks.
+              Zeige {dailyTaskLimit} von {filteredTasks.length} Aufgaben.
               <br />
               <span className="text-xs">Tageslimit in den App-Einstellungen anpassen, um mehr zu sehen.</span>
             </CardContent>

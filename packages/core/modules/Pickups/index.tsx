@@ -365,7 +365,7 @@ function PickupsContent() {
           {/* Pagination */}
           <div className="flex items-center justify-between py-4">
             <span className="text-sm text-muted-foreground">
-              {(pickups?.edges || []).length} results
+              {(pickups?.edges || []).length} Ergebnissen
             </span>
             <div className="flex gap-2">
               <Button

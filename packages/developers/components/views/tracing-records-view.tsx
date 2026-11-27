@@ -292,7 +292,7 @@ const TracingRecordListItem = ({
               </Badge>
               {request && response && (
                 <span className="text-xs text-neutral-400">
-                  {records.length} records
+                  {records.length} Einträge
                 </span>
               )}
             </div>
@@ -552,7 +552,7 @@ export function TracingRecordsView() {
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs text-muted-foreground">Aktive Filter:</span>
               <Badge variant="secondary" className="text-xs">
-                {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
+                {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} aktiv
               </Badge>
               <Button
                 variant="ghost"
@@ -679,7 +679,7 @@ export function TracingRecordsView() {
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-xs text-muted-foreground">Aktive Filter:</span>
                   <Badge variant="secondary" className="text-xs">
-                    {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} active
+                    {Object.keys(filter).filter(key => !['offset', 'first'].includes(key)).length} aktiv
                   </Badge>
                   <Button
                     variant="ghost"

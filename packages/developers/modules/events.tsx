@@ -130,7 +130,7 @@ export default function EventsPage() {
                 <tbody className="events-table">
                   <tr>
                     <td className="event is-size-7 px-0">
-                      <span className="ml-2">EVENT</span>
+                      <span className="ml-2">EREIGNIS</span>
                     </td>
                     <td className="date has-text-right"></td>
                   </tr>
@@ -160,7 +160,7 @@ export default function EventsPage() {
 
             <footer className="px-2 py-2 is-vcentered">
               <span className="is-size-7 has-text-weight-semibold">
-                {(events?.edges || []).length} results
+                {(events?.edges || []).length} Ergebnissen
               </span>
 
               <div className="buttons has-addons is-centered is-pulled-right">

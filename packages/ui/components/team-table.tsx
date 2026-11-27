@@ -267,7 +267,7 @@ export function TeamTable({
                               <DropdownMenuItem
                                 onClick={() => handleToggleMemberClick(member)}
                               >
-                                {member.is_active === false ? 'Aktivieren' : 'Sperren'} member
+                                {member.is_active === false ? 'Aktivieren' : 'Sperren'} Mitglied
                               </DropdownMenuItem>
                               <DropdownMenuItem
                                 onClick={() => handleRemoveMemberClick(member)}
@@ -290,7 +290,7 @@ export function TeamTable({
       </div>
 
       <div className="flex items-center justify-between text-sm text-muted-foreground">
-        <span className="font-medium">{members.length} results</span>
+        <span className="font-medium">{members.length} Ergebnissen</span>
         <div className="flex space-x-2">
           <Button variant="outline" size="sm" disabled>
             Zurück

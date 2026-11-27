@@ -287,7 +287,7 @@ export default function TrackersPage(pageProps: any) {
                         <TableHead className="last-event text-xs items-center">
                           LETZTES EREIGNIS
                         </TableHead>
-                        <TableHead className="date text-xs items-center">DATE</TableHead>
+                        <TableHead className="date text-xs items-center">DATUM</TableHead>
                         <TableHead className="action sticky-right"></TableHead>
                       </>
                     )}

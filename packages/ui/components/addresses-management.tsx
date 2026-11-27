@@ -440,7 +440,7 @@ export function AddressesManagement() {
         {addressList.length > 0 && (
           <div className="flex items-center justify-between pt-4">
             <div className="text-sm text-muted-foreground">
-              {addressList.length} address{addressList.length !== 1 ? 'es' : ''}
+              {addressList.length} Adresse{addressList.length !== 1 ? 'es' : ''}
             </div>
 
             {/* Pagination would go here if needed */}

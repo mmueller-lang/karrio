@@ -875,7 +875,7 @@ export function CarrierConnectionDialog({
                         </Button>
                         {isPartiallySelected && (
                           <span className="text-xs text-muted-foreground">
-                            {selectedServices.length} of {allServices.length} selected
+                            {selectedServices.length} von {allServices.length} ausgewählt
                           </span>
                         )}
                       </div>
@@ -948,7 +948,7 @@ export function CarrierConnectionDialog({
                         </Button>
                         {isPartiallySelected && (
                           <span className="text-xs text-muted-foreground">
-                            {selectedOptions.length} of {allOptions.length} selected
+                            {selectedOptions.length} von {allOptions.length} ausgewählt
                           </span>
                         )}
                       </div>

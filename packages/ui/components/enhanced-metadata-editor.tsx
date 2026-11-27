@@ -22,7 +22,7 @@ export function EnhancedMetadataEditor({
   value = {},
   onChange,
   className = "",
-  placeholder = "No metadata configured",
+  placeholder = "Keine Metadaten hinterlegt",
   emptyStateMessage = "Add key-value pairs to configure metadata",
   allowEdit = true,
   showTypeInference = true,

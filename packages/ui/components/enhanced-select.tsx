@@ -43,7 +43,7 @@ export const EnhancedSelect = React.forwardRef<
   name,
   value,
   onValueChange,
-  placeholder = "Select an option",
+  placeholder = "Option wählen",
   label,
   required = false,
   disabled = false,

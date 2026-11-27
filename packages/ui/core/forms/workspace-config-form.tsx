@@ -77,7 +77,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
         <div className="column is-5 pr-2">
           <p className="subtitle is-6 py-1">Allgemeine Standardwerte</p>
           <p className="is-size-7 pr-2">
-            Einstellungen festlegen für {references?.APP_NAME || ""} account.
+            Einstellungen festlegen für {references?.APP_NAME || ""} Konto.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -117,7 +117,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -157,7 +157,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -167,7 +167,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -207,7 +207,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -217,7 +217,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -275,7 +275,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -287,7 +287,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -339,7 +339,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -349,7 +349,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -382,7 +382,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -392,7 +392,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -471,7 +471,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -481,7 +481,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -514,7 +514,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -524,7 +524,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -557,7 +557,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -568,7 +568,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -601,7 +601,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -612,7 +612,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -645,7 +645,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -655,7 +655,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -688,7 +688,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -698,7 +698,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}
@@ -732,7 +732,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className="button is-small is-default"
                     >
-                      cancel
+                      abbrechen
                     </button>
                     <button
                       onClick={() =>
@@ -743,7 +743,7 @@ export const WorkspaceConfigForm= (): JSX.Element =>  {
                       }
                       className={`button is-small is-success ${mutation.updateWorkspaceConfig.isLoading ? "is-loading" : ""}`}
                     >
-                      save
+                      speichern
                     </button>
                   </div>
                 )}

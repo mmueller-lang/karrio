@@ -227,7 +227,7 @@ export function StaffEditModal({
                     </div>
                     {formData.permissions.length > 0 && (
                       <div className="px-3 py-2 bg-muted/50 border-t text-xs text-muted-foreground">
-                        {formData.permissions.length} of {permissionGroups.length} selected
+                        {formData.permissions.length} von {permissionGroups.length} ausgewählt
                       </div>
                     )}
                   </div>

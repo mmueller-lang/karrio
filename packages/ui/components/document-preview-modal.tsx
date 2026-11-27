@@ -114,7 +114,7 @@ export function useDocumentPreviewState() {
     isLoading: false,
   });
 
-  const openDocument = React.useCallback((url: string, title = "Document Preview") => {
+  const openDocument = React.useCallback((url: string, title = "Dokumentvorschau") => {
     setState({ isOpen: true, url, title, isLoading: false });
   }, []);
 

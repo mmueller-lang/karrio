@@ -113,7 +113,7 @@ export default function RateSheetsPage() {
                       <span className="text-gray-600 font-mono">{sheet.carrier_name}</span>
                       <span className="hidden sm:inline text-gray-400">•</span>
                       <div className="text-xs px-2 py-0.5 bg-gray-100 text-gray-700 rounded inline-block">
-                        {(sheet.services?.length ?? 0)} services
+                        {(sheet.services?.length ?? 0)} Versandarten
                       </div>
                     </div>
                   </div>

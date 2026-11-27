@@ -355,12 +355,12 @@ export default function Page(pageProps: any) {
                         EMPFÄNGER
                       </TableHead>
                       <TableHead className="rate text-xs items-center">
-                        RATE
+                        PREIS
                       </TableHead>
                       <TableHead className="reference text-xs items-center">
                         REFERENZ
                       </TableHead>
-                      <TableHead className="date text-xs items-center">DATE</TableHead>
+                      <TableHead className="date text-xs items-center">DATUM</TableHead>
                       <TableHead className="action sticky-right"></TableHead>
                     </>
                   )}
@@ -501,7 +501,7 @@ export default function Page(pageProps: any) {
                           </p>
                           {shipment.selected_rate.transit_days && (
                             <p className="text-gray-400 font-medium">
-                              {shipment.selected_rate.transit_days}-{shipment.selected_rate.transit_days + 2} days
+                              {shipment.selected_rate.transit_days}-{shipment.selected_rate.transit_days + 2} Tage
                             </p>
                           )}
                         </div>

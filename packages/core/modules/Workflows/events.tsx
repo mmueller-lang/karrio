@@ -61,10 +61,10 @@ export const WorkflowEventList = ({
               <tbody className="workflow-events-table">
                 <tr>
                   <td className="status">
-                    <span className="ml-1">EVENT</span>
+                    <span className="ml-1">EREIGNIS</span>
                   </td>
                   <td className="event is-size-7 px-0"></td>
-                  <td className="date has-text-right mr-2">DATE</td>
+                  <td className="date has-text-right mr-2">DATUM</td>
                 </tr>
 
                 {(workflow_events?.edges || []).map(({ node: event }) => (
@@ -102,7 +102,7 @@ export const WorkflowEventList = ({
 
           <footer className="px-2 py-2 is-vcentered">
             <span className="is-size-7 has-text-weight-semibold">
-              {(workflow_events?.edges || []).length} results
+              {(workflow_events?.edges || []).length} Ergebnissen
             </span>
 
             <div className="buttons has-addons is-centered is-pulled-right">

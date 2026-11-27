@@ -67,12 +67,12 @@ export const CommoditySummary = ({
       {(packedItems.length > 0 || unpackedItems.length > 0) && (
         <div className="p-0 pb-1">
           <p className="is-title is-size-7 px-3 has-text-weight-semibold">
-            ITEMS
+            POSITIONEN
             {" ("}
-            <span>{computeTotalItems(packedItems, unpackedItems)} total</span>
+            <span>{computeTotalItems(packedItems, unpackedItems)} gesamt</span>
             {" | "}
             <span className="has-text-info">
-              {computeTotalPackedItems(packedItems)} packed
+              {computeTotalPackedItems(packedItems)} verpackt
             </span>
             {")"}
           </p>

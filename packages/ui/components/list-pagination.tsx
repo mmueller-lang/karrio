@@ -42,7 +42,7 @@ export const ListPagination: React.FC<ListPaginationProps> = ({
       {/* Results count - left side */}
       <div className="text-sm font-medium text-gray-700">
         {totalCount > 0 ? (
-          <span>Zeige {startItem}–{endItem} of {totalCount} results</span>
+          <span>Zeige {startItem}–{endItem} von {totalCount} Ergebnissen</span>
         ) : (
           <span>0 Ergebnisse</span>
         )}

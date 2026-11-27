@@ -27,7 +27,7 @@ export function Pagination({
       </Button>
       <div className="flex items-center gap-1">
         <span className="text-sm">
-          Seite {currentPage} of {totalPages}
+          Seite {currentPage} von {totalPages}
         </span>
       </div>
       <Button

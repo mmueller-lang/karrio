@@ -683,7 +683,7 @@ function TaskNameBreakdown({ executions }: { executions: any }) {
                       ))}
                     {filteredTasks.length > 50 && (
                       <div className="px-4 py-2 text-xs text-muted-foreground text-center">
-                        50 von {filteredTasks.length} executions
+                        50 von {filteredTasks.length} Ausführungen
                       </div>
                     )}
                     {filteredTasks.length === 0 && (

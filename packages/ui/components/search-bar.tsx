@@ -41,7 +41,7 @@ export const SearchBar = React.forwardRef<
   HTMLInputElement,
   SearchBarProps
 >(({
-  placeholder = "Search shipments, orders, tracking...",
+  placeholder = "Sendungen, Bestellungen, Sendungsnummern suchen …",
   className,
   maxWidth = "max-w-md"
 }, ref) => {

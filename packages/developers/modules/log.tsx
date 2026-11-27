@@ -54,7 +54,7 @@ export const LogComponent = ({
           <div className="columns my-1">
             <div className="column is-10">
               <span className="subtitle is-size-7 has-text-weight-semibold">
-                LOG
+                PROTOKOLL
               </span>
               <br />
               <span className="title is-5 mr-2">

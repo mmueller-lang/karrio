@@ -298,7 +298,7 @@ export const TrackerComponent = ({
                                 <Calendar className="h-3 w-3 text-blue-600" />
                                 <div>
                                   <h3 className="text-sm font-medium text-gray-900 capitalize">{day}</h3>
-                                  <p className="text-xs text-gray-500">{dayEvents.length} events</p>
+                                  <p className="text-xs text-gray-500">{dayEvents.length} Ereignisse</p>
                                 </div>
                               </div>
                             </div>

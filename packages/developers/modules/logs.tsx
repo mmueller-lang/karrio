@@ -131,7 +131,7 @@ export default function LogsPage() {
                   updateFilter({ status: null, offset: 0 })
                 }
               >
-                all
+                alle
               </a>
             </li>
             <li
@@ -143,7 +143,7 @@ export default function LogsPage() {
                   updateFilter({ status: "succeeded", offset: 0 })
                 }
               >
-                succeeded
+                erfolgreich
               </a>
             </li>
             <li
@@ -155,7 +155,7 @@ export default function LogsPage() {
                   updateFilter({ status: "failed", offset: 0 })
                 }
               >
-                failed
+                fehlgeschlagen
               </a>
             </li>
           </ul>
@@ -201,7 +201,7 @@ export default function LogsPage() {
 
             <footer className="px-2 py-2 is-vcentered">
               <span className="is-size-7 has-text-weight-semibold">
-                {(logs?.edges || []).length} results
+                {(logs?.edges || []).length} Ergebnissen
               </span>
 
               <div className="buttons has-addons is-centered is-pulled-right">

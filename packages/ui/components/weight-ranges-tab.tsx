@@ -135,7 +135,7 @@ export function WeightRangesTab({
               <h4 className="font-semibold text-foreground text-sm">
                 {headerLabel}
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
-                  ({rates.length} rate{rates.length !== 1 ? "s" : ""})
+                  ({rates.length} Tarif{rates.length !== 1 ? "s" : ""})
                 </span>
               </h4>
               <button

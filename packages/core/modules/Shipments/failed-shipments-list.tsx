@@ -121,13 +121,13 @@ export function FailedShipmentsList() {
                     EMPFÄNGER
                   </TableHead>
                   <TableHead className="text-xs items-center">
-                    ERROR
+                    FEHLER
                   </TableHead>
                   <TableHead className="text-xs items-center w-[140px]">
                     ANFRAGE-ID
                   </TableHead>
                   <TableHead className="text-xs items-center w-[140px]">
-                    DATE
+                    DATUM
                   </TableHead>
                 </TableRow>
               </TableHeader>

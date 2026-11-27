@@ -299,7 +299,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-orange-900">
-                      {usage.unfulfilled_orders} order{usage.unfulfilled_orders > 1 ? "s" : ""} zu erledigen
+                      {usage.unfulfilled_orders} Bestellung{usage.unfulfilled_orders > 1 ? "s" : ""} zu erledigen
                     </h3>
                     <p className="text-sm text-orange-700">
                       Offene Bestellungen warten auf Abwicklung

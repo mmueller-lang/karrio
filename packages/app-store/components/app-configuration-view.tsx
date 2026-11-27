@@ -361,7 +361,7 @@ export function AppConfigurationSheet({ app, onOpenChange }: AppConfigureSheetPr
                   {app.manifest.name}
                 </h2>
                 <p className="text-sm text-slate-600 mb-2">
-                  by {app.manifest.developer?.name || 'Karrio'}
+                  von {app.manifest.developer?.name || 'Karrio'}
                 </p>
                 <p className="text-sm text-slate-700 leading-relaxed">
                   Einstellungen für diese App-Installation konfigurieren.

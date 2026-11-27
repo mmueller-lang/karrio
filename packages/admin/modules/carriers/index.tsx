@@ -551,7 +551,7 @@ function CarrierConnectionManagement() {
       {!isLoading && filteredConnections.length > 0 && (
         <div className="flex items-center justify-between text-sm text-gray-600">
           <span>
-            Zeige {filteredConnections.length} of {connectionsQuery.data?.system_carrier_connections?.edges?.length || 0} connections
+            Zeige {filteredConnections.length} von {connectionsQuery.data?.system_carrier_connections?.edges?.length || 0} Verbindungen
           </span>
           {hasActiveFilters && (
             <Button variant="ghost" size="sm" onClick={clearFilters}>
@@ -870,7 +870,7 @@ function RateSheetManagement() {
               <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
                 <div className="flex items-center gap-3">
                   <div className="text-sm text-gray-600">
-                    {(sheet.services?.length ?? 0)} services
+                    {(sheet.services?.length ?? 0)} Versandarten
                   </div>
                   <StatusBadge status={sheet.carriers?.some(c => c.active) ? "active" : "inactive"} />
                 </div>
@@ -908,7 +908,7 @@ function RateSheetManagement() {
       {!isLoading && filteredRateSheets.length > 0 && (
         <div className="flex items-center justify-between text-sm text-gray-600">
           <span>
-            Zeige {filteredRateSheets.length} of {rateSheets.length} Preislisten
+            Zeige {filteredRateSheets.length} von {rateSheets.length} Preislisten
           </span>
           {hasActiveFilters && (
             <Button variant="ghost" size="sm" onClick={clearFilters}>

@@ -277,7 +277,7 @@ export default function Page() {
                   {usersData?.page_info && (
                     <div className="mt-4 flex items-center justify-between">
                       <p className="text-sm text-muted-foreground">
-                        Zeige {users.length} of {usersData.page_info.count} users
+                        Zeige {users.length} von {usersData.page_info.count} Benutzer
                       </p>
                       <div className="flex items-center space-x-2">
                         <Button

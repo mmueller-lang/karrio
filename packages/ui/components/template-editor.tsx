@@ -940,7 +940,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                     <h3 className="text-xs lg:text-sm font-medium truncate">Beispieldaten</h3>
                     {template.related_object && (
                       <Badge variant="outline" className="text-xs flex-shrink-0">
-                        {template.related_object} template
+                        {template.related_object} Vorlage
                       </Badge>
                     )}
                   </div>
@@ -1040,7 +1040,7 @@ export function TemplateEditor({ templateId, onClose, onSave }: TemplateEditorPr
                     <h3 className="text-xs lg:text-sm font-medium truncate">Vorlagenvorschau</h3>
                     {template.related_object && (
                       <Badge variant="outline" className="text-xs flex-shrink-0">
-                        {template.related_object} data
+                        {template.related_object} Daten
                       </Badge>
                     )}
                   </div>

@@ -816,7 +816,7 @@ export function ProductsManagement() {
         {productList.length > 0 && (
           <div className="flex items-center justify-between pt-4">
             <div className="text-sm text-muted-foreground">
-              {productList.length} product{productList.length !== 1 ? "s" : ""}
+              {productList.length} Produkt{productList.length !== 1 ? "s" : ""}
             </div>
 
             <div className="flex items-center gap-2">

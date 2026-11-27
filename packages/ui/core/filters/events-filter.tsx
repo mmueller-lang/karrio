@@ -111,7 +111,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
                 className="is-small"
                 addonLeft={
                   <p className="control">
-                    <a className="button is-small is-static">after</a>
+                    <a className="button is-small is-static">nach</a>
                   </p>
                 }
               />
@@ -126,7 +126,7 @@ export const EventsFilter= ({ context }): JSX.Element =>  {
                 className="is-fullwidth is-small"
                 addonLeft={
                   <p className="control">
-                    <a className="button is-small is-static">before</a>
+                    <a className="button is-small is-static">vor</a>
                   </p>
                 }
               />

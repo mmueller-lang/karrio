@@ -169,7 +169,7 @@ export function SurchargeEditorDialog({
               <div className="pt-3 border-t border-border">
                 <div className="flex items-center justify-between mb-2">
                   <Label className="text-xs text-muted-foreground">
-                    Verknüpfte Versandarten ({getLinkedServicesCount()} of {services.length})
+                    Verknüpfte Versandarten ({getLinkedServicesCount()} von {services.length})
                   </Label>
                   <button
                     type="button"

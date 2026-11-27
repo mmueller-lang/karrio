@@ -26,7 +26,7 @@ export const LineItemInput = React.forwardRef<HTMLButtonElement, LineItemInputCo
   ({
     label,
     required,
-    placeholder = "Link an order line item",
+    placeholder = "Bestellposition verknüpfen",
     value,
     onValueChange,
     onUnlink,
